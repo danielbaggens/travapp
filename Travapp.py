@@ -27,7 +27,7 @@ st.markdown("""
         padding-bottom: 3rem !important;
         padding-left: 0.55rem !important;
         padding-right: 0.55rem !important;
-        max-width: 650px;
+        max-width: 100%; overflow-x: hidden;
     }
     div[data-testid="stHorizontalBlock"] {
         gap: 0.25rem !important;
@@ -69,7 +69,7 @@ st.markdown("""
         background-color: #f4f6f9;
         border: 1px solid #c5d0de;
         border-radius: 10px;
-        padding: 12px 14px;
+        padding: 10px 8px;
         color: #111;
         font-family: sans-serif;
         margin-top: 10px;
@@ -873,12 +873,12 @@ with flik_bygg:
         html_box = (
             '<div class="sys-box">'
             '<div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; margin-bottom:6px; border-bottom:1px solid #ccc; padding-bottom:4px;"><span>Systeminformation</span><span style="font-weight:400; font-size:0.85rem; color:#444;">🕒 Uppdaterad kl. ' + uppdaterad_tid + '</span></div>'
-            '<table style="width:100%; font-size:0.86rem; border-collapse:collapse; white-space:nowrap;">'
-            f'<tr><td>Systemstorlek:</td><td style="text-align:right; font-weight:700; padding-right:10px;">{totalt:,}</td>'
+            '<table style="width:100%; font-size:0.78rem; border-collapse:collapse; white-space:nowrap;">'
+            f'<tr><td>Systemstorlek:</td><td style="text-align:right; font-weight:700; padding-right:6px;">{totalt:,}</td>'
             f'<td>Reducerad storlek:</td><td style="text-align:right; font-weight:700;">{red_antal:,}</td></tr>'
-            f'<tr><td>Reduceringsgrad:</td><td style="text-align:right; font-weight:700; padding-right:10px;">{red_grad:.1f}%</td>'
+            f'<tr><td>Reduceringsgrad:</td><td style="text-align:right; font-weight:700; padding-right:6px;">{red_grad:.1f}%</td>'
             f'<td>Aktiva regler:</td><td style="text-align:right; font-weight:700;">{len(alla_grupp_regler) + len(alla_summa_regler)}</td></tr>'
-            f'<tr><td>Kostnad:</td><td style="text-align:right; font-weight:700; padding-right:10px;">{kostnad:,.2f} kr</td>'
+            f'<tr><td>Kostnad:</td><td style="text-align:right; font-weight:700; padding-right:6px;">{kostnad:,.2f} kr</td>'
             f'<td>Inlämnade rader:</td><td style="text-align:right; font-weight:700;">{red_antal:,}</td></tr>'
             '</table>'
             f'<div class="sys-green"><span style="white-space:nowrap;">{totalt:,}/{totalt:,}</span> rader analyserade (100,0 %) — <span style="white-space:nowrap;">{red_antal:,} rader</span> kvar</div>'
