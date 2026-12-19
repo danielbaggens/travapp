@@ -690,17 +690,19 @@ if visa_bygglage:
 
     lopp_lista = berakna_lopp_data(game_data.get("races", []), speltyp)
 
-    with st.expander("📷 / 📝 Hämta valda hästar från VALFRI bild (HPT, ATG, tidning) eller inklistrad text"):
-        oversikt_bild = st.file_uploader("Ladda upp valfri bild (skärmdump på system, tips eller HPT)", type=["png", "jpg", "jpeg", "webp"], key="img_up")
+    with st.expander("📸 / 📷 / 📝 Hämta valda hästar (Ta kort med mobilen, bild eller text)"):
+        kamerabild = st.camera_input("📸 Ta kort direkt med mobilkameran (på tidning, skärm eller kupong)", key="cam_up")
+        oversikt_bild = st.file_uploader("Eller välj en sparad bild / skärmdump", type=["png", "jpg", "jpeg", "webp"], key="img_up")
         inklistrad_text = st.text_area("Eller klistra in systemtext direkt (t.ex. V75-1: 1, 4, 5...)", height=110, placeholder="V75-1: 12 Wingait Stefan (18%)\nV75-2: 1, 4, 5, 6...")
         if st.button("✅ Läs av och markera hästarna"):
             avlasta = {}
             info_txt = ""
+            vald_bild = kamerabild if kamerabild is not None else oversikt_bild
             if inklistrad_text.strip():
                 avlasta = tolka_system_text(inklistrad_text, lopp_lista)
                 info_txt = "Inklistrad text"
-            elif oversikt_bild is not None:
-                avlasta, info_txt = las_valfri_bild_och_text(oversikt_bild, lopp_lista)
+            elif vald_bild is not None:
+                avlasta, info_txt = las_valfri_bild_och_text(vald_bild, lopp_lista)
 
             if avlasta:
                 for lopp in lopp_lista:
@@ -1207,6 +1209,7 @@ if aktivt_sys and len(aktivt_sys.get("rader", [])) > 0:
                 rows_md += f"| {mark}**{nr}. {namn}** | {kvar_cnt} | **{kvar_pct:.1f}%** | {orig_pct:.1f}% | {atg_pct:.1f}% |\n"
 
             st.markdown(rows_md)
+
 
 
 
