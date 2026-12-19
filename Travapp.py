@@ -930,11 +930,16 @@ with flik_bygg:
                     xml_delar.append(f'</{coupon_tag}>')
                 xml_delar.append('</betcoupons></issuer>')
                 return "".join(xml_delar)
-            atg_xml_innehall = skapa_atg_xml_fil(speltyp, (game.get("races", [{}])[0].get("startTime", "")[:10] if game else datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d")), str(track_id), godkanda_rader)
+            _g = locals().get("game") or locals().get("omg_data") or locals().get("data") or {}
+            _races = _g.get("races", []) if isinstance(_g, dict) else []
+            _datum_xml = (_races[0].get("startTime", "")[:10] if _races else "") or str(locals().get("datum_str") or locals().get("valt_datum") or datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d"))[:10]
+            _tid_xml = str(locals().get("track_id") or (_races[0].get("track", {}).get("id", "") if _races else ""))
+            _bana_xml = str(locals().get("bana_namn") or "ATG")
+            atg_xml_innehall = skapa_atg_xml_fil(speltyp, _datum_xml, _tid_xml, godkanda_rader)
             st.download_button(
                 label="📥 Ladda ner fil till ATG.se (.xml)",
                 data=atg_xml_innehall.encode("utf-8"),
-                file_name=f"{speltyp}_{bana_namn}_{game.get("races", [{}])[0].get("startTime", "")[:10] if game else "system"}.xml",
+                file_name=f"{speltyp}_{_bana_xml}_{_datum_xml}.xml",
                 mime="application/xml"
             )
 
