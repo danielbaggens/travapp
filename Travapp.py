@@ -28,7 +28,9 @@ st.markdown("""
     .sys-green { background: #16a34a; color: #fff; font-weight: 700; padding: 3px 6px; border-radius: 4px; margin-top: 5px; text-align: center; font-size: 0.76rem; }
     div[data-testid="stNumberInput"] button { display: none !important; }
     div[data-testid="stNumberInput"] input { padding: 2px 4px !important; text-align: center !important; font-size: 0.76rem !important; }
-    div.stButton > button { padding: 0.1rem 0.25rem !important; min-height: 1.55rem !important; font-size: 0.72rem !important; line-height: 1.1 !important; }
+    div.stButton > button { padding: 0.12rem 0.18rem !important; min-height: 1.55rem !important; font-size: 0.72rem !important; line-height: 1.1 !important; border-radius: 3px !important; }
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] { gap: 1px !important; }
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] div.stButton > button { border-radius: 0px !important; padding: 0.1rem 0.05rem !important; min-width: 19px !important; font-weight: 700 !important; }
     div[data-baseweb="select"] > div { min-height: 1.65rem !important; font-size: 0.74rem !important; }
 @media (max-width: 680px) and (orientation: portrait) {
     div[data-testid="stHorizontalBlock"] { flex-direction: column !important; flex-wrap: wrap !important; }
@@ -746,7 +748,7 @@ with flik_bygg:
                     hd[nr_s]["Skor"] = ("C" if f_obj.get("hasShoe") else "¢") + ("C" if b_obj.get("hasShoe") else "¢")
                     hd[nr_s]["SkorAndrad"] = bool(f_obj.get("changed", False) or b_obj.get("changed", False))
                     hd[nr_s]["IntjanatKr"] = int(hr.get("money", 0) or hr.get("statistics", {}).get("life", {}).get("earnings", 0) or 0)
-                    hd[nr_s]["StartPoang"] = int(hr.get("points", 0) or s_r.get("points", 0) or 0)
+                    hd[nr_s]["StartPoang"] = int(hr.get("points", 0) or s_r.get("points", 0) or 0); hd[nr_s]["HorseId"] = hr.get("id", "")
                     hd[nr_s]["SenasteDatum"] = (hr.get("lastStartDate") or "-")[:10]
                     hd[nr_s]["FemSenaste"] = hr.get("results", {}).get("records", []) or s_r.get("lastFiveStarts", [])
                     hd[nr_s]["ArsStat"] = hr.get("statistics", {})
@@ -811,10 +813,14 @@ with flik_bygg:
             col_order = st.session_state.setdefault("hpt_col_order", senaste_data.get("col_order", ALL_COLS))
             if set(col_order) != set(ALL_COLS): col_order = ALL_COLS
 
-            with st.expander("↔️ Byt ordning på rubriker i sidled / Visa proposition"):
+            with st.expander("↔️ Dra och släpp rubriker i sidled / Visa proposition"):
                 st.caption(lopp_a.get("prop_text", ""))
-                ny_ord = st.multiselect("Välj ordning på kolumnerna (första vald hamnar längst till vänster)", ALL_COLS, default=col_order, key=f"ord_ms_{gid}")
-                if len(ny_ord) == len(ALL_COLS) and ny_ord != col_order:
+                try:
+                    from streamlit_sortables import sort_items
+                    ny_ord = sort_items(col_order, direction="horizontal", key=f"dnd_cols_{gid}_{vald_avd_nr}")
+                except Exception:
+                    ny_ord = st.multiselect("Ordning på kolumnerna", ALL_COLS, default=col_order, key=f"ord_ms_{gid}")
+                if ny_ord and len(ny_ord) == len(ALL_COLS) and ny_ord != col_order:
                     st.session_state["hpt_col_order"] = ny_ord
                     senaste_data["col_order"] = ny_ord; spara_senaste_state(senaste_data); st.rerun()
 
@@ -851,7 +857,7 @@ with flik_bygg:
                 return nr_k
 
             sorterade_hastar = sorted(lopp_a["hastar"].items(), key=_sort_key_avd, reverse=(not st.session_state[sort_asc_key]))
-            COL_W_MAP = {"Nr": 0.45, "Prio": 1.15, "Namn": 1.45, "Ålder": 0.4, "Kön": 0.4, "Distans": 0.5, "Bana": 0.9, "Kusk": 1.15, "Tränare": 1.15, "Insats%": 0.72, "Täckning": 0.9, "Vagn": 0.72, "Skor": 0.48, "Poäng": 0.68, "Egen rank": 0.65, "Reserver": 0.75, "Intjänat": 0.85, "Senaste": 0.85, "Streckb.": 0.55, "ATG-Rank": 0.82, "Odds": 0.55, "Snittrank": 0.6, "Lås": 0.5, "Info": 0.65}
+            COL_W_MAP = {"Nr": 0.45, "Prio": 1.35, "Namn": 1.45, "Ålder": 0.4, "Kön": 0.4, "Distans": 0.5, "Bana": 0.9, "Kusk": 1.15, "Tränare": 1.15, "Insats%": 0.72, "Täckning": 0.9, "Vagn": 0.72, "Skor": 0.48, "Poäng": 0.68, "Egen rank": 0.65, "Reserver": 0.88, "Intjänat": 0.85, "Senaste": 0.85, "Streckb.": 0.55, "ATG-Rank": 0.82, "Odds": 0.55, "Snittrank": 0.6, "Lås": 0.5, "Info": 0.65}
             w_list = [COL_W_MAP[c] for c in col_order]
             hdr_cols = st.columns(w_list, gap="small")
             for hc, cname in zip(hdr_cols, col_order):
@@ -950,9 +956,73 @@ with flik_bygg:
                     ph = lopp_lista[p_avd - 1]["hastar"][p_nr]
                     cp1.markdown(f"**🐎 {p_nr}. {ph['Namn']}** — Kusk: {ph.get('Kusk','-')} | Tränare: {ph.get('Tranare','-')} | Intjänat: {ph.get('IntjanatKr',0):,} kr | Startpoäng: {ph.get('StartPoang',0)}".replace(",", " "))
                     if cp2.button("✖ Stäng", key=f"cls_pop_{gid}"): del st.session_state[f"popup_typ_{gid}"]; st.rerun()
-                    st.markdown(f"**Fem senaste & statistik:** Senaste start: `{ph.get('SenasteDatum','-')}` | Seger%: `{ph.get('PercentFirstPlaceTotal',0):.0f}%` | Plats%: `{ph.get('PercentTop3Total',0):.0f}%` | Rekord: `{ph.get('RecordTime',30.0):.1f}`")
-                    if ph.get("FemSenaste"):
-                        st.json(ph["FemSenaste"])
+
+                    hid = ph.get("HorseId")
+                    h_detalj = {}
+                    if hid:
+                        try:
+                            resp_h = requests.get(f"https://atg.se{hid}", timeout=6)
+                            if resp_h.status_code == 200:
+                                h_detalj = resp_h.json()
+                        except Exception:
+                            pass
+
+                    # 1. Fem senaste starter (tabell som i HPT)
+                    st.markdown("**Fem senaste**")
+                    fem_lista = h_detalj.get("results", {}).get("records", []) or ph.get("FemSenaste", [])
+                    if fem_lista:
+                        f_tbl = ["| Bana | Datum | Spår | Distans | Skoinfo | Plac | Tid | Odds | Kusk | Intjänat | Förstapris |", "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: |"]
+                        for st_rec in fem_lista[:8]:
+                            tr_b = st_rec.get("track", {}).get("name", "-")[:3]
+                            dt_s = (st_rec.get("date") or "-")[:10]
+                            sp_s = st_rec.get("start", {}).get("postPosition", "-")
+                            ds_s = st_rec.get("start", {}).get("distance", "-")
+                            sh_r = st_rec.get("start", {}).get("horse", {}).get("shoes", {})
+                            sk_s = ("C" if sh_r.get("front", {}).get("hasShoe") else "¢") + ("C" if sh_r.get("back", {}).get("hasShoe") else "¢")
+                            pl_s = st_rec.get("place", "-")
+                            km_t = st_rec.get("kmTime", {})
+                            tid_s = f"{km_t.get('minutes','')}.{km_t.get('seconds','')},{km_t.get('tenths','')}" if isinstance(km_t, dict) and km_t.get("seconds") else "-"
+                            od_s = f"{(st_rec.get('odds', 0) or 0)/100:.1f}" if st_rec.get("odds") else "-"
+                            ku_s = st_rec.get("start", {}).get("driver", {}).get("lastName", "-")
+                            in_s = f"{int((st_rec.get('earnings', 0) or 0)/100):,}".replace(",", " ")
+                            pr_s = f"{int((st_rec.get('firstPrize', 0) or 0)/100):,}".replace(",", " ")
+                            f_tbl.append(f"| {tr_b} | {dt_s} | {sp_s} | {ds_s} | {sk_s} | {pl_s} | {tid_s} | {od_s} | {ku_s} | {in_s} | {pr_s} |")
+                        st.markdown("\n".join(f_tbl))
+                    else:
+                        st.caption(f"Senaste start: {ph.get('SenasteDatum','-')}")
+
+                    # 2. Årsstatistik & 3. Rekord
+                    c_st1, c_st2 = st.columns(2)
+                    with c_st1:
+                        st.markdown("**Årsstatistik**")
+                        stats_obj = h_detalj.get("statistics", {}) or ph.get("ArsStat", {})
+                        yrs = stats_obj.get("years", {})
+                        a_tbl = ["| År | Vinstsumma | Starter | 1:a | 2:a | 3:a | Vinst% | Plats% |", "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"]
+                        for yr_k in sorted(yrs.keys(), reverse=True)[:3]:
+                            yd = yrs[yr_k]
+                            st_c = yd.get("starts", 0) or 0
+                            pl_c = yd.get("placement", {})
+                            p1, p2, p3 = pl_c.get("1", 0), pl_c.get("2", 0), pl_c.get("3", 0)
+                            vp = int(round((p1 / max(st_c, 1)) * 100))
+                            pp = int(round(((p1 + p2 + p3) / max(st_c, 1)) * 100))
+                            a_tbl.append(f"| {yr_k} | {int((yd.get('earnings',0) or 0)/100):,} | {st_c} | {p1} | {p2} | {p3} | {vp}% | {pp}% |".replace(",", " "))
+                        life_d = stats_obj.get("life", {})
+                        if life_d:
+                            st_l = life_d.get("starts", 0) or 0
+                            pl_l = life_d.get("placement", {})
+                            p1, p2, p3 = pl_l.get("1", 0), pl_l.get("2", 0), pl_l.get("3", 0)
+                            a_tbl.append(f"| **Totalt** | **{int((life_d.get('earnings',0) or 0)/100):,}** | **{st_l}** | **{p1}** | **{p2}** | **{p3}** | **{int(round((p1/max(st_l,1))*100))}%** | **{int(round(((p1+p2+p3)/max(st_l,1))*100))}%** |".replace(",", " "))
+                        st.markdown("\n".join(a_tbl))
+                    with c_st2:
+                        st.markdown("**Rekord**")
+                        recs_list = h_detalj.get("records", [])
+                        if recs_list:
+                            r_tbl = ["| Distans | Datum | Plac | Tid | Typ | Bana |", "| :---: | :---: | :---: | :---: | :---: | :---: |"]
+                            for rc_i in recs_list[:6]:
+                                tm_r = rc_i.get("time", {})
+                                t_str = f"{tm_r.get('minutes','')}.{tm_r.get('seconds','')},{tm_r.get('tenths','')}" if isinstance(tm_r, dict) else "-"
+                                r_tbl.append(f"| {rc_i.get('distance','-')} | {(rc_i.get('date') or '-')[:10]} | {rc_i.get('place','-')} | {t_str} | {rc_i.get('startMethod','-')} | {rc_i.get('track',{}).get('name','-')[:3]} |")
+                            st.markdown("\n".join(r_tbl))
                 elif pop[0] in ("kusk", "tranare"):
                     typ_kt, namn_kt, _ = pop
                     cp1.markdown(f"**{'👤 Kusk' if typ_kt=='kusk' else '🏠 Tränare'}: {namn_kt}** — Alla starter i {speltyp} {valt_spel['bana']}")
