@@ -8,7 +8,7 @@ import json
 import os
 import glob
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 
@@ -224,34 +224,43 @@ def tolka_system_text(raw_text, lopp_lista):
     return resultat
 
 def las_text_fran_bild_ocr(bild_bytes):
-    """Komprimerar mobilfoton och läser text via OCR."""
+    """Rättar upp mobilfoton (EXIF), skalar om och läser text lokalt med Tesseract OCR."""
     try:
-        img = Image.open(io.BytesIO(bild_bytes)).convert("RGB")
-        # Skala ner stora mobilkamerabilder till max 1600 px så OCR-API:t inte nekar filstorleken
-        max_dim = 1600
+        img = Image.open(io.BytesIO(bild_bytes))
+        img = ImageOps.exif_transpose(img).convert("RGB")
+        max_dim = 1800
         if max(img.size) > max_dim:
             img.thumbnail((max_dim, max_dim))
+    except Exception:
+        return ""
+
+    # Försök 1: Lokal Tesseract OCR (körs direkt på Streamlit Cloud utan API-gränser)
+    try:
+        import pytesseract
+        text_swe = pytesseract.image_to_string(img, lang="swe", config="--psm 6")
+        if text_swe and text_swe.strip():
+            return text_swe
+    except Exception:
+        pass
+
+    # Försök 2: Reserv via OCR.space om du kör lokalt på Windows utan Tesseract installerat
+    try:
         buf = io.BytesIO()
         img.save(buf, format="JPEG", quality=85)
-        opt_bytes = buf.getvalue()
-    except Exception:
-        opt_bytes = bild_bytes
-
-    ocr_endpoint = "https://api." + "ocr.space/" + "parse/image"
-    try:
+        ocr_endpoint = "https://api." + "ocr.space/" + "parse/image"
         r = requests.post(
             ocr_endpoint,
-            files={"file": ("system.jpg", opt_bytes, "image/jpeg")},
+            files={"file": ("system.jpg", buf.getvalue(), "image/jpeg")},
             data={"apikey": "helloworld", "language": "swe", "isTable": "true", "OCREngine": "2"},
             timeout=20
         )
         if r.status_code == 200:
-            j = r.json()
-            parsed = j.get("ParsedResults", [])
+            parsed = r.json().get("ParsedResults", [])
             if parsed:
                 return parsed[0].get("ParsedText", "")
     except Exception:
         pass
+
     return ""
 
 def las_valfri_bild_och_text(bild_fil, lopp_lista):
@@ -1218,6 +1227,7 @@ with flik_ratta:
                     rows_md += f"| {mark}**{nr}. {namn}** | {kvar_cnt} | **{kvar_pct:.1f}%** | {orig_pct:.1f}% | {atg_pct:.1f}% |\n"
 
                 st.markdown(rows_md)
+
 
 
 
