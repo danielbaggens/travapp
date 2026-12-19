@@ -1,4 +1,6 @@
-﻿import streamlit as st
+﻿import re
+import io
+import streamlit as st
 import requests
 import itertools
 from collections import Counter
@@ -1209,6 +1211,7 @@ if aktivt_sys and len(aktivt_sys.get("rader", [])) > 0:
                 rows_md += f"| {mark}**{nr}. {namn}** | {kvar_cnt} | **{kvar_pct:.1f}%** | {orig_pct:.1f}% | {atg_pct:.1f}% |\n"
 
             st.markdown(rows_md)
+
 
 
 
