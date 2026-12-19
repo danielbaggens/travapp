@@ -898,18 +898,28 @@ with flik_bygg:
                     "V4": "v4Coupon", "V3": "v3Coupon", "DD": "DDCoupon", "LD": "LDCoupon"
                 }
                 coupon_tag = tag_map.get(speltyp, f"{speltyp.lower()}Coupon")
+
                 tc_attr = ""
-                if speltyp in ("V86", "V5", "V4", "V3"):
-                    try:
-                        tc_num = int(track_id)
-                        if 1 <= tc_num <= 99:
-                            tc_attr = f' trackcode="{tc_num}"'
-                    except Exception:
-                        pass
+                try:
+                    tc_num = int(track_id)
+                    if 1 <= tc_num <= 99:
+                        tc_attr = f' trackcode="{tc_num}"'
+                except Exception:
+                    pass
+
+                def _hnr(x):
+                    if isinstance(x, dict):
+                        return int(x.get("nr") or x.get("startnummer") or x.get("number") or x.get("id") or 0)
+                    if isinstance(x, (list, tuple)) and len(x) > 0:
+                        return _hnr(x[0])
+                    return int(x)
+
                 grupper = {}
                 for rad in godkanda_rader:
-                    prefix = tuple(int(x) for x in rad[:-1])
-                    grupper.setdefault(prefix, set()).add(int(rad[-1]))
+                    r_nums = [_hnr(x) for x in rad]
+                    prefix = tuple(r_nums[:-1])
+                    grupper.setdefault(prefix, set()).add(r_nums[-1])
+
                 xml_delar = [
                     '<?xml version="1.0" encoding="utf-8"?>',
                     f'<issuer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" company="Travapp" product="Travapp" version="1.0" createddate="{c_date}" schemaversion="ATG File Betting XSD ver 1.8">',
@@ -930,6 +940,7 @@ with flik_bygg:
                     xml_delar.append(f'</{coupon_tag}>')
                 xml_delar.append('</betcoupons></issuer>')
                 return "".join(xml_delar)
+
             _g = locals().get("game") or locals().get("omg_data") or locals().get("data") or {}
             _races = _g.get("races", []) if isinstance(_g, dict) else []
             _datum_xml = (_races[0].get("startTime", "")[:10] if _races else "") or str(locals().get("datum_str") or locals().get("valt_datum") or datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d"))[:10]
