@@ -910,13 +910,28 @@ with flik_bygg:
                         pass
 
                 def _hnr(x):
+                    if isinstance(x, int):
+                        return x
                     if isinstance(x, dict):
-                        return int(x.get("nr") or x.get("startnummer") or x.get("number") or x.get("id") or 0)
+                        for k in ("nr", "startnummer", "startNumber", "number", "h_nr", "hast_nr"):
+                            val = x.get(k)
+                            if isinstance(val, int) and 1 <= val <= 15:
+                                return val
+                            if isinstance(val, str) and val.isdigit() and 1 <= int(val) <= 15:
+                                return int(val)
+                        for v in x.values():
+                            if isinstance(v, int) and 1 <= v <= 15:
+                                return v
+                            if isinstance(v, str) and v.isdigit() and 1 <= int(v) <= 15:
+                                return int(v)
+                        return 0
                     if isinstance(x, (list, tuple)) and len(x) > 0:
                         return _hnr(x[0])
-                    return int(x)
+                    try:
+                        return int(str(x).split(".")[0].strip())
+                    except Exception:
+                        return 0
 
-                # Hämta topp-2 mest streckade per avdelning som reserver (r1, r2) precis som i HPT
                 reserver_per_avd = []
                 for rc in races_lista:
                     starts = [s for s in rc.get("starts", []) if not s.get("scratched", False)]
@@ -962,11 +977,15 @@ with flik_bygg:
                 xml_delar.append('</betcoupons></issuer>')
                 return "".join(xml_delar)
 
-            _g = locals().get("game") or locals().get("omg_data") or locals().get("data") or {}
-            _races = _g.get("races", []) if isinstance(_g, dict) else []
+            # Leta upp omgångs-objektet med "races" automatiskt oavsett variabelnamn
+            _races = []
+            for _v in list(locals().values()):
+                if isinstance(_v, dict) and isinstance(_v.get("races"), list) and len(_v["races"]) > 0:
+                    _races = _v["races"]
+                    break
             _datum_xml = (_races[0].get("startTime", "")[:10] if _races else "") or str(locals().get("datum_str") or locals().get("valt_datum") or datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d"))[:10]
             _tid_xml = str(locals().get("track_id") or (_races[0].get("track", {}).get("id", "") if _races else ""))
-            _bana_xml = str(locals().get("bana_namn") or "ATG")
+            _bana_xml = str(locals().get("bana_namn") or (_races[0].get("track", {}).get("name", "") if _races else "ATG"))
             atg_xml_innehall = skapa_atg_xml_fil(speltyp, _datum_xml, _tid_xml, godkanda_rader, _races)
 
             col_namn, col_knapp = st.columns([2, 1])
