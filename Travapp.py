@@ -930,11 +930,11 @@ with flik_bygg:
                     xml_delar.append(f'</{coupon_tag}>')
                 xml_delar.append('</betcoupons></issuer>')
                 return "".join(xml_delar)
-            atg_xml_innehall = skapa_atg_xml_fil(speltyp, valt_datum.strftime("%Y-%m-%d"), str(track_id), godkanda_rader)
+            atg_xml_innehall = skapa_atg_xml_fil(speltyp, (game.get("races", [{}])[0].get("startTime", "")[:10] if game else datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d")), str(track_id), godkanda_rader)
             st.download_button(
                 label="📥 Ladda ner fil till ATG.se (.xml)",
                 data=atg_xml_innehall.encode("utf-8"),
-                file_name=f"{speltyp}_{bana_namn}_{valt_datum}.xml",
+                file_name=f"{speltyp}_{bana_namn}_{game.get("races", [{}])[0].get("startTime", "")[:10] if game else "system"}.xml",
                 mime="application/xml"
             )
 
