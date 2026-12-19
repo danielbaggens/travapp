@@ -763,9 +763,9 @@ with flik_bygg:
                         valda_set.add(idx_nr)
                     st.rerun()
 
-        antal_i_avd = len(valda_set)
+        valda_set.intersection_update({nr for nr, h in h_dict.items() if not h["Struken"]}); antal_i_avd = len(valda_set)
         cols[-1].markdown(f"**{antal_i_avd}**")
-        valda_hastar.append([h_dict[nr] for nr in sorted(valda_set)])
+        valda_hastar.append([h_dict[nr] for nr in sorted(valda_set) if nr in h_dict and not h_dict[nr]["Struken"]])
         grundrader *= max(antal_i_avd, 1)
 
     spara_mapp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sparade")
