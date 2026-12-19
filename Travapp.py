@@ -908,8 +908,8 @@ with flik_bygg:
                         pass
                 grupper = {}
                 for rad in godkanda_rader:
-                    prefix = rad[:-1]
-                    grupper.setdefault(prefix, set()).add(rad[-1])
+                    prefix = tuple(int(x) for x in rad[:-1])
+                    grupper.setdefault(prefix, set()).add(int(rad[-1]))
                 xml_delar = [
                     '<?xml version="1.0" encoding="utf-8"?>',
                     f'<issuer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" company="Travapp" product="Travapp" version="1.0" createddate="{c_date}" schemaversion="ATG File Betting XSD ver 1.8">',
