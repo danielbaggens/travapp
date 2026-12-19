@@ -91,6 +91,11 @@ st.markdown("""
         font-size: 0.9rem;
         margin-top: 8px;
     }
+    button[data-baseweb="tab"] {
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        padding: 10px 14px !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -668,18 +673,14 @@ def tolka_hpt_mall(fil_kalla):
     return grupp_regler, summa_regler
 
 delad_lank_param = st.query_params.get("system", None)
-visa_bygglage = True
-if delad_lank_param and not st.session_state.get("visa_bygg_trots_lank", False):
-    visa_bygglage = False
-    c_top1, c_top2 = st.columns([3, 1])
-    with c_top1:
-        st.info(f"🔗 Visar delat system: **{delad_lank_param}**")
-    with c_top2:
-        if st.button("🛠️ Byggläge"):
-            st.session_state["visa_bygg_trots_lank"] = True
-            st.rerun()
+if delad_lank_param:
+    st.info(f"🔗 Visar delat system: **{delad_lank_param}**")
 
-if visa_bygglage:
+flik_bygg, flik_ratta = st.tabs(["🛠️ Bygg system", "🎯 Live-rättning"])
+
+with flik_bygg:
+    visa_bygglage = True
+
     with st.spinner("Hämtar kalender från ATG..."):
         kalender = hamta_kalender()
 
@@ -945,287 +946,279 @@ if visa_bygglage:
         st.success(f"✅ Systemet **{s_namn}** ({len(spar_rader)} rader) är sparat och redo i Live-rättningen nedan!")
 
 
-else:
-    speltyp = 'V75'
-    valda_hastar = []
-    godkanda_rader = []
-    spara_mapp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sparade')
+with flik_ratta:
+    st.header("🎯 Live-rättning & Fördelning")
 
-# ==============================================================================
-# LIVE-RÄTTNING & FÖRDELNING (Fungerar direkt på aktuellt system ELLER sparat)
-# ==============================================================================
-st.divider()
-st.header("🎯 Live-rättning & Fördelning per lopp")
+    delat_system_namn = st.query_params.get("system", None)
+    sparade_alla = sorted(glob.glob(os.path.join(spara_mapp, "*.json")))
+    sparade_namn = [os.path.basename(p).replace(".json", "") for p in sparade_alla]
 
-delat_system_namn = st.query_params.get("system", None)
-sparade_alla = sorted(glob.glob(os.path.join(spara_mapp, "*.json")))
-sparade_namn = [os.path.basename(p).replace(".json", "") for p in sparade_alla]
+    val_alternativ = ["⚡ Aktuellt system (på skärmen just nu)"] + sparade_namn
+    default_val_idx = 0
+    if delat_system_namn and delat_system_namn in sparade_namn:
+        default_val_idx = val_alternativ.index(delat_system_namn)
 
-val_alternativ = ["⚡ Aktuellt system (på skärmen just nu)"] + sparade_namn
-default_val_idx = 0
-if delat_system_namn and delat_system_namn in sparade_namn:
-    default_val_idx = val_alternativ.index(delat_system_namn)
+    valt_ratta_obj = st.selectbox("Välj vilket system du vill följa och rätta", val_alternativ, index=default_val_idx)
 
-valt_ratta_obj = st.selectbox("Välj vilket system du vill följa och rätta", val_alternativ, index=default_val_idx)
-
-aktivt_sys = None
-if valt_ratta_obj == "⚡ Aktuellt system (på skärmen just nu)":
-    if not any(len(v) == 0 for v in valda_hastar) and len(godkanda_rader) > 0:
-        aktivt_sys = {
-            "gid": gid,
-            "speltyp": speltyp,
-            "rader": [[h["StartNr"] for h in rad] for rad in godkanda_rader]
-        }
-        st.caption("Tips: Klicka på **💾 Spara & skapa delningslänk** under översikten ovan om du vill få en delbar länk till mobilen/vänner.")
-else:
-    with open(os.path.join(spara_mapp, f"{valt_ratta_obj}.json"), "r", encoding="utf-8") as f:
-        laddad_fil = json.load(f)
-    if "rader" in laddad_fil and len(laddad_fil["rader"]) > 0:
-        aktivt_sys = laddad_fil
-        st.caption("📋 Delbar länk (öppna på mobil eller skicka till vänner):")
-        st.code(f"http://192.168.25.96:8501/?system={valt_ratta_obj}", language=None)
+    aktivt_sys = None
+    if valt_ratta_obj == "⚡ Aktuellt system (på skärmen just nu)":
+        if not any(len(v) == 0 for v in valda_hastar) and len(godkanda_rader) > 0:
+            aktivt_sys = {
+                "gid": gid,
+                "speltyp": speltyp,
+                "rader": [[h["StartNr"] for h in rad] for rad in godkanda_rader]
+            }
+            st.caption("Tips: Klicka på **💾 Spara & skapa delningslänk** under översikten ovan om du vill få en delbar länk till mobilen/vänner.")
     else:
-        st.warning(f"Den äldre filen '{valt_ratta_obj}' sparades innan rättningen lades till. Välj **⚡ Aktuellt system** ovan eller klicka på **💾 Spara & skapa delningslänk** igen!")
-
-if aktivt_sys and len(aktivt_sys.get("rader", [])) > 0:
-    r_gid = aktivt_sys["gid"]
-    r_speltyp = aktivt_sys.get("speltyp", speltyp)
-    r_game, r_tid = hamta_spel_data(r_gid)
-    r_rader = aktivt_sys["rader"]
-    r_races = r_game.get("races", []) if r_game else []
-    if "val" in aktivt_sys and r_races:
-        visa_delad_oversikt(r_races, r_speltyp, aktivt_sys["val"])
-    antal_avd = len(r_races)
-
-    vinnare_per_avd = {}
-    varde_per_avd = {}
-
-    st.caption("🟢 = Får vinna (lever mot alla rätt) | 🟡 = Spelad från start men utslagen av reducering | ⚪ = Ej spelad")
-    sim_cols = st.columns(4)
-
-    for idx, rc in enumerate(r_races):
-        avd = idx + 1
-        off_vinnare = None
-        for s in rc.get("starts", []):
-            res_info = s.get("result", {}) or {}
-            if res_info.get("place") == 1:
-                off_vinnare = s["number"]
-                break
-
-        leg_pool = rc.get("pools", {}).get(r_speltyp, {}).get("result", {}) or {}
-        leg_val = leg_pool.get("value", 0)
-        if isinstance(leg_val, dict):
-            leg_val = leg_val.get("amount", 0)
-        if isinstance(leg_val, (int, float)) and leg_val > 0:
-            varde_per_avd[avd] = f"{leg_val / 100:,.0f} kr".replace(",", " ")
-
-        aktiva_nr = [0] + [s["number"] for s in rc.get("starts", []) if not s.get("scratched", False)]
-        med_i_sys = set(rad[idx] for rad in r_rader)
-        tidigare_v = {}
-        for prev_a in range(1, antal_avd + 1):
-            if prev_a != avd:
-                pv = st.session_state.get(f"live_v_{r_gid}_{prev_a}", 0)
-                if isinstance(pv, int) and pv > 0:
-                    tidigare_v[prev_a] = pv
-        levande_nu = [rad for rad in r_rader if all(rad[a - 1] == vn for a, vn in tidigare_v.items())]
-        lever_i_avd = set(rad[idx] for rad in levande_nu)
-
-        default_v_idx = aktiva_nr.index(off_vinnare) if off_vinnare in aktiva_nr else 0
-        with sim_cols[idx % 4]:
-            valt_v = st.selectbox(
-                f"Avd {avd}",
-                aktiva_nr,
-                index=default_v_idx,
-                format_func=lambda x, m=med_i_sys, lv=lever_i_avd: "-" if x == 0 else (f"🟢 {x}" if x in lv else (f"🟡 {x}" if x in m else f"⚪ {x}")),
-                key=f"live_v_{r_gid}_{avd}"
-            )
-            if valt_v > 0:
-                vinnare_per_avd[avd] = valt_v
-
-    def rader_med_max_fel(max_fel):
-        cnt = 0
-        for rad in r_rader:
-            fel = 0
-            for avd_nr, v_nr in vinnare_per_avd.items():
-                if rad[avd_nr - 1] != v_nr:
-                    fel += 1
-                    if fel > max_fel:
-                        break
-            if fel <= max_fel:
-                cnt += 1
-        return cnt
-
-    kvar_alla = rader_med_max_fel(0)
-    kvar_1fel = rader_med_max_fel(1)
-    kvar_2fel = rader_med_max_fel(2)
-    klara_avd = len(vinnare_per_avd)
-
-    # Hämta officiell eller preliminär utdelning från ATG för 0, 1 och 2 fel
-    pool_res = r_game.get("pools", {}).get(r_speltyp, {}).get("result", {}) if r_game else {}
-    payouts_dict = pool_res.get("payouts", {}) or {}
-
-    def hamta_utdelning_kr(antal_ratt):
-        p_info = payouts_dict.get(str(antal_ratt))
-        if isinstance(p_info, dict):
-            amt = p_info.get("amount", 0) or 0
-            if amt > 0:
-                return amt / 100.0
-        elif isinstance(p_info, (int, float)) and p_info > 0:
-            return p_info / 100.0
-        return 0.0
-
-    utd_0 = hamta_utdelning_kr(antal_avd)
-    utd_1 = hamta_utdelning_kr(antal_avd - 1)
-    utd_2 = hamta_utdelning_kr(antal_avd - 2)
-    ar_estimerad = False
-
-    # Om ATG har aktuellt radvärde efter senaste avgjorda avdelning
-    if utd_0 == 0.0 and klara_avd > 0:
-        sista_avd = max(vinnare_per_avd.keys())
-        lp = r_races[sista_avd - 1].get("pools", {}).get(r_speltyp, {}).get("result", {}) or {}
-        lv = lp.get("value", 0)
-        if isinstance(lv, dict):
-            lv = lv.get("amount", 0)
-        if isinstance(lv, (int, float)) and lv > 0:
-            utd_0 = lv / 100.0
-
-    # Beräkna vad utdelningen "borde bli" utifrån vinnarnas insatsfördelning (%)
-    if utd_0 == 0.0 and klara_avd > 0:
-        ar_estimerad = True
-        sannolikhet = 1.0
-        for a_nr, v_nr in vinnare_per_avd.items():
-            rc_obj = r_races[a_nr - 1]
-            v_start = next((s for s in rc_obj.get("starts", []) if s["number"] == v_nr), None)
-            if v_start:
-                pct = (v_start.get("pools", {}).get(r_speltyp, {}).get("betDistribution", 0) or 0) / 10000.0
-                sannolikhet *= max(pct, 0.002)
-        rp = RADPRIS.get(r_speltyp, 0.60)
-        # Vinstpott: ca 65% av omsättningen -> 40% till högsta vinstgrupp, 20% till vardera undergrupp
-        utd_0 = max((rp * 0.65 * 0.40) / sannolikhet, rp)
-        utd_1 = max(utd_0 * 0.035, rp)
-        utd_2 = max(utd_0 * 0.004, rp)
-
-    prefix = "~ " if ar_estimerad else ""
-    utd_0_txt = f"{prefix}{utd_0:,.0f} kr".replace(",", " ") if utd_0 > 0 else "-"
-    utd_1_txt = f"{prefix}{utd_1:,.0f} kr".replace(",", " ") if utd_1 > 0 else "-"
-    utd_2_txt = f"{prefix}{utd_2:,.0f} kr".replace(",", " ") if utd_2 > 0 else "-"
-    total_vinst = (kvar_alla * utd_0) + (kvar_1fel * utd_1) + (kvar_2fel * utd_2)
-    total_vinst_txt = f"{prefix}{total_vinst:,.0f} kr".replace(",", " ") if total_vinst > 0 else "-"
-
-    rader_html = ""
-    for idx, rc in enumerate(r_races):
-        avd = idx + 1
-        v_nr = vinnare_per_avd.get(avd)
-        v_str = "-"
-        if v_nr:
-            h_namn = next((s["horse"]["name"] for s in rc.get("starts", []) if s["number"] == v_nr), "")
-            v_str = f"<b>{v_nr} {h_namn}</b>"
-        val_str = varde_per_avd.get(avd, "-")
-        if avd in vinnare_per_avd:
-            kvar_tom_avd = sum(1 for rad in r_rader if all(rad[a - 1] == vinnare_per_avd[a] for a in vinnare_per_avd if a <= avd))
-            chans_str = f"<b>{kvar_tom_avd} st</b> ({antal_avd} rätt)"
+        with open(os.path.join(spara_mapp, f"{valt_ratta_obj}.json"), "r", encoding="utf-8") as f:
+            laddad_fil = json.load(f)
+        if "rader" in laddad_fil and len(laddad_fil["rader"]) > 0:
+            aktivt_sys = laddad_fil
+            st.caption("📋 Delbar länk (öppna på mobil eller skicka till vänner):")
+            st.code(f"http://192.168.25.96:8501/?system={valt_ratta_obj}", language=None)
         else:
-            chans_str = "-"
-        rader_html += (
-            f"<tr style='border-bottom:1px solid #e5e8ec;'>"
-            f"<td style='padding:7px 4px; font-weight:700;'>{avd}</td>"
-            f"<td style='padding:7px 4px;'>{v_str}</td>"
-            f"<td style='padding:7px 4px; text-align:right;'>{val_str}</td>"
-            f"<td style='padding:7px 4px; text-align:right;'>{chans_str}</td>"
-            f"</tr>"
-        )
+            st.warning(f"Den äldre filen '{valt_ratta_obj}' sparades innan rättningen lades till. Välj **⚡ Aktuellt system** ovan eller klicka på **💾 Spara & skapa delningslänk** igen!")
 
-    ratta_html = f"""
-    <div style="background:#fff; border:1px solid #dce1e7; border-radius:10px; padding:14px; color:#111; margin-top:8px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span style="font-size:1.1rem; font-weight:700;">Resultat – {r_speltyp}</span>
-            <span style="font-size:0.85rem; color:#555;">🕒 {r_tid}</span>
-        </div>
-        <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
-            <thead>
-                <tr style="border-bottom:2px solid #dce1e7; color:#555; text-align:left;">
-                    <th style="padding:6px 4px;">Avd.</th>
-                    <th style="padding:6px 4px;">Vinnare</th>
-                    <th style="padding:6px 4px; text-align:right;">Värde</th>
-                    <th style="padding:6px 4px; text-align:right;">Chans till</th>
-                </tr>
-            </thead>
-            <tbody>{rader_html}</tbody>
-        </table>
-        <div style="margin-top:12px; padding:12px 10px; background:#f4f6f9; border-radius:8px;">
-            <div style="display:flex; justify-content:space-around; text-align:center;">
-                <div style="flex:1; border-right:1px solid #dce1e7;">
-                    <div style="font-size:0.8rem; color:#555;">Chans till {antal_avd} rätt</div>
-                    <div style="font-size:1.15rem; font-weight:700; color:#1b8a2e;">{kvar_alla} rader</div>
-                    <div style="font-size:0.85rem; color:#333; margin-top:4px;">Utdelning: <b>{utd_0_txt}</b></div>
-                </div>
-                <div style="flex:1; border-right:1px solid #dce1e7;">
-                    <div style="font-size:0.8rem; color:#555;">{antal_avd - 1} rätt</div>
-                    <div style="font-size:1.15rem; font-weight:700;">{kvar_1fel} rader</div>
-                    <div style="font-size:0.85rem; color:#333; margin-top:4px;">Utdelning: <b>{utd_1_txt}</b></div>
-                </div>
-                <div style="flex:1;">
-                    <div style="font-size:0.8rem; color:#555;">{antal_avd - 2} rätt</div>
-                    <div style="font-size:1.15rem; font-weight:700;">{kvar_2fel} rader</div>
-                    <div style="font-size:0.85rem; color:#333; margin-top:4px;">Utdelning: <b>{utd_2_txt}</b></div>
-                </div>
-            </div>
-            <div style="margin-top:10px; padding-top:8px; border-top:1px solid #dce1e7; text-align:center; font-size:0.95rem;">
-                💰 Total utdelning / systemvärde: <b style="color:#1b8a2e; font-size:1.05rem;">{total_vinst_txt}</b>
-            </div>
-        </div>
-    </div>
-    """
-    st.markdown(ratta_html, unsafe_allow_html=True)
+    if aktivt_sys and len(aktivt_sys.get("rader", [])) > 0:
+        r_gid = aktivt_sys["gid"]
+        r_speltyp = aktivt_sys.get("speltyp", speltyp)
+        r_game, r_tid = hamta_spel_data(r_gid)
+        r_rader = aktivt_sys["rader"]
+        r_races = r_game.get("races", []) if r_game else []
+        if "val" in aktivt_sys and r_races:
+            visa_delad_oversikt(r_races, r_speltyp, aktivt_sys["val"])
+        antal_avd = len(r_races)
 
-    st.subheader("📊 Hästfördelning i systemet (Före & Efter avgjorda lopp)")
+        vinnare_per_avd = {}
+        varde_per_avd = {}
 
-    levande_rader = [
-        rad for rad in r_rader
-        if all(rad[avd_nr - 1] == v_nr for avd_nr, v_nr in vinnare_per_avd.items())
-    ]
+        st.caption("🟢 = Får vinna (lever mot alla rätt) | 🟡 = Spelad från start men utslagen av reducering | ⚪ = Ej spelad")
+        sim_cols = st.columns(4)
 
-    if klara_avd == 0:
-        st.info(f"Inför start: Visar fördelningen på samtliga **{len(r_rader)} rader** i ditt system.")
-    elif len(levande_rader) > 0:
-        nasta_avd = min([a for a in range(1, antal_avd + 1) if a not in vinnare_per_avd], default=None)
-        if nasta_avd:
-            st.success(f"🔥 **{len(levande_rader)} rader** lever vidare mot {antal_avd} rätt! Här är fördelningen inför **Avd {nasta_avd}** och resterande lopp:")
-        else:
-            st.success(f"🏆 Alla lopp klara! Du har **{len(levande_rader)} vinnande rader** med {antal_avd} rätt!")
-    else:
-        st.warning(f"Ingen rad kvar med chans på {antal_avd} rätt (du har **{kvar_1fel} rader** med chans på {antal_avd - 1} rätt). Nedan visas ursprunglig systemfördelning:")
-        levande_rader = r_rader
-
-    tot_levande = len(levande_rader)
-
-    for idx, rc in enumerate(r_races):
-        avd = idx + 1
-        ar_avgjord = avd in vinnare_per_avd
-        nasta_lopp_markering = " ⭐ (NÄSTA LOPP)" if (not ar_avgjord and all((a in vinnare_per_avd) for a in range(1, avd))) else ""
-        status_txt = f" — Vinnare: nr {vinnare_per_avd[avd]}" if ar_avgjord else nasta_lopp_markering
-
-        with st.expander(f"Avd {avd}: {rc.get('name', '')}{status_txt}", expanded=(not ar_avgjord)):
-            counts = Counter(rad[idx] for rad in levande_rader)
-            orig_counts = Counter(rad[idx] for rad in r_rader)
-
-            rows_md = "| Häst | Kvar (rader) | Andel kvar (%) | Ursprunglig andel (%) | ATG-streck (%) |\n| :--- | :---: | :---: | :---: | :---: |\n"
+        for idx, rc in enumerate(r_races):
+            avd = idx + 1
+            off_vinnare = None
             for s in rc.get("starts", []):
-                if s.get("scratched", False):
-                    continue
-                nr = s["number"]
-                namn = s["horse"]["name"]
-                atg_pct = (s.get("pools", {}).get(r_speltyp, {}).get("betDistribution", 0) or 0) / 100.0
-                kvar_cnt = counts.get(nr, 0)
-                orig_cnt = orig_counts.get(nr, 0)
-                if orig_cnt == 0 and kvar_cnt == 0:
-                    continue
-                kvar_pct = (kvar_cnt / tot_levande * 100.0) if tot_levande > 0 else 0.0
-                orig_pct = (orig_cnt / len(r_rader) * 100.0) if len(r_rader) > 0 else 0.0
-                mark = "🏆 " if (ar_avgjord and nr == vinnare_per_avd[avd]) else ("✅ " if kvar_cnt > 0 else "❌ ")
-                rows_md += f"| {mark}**{nr}. {namn}** | {kvar_cnt} | **{kvar_pct:.1f}%** | {orig_pct:.1f}% | {atg_pct:.1f}% |\n"
+                res_info = s.get("result", {}) or {}
+                if res_info.get("place") == 1:
+                    off_vinnare = s["number"]
+                    break
 
-            st.markdown(rows_md)
+            leg_pool = rc.get("pools", {}).get(r_speltyp, {}).get("result", {}) or {}
+            leg_val = leg_pool.get("value", 0)
+            if isinstance(leg_val, dict):
+                leg_val = leg_val.get("amount", 0)
+            if isinstance(leg_val, (int, float)) and leg_val > 0:
+                varde_per_avd[avd] = f"{leg_val / 100:,.0f} kr".replace(",", " ")
+
+            aktiva_nr = [0] + [s["number"] for s in rc.get("starts", []) if not s.get("scratched", False)]
+            med_i_sys = set(rad[idx] for rad in r_rader)
+            tidigare_v = {}
+            for prev_a in range(1, antal_avd + 1):
+                if prev_a != avd:
+                    pv = st.session_state.get(f"live_v_{r_gid}_{prev_a}", 0)
+                    if isinstance(pv, int) and pv > 0:
+                        tidigare_v[prev_a] = pv
+            levande_nu = [rad for rad in r_rader if all(rad[a - 1] == vn for a, vn in tidigare_v.items())]
+            lever_i_avd = set(rad[idx] for rad in levande_nu)
+
+            default_v_idx = aktiva_nr.index(off_vinnare) if off_vinnare in aktiva_nr else 0
+            with sim_cols[idx % 4]:
+                valt_v = st.selectbox(
+                    f"Avd {avd}",
+                    aktiva_nr,
+                    index=default_v_idx,
+                    format_func=lambda x, m=med_i_sys, lv=lever_i_avd: "-" if x == 0 else (f"🟢 {x}" if x in lv else (f"🟡 {x}" if x in m else f"⚪ {x}")),
+                    key=f"live_v_{r_gid}_{avd}"
+                )
+                if valt_v > 0:
+                    vinnare_per_avd[avd] = valt_v
+
+        def rader_med_max_fel(max_fel):
+            cnt = 0
+            for rad in r_rader:
+                fel = 0
+                for avd_nr, v_nr in vinnare_per_avd.items():
+                    if rad[avd_nr - 1] != v_nr:
+                        fel += 1
+                        if fel > max_fel:
+                            break
+                if fel <= max_fel:
+                    cnt += 1
+            return cnt
+
+        kvar_alla = rader_med_max_fel(0)
+        kvar_1fel = rader_med_max_fel(1)
+        kvar_2fel = rader_med_max_fel(2)
+        klara_avd = len(vinnare_per_avd)
+
+        # Hämta officiell eller preliminär utdelning från ATG för 0, 1 och 2 fel
+        pool_res = r_game.get("pools", {}).get(r_speltyp, {}).get("result", {}) if r_game else {}
+        payouts_dict = pool_res.get("payouts", {}) or {}
+
+        def hamta_utdelning_kr(antal_ratt):
+            p_info = payouts_dict.get(str(antal_ratt))
+            if isinstance(p_info, dict):
+                amt = p_info.get("amount", 0) or 0
+                if amt > 0:
+                    return amt / 100.0
+            elif isinstance(p_info, (int, float)) and p_info > 0:
+                return p_info / 100.0
+            return 0.0
+
+        utd_0 = hamta_utdelning_kr(antal_avd)
+        utd_1 = hamta_utdelning_kr(antal_avd - 1)
+        utd_2 = hamta_utdelning_kr(antal_avd - 2)
+        ar_estimerad = False
+
+        # Om ATG har aktuellt radvärde efter senaste avgjorda avdelning
+        if utd_0 == 0.0 and klara_avd > 0:
+            sista_avd = max(vinnare_per_avd.keys())
+            lp = r_races[sista_avd - 1].get("pools", {}).get(r_speltyp, {}).get("result", {}) or {}
+            lv = lp.get("value", 0)
+            if isinstance(lv, dict):
+                lv = lv.get("amount", 0)
+            if isinstance(lv, (int, float)) and lv > 0:
+                utd_0 = lv / 100.0
+
+        # Beräkna vad utdelningen "borde bli" utifrån vinnarnas insatsfördelning (%)
+        if utd_0 == 0.0 and klara_avd > 0:
+            ar_estimerad = True
+            sannolikhet = 1.0
+            for a_nr, v_nr in vinnare_per_avd.items():
+                rc_obj = r_races[a_nr - 1]
+                v_start = next((s for s in rc_obj.get("starts", []) if s["number"] == v_nr), None)
+                if v_start:
+                    pct = (v_start.get("pools", {}).get(r_speltyp, {}).get("betDistribution", 0) or 0) / 10000.0
+                    sannolikhet *= max(pct, 0.002)
+            rp = RADPRIS.get(r_speltyp, 0.60)
+            # Vinstpott: ca 65% av omsättningen -> 40% till högsta vinstgrupp, 20% till vardera undergrupp
+            utd_0 = max((rp * 0.65 * 0.40) / sannolikhet, rp)
+            utd_1 = max(utd_0 * 0.035, rp)
+            utd_2 = max(utd_0 * 0.004, rp)
+
+        prefix = "~ " if ar_estimerad else ""
+        utd_0_txt = f"{prefix}{utd_0:,.0f} kr".replace(",", " ") if utd_0 > 0 else "-"
+        utd_1_txt = f"{prefix}{utd_1:,.0f} kr".replace(",", " ") if utd_1 > 0 else "-"
+        utd_2_txt = f"{prefix}{utd_2:,.0f} kr".replace(",", " ") if utd_2 > 0 else "-"
+        total_vinst = (kvar_alla * utd_0) + (kvar_1fel * utd_1) + (kvar_2fel * utd_2)
+        total_vinst_txt = f"{prefix}{total_vinst:,.0f} kr".replace(",", " ") if total_vinst > 0 else "-"
+
+        rader_html = ""
+        for idx, rc in enumerate(r_races):
+            avd = idx + 1
+            v_nr = vinnare_per_avd.get(avd)
+            v_str = "-"
+            if v_nr:
+                h_namn = next((s["horse"]["name"] for s in rc.get("starts", []) if s["number"] == v_nr), "")
+                v_str = f"<b>{v_nr} {h_namn}</b>"
+            val_str = varde_per_avd.get(avd, "-")
+            if avd in vinnare_per_avd:
+                kvar_tom_avd = sum(1 for rad in r_rader if all(rad[a - 1] == vinnare_per_avd[a] for a in vinnare_per_avd if a <= avd))
+                chans_str = f"<b>{kvar_tom_avd} st</b> ({antal_avd} rätt)"
+            else:
+                chans_str = "-"
+            rader_html += (
+                f"<tr style='border-bottom:1px solid #e5e8ec;'>"
+                f"<td style='padding:7px 4px; font-weight:700;'>{avd}</td>"
+                f"<td style='padding:7px 4px;'>{v_str}</td>"
+                f"<td style='padding:7px 4px; text-align:right;'>{val_str}</td>"
+                f"<td style='padding:7px 4px; text-align:right;'>{chans_str}</td>"
+                f"</tr>"
+            )
+
+        ratta_html = f"""
+        <div style="background:#fff; border:1px solid #dce1e7; border-radius:10px; padding:14px; color:#111; margin-top:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="font-size:1.1rem; font-weight:700;">Resultat – {r_speltyp}</span>
+                <span style="font-size:0.85rem; color:#555;">🕒 {r_tid}</span>
+            </div>
+            <table style="width:100%; border-collapse:collapse; font-size:0.92rem;">
+                <thead>
+                    <tr style="border-bottom:2px solid #dce1e7; color:#555; text-align:left;">
+                        <th style="padding:6px 4px;">Avd.</th>
+                        <th style="padding:6px 4px;">Vinnare</th>
+                        <th style="padding:6px 4px; text-align:right;">Värde</th>
+                        <th style="padding:6px 4px; text-align:right;">Chans till</th>
+                    </tr>
+                </thead>
+                <tbody>{rader_html}</tbody>
+            </table>
+            <div style="margin-top:12px; padding:12px 10px; background:#f4f6f9; border-radius:8px;">
+                <div style="display:flex; justify-content:space-around; text-align:center;">
+                    <div style="flex:1; border-right:1px solid #dce1e7;">
+                        <div style="font-size:0.8rem; color:#555;">Chans till {antal_avd} rätt</div>
+                        <div style="font-size:1.15rem; font-weight:700; color:#1b8a2e;">{kvar_alla} rader</div>
+                        <div style="font-size:0.85rem; color:#333; margin-top:4px;">Utdelning: <b>{utd_0_txt}</b></div>
+                    </div>
+                    <div style="flex:1; border-right:1px solid #dce1e7;">
+                        <div style="font-size:0.8rem; color:#555;">{antal_avd - 1} rätt</div>
+                        <div style="font-size:1.15rem; font-weight:700;">{kvar_1fel} rader</div>
+                        <div style="font-size:0.85rem; color:#333; margin-top:4px;">Utdelning: <b>{utd_1_txt}</b></div>
+                    </div>
+                    <div style="flex:1;">
+                        <div style="font-size:0.8rem; color:#555;">{antal_avd - 2} rätt</div>
+                        <div style="font-size:1.15rem; font-weight:700;">{kvar_2fel} rader</div>
+                        <div style="font-size:0.85rem; color:#333; margin-top:4px;">Utdelning: <b>{utd_2_txt}</b></div>
+                    </div>
+                </div>
+                <div style="margin-top:10px; padding-top:8px; border-top:1px solid #dce1e7; text-align:center; font-size:0.95rem;">
+                    💰 Total utdelning / systemvärde: <b style="color:#1b8a2e; font-size:1.05rem;">{total_vinst_txt}</b>
+                </div>
+            </div>
+        </div>
+        """
+        st.markdown(ratta_html, unsafe_allow_html=True)
+
+        st.subheader("📊 Hästfördelning i systemet (Före & Efter avgjorda lopp)")
+
+        levande_rader = [
+            rad for rad in r_rader
+            if all(rad[avd_nr - 1] == v_nr for avd_nr, v_nr in vinnare_per_avd.items())
+        ]
+
+        if klara_avd == 0:
+            st.info(f"Inför start: Visar fördelningen på samtliga **{len(r_rader)} rader** i ditt system.")
+        elif len(levande_rader) > 0:
+            nasta_avd = min([a for a in range(1, antal_avd + 1) if a not in vinnare_per_avd], default=None)
+            if nasta_avd:
+                st.success(f"🔥 **{len(levande_rader)} rader** lever vidare mot {antal_avd} rätt! Här är fördelningen inför **Avd {nasta_avd}** och resterande lopp:")
+            else:
+                st.success(f"🏆 Alla lopp klara! Du har **{len(levande_rader)} vinnande rader** med {antal_avd} rätt!")
+        else:
+            st.warning(f"Ingen rad kvar med chans på {antal_avd} rätt (du har **{kvar_1fel} rader** med chans på {antal_avd - 1} rätt). Nedan visas ursprunglig systemfördelning:")
+            levande_rader = r_rader
+
+        tot_levande = len(levande_rader)
+
+        for idx, rc in enumerate(r_races):
+            avd = idx + 1
+            ar_avgjord = avd in vinnare_per_avd
+            nasta_lopp_markering = " ⭐ (NÄSTA LOPP)" if (not ar_avgjord and all((a in vinnare_per_avd) for a in range(1, avd))) else ""
+            status_txt = f" — Vinnare: nr {vinnare_per_avd[avd]}" if ar_avgjord else nasta_lopp_markering
+
+            with st.expander(f"Avd {avd}: {rc.get('name', '')}{status_txt}", expanded=(not ar_avgjord)):
+                counts = Counter(rad[idx] for rad in levande_rader)
+                orig_counts = Counter(rad[idx] for rad in r_rader)
+
+                rows_md = "| Häst | Kvar (rader) | Andel kvar (%) | Ursprunglig andel (%) | ATG-streck (%) |\n| :--- | :---: | :---: | :---: | :---: |\n"
+                for s in rc.get("starts", []):
+                    if s.get("scratched", False):
+                        continue
+                    nr = s["number"]
+                    namn = s["horse"]["name"]
+                    atg_pct = (s.get("pools", {}).get(r_speltyp, {}).get("betDistribution", 0) or 0) / 100.0
+                    kvar_cnt = counts.get(nr, 0)
+                    orig_cnt = orig_counts.get(nr, 0)
+                    if orig_cnt == 0 and kvar_cnt == 0:
+                        continue
+                    kvar_pct = (kvar_cnt / tot_levande * 100.0) if tot_levande > 0 else 0.0
+                    orig_pct = (orig_cnt / len(r_rader) * 100.0) if len(r_rader) > 0 else 0.0
+                    mark = "🏆 " if (ar_avgjord and nr == vinnare_per_avd[avd]) else ("✅ " if kvar_cnt > 0 else "❌ ")
+                    rows_md += f"| {mark}**{nr}. {namn}** | {kvar_cnt} | **{kvar_pct:.1f}%** | {orig_pct:.1f}% | {atg_pct:.1f}% |\n"
+
+                st.markdown(rows_md)
+
 
 
 
