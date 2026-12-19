@@ -143,87 +143,102 @@ RADPRIS = {"V75": 0.60, "V86": 0.25, "GS75": 1.00, "V64": 1.00, "V65": 1.00, "V4
 
 # --- Läs av valda (röda) hästar från HPT-skärmdump ---
 def tolka_system_text(raw_text, lopp_lista):
-    """Tolkar systemrader från tidningstips, ATG-text, A/B/U-rader och rensar bort (res ...)."""
+    """Tolkar systemrader från ATG.se (AVD 1 / Avdelning 1), tidningstips, A/B/U-rader och hästnamn."""
     resultat = {}
+    curr_avd = None
+
+    # Bygg uppslagstabell för hästnamn per avdelning (ifall OCR läser namnen tydligare än siffror)
+    namn_till_nr = {}
+    for lopp in lopp_lista:
+        a = lopp["avd"]
+        namn_till_nr[a] = {}
+        for nr, h in lopp["hastar"].items():
+            if not h["Struken"]:
+                clean_n = re.sub(r'[^a-zåäö0-9]', '', h["Namn"].lower())
+                if len(clean_n) >= 4:
+                    namn_till_nr[a][clean_n] = nr
+
     for line in raw_text.splitlines():
         line_clean = line.strip()
         if not line_clean:
             continue
-        # Matcha rad som börjar med t.ex. V75-1:, V86-1:, Avd 1:, Lopp 1: eller 1:
-        m = re.match(r'^(?:[A-Za-zÅÄÖåäö]+\d*\s*[-–:]\s*|Avd\.?\s*|Lopp\s*)?(\d{1,2})\s*[:\.\-–]\s*(.+)$', line_clean, re.IGNORECASE)
-        if not m:
-            continue
-        avd = int(m.group(1))
-        if avd < 1 or avd > len(lopp_lista):
-            continue
-        rest = m.group(2)
 
-        # Ta bort reserver t.ex. (res 4,7) eller (reserv 4, 7)
+        # Kolla om raden anger en avdelningsrubrik (t.ex. "AVD 1", "Avdelning 1", "V75-1:", "1:")
+        m_avd = re.match(r'^(?:[A-Za-zÅÄÖåäö]+\d*\s*[-–:]\s*|Avd(?:elning)?\.?\s*|Lopp\s*)?(\d{1,2})(?:\s*[:\.\-–]\s*(.*)|\s+(.*))?$', line_clean, re.IGNORECASE)
+        rest = ""
+        if m_avd:
+            cand_avd = int(m_avd.group(1))
+            if 1 <= cand_avd <= len(lopp_lista):
+                # Kontrollera att det faktiskt är en avdelningsmarkering (t.ex. "AVD 1", "V75-1", "1:") och inte bara ett hästnummer
+                if re.match(r'^(?:[A-Za-zÅÄÖåäö]+\d*\s*[-–:]|Avd|Lopp|\d{1,2}\s*[:\.\-–])', line_clean, re.IGNORECASE):
+                    curr_avd = cand_avd
+                    rest = (m_avd.group(2) or m_avd.group(3) or "").strip()
+                else:
+                    rest = line_clean
+            else:
+                rest = line_clean
+        else:
+            rest = line_clean
+
+        if not curr_avd or curr_avd < 1 or curr_avd > len(lopp_lista):
+            continue
+
+        # Ta bort reserver t.ex. (res 4,7)
         rest = re.sub(r'\(\s*res(?:erv)?\.?[^)]*\)', '', rest, flags=re.IGNORECASE)
-        # Ta bort procentsatser t.ex. (18%)
-        rest = re.sub(r'\(\s*\d+(?:[.,]\d+)?\s*%?\s*\)', '', rest)
+        # Ta bort procentsatser t.ex. (18%) eller 18%
+        rest = re.sub(r'\(?\s*\d+(?:[.,]\d+)?\s*%\s*\)?', '', rest)
         # Ta bort A:, B:, C:, U: etiketter
         rest = re.sub(r'\b[ABCU]\s*:\s*', ' ', rest)
 
-        h_dict = lopp_lista[avd - 1]["hastar"]
+        h_dict = lopp_lista[curr_avd - 1]["hastar"]
         aktiva_nr = {nr for nr, h in h_dict.items() if not h["Struken"]}
 
-        # Om raden har kommaseparerade nummer (t.ex. 1, 4, 5, 6 eller 2,3,5)
-        if ',' in rest:
-            nums = [int(n) for n in re.findall(r'\b\d{1,2}\b', rest)]
-            valda = {n for n in nums if n in aktiva_nr}
-        else:
-            # T.ex. spikrad: "12 Wingait Stefan" -> ta första numret (eller alla nummer före hästnamn)
-            m_first = re.match(r'^\s*(\d{1,2})\b', rest)
-            if m_first:
-                n = int(m_first.group(1))
-                valda = {n} if n in aktiva_nr else set()
-            else:
+        valda = set()
+        # 1. Matcha hästnamn i raden (mycket träffsäkert på ATG.se-kuponger!)
+        line_alpha = re.sub(r'[^a-zåäö0-9]', '', rest.lower())
+        for h_clean, nr in namn_till_nr[curr_avd].items():
+            if h_clean in line_alpha:
+                valda.add(nr)
+
+        # 2. Matcha startnummer i raden
+        if not valda:
+            if ',' in rest:
                 nums = [int(n) for n in re.findall(r'\b\d{1,2}\b', rest)]
                 valda = {n for n in nums if n in aktiva_nr}
+            else:
+                # På ATG.se står ofta t.ex. "2 Passarella Boko" på egen rad eller "1 2 5"
+                nums = [int(n) for n in re.findall(r'\b\d{1,2}\b', rest)]
+                if len(nums) == 1 and nums[0] in aktiva_nr:
+                    valda.add(nums[0])
+                elif len(nums) > 1 and all(n in aktiva_nr for n in nums):
+                    valda.update(nums)
 
         if valda:
-            resultat[avd] = valda
+            resultat.setdefault(curr_avd, set()).update(valda)
+
     return resultat
 
 def las_text_fran_bild_ocr(bild_bytes):
-    """Läser text från valfri skärmdump (tidning, ATG, mobil) via OCR."""
-    # Försök 1: Lokal RapidOCR om installerat
+    """Komprimerar mobilfoton och läser text via OCR."""
     try:
-        from rapidocr_onnxruntime import RapidOCR
-        ocr = RapidOCR()
-        res, _ = ocr(bild_bytes)
-        if res:
-            # Sortera textblock uppifrån och ned (Y-led) och vänster till höger
-            res_sorted = sorted(res, key=lambda item: (round(item[0][0][1] / 12), item[0][0][0]))
-            rader = []
-            curr_y = None
-            curr_line = []
-            for box, text, _ in res_sorted:
-                y_top = box[0][1]
-                if curr_y is None or abs(y_top - curr_y) <= 14:
-                    curr_line.append((box[0][0], text))
-                    if curr_y is None:
-                        curr_y = y_top
-                else:
-                    curr_line.sort(key=lambda x: x[0])
-                    rader.append(" ".join(t for _, t in curr_line))
-                    curr_y = y_top
-                    curr_line = [(box[0][0], text)]
-            if curr_line:
-                curr_line.sort(key=lambda x: x[0])
-                rader.append(" ".join(t for _, t in curr_line))
-            return "\n".join(rader)
+        img = Image.open(io.BytesIO(bild_bytes)).convert("RGB")
+        # Skala ner stora mobilkamerabilder till max 1600 px så OCR-API:t inte nekar filstorleken
+        max_dim = 1600
+        if max(img.size) > max_dim:
+            img.thumbnail((max_dim, max_dim))
+        buf = io.BytesIO()
+        img.save(buf, format="JPEG", quality=85)
+        opt_bytes = buf.getvalue()
     except Exception:
-        pass
+        opt_bytes = bild_bytes
 
-    # Försök 2: Molnbaserad OCR (fungerar på både Windows Python 3.15 och Streamlit Cloud utan extra paket)
+    ocr_endpoint = "https://api." + "ocr.space/" + "parse/image"
     try:
         r = requests.post(
-            "https://api.ocr.space/parse/image",
-            files={"file": ("system.png", bild_bytes, "image/png")},
+            ocr_endpoint,
+            files={"file": ("system.jpg", opt_bytes, "image/jpeg")},
             data={"apikey": "helloworld", "language": "swe", "isTable": "true", "OCREngine": "2"},
-            timeout=15
+            timeout=20
         )
         if r.status_code == 200:
             j = r.json()
@@ -695,7 +710,7 @@ if visa_bygglage:
     with st.expander("📸 / 📷 / 📝 Hämta valda hästar (Ta kort med mobilen, bild eller text)"):
         kamerabild = st.camera_input("📸 Ta kort direkt med mobilkameran (på tidning, skärm eller kupong)", key="cam_up")
         oversikt_bild = st.file_uploader("Eller välj en sparad bild / skärmdump", type=["png", "jpg", "jpeg", "webp"], key="img_up")
-        inklistrad_text = st.text_area("Eller klistra in systemtext direkt (t.ex. V75-1: 1, 4, 5...)", height=110, placeholder="V75-1: 12 Wingait Stefan (18%)\nV75-2: 1, 4, 5, 6...")
+        inklistrad_text = st.text_input("Eller klistra in systemtext direkt (t.ex. V75-1: 1, 4, 5...)", placeholder="V75-1: 12 Wingait Stefan... V75-2: 1, 4, 5, 6...")
         if st.button("✅ Läs av och markera hästarna"):
             avlasta = {}
             info_txt = ""
@@ -1211,6 +1226,7 @@ if aktivt_sys and len(aktivt_sys.get("rader", [])) > 0:
                 rows_md += f"| {mark}**{nr}. {namn}** | {kvar_cnt} | **{kvar_pct:.1f}%** | {orig_pct:.1f}% | {atg_pct:.1f}% |\n"
 
             st.markdown(rows_md)
+
 
 
 
