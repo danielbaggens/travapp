@@ -23,11 +23,11 @@ st.set_page_config(
 st.markdown("""
 <style>
     .block-container {
-        padding-top: 0.8rem !important;
+        padding-top: 2.8rem !important;
         padding-bottom: 3rem !important;
         padding-left: 0.55rem !important;
         padding-right: 0.55rem !important;
-        max-width: 100%; overflow-x: hidden;
+        max-width: 720px !important; margin: 0 auto !important;
     }
     div[data-testid="stHorizontalBlock"] {
         gap: 0.25rem !important;
