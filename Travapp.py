@@ -83,6 +83,10 @@ st.markdown("""
         font-size: 0.92rem;
         margin-top: 8px;
     }
+@media (max-width: 600px) {
+    table { width: 100% !important; max-width: 100% !important; table-layout: auto !important; font-size: 0.78rem !important; }
+    th, td { padding: 4px 4px !important; white-space: normal !important; word-break: break-word !important; }
+}
 </style>
 """, unsafe_allow_html=True)
 
