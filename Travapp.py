@@ -707,15 +707,15 @@ with flik_bygg:
     if senaste_data.get("valt_spel_namn") in kalender_nycklar:
         default_idx = kalender_nycklar.index(senaste_data["valt_spel_namn"])
 
-    c_top1, c_top2 = st.columns([3, 1])
+    c_top1, c_top2, _ = st.columns([1.3, 0.5, 2.5])
     valt_spel_namn = c_top1.selectbox("📅 Välj omgång ur kalendern", kalender_nycklar, index=default_idx)
     valt_spel = kalender[valt_spel_namn]
     speltyp, gid = valt_spel["speltyp"], valt_spel["id"]
     cache_fil = os.path.join(cache_mapp, f"{gid.replace('/', '_')}.json")
     c_top2.write(""); c_top2.write("")
-    tvinga_uppdatering = c_top2.button("🔄 Uppdatera nu", use_container_width=True)
+    tvinga_uppdatering = c_top2.button("🔄 Uppdatera", use_container_width=True)
     c_obj = {}
-    if tvinga_uppdatering or not os.path.exists(cache_fil):
+    if tvinga_uppdatering or st.session_state.pop("tvinga_sys_upd", False) or not os.path.exists(cache_fil):
         hamta_spel_data.clear()
         farsk_data, uppdaterad_tid = hamta_spel_data(gid)
         historik = json.load(open(cache_fil, "r", encoding="utf-8")).get("historik", []) if os.path.exists(cache_fil) else []
@@ -810,28 +810,52 @@ with flik_bygg:
         if not egen_rk_map and f"{gid}_{vald_avd_nr}" in senaste_data.get("egen_rk", {}):
             egen_rk_map.update(senaste_data["egen_rk"][f"{gid}_{vald_avd_nr}"])
 
-        tbl = ['<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.78rem; white-space:nowrap;"><tr style="background:#e5e7eb; color:#111; font-weight:700;"><th>Nr</th><th>Prio</th><th style="text-align:left;">Namn</th><th>Dist</th><th style="text-align:left;">Kusk</th><th style="text-align:left;">Tränare</th><th>Insats%</th><th>Vagn</th><th>Skor</th><th>Poäng (Rank)</th><th>Intjänat</th><th>ATG-Rank</th><th>Odds</th></tr>']
+        # Rubrikrad för HPT-startlistan med inbyggd rullgardin på varje rad under Poäng
+        h_cols = st.columns([0.45, 0.45, 1.8, 0.55, 1.35, 1.35, 0.75, 0.85, 0.55, 0.85, 0.95, 0.55, 0.65])
+        headers = ["Nr", "Prio", "Namn", "Dist", "Kusk", "Tränare", "Insats%", "Vagn", "Skor", "Poäng", "Intjänat", "Rank", "Odds"]
+        for hc, h_txt in zip(h_cols, headers):
+            hc.markdown(f"<div style='background:#e5e7eb; color:#111; font-weight:700; font-size:0.75rem; padding:3px 4px; text-align:center; border-bottom:2px solid #9ca3af;'>{h_txt}</div>", unsafe_allow_html=True)
+
         for nr, h in sorted(lopp_a["hastar"].items()):
             ar_v = nr in st.session_state[f"sel_{gid}_{vald_avd_nr}"]
             bg = "#e5e7eb" if h["Struken"] else ("#86efac" if ar_v else ("#fca5a5" if h["StakeDistributionPercent"] < 3.0 else "#fef08a"))
             pr = st.session_state.get(f"prio_{gid}_{vald_avd_nr}", {}).get(str(nr), "-")
-            vagn_style = 'background:#dc2626; color:#fff; font-weight:700;' if h.get("VagnAndrad") else ''
-            skor_style = 'background:#dc2626; color:#fff; font-weight:700;' if h.get("SkorAndrad") else 'font-weight:700;'
-            min_poang = egen_rk_map.get(str(nr), int(h["RankATG"]))
-            h["RankOwn"] = min_poang
-            intj_kr = h.get("IntjanatKr", 0)
-            tbl.append(f'<tr style="background:{bg}; color:#111; border-bottom:1px solid #cbd5e1;"><td style="text-align:center;"><b>{nr}</b></td><td style="text-align:center;">{pr}</td><td><b>{h["Namn"]}</b></td><td style="text-align:center;">{h.get("Distans","")}</td><td>{h.get("Kusk","-")}</td><td>{h.get("Tranare","-")}</td><td style="text-align:right;"><b>{h["StakeDistributionPercent"]:.2f}%</b></td><td style="text-align:center; {vagn_style}">{h.get("Vagn","Vanlig")}</td><td style="text-align:center; {skor_style}">{h.get("Skor","CC")}</td><td style="text-align:center;"><b>{min_poang}</b></td><td style="text-align:right;">{intj_kr:,} kr</td><td style="text-align:center;">{int(h["RankATG"])}</td><td style="text-align:right;"><b>{h["VinnarOdds"]:.2f}</b></td></tr>')
-        st.markdown("".join(tbl).replace(",", " ") + '</table></div>', unsafe_allow_html=True)
+            vagn_style = "background:#dc2626; color:#fff; font-weight:700;" if h.get("VagnAndrad") else f"background:{bg}; color:#111;"
+            skor_style = "background:#dc2626; color:#fff; font-weight:700;" if h.get("SkorAndrad") else f"background:{bg}; color:#111; font-weight:700;"
+            intj_kr = f"{h.get('IntjanatKr', 0):,} kr".replace(",", " ")
 
-        with st.expander(f"🎯 Sätt Poäng / Egen rank (1–{antal_i_lopp}) för hästarna i {speltyp}-{vald_avd_nr}"):
-            rk_cols = st.columns(4)
-            for idx_rk, (nr, h) in enumerate(sorted(lopp_a["hastar"].items())):
-                if not h["Struken"]:
-                    cur_v = int(egen_rk_map.get(str(nr), min(int(h["RankATG"]), antal_i_lopp)))
-                    ny_v = rk_cols[idx_rk % 4].selectbox(f"{nr}. {h['Namn']}", list(range(1, antal_i_lopp + 1)), index=max(0, cur_v - 1), key=f"rk_dd_{gid}_{vald_avd_nr}_{nr}")
-                    egen_rk_map[str(nr)] = ny_v
-            senaste_data.setdefault("egen_rk", {})[f"{gid}_{vald_avd_nr}"] = egen_rk_map
-            spara_senaste_state(senaste_data)
+            rc = st.columns([0.45, 0.45, 1.8, 0.55, 1.35, 1.35, 0.75, 0.85, 0.55, 0.85, 0.95, 0.55, 0.65])
+            cell_css = f"background:{bg}; color:#111; font-size:0.76rem; padding:4px 4px; border-bottom:1px solid #cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+
+            if h["Struken"]:
+                rc[0].button(str(nr), key=f"avd_nr_{gid}_{vald_avd_nr}_{nr}", disabled=True)
+            else:
+                if rc[0].button(str(nr), key=f"avd_nr_{gid}_{vald_avd_nr}_{nr}", type="primary" if ar_v else "secondary"):
+                    if ar_v: st.session_state[f"sel_{gid}_{vald_avd_nr}"].remove(nr)
+                    else: st.session_state[f"sel_{gid}_{vald_avd_nr}"].add(nr)
+                    st.rerun()
+
+            rc[1].markdown(f"<div style='{cell_css} text-align:center; font-weight:700;'>{pr}</div>", unsafe_allow_html=True)
+            rc[2].markdown(f"<div style='{cell_css} font-weight:700;'>{h['Namn']}</div>", unsafe_allow_html=True)
+            rc[3].markdown(f"<div style='{cell_css} text-align:center;'>{h.get('Distans','')}</div>", unsafe_allow_html=True)
+            rc[4].markdown(f"<div style='{cell_css}'>{h.get('Kusk','-')}</div>", unsafe_allow_html=True)
+            rc[5].markdown(f"<div style='{cell_css}'>{h.get('Tranare','-')}</div>", unsafe_allow_html=True)
+            rc[6].markdown(f"<div style='{cell_css} text-align:right; font-weight:700;'>{h['StakeDistributionPercent']:.2f}%</div>", unsafe_allow_html=True)
+            rc[7].markdown(f"<div style='{vagn_style} font-size:0.74rem; padding:4px 3px; text-align:center; border-bottom:1px solid #cbd5e1; white-space:nowrap;'>{h.get('Vagn','Vanlig')}</div>", unsafe_allow_html=True)
+            rc[8].markdown(f"<div style='{skor_style} font-size:0.76rem; padding:4px 3px; text-align:center; border-bottom:1px solid #cbd5e1;'>{h.get('Skor','CC')}</div>", unsafe_allow_html=True)
+
+            # Rullgardinen (1 till antal hästar i loppet) ligger direkt på hästens rad under Poäng!
+            cur_v = int(egen_rk_map.get(str(nr), min(int(h["RankATG"]), antal_i_lopp)))
+            ny_v = rc[9].selectbox("Poäng", list(range(1, antal_i_lopp + 1)), index=max(0, cur_v - 1), key=f"rk_dd_{gid}_{vald_avd_nr}_{nr}", label_visibility="collapsed", disabled=h["Struken"])
+            egen_rk_map[str(nr)] = ny_v
+            h["RankOwn"] = ny_v
+
+            rc[10].markdown(f"<div style='{cell_css} text-align:right;'>{intj_kr}</div>", unsafe_allow_html=True)
+            rc[11].markdown(f"<div style='{cell_css} text-align:center;'>{int(h['RankATG'])}</div>", unsafe_allow_html=True)
+            rc[12].markdown(f"<div style='{cell_css} text-align:right; font-weight:700;'>{h['VinnarOdds']:.2f}</div>", unsafe_allow_html=True)
+
+        senaste_data.setdefault("egen_rk", {})[f"{gid}_{vald_avd_nr}"] = egen_rk_map
+        spara_senaste_state(senaste_data)
     with tab_poang:
         for lopp in lopp_lista:
             with st.expander(f"{speltyp}-{lopp['avd']}: {lopp['namn']}", expanded=(lopp["avd"] == 1)):
@@ -935,6 +959,77 @@ with flik_bygg:
 
     with tab_v6:
         flerbong_mult = st.number_input("Flerbong (antal gånger systemet spelas)", 1, 50, 1, key=f"fb_mult_{gid}")
+    with st.expander("⚡ Skapa ett expresssystem!"):
+        ex_c1, ex_c2 = st.columns(2)
+        ex_budget = ex_c1.number_input("1. Hur mycket vill du spela för? (kr)", min_value=10, max_value=100000, value=300, step=50, key=f"ex_bud_{gid}")
+        ex_spikar = ex_c2.number_input("2. Hur många spikar vill du ha?", min_value=0, max_value=max(0, len(lopp_lista)-1), value=1, step=1, key=f"ex_spk_{gid}")
+        ex_pred = st.multiselect(
+            "3. Vad förutsäger bäst en hästs vinstchanser (välj minst 1)?",
+            ["Insatsfördelning", "Vinnarodds", "Platsodds", "Intjänat senaste 3", "Placering senaste 5", "Vinster i år", "Rekord", "Spårrank"],
+            default=["Insatsfördelning", "Vinnarodds"],
+            key=f"ex_pred_{gid}"
+        )
+        ex_c3, ex_c4 = st.columns(2)
+        ex_vinst = ex_c3.selectbox("4. Hur mycket vill du vinna?", [
+            "Lagom (avvägning mellan favoriter och överraskningar)",
+            "Lite (du tror på favoritbetonad omgång)",
+            "Mycket (få favoritsegrar och flera överraskningar)"
+        ], key=f"ex_vinst_{gid}")
+        ex_red_niv = ex_c4.selectbox("5. Hur stor reducering vill du ha?", [
+            "Lagom (avvägning mellan antal hästar och tuffa villkor)",
+            "Liten (färre hästar, men lättare att få in villkoren)",
+            "Stor (många hästar, men tuffare att få in villkoren)"
+        ], key=f"ex_red_{gid}")
+
+        ex_b1, ex_b2 = st.columns(2)
+        if ex_b1.button("Rensa val", key=f"ex_clr_{gid}", use_container_width=True):
+            for l in lopp_lista:
+                st.session_state[f"sel_{gid}_{l['avd']}"] = set()
+            st.rerun()
+
+        if ex_b2.button("⚡ Skapa system!", type="primary", key=f"ex_run_{gid}", use_container_width=True) and ex_pred:
+            avd_scores = []
+            for l in lopp_lista:
+                avd = l["avd"]
+                scored = []
+                for nr, h in l["hastar"].items():
+                    if h["Struken"]: continue
+                    pts = 0.0
+                    if "Insatsfördelning" in ex_pred: pts += h.get("StakeDistributionPercent", 0) * 1.5
+                    if "Vinnarodds" in ex_pred: pts += (100.0 / max(h.get("VinnarOdds", 50.0), 1.0))
+                    if "Platsodds" in ex_pred: pts += (100.0 / max(h.get("VinnarOdds", 50.0) * 0.4, 1.0))
+                    if "Intjänat senaste 3" in ex_pred: pts += (h.get("IntjanatKr", 0) / 50000.0)
+                    if "Placering senaste 5" in ex_pred: pts += h.get("PercentTop3Total", 0) * 0.5
+                    if "Vinster i år" in ex_pred: pts += h.get("PercentFirstPlaceTotal", 0) * 0.8
+                    if "Rekord" in ex_pred: pts += max(0.0, 40.0 - h.get("RecordTime", 30.0)) * 2.0
+                    if "Spårrank" in ex_pred: pts += max(0, 15 - nr) * 1.2
+                    if ex_vinst.startswith("Mycket"): pts = (pts ** 0.75) + (15.0 if 3.0 <= h.get("StakeDistributionPercent", 0) <= 18.0 else 0.0)
+                    elif ex_vinst.startswith("Lite"): pts = (pts ** 1.25)
+                    scored.append((pts, nr))
+                scored.sort(reverse=True)
+                avd_scores.append((avd, scored))
+
+            # Välj spikar i de avdelningar där toppfavoriten har störst övertag
+            avd_gap = sorted(avd_scores, key=lambda x: (x[1][0][0] - (x[1][1][0] if len(x[1]) > 1 else 0)), reverse=True)
+            spik_avds = {x[0] for x in avd_gap[:int(ex_spikar)]}
+            mal_rader = max(1, int(ex_budget / max(RADPRIS.get(speltyp, 0.50), 0.1)))
+            if ex_red_niv.startswith("Stor"): mal_rader = int(mal_rader * 1.8)
+            elif ex_red_niv.startswith("Liten"): mal_rader = int(mal_rader * 1.15)
+
+            val_per_avd = {avd: [sc[0][1]] for avd, sc in avd_scores}
+            while True:
+                prod_cnt = 1
+                for v in val_per_avd.values(): prod_cnt *= len(v)
+                if prod_cnt >= mal_rader: break
+                kand_avd = [avd for avd, sc in avd_scores if avd not in spik_avds and len(val_per_avd[avd]) < len(sc)]
+                if not kand_avd: break
+                # Lägg till nästa bästa häst i det lopp som har högsta poäng på nästa obesatta häst
+                basta_avd = max(kand_avd, key=lambda a: dict(avd_scores)[a][len(val_per_avd[a])][0])
+                val_per_avd[basta_avd].append(dict(avd_scores)[basta_avd][len(val_per_avd[basta_avd])][1])
+
+            for avd, nr_list in val_per_avd.items():
+                st.session_state[f"sel_{gid}_{avd}"] = set(nr_list)
+            st.rerun()
     st.divider()
     col_sys, col_abcd, col_red = st.columns([1.2, 0.9, 1.2])
     with col_abcd:
@@ -1005,7 +1100,14 @@ with flik_bygg:
         red_grad = (1.0 - (red_antal / max(totalt, 1))) * 100.0 if totalt > 0 else 0.0
         kostnad, diff_kr = red_antal * radpris, (totalt * radpris) - (red_antal * radpris)
         utd_s = f"{min(x[1] for x in godkanda_rader):,} – {max(x[1] for x in godkanda_rader):,} kr" if godkanda_rader else "-"
-        st.markdown(f'<div class="sys-box" style="margin-top:0;"><b>Systeminformation</b> (🕒 {uppdaterad_tid})<br>Systemstorlek: <b>{totalt:,}</b> | Reducerad: <b>{red_antal:,}</b> ({red_grad:.1f}%)<br>Kostnad: <b>{kostnad:,.2f} kr</b> | Differens: <b>-{diff_kr:,.0f} kr</b><br>Utdelning: <b>{utd_s}</b><div class="sys-green">{totalt:,}/{totalt:,} rader — {red_antal:,} rader kvar</div></div>'.replace(",", " "), unsafe_allow_html=True)
+        cs_info, cs_btn = st.columns([2.2, 1])
+        with cs_info:
+            st.markdown(f'<div style="font-weight:700; font-size:0.9rem; color:#111;">Systeminformation <span style="font-weight:400; font-size:0.78rem; color:#444;">(🕒 {uppdaterad_tid})</span></div>', unsafe_allow_html=True)
+        with cs_btn:
+            if st.button("🔄 Uppdatera", key=f"btn_sys_upd_{gid}", use_container_width=True):
+                st.session_state["tvinga_sys_upd"] = True
+                st.rerun()
+        st.markdown(f'<div class="sys-box" style="margin-top:2px;">Systemstorlek: <b>{totalt:,}</b> | Reducerad: <b>{red_antal:,}</b> ({red_grad:.1f}%)<br>Kostnad: <b>{kostnad:,.2f} kr</b> | Differens: <b>-{diff_kr:,.0f} kr</b><br>Utdelning: <b>{utd_s}</b><div class="sys-green">{totalt:,}/{totalt:,} rader — {red_antal:,} rader kvar</div></div>'.replace(",", " "), unsafe_allow_html=True)
 
         if rena_rader:
             nu = datetime.now(ZoneInfo("Europe/Stockholm"))
@@ -1024,7 +1126,69 @@ with flik_bygg:
                     xml_d.append(f'<leg legno="{li}" marks="{"".join("1" if (i + 1) in vset else "0" for i in range(15))}" />')
                 xml_d.append(f'</{ctag}>')
             xml_d.append('</betcoupons></issuer>')
-            v_fn = st.text_input("Filnamn för ATG.se", value=f"{speltyp}_{_b_xml}_{_d_xml}", key=f"fn_xml_{speltyp}_{_b_xml}_{_d_xml}")
+            spara_mapp = os.path.join(bas_mapp, "sparade")
+            os.makedirs(spara_mapp, exist_ok=True)
+            c_fn, c_sp, c_sps, c_kop = st.columns([2.2, 0.85, 1.05, 1.05])
+            v_fn = c_fn.text_input("Filnamn", value=f"{speltyp}_{_b_xml}_{_d_xml}", key=f"fn_xml_{speltyp}_{_b_xml}_{_d_xml}", label_visibility="collapsed")
+            c_sp.write("")
+            if c_sp.button("Spara", key=f"btn_sp_{gid}", use_container_width=True):
+                sp_fil = os.path.join(spara_mapp, f"{v_fn.strip()}.json")
+                json.dump({"gid": gid, "speltyp": speltyp, "val": {str(l["avd"]): sorted(list(st.session_state[f"sel_{gid}_{l['avd']}"])) for l in lopp_lista}, "prio": {str(l["avd"]): st.session_state.get(f"prio_{gid}_{l['avd']}", {}) for l in lopp_lista}, "egen_rk": {str(l["avd"]): st.session_state.get(f"egen_rk_{gid}_{l['avd']}", {}) for l in lopp_lista}}, open(sp_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+                st.toast(f"Sparade {v_fn.strip()}.json!")
+            if c_sps.button("Spara som", key=f"btn_sps_{gid}", use_container_width=True):
+                st.session_state[f"visa_spara_som_{gid}"] = not st.session_state.get(f"visa_spara_som_{gid}", False)
+            if c_kop.button("Kopiera ▾", key=f"btn_kop_{gid}", use_container_width=True):
+                st.session_state[f"visa_kopiera_{gid}"] = not st.session_state.get(f"visa_kopiera_{gid}", False)
+
+            if st.session_state.get(f"visa_spara_som_{gid}", False):
+                nytt_sp_namn = st.text_input("Nytt namn att spara som", value=f"{v_fn.strip()}_kopia", key=f"nytt_sp_{gid}")
+                if st.button("💾 Bekräfta Spara som", key=f"ok_sps_{gid}"):
+                    sp_fil = os.path.join(spara_mapp, f"{nytt_sp_namn.strip()}.json")
+                    json.dump({"gid": gid, "speltyp": speltyp, "val": {str(l["avd"]): sorted(list(st.session_state[f"sel_{gid}_{l['avd']}"])) for l in lopp_lista}}, open(sp_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+                    st.session_state[f"visa_spara_som_{gid}"] = False
+                    st.success(f"Sparat som {nytt_sp_namn.strip()}.json!")
+
+            sparade_list = sorted(glob.glob(os.path.join(spara_mapp, "*.json")))
+            if sparade_list:
+                cl1, cl2 = st.columns([3, 1])
+                valt_sp_fil = cl1.selectbox("Ladda sparat system", [os.path.basename(p) for p in sparade_list], key=f"ld_sel_{gid}", label_visibility="collapsed")
+                if cl2.button("📂 Öppna", key=f"ld_btn_{gid}", use_container_width=True):
+                    ld_obj = json.load(open(os.path.join(spara_mapp, valt_sp_fil), "r", encoding="utf-8"))
+                    for k_avd, v_nrs in ld_obj.get("val", {}).items():
+                        st.session_state[f"sel_{gid}_{k_avd}"] = set(v_nrs)
+                    st.rerun()
+
+            if st.session_state.get(f"visa_kopiera_{gid}", False):
+                kop_val = st.selectbox("Välj vad du vill kopiera", [
+                    "Systeminformation",
+                    "Enkelrader",
+                    "Kuponger",
+                    "Snittrankordning",
+                    "Egen rankordning",
+                    "Kompakt ABC-info"
+                ], key=f"kop_typ_{gid}")
+                kop_txt = ""
+                if kop_val == "Systeminformation":
+                    kop_txt = f"{speltyp} {_b_xml} {_d_xml}\nSystemstorlek: {totalt} | Reducerad: {red_antal} ({red_grad:.1f}%)\nKostnad: {kostnad:.2f} kr | Utdelning: {utd_s}"
+                elif kop_val == "Enkelrader":
+                    kop_txt = "\n".join(f"{speltyp};" + ";".join(str(h["StartNr"]) for h in rad) for rad in rena_rader[:500])
+                elif kop_val == "Kuponger":
+                    kop_txt = f"Antal kuponger: {len(grupper)} | Antal rader: {red_antal}"
+                elif kop_val == "Snittrankordning":
+                    kop_txt = "\n".join(f"{speltyp}-{l['avd']}: " + ", ".join(f"{h['StartNr']}({h.get('SnittRank', h['RankATG'])})" for _, h in sorted(l["hastar"].items(), key=lambda x: x[1].get("SnittRank", x[1]["RankATG"])) if not h["Struken"]) for l in lopp_lista)
+                elif kop_val == "Egen rankordning":
+                    kop_txt = "\n".join(f"{speltyp}-{l['avd']}: " + ", ".join(f"{h['StartNr']}({h.get('RankOwn', h['RankATG'])})" for _, h in sorted(l["hastar"].items(), key=lambda x: x[1].get("RankOwn", x[1]["RankATG"])) if not h["Struken"]) for l in lopp_lista)
+                elif kop_val == "Kompakt ABC-info":
+                    rader_abc = []
+                    for l in lopp_lista:
+                        pm = st.session_state.get(f"prio_{gid}_{l['avd']}", {})
+                        a_h = [nr for nr in sorted(st.session_state[f"sel_{gid}_{l['avd']}"]) if pm.get(str(nr)) == "A"]
+                        b_h = [nr for nr in sorted(st.session_state[f"sel_{gid}_{l['avd']}"]) if pm.get(str(nr)) == "B"]
+                        c_h = [nr for nr in sorted(st.session_state[f"sel_{gid}_{l['avd']}"]) if pm.get(str(nr)) not in ("A", "B")]
+                        rader_abc.append(f"{speltyp}-{l['avd']}: A={a_h} B={b_h} C={c_h}")
+                    kop_txt = "\n".join(rader_abc)
+                st.code(kop_txt, language="text")
+
             st.download_button("📥 Ladda ner ATG-fil (.xml)", data="".join(xml_d).encode("utf-8"), file_name=(v_fn.strip() if v_fn.strip().lower().endswith(".xml") else f"{v_fn.strip()}.xml"), mime="application/xml", use_container_width=True)
 
     with tab_kuponger:
