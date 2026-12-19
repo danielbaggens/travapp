@@ -27,7 +27,7 @@ st.markdown("""
         padding-bottom: 3rem !important;
         padding-left: 0.55rem !important;
         padding-right: 0.55rem !important;
-        width: 100% !important; max-width: 720px !important; margin: 0 auto !important; box-sizing: border-box !important;
+        width: 100% !important; max-width: 100% !important; padding-left: 1.5rem !important; padding-right: 1.5rem !important; margin: 0 auto !important; box-sizing: border-box !important;
     }
     div[data-testid="stHorizontalBlock"] {
         gap: 0.25rem !important;
@@ -742,8 +742,13 @@ with flik_bygg:
                     hd[nr_s]["Kusk"] = f"{dr.get('firstName','')} {dr.get('lastName','')}".strip() or "-"
                     hd[nr_s]["Tranare"] = f"{tr.get('firstName','')} {tr.get('lastName','')}".strip() or "-"
                     hd[nr_s]["Distans"] = s_r.get("distance", rc_r.get("distance", ""))
-                    hd[nr_s]["Vagn"] = hr.get("sulky", {}).get("type", {}).get("text", "Vanlig") or "Vanlig"
-                    hd[nr_s]["Skor"] = ("C" if sh.get("front", {}).get("hasShoe") else "¢") + ("C" if sh.get("back", {}).get("hasShoe") else "¢")
+                    sulky_obj = hr.get("sulky", {})
+                    hd[nr_s]["Vagn"] = sulky_obj.get("type", {}).get("text", "Vanlig") or "Vanlig"
+                    hd[nr_s]["VagnAndrad"] = bool(sulky_obj.get("type", {}).get("changed", False))
+                    f_obj, b_obj = sh.get("front", {}), sh.get("back", {})
+                    hd[nr_s]["Skor"] = ("C" if f_obj.get("hasShoe") else "¢") + ("C" if b_obj.get("hasShoe") else "¢")
+                    hd[nr_s]["SkorAndrad"] = bool(f_obj.get("changed", False) or b_obj.get("changed", False))
+                    hd[nr_s]["IntjanatKr"] = int(hr.get("money", 0) or hr.get("statistics", {}).get("life", {}).get("earnings", 0) or 0)
 
     sparade_for_gid = senaste_data.get("spel_val", {}).get(gid, {})
     for lopp in lopp_lista:
@@ -800,13 +805,33 @@ with flik_bygg:
     with tab_avd:
         vald_avd_nr = st.radio("Avdelning", [l["avd"] for l in lopp_lista], format_func=lambda a: f"{speltyp}-{a}", horizontal=True, key=f"rad_avd_{gid}")
         lopp_a = lopp_lista[vald_avd_nr - 1]
-        tbl = ['<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.75rem; white-space:nowrap;"><tr style="background:#e5e7eb; color:#111; font-weight:700;"><th>Nr</th><th>Prio</th><th style="text-align:left;">Namn</th><th>Dist</th><th style="text-align:left;">Kusk</th><th style="text-align:left;">Tränare</th><th>Insats%</th><th>Vagn</th><th>Skor</th><th>Poäng</th><th>Intjänat</th><th>ATG-Rank</th><th>Odds</th></tr>']
+        antal_i_lopp = len(lopp_a["hastar"])
+        egen_rk_map = st.session_state.setdefault(f"egen_rk_{gid}_{vald_avd_nr}", {})
+        if not egen_rk_map and f"{gid}_{vald_avd_nr}" in senaste_data.get("egen_rk", {}):
+            egen_rk_map.update(senaste_data["egen_rk"][f"{gid}_{vald_avd_nr}"])
+
+        tbl = ['<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.78rem; white-space:nowrap;"><tr style="background:#e5e7eb; color:#111; font-weight:700;"><th>Nr</th><th>Prio</th><th style="text-align:left;">Namn</th><th>Dist</th><th style="text-align:left;">Kusk</th><th style="text-align:left;">Tränare</th><th>Insats%</th><th>Vagn</th><th>Skor</th><th>Poäng (Rank)</th><th>Intjänat</th><th>ATG-Rank</th><th>Odds</th></tr>']
         for nr, h in sorted(lopp_a["hastar"].items()):
             ar_v = nr in st.session_state[f"sel_{gid}_{vald_avd_nr}"]
             bg = "#e5e7eb" if h["Struken"] else ("#86efac" if ar_v else ("#fca5a5" if h["StakeDistributionPercent"] < 3.0 else "#fef08a"))
             pr = st.session_state.get(f"prio_{gid}_{vald_avd_nr}", {}).get(str(nr), "-")
-            tbl.append(f'<tr style="background:{bg}; color:#111; border-bottom:1px solid #cbd5e1;"><td style="text-align:center;"><b>{nr}</b></td><td style="text-align:center;">{pr}</td><td><b>{h["Namn"]}</b></td><td style="text-align:center;">{h.get("Distans","")}</td><td>{h.get("Kusk","-")}</td><td>{h.get("Tranare","-")}</td><td style="text-align:right;"><b>{h["StakeDistributionPercent"]:.2f}%</b></td><td style="text-align:center;">{h.get("Vagn","Vanlig")}</td><td style="text-align:center;"><b>{h.get("Skor","CC")}</b></td><td style="text-align:right;">{int(h.get("Points",0))}</td><td style="text-align:right;">{int(h.get("TotalEarnings",0)):,}</td><td style="text-align:center;">{int(h["RankATG"])}</td><td style="text-align:right;"><b>{h["VinnarOdds"]:.2f}</b></td></tr>')
+            vagn_style = 'background:#dc2626; color:#fff; font-weight:700;' if h.get("VagnAndrad") else ''
+            skor_style = 'background:#dc2626; color:#fff; font-weight:700;' if h.get("SkorAndrad") else 'font-weight:700;'
+            min_poang = egen_rk_map.get(str(nr), int(h["RankATG"]))
+            h["RankOwn"] = min_poang
+            intj_kr = h.get("IntjanatKr", 0)
+            tbl.append(f'<tr style="background:{bg}; color:#111; border-bottom:1px solid #cbd5e1;"><td style="text-align:center;"><b>{nr}</b></td><td style="text-align:center;">{pr}</td><td><b>{h["Namn"]}</b></td><td style="text-align:center;">{h.get("Distans","")}</td><td>{h.get("Kusk","-")}</td><td>{h.get("Tranare","-")}</td><td style="text-align:right;"><b>{h["StakeDistributionPercent"]:.2f}%</b></td><td style="text-align:center; {vagn_style}">{h.get("Vagn","Vanlig")}</td><td style="text-align:center; {skor_style}">{h.get("Skor","CC")}</td><td style="text-align:center;"><b>{min_poang}</b></td><td style="text-align:right;">{intj_kr:,} kr</td><td style="text-align:center;">{int(h["RankATG"])}</td><td style="text-align:right;"><b>{h["VinnarOdds"]:.2f}</b></td></tr>')
         st.markdown("".join(tbl).replace(",", " ") + '</table></div>', unsafe_allow_html=True)
+
+        with st.expander(f"🎯 Sätt Poäng / Egen rank (1–{antal_i_lopp}) för hästarna i {speltyp}-{vald_avd_nr}"):
+            rk_cols = st.columns(4)
+            for idx_rk, (nr, h) in enumerate(sorted(lopp_a["hastar"].items())):
+                if not h["Struken"]:
+                    cur_v = int(egen_rk_map.get(str(nr), min(int(h["RankATG"]), antal_i_lopp)))
+                    ny_v = rk_cols[idx_rk % 4].selectbox(f"{nr}. {h['Namn']}", list(range(1, antal_i_lopp + 1)), index=max(0, cur_v - 1), key=f"rk_dd_{gid}_{vald_avd_nr}_{nr}")
+                    egen_rk_map[str(nr)] = ny_v
+            senaste_data.setdefault("egen_rk", {})[f"{gid}_{vald_avd_nr}"] = egen_rk_map
+            spara_senaste_state(senaste_data)
     with tab_poang:
         for lopp in lopp_lista:
             with st.expander(f"{speltyp}-{lopp['avd']}: {lopp['namn']}", expanded=(lopp["avd"] == 1)):
