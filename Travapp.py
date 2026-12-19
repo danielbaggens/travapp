@@ -889,12 +889,53 @@ with flik_bygg:
 
         if godkanda_rader:
             atg_rader = [f"{speltyp};" + ";".join(str(h["StartNr"]) for h in rad) for rad in godkanda_rader]
+            def skapa_atg_xml_fil(speltyp, valt_datum_str, track_id, godkanda_rader):
+                nu = datetime.now(ZoneInfo("Europe/Stockholm"))
+                c_date = nu.strftime("%Y-%m-%d")
+                tag_map = {
+                    "V75": "v75Coupon", "V86": "v86Coupon", "GS75": "gs75Coupon",
+                    "V64": "v64Coupon", "V65": "v65Coupon", "V5": "v5Coupon",
+                    "V4": "v4Coupon", "V3": "v3Coupon", "DD": "DDCoupon", "LD": "LDCoupon"
+                }
+                coupon_tag = tag_map.get(speltyp, f"{speltyp.lower()}Coupon")
+                tc_attr = ""
+                if speltyp in ("V86", "V5", "V4", "V3"):
+                    try:
+                        tc_num = int(track_id)
+                        if 1 <= tc_num <= 99:
+                            tc_attr = f' trackcode="{tc_num}"'
+                    except Exception:
+                        pass
+                grupper = {}
+                for rad in godkanda_rader:
+                    prefix = rad[:-1]
+                    grupper.setdefault(prefix, set()).add(rad[-1])
+                xml_delar = [
+                    '<?xml version="1.0" encoding="utf-8"?>',
+                    f'<issuer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" company="Travapp" product="Travapp" version="1.0" createddate="{c_date}" schemaversion="ATG File Betting XSD ver 1.8">',
+                    '<betcoupons>'
+                ]
+                for idx, (prefix, sista_set) in enumerate(grupper.items(), start=1):
+                    xml_delar.append(f'<{coupon_tag} couponid="{idx}" date="{valt_datum_str}"{tc_attr}>')
+                    for leg_idx, h_nr in enumerate(prefix, start=1):
+                        marks = ["0"] * 15
+                        if 1 <= h_nr <= 15:
+                            marks[h_nr - 1] = "1"
+                        xml_delar.append(f'<leg legno="{leg_idx}" marks="{"".join(marks)}" />')
+                    sista_marks = ["0"] * 15
+                    for h_nr in sista_set:
+                        if 1 <= h_nr <= 15:
+                            sista_marks[h_nr - 1] = "1"
+                    xml_delar.append(f'<leg legno="{len(prefix) + 1}" marks="{"".join(sista_marks)}" />')
+                    xml_delar.append(f'</{coupon_tag}>')
+                xml_delar.append('</betcoupons></issuer>')
+                return "".join(xml_delar)
+            atg_xml_innehall = skapa_atg_xml_fil(speltyp, valt_datum.strftime("%Y-%m-%d"), str(track_id), godkanda_rader)
             st.download_button(
-                label=f"📥 Ladda ner ATG-fil ({red_antal} rader – {kostnad:.2f} kr)",
-                data="\n".join(atg_rader),
-                file_name=f"{speltyp}_{valt_spel['datum'].replace('-', '')}_reducerat.txt",
-                mime="text/plain",
-                use_container_width=True
+                label="📥 Ladda ner fil till ATG.se (.xml)",
+                data=atg_xml_innehall.encode("utf-8"),
+                file_name=f"{speltyp}_{bana_namn}_{valt_datum}.xml",
+                mime="application/xml"
             )
 
 
