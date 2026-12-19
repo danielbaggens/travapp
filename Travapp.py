@@ -31,7 +31,7 @@ st.markdown("""
     div.stButton > button { padding: 0.12rem 0.18rem !important; min-height: 1.55rem !important; font-size: 0.72rem !important; line-height: 1.1 !important; border-radius: 3px !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] { gap: 1px !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] div.stButton > button { border-radius: 0px !important; padding: 0.1rem 0.05rem !important; min-width: 19px !important; font-weight: 700 !important; }
-    div[data-baseweb="select"] > div { min-height: 1.65rem !important; font-size: 0.74rem !important; }
+    div[data-baseweb="select"] > div { min-height: 24px !important; height: 24px !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 0.73rem !important; }
 @media (max-width: 680px) and (orientation: portrait) {
     div[data-testid="stHorizontalBlock"] { flex-direction: column !important; flex-wrap: wrap !important; }
     div[data-testid="stHorizontalBlock"] > div[data-testid="column"],
@@ -745,8 +745,15 @@ with flik_bygg:
                     hd[nr_s]["Distans"] = s_r.get("distance", rc_r.get("distance", ""))
                     hd[nr_s]["Vagn"] = sulky_obj.get("type", {}).get("text", "Vanlig") or "Vanlig"
                     hd[nr_s]["VagnAndrad"] = bool(sulky_obj.get("type", {}).get("changed", False))
-                    hd[nr_s]["Skor"] = ("C" if f_obj.get("hasShoe") else "¢") + ("C" if b_obj.get("hasShoe") else "¢")
-                    hd[nr_s]["SkorAndrad"] = bool(f_obj.get("changed", False) or b_obj.get("changed", False))
+                    f_har, b_har = bool(f_obj.get("hasShoe")), bool(b_obj.get("hasShoe"))
+                    f_and, b_and = bool(f_obj.get("changed", False)), bool(b_obj.get("changed", False))
+                    f_sym = "C" if f_har else "¢"
+                    b_sym = "C" if b_har else "¢"
+                    f_col = "#dc2626" if f_and else "#111"
+                    b_col = "#dc2626" if b_and else "#111"
+                    hd[nr_s]["Skor"] = f_sym + b_sym
+                    hd[nr_s]["SkorHtml"] = f"<span style='color:{f_col}; font-weight:800;'>{f_sym}</span><span style='color:{b_col}; font-weight:800;'>{b_sym}</span>"
+                    hd[nr_s]["SkorAndrad"] = (f_and or b_and)
                     hd[nr_s]["IntjanatKr"] = int(hr.get("money", 0) or hr.get("statistics", {}).get("life", {}).get("earnings", 0) or 0)
                     hd[nr_s]["StartPoang"] = int(hr.get("points", 0) or s_r.get("points", 0) or 0); hd[nr_s]["HorseId"] = hr.get("id", "")
                     hd[nr_s]["SenasteDatum"] = (hr.get("lastStartDate") or "-")[:10]
@@ -871,7 +878,7 @@ with flik_bygg:
                 ar_v = nr in st.session_state[f"sel_{gid}_{vald_avd_nr}"]
                 h_last = st.session_state.get(f"hlas_{gid}_{vald_avd_nr}_{nr}", False)
                 bg = "#e5e7eb" if h["Struken"] else ("#86efac" if ar_v else ("#fca5a5" if h["StakeDistributionPercent"] < 3.0 else "#fef08a"))
-                c_base = f"background:{bg}; color:#111; font-size:0.71rem; padding:3px 2px; border-bottom:1px solid #cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
+                c_base = f"background:{bg}; color:#111; font-size:0.71rem; height:24px; line-height:22px; padding:0 3px; border-bottom:1px solid #cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
                 rc = st.columns(w_list, gap="small")
 
                 for idx_c, cname in enumerate(col_order):
@@ -914,8 +921,8 @@ with flik_bygg:
                         vc = "background:#dc2626; color:#fff; font-weight:700;" if h.get("VagnAndrad") else c_base
                         cell.markdown(f"<div style='{vc} text-align:center;'>{h.get('Vagn','Vanlig')}</div>", unsafe_allow_html=True)
                     elif cname == "Skor":
-                        sc_s = "background:#dc2626; color:#fff; font-weight:700;" if h.get("SkorAndrad") else c_base
-                        cell.markdown(f"<div style='{sc_s} text-align:center; font-weight:700;'>{h.get('Skor','CC')}</div>", unsafe_allow_html=True)
+                        s_html = h.get("SkorHtml") or f"<b>{h.get('Skor','CC')}</b>"
+                        cell.markdown(f"<div style='background:#fff; border:1px solid #94a3b8; border-radius:2px; font-size:0.78rem; height:24px; line-height:22px; text-align:center; letter-spacing:1px;'>{s_html}</div>", unsafe_allow_html=True)
                     elif cname == "Poäng":
                         cur_v = int(egen_rk_map.get(str(nr), min(int(h["StakeShareRank"]), antal_i_lopp)))
                         ny_v = cell.selectbox("Pg", list(range(1, antal_i_lopp + 1)), index=max(0, cur_v - 1), key=f"rk_dd_{gid}_{vald_avd_nr}_{nr}", label_visibility="collapsed", disabled=h["Struken"])
