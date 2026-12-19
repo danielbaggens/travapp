@@ -661,9 +661,13 @@ with flik_bygg:
 
     def las_senaste_state():
         if os.path.exists(senaste_fil):
-            try: return json.load(open(senaste_fil, "r", encoding="utf-8"))
-            except Exception: pass
-        return {}
+            try:
+                d = json.load(open(senaste_fil, "r", encoding="utf-8"))
+                if d.get("schema_v") == "tom_default_v2":
+                    return d
+            except Exception:
+                pass
+        return {"schema_v": "tom_default_v2", "spel_val": {}}
 
     def spara_senaste_state(d):
         try: json.dump(d, open(senaste_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -960,7 +964,7 @@ with flik_bygg:
                 st.markdown('</div>', unsafe_allow_html=True)
     with tab_oversikt:
         c_ov1, c_ov2, c_ov3, c_ov4 = st.columns([1.4, 0.9, 0.9, 0.9])
-        sort_val = c_ov1.selectbox("Sortering", ["Streckprocent", "Startnummer", "ATG-rank"], index=0, key=f"ov_sort_{gid}")
+        sort_val = c_ov1.selectbox("Sortering", ["Streckprocent", "Startnummer", "ATG-rank"], index=0, key=f"ov_sort_v2_{gid}")
         dolj_strukna = c_ov2.checkbox("Dölj strukna", value=False, key=f"ov_ds_{gid}")
         visa_bara_valda = c_ov3.checkbox("Visa bara valda", value=False, key=f"ov_vv_{gid}")
         if c_ov4.button("🗑️ Rensa val", key=f"ov_clr_{gid}", use_container_width=True):
@@ -999,7 +1003,8 @@ with flik_bygg:
         c_sr1, c_sr2 = st.columns(2)
         min_sr, max_sr = c_sr1.number_input("Minimum snittrank", 0.0, 150.0, 0.0, step=1.0, key=f"min_sr_{gid}"), c_sr2.number_input("Maximum snittrank", 0.0, 150.0, 112.0, step=1.0, key=f"max_sr_{gid}")
         ALLA_RV = ["Trend", "VinnarOddsRank", "StakeShareRank", "Platsodds", "Tipsrank", "ABC-Rank", "RankATG", "RankOwn", "Poäng", "Spårrank", "Streckbarhet", "RecordTime", "RecordWeighedTotal", "TotalEarningsMean", "TotalEarnings", "PercentFirstPlaceTotal", "PercentTop3Total"]
-        rv_sel = st.multiselect("Rankvariabelreduceringar (ingår i Snittrank)", ALL_RV, default=["StakeShareRank", "VinnarOddsRank", "RankATG", "RankOwn"], key=f"rv_sel_{gid}")
+        ALLA_RV = ["Trend", "VinnarOddsRank", "StakeShareRank", "Platsodds", "Tipsrank", "ABC-Rank", "RankATG", "RankOwn", "Poäng", "Spårrank", "Streckbarhet", "RecordTime", "RecordWeighedTotal", "TotalEarningsMean", "TotalEarnings", "PercentFirstPlaceTotal", "PercentTop3Total"]
+        rv_sel = st.multiselect("Rankvariabelreduceringar (ingår i Snittrank)", ALLA_RV, default=["StakeShareRank", "VinnarOddsRank", "RankATG", "RankOwn"], key=f"rv_sel_{gid}")
         for lopp in lopp_lista:
             for nr, h in lopp["hastar"].items():
                 vals = [float(h.get(v, h.get("RankATG", 8)) or 8) for v in rv_sel] if rv_sel else [float(h.get("RankATG", 8))]
@@ -1102,7 +1107,7 @@ with flik_bygg:
                 st.rerun()
             valda_hastar.append([h_dict[nr] for nr in sorted(v_set) if nr in h_dict])
         st.markdown('</div>', unsafe_allow_html=True)
-        senaste_data["valt_spel_namn"], senaste_data["gid"] = valt_spel_namn, gid
+        senaste_data["schema_v"] = "tom_default_v2"; senaste_data["valt_spel_namn"], senaste_data["gid"] = valt_spel_namn, gid
         senaste_data.setdefault("spel_val", {})[gid] = {str(l["avd"]): sorted(list(st.session_state[f"sel_{gid}_{l['avd']}"])) for l in lopp_lista}
         spara_senaste_state(senaste_data)
 
