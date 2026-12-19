@@ -990,7 +990,7 @@ with flik_bygg:
 
             col_namn, col_knapp = st.columns([2, 1])
             with col_namn:
-                valt_filnamn = st.text_input("Filnamn för ATG.se", value=f"{speltyp}_{_bana_xml}_{_datum_xml}", key="atg_xml_filnamn")
+                valt_filnamn = st.text_input("Filnamn för ATG.se", value=f"{speltyp}_{_bana_xml}_{_datum_xml}", key=f"atg_xml_filnamn_{speltyp}_{_bana_xml}_{_datum_xml}")
             rent_filnamn = (valt_filnamn.strip() or f"{speltyp}_{_bana_xml}_{_datum_xml}")
             if not rent_filnamn.lower().endswith(".xml"):
                 rent_filnamn += ".xml"
