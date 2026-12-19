@@ -10,7 +10,8 @@ import glob
 import numpy as np
 from PIL import Image, ImageOps
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timedelta`nfrom zoneinfo import ZoneInfo
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 st.set_page_config(
     page_title="Travapp - HPT Mobil",
