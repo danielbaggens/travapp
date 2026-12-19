@@ -889,9 +889,10 @@ with flik_bygg:
 
         if godkanda_rader:
             atg_rader = [f"{speltyp};" + ";".join(str(h["StartNr"]) for h in rad) for rad in godkanda_rader]
-            def skapa_atg_xml_fil(speltyp, valt_datum_str, track_id, godkanda_rader):
+            def skapa_atg_xml_fil(speltyp, valt_datum_str, track_id, godkanda_rader, races_lista):
                 nu = datetime.now(ZoneInfo("Europe/Stockholm"))
                 c_date = nu.strftime("%Y-%m-%d")
+                c_time = nu.strftime("%H:%M:%S")
                 tag_map = {
                     "V75": "v75Coupon", "V86": "v86Coupon", "GS75": "gs75Coupon",
                     "V64": "v64Coupon", "V65": "v65Coupon", "V5": "v5Coupon",
@@ -900,12 +901,13 @@ with flik_bygg:
                 coupon_tag = tag_map.get(speltyp, f"{speltyp.lower()}Coupon")
 
                 tc_attr = ""
-                try:
-                    tc_num = int(track_id)
-                    if 1 <= tc_num <= 99:
-                        tc_attr = f' trackcode="{tc_num}"'
-                except Exception:
-                    pass
+                if speltyp in ("V86", "V5", "V4", "V3"):
+                    try:
+                        tc_num = int(track_id)
+                        if 1 <= tc_num <= 99:
+                            tc_attr = f' trackcode="{tc_num}"'
+                    except Exception:
+                        pass
 
                 def _hnr(x):
                     if isinstance(x, dict):
@@ -913,6 +915,18 @@ with flik_bygg:
                     if isinstance(x, (list, tuple)) and len(x) > 0:
                         return _hnr(x[0])
                     return int(x)
+
+                # Hämta topp-2 mest streckade per avdelning som reserver (r1, r2) precis som i HPT
+                reserver_per_avd = []
+                for rc in races_lista:
+                    starts = [s for s in rc.get("starts", []) if not s.get("scratched", False)]
+                    starts_sorted = sorted(
+                        starts,
+                        key=lambda s: (s.get("pools", {}).get(speltyp, {}).get("betDistribution", 0) or 0),
+                        reverse=True
+                    )
+                    topp = [int(s["number"]) for s in starts_sorted if 1 <= int(s["number"]) <= 15]
+                    reserver_per_avd.append(topp)
 
                 grupper = {}
                 for rad in godkanda_rader:
@@ -922,22 +936,29 @@ with flik_bygg:
 
                 xml_delar = [
                     '<?xml version="1.0" encoding="utf-8"?>',
-                    f'<issuer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" company="Travapp" product="Travapp" version="1.0" createddate="{c_date}" schemaversion="ATG File Betting XSD ver 1.8">',
+                    f'<issuer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" company="Travapp" product="Travapp" version="1.0" createddate="{c_date}" createdtime="{c_time}" schemaversion="ATG File Betting XSD ver 1.8">',
                     '<betcoupons>'
                 ]
+
                 for idx, (prefix, sista_set) in enumerate(grupper.items(), start=1):
                     xml_delar.append(f'<{coupon_tag} couponid="{idx}" date="{valt_datum_str}"{tc_attr}>')
-                    for leg_idx, h_nr in enumerate(prefix, start=1):
+                    alla_avd = list(prefix) + [sista_set]
+                    for leg_idx, val in enumerate(alla_avd, start=1):
+                        valda = val if isinstance(val, set) else {val}
                         marks = ["0"] * 15
-                        if 1 <= h_nr <= 15:
-                            marks[h_nr - 1] = "1"
-                        xml_delar.append(f'<leg legno="{leg_idx}" marks="{"".join(marks)}" />')
-                    sista_marks = ["0"] * 15
-                    for h_nr in sista_set:
-                        if 1 <= h_nr <= 15:
-                            sista_marks[h_nr - 1] = "1"
-                    xml_delar.append(f'<leg legno="{len(prefix) + 1}" marks="{"".join(sista_marks)}" />')
+                        for h_nr in valda:
+                            if 1 <= h_nr <= 15:
+                                marks[h_nr - 1] = "1"
+                        r_attr = ""
+                        if leg_idx - 1 < len(reserver_per_avd):
+                            kandidater = [n for n in reserver_per_avd[leg_idx - 1] if n not in valda]
+                            if len(kandidater) >= 1:
+                                r_attr += f' r1="{kandidater[0]}"'
+                            if len(kandidater) >= 2:
+                                r_attr += f' r2="{kandidater[1]}"'
+                        xml_delar.append(f'<leg legno="{leg_idx}" marks="{"".join(marks)}"{r_attr} />')
                     xml_delar.append(f'</{coupon_tag}>')
+
                 xml_delar.append('</betcoupons></issuer>')
                 return "".join(xml_delar)
 
@@ -946,13 +967,23 @@ with flik_bygg:
             _datum_xml = (_races[0].get("startTime", "")[:10] if _races else "") or str(locals().get("datum_str") or locals().get("valt_datum") or datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d"))[:10]
             _tid_xml = str(locals().get("track_id") or (_races[0].get("track", {}).get("id", "") if _races else ""))
             _bana_xml = str(locals().get("bana_namn") or "ATG")
-            atg_xml_innehall = skapa_atg_xml_fil(speltyp, _datum_xml, _tid_xml, godkanda_rader)
-            st.download_button(
-                label="📥 Ladda ner fil till ATG.se (.xml)",
-                data=atg_xml_innehall.encode("utf-8"),
-                file_name=f"{speltyp}_{_bana_xml}_{_datum_xml}.xml",
-                mime="application/xml"
-            )
+            atg_xml_innehall = skapa_atg_xml_fil(speltyp, _datum_xml, _tid_xml, godkanda_rader, _races)
+
+            col_namn, col_knapp = st.columns([2, 1])
+            with col_namn:
+                valt_filnamn = st.text_input("Filnamn för ATG.se", value=f"{speltyp}_{_bana_xml}_{_datum_xml}", key="atg_xml_filnamn")
+            rent_filnamn = (valt_filnamn.strip() or f"{speltyp}_{_bana_xml}_{_datum_xml}")
+            if not rent_filnamn.lower().endswith(".xml"):
+                rent_filnamn += ".xml"
+            with col_knapp:
+                st.write("")
+                st.write("")
+                st.download_button(
+                    label="📥 Ladda ner ATG-fil (.xml)",
+                    data=atg_xml_innehall.encode("utf-8"),
+                    file_name=rent_filnamn,
+                    mime="application/xml"
+                )
 
 
 
