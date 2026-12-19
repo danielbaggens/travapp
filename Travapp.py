@@ -1,4 +1,4 @@
-﻿import re
+import re
 import io
 import streamlit as st
 import requests
@@ -22,61 +22,52 @@ st.set_page_config(
 st.markdown("""
 <style>
     .block-container {
-        padding-top: 1rem;
-        padding-bottom: 3rem;
-        padding-left: 0.6rem;
-        padding-right: 0.6rem;
+        padding-top: 0.8rem !important;
+        padding-bottom: 3rem !important;
+        padding-left: 0.55rem !important;
+        padding-right: 0.55rem !important;
         max-width: 650px;
     }
     div[data-testid="stHorizontalBlock"] {
-        gap: 0.14rem !important;
-        flex-wrap: nowrap !important;
+        gap: 0.25rem !important;
         align-items: center !important;
     }
     div[data-testid="stColumn"], div[data-testid="column"] {
         min-width: 0 !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-    }
-    @media (max-width: 640px) {
-        .block-container {
-            padding-left: 0.35rem !important;
-            padding-right: 0.35rem !important;
-        }
-        button[kind="primary"], button[kind="secondary"], button:disabled {
-            font-size: 0.72rem !important;
-            min-height: 1.85rem !important;
-            padding: 0 !important;
-            border-radius: 4px !important;
-        }
     }
     button[kind="primary"] {
         background-color: #e03c28 !important;
         border-color: #b02818 !important;
         color: white !important;
         font-weight: 700 !important;
-        padding: 0.15rem 0 !important;
-        min-height: 2.1rem !important;
-        border-radius: 5px !important;
+        font-size: 0.95rem !important;
+        min-height: 2.35rem !important;
+        padding: 0.1rem 0 !important;
+        border-radius: 7px !important;
     }
     button[kind="secondary"] {
         background-color: #dce6f2 !important;
         border-color: #9cb3cf !important;
         color: #1a2a3a !important;
         font-weight: 600 !important;
-        padding: 0.15rem 0 !important;
-        min-height: 2.1rem !important;
-        border-radius: 5px !important;
+        font-size: 0.95rem !important;
+        min-height: 2.35rem !important;
+        padding: 0.1rem 0 !important;
+        border-radius: 7px !important;
     }
     button:disabled {
         background-color: #e5e5e5 !important;
         color: #b0b0b0 !important;
         border-color: #d5d5d5 !important;
+        font-size: 0.95rem !important;
+        min-height: 2.35rem !important;
+        padding: 0.1rem 0 !important;
+        border-radius: 7px !important;
     }
     .sys-box {
         background-color: #f4f6f9;
         border: 1px solid #c5d0de;
-        border-radius: 8px;
+        border-radius: 10px;
         padding: 12px 14px;
         color: #111;
         font-family: sans-serif;
@@ -85,16 +76,11 @@ st.markdown("""
     .sys-green {
         background-color: #1b8a2e;
         color: white;
-        padding: 6px 10px;
-        border-radius: 5px;
+        padding: 8px 10px;
+        border-radius: 6px;
         font-weight: 600;
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         margin-top: 8px;
-    }
-    button[data-baseweb="tab"] {
-        font-size: 1.05rem !important;
-        font-weight: 700 !important;
-        padding: 10px 14px !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -227,7 +213,7 @@ def las_text_fran_bild_ocr(bild_bytes):
     """Rättar upp mobilfoton (EXIF), skalar om och läser text lokalt med Tesseract OCR."""
     try:
         img = Image.open(io.BytesIO(bild_bytes))
-        img = ImageOps.exif_transpose(img).convert("RGB")
+        img = ImageOps.autocontrast(ImageOps.exif_transpose(img).convert("L")).convert("RGB")
         max_dim = 1800
         if max(img.size) > max_dim:
             img.thumbnail((max_dim, max_dim))
@@ -1002,7 +988,7 @@ with flik_ratta:
         varde_per_avd = {}
 
         st.caption("🟢 = Får vinna (lever mot alla rätt) | 🟡 = Spelad från start men utslagen av reducering | ⚪ = Ej spelad")
-        sim_cols = st.columns(4)
+        sim_cols = st.columns(2)
 
         for idx, rc in enumerate(r_races):
             avd = idx + 1
@@ -1032,7 +1018,7 @@ with flik_ratta:
             lever_i_avd = set(rad[idx] for rad in levande_nu)
 
             default_v_idx = aktiva_nr.index(off_vinnare) if off_vinnare in aktiva_nr else 0
-            with sim_cols[idx % 4]:
+            with sim_cols[idx % 2]:
                 valt_v = st.selectbox(
                     f"Avd {avd}",
                     aktiva_nr,
