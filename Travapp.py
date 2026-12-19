@@ -27,7 +27,7 @@ st.markdown("""
         padding-bottom: 3rem !important;
         padding-left: 0.55rem !important;
         padding-right: 0.55rem !important;
-        max-width: 720px !important; margin: 0 auto !important;
+        width: 100% !important; max-width: 720px !important; margin: 0 auto !important; box-sizing: border-box !important;
     }
     div[data-testid="stHorizontalBlock"] {
         gap: 0.25rem !important;
@@ -988,21 +988,17 @@ with flik_bygg:
             _bana_xml = str(locals().get("bana_namn") or (_races[0].get("track", {}).get("name", "") if _races else "ATG"))
             atg_xml_innehall = skapa_atg_xml_fil(speltyp, _datum_xml, _tid_xml, godkanda_rader, _races)
 
-            col_namn, col_knapp = st.columns([2, 1])
-            with col_namn:
-                valt_filnamn = st.text_input("Filnamn för ATG.se", value=f"{speltyp}_{_bana_xml}_{_datum_xml}", key=f"atg_xml_filnamn_{speltyp}_{_bana_xml}_{_datum_xml}")
+            valt_filnamn = st.text_input("Filnamn för ATG.se", value=f"{speltyp}_{_bana_xml}_{_datum_xml}", key=f"atg_xml_filnamn_{speltyp}_{_bana_xml}_{_datum_xml}")
             rent_filnamn = (valt_filnamn.strip() or f"{speltyp}_{_bana_xml}_{_datum_xml}")
             if not rent_filnamn.lower().endswith(".xml"):
                 rent_filnamn += ".xml"
-            with col_knapp:
-                st.write("")
-                st.write("")
-                st.download_button(
-                    label="📥 Ladda ner ATG-fil (.xml)",
-                    data=atg_xml_innehall.encode("utf-8"),
-                    file_name=rent_filnamn,
-                    mime="application/xml"
-                )
+            st.download_button(
+                label="📥 Ladda ner ATG-fil (.xml)",
+                data=atg_xml_innehall.encode("utf-8"),
+                file_name=rent_filnamn,
+                mime="application/xml",
+                use_container_width=True
+            )
 
 
 
