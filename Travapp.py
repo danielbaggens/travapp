@@ -218,7 +218,7 @@ def las_text_fran_bild_ocr(bild_bytes):
     # Försök 2: Molnbaserad OCR (fungerar på både Windows Python 3.15 och Streamlit Cloud utan extra paket)
     try:
         r = requests.post(
-            "https://ocr.space",
+            "https://api.ocr.space/parse/image",
             files={"file": ("system.png", bild_bytes, "image/png")},
             data={"apikey": "helloworld", "language": "swe", "isTable": "true", "OCREngine": "2"},
             timeout=15
@@ -690,22 +690,32 @@ if visa_bygglage:
 
     lopp_lista = berakna_lopp_data(game_data.get("races", []), speltyp)
 
-    with st.expander("📷 Hämta valda hästar från HPT-bild (skärmdump av Översikt)"):
-        oversikt_bild = st.file_uploader("Ladda upp skärmdump på Översiktsrutan", type=["png", "jpg", "jpeg"], key="img_up")
-        if oversikt_bild is not None:
-            if st.button("✅ Läs av och markera hästarna från bilden"):
-                avlasta = las_hpt_oversikt_bild(oversikt_bild, lopp_lista)
+    with st.expander("📷 / 📝 Hämta valda hästar från VALFRI bild (HPT, ATG, tidning) eller inklistrad text"):
+        oversikt_bild = st.file_uploader("Ladda upp valfri bild (skärmdump på system, tips eller HPT)", type=["png", "jpg", "jpeg", "webp"], key="img_up")
+        inklistrad_text = st.text_area("Eller klistra in systemtext direkt (t.ex. V75-1: 1, 4, 5...)", height=110, placeholder="V75-1: 12 Wingait Stefan (18%)\nV75-2: 1, 4, 5, 6...")
+        if st.button("✅ Läs av och markera hästarna"):
+            avlasta = {}
+            info_txt = ""
+            if inklistrad_text.strip():
+                avlasta = tolka_system_text(inklistrad_text, lopp_lista)
+                info_txt = "Inklistrad text"
+            elif oversikt_bild is not None:
+                avlasta, info_txt = las_valfri_bild_och_text(oversikt_bild, lopp_lista)
+
+            if avlasta:
                 for lopp in lopp_lista:
                     avd = lopp["avd"]
                     h_dict = lopp["hastar"]
                     if avd in avlasta:
-                        forsta_aktiva = min([nr for nr, h in h_dict.items() if not h["Struken"]], default=1)
-                        offset = forsta_aktiva - 1 if (1 in h_dict and h_dict[1]["Struken"] and 1 in avlasta[avd]) else 0
-                        nya_val = {nr + offset for nr in avlasta[avd] if (nr + offset) in h_dict and not h_dict[nr + offset]["Struken"]}
-                        st.session_state[f"sel_{gid}_{avd}"] = nya_val
-                st.success("Hästarna från bilden är nu inlagda i översikten!")
+                        nya_val = {nr for nr in avlasta[avd] if nr in h_dict and not h_dict[nr]["Struken"]}
+                        if nya_val:
+                            st.session_state[f"sel_{gid}_{avd}"] = nya_val
+                st.success(f"Klart! Läste in hästar för {len(avlasta)} avdelningar!")
                 st.rerun()
-
+            else:
+                st.warning("Kunde inte hitta några avdelningar/hästar i bilden eller texten.")
+                if info_txt:
+                    st.text(info_txt)
     st.subheader("Översikt")
     valda_hastar = []
     grundrader = 1
@@ -1197,6 +1207,8 @@ if aktivt_sys and len(aktivt_sys.get("rader", [])) > 0:
                 rows_md += f"| {mark}**{nr}. {namn}** | {kvar_cnt} | **{kvar_pct:.1f}%** | {orig_pct:.1f}% | {atg_pct:.1f}% |\n"
 
             st.markdown(rows_md)
+
+
 
 
 
