@@ -10,7 +10,7 @@ import glob
 import numpy as np
 from PIL import Image, ImageOps
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta`nfrom zoneinfo import ZoneInfo
 
 st.set_page_config(
     page_title="Travapp - HPT Mobil",
@@ -399,7 +399,7 @@ def hamta_kalender():
 def hamta_spel_data(game_id: str):
     r = requests.get(f"{API_BASE}/games/{game_id}", headers=HEADERS, timeout=10)
     if r.status_code == 200:
-        return r.json(), datetime.now().strftime("%H:%M:%S")
+        return r.json(), datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%H:%M:%S")
     return None, ""
 
 def distans_kod(start_method, distance):
@@ -872,15 +872,15 @@ with flik_bygg:
         html_box = (
             '<div class="sys-box">'
             '<div style="display:flex; justify-content:space-between; align-items:center; font-weight:700; margin-bottom:6px; border-bottom:1px solid #ccc; padding-bottom:4px;"><span>Systeminformation</span><span style="font-weight:400; font-size:0.85rem; color:#444;">🕒 Uppdaterad kl. ' + uppdaterad_tid + '</span></div>'
-            '<table style="width:100%; font-size:0.95rem; border-collapse:collapse;">'
-            f'<tr><td>Systemstorlek:</td><td style="text-align:right; font-weight:700; padding-right:16px;">{totalt:,}</td>'
+            '<table style="width:100%; font-size:0.86rem; border-collapse:collapse; white-space:nowrap;">'
+            f'<tr><td>Systemstorlek:</td><td style="text-align:right; font-weight:700; padding-right:10px;">{totalt:,}</td>'
             f'<td>Reducerad storlek:</td><td style="text-align:right; font-weight:700;">{red_antal:,}</td></tr>'
-            f'<tr><td>Reduceringsgrad:</td><td style="text-align:right; font-weight:700; padding-right:16px;">{red_grad:.1f}%</td>'
+            f'<tr><td>Reduceringsgrad:</td><td style="text-align:right; font-weight:700; padding-right:10px;">{red_grad:.1f}%</td>'
             f'<td>Aktiva regler:</td><td style="text-align:right; font-weight:700;">{len(alla_grupp_regler) + len(alla_summa_regler)}</td></tr>'
-            f'<tr><td>Kostnad:</td><td style="text-align:right; font-weight:700; padding-right:16px;">{kostnad:,.2f} kr</td>'
+            f'<tr><td>Kostnad:</td><td style="text-align:right; font-weight:700; padding-right:10px;">{kostnad:,.2f} kr</td>'
             f'<td>Inlämnade rader:</td><td style="text-align:right; font-weight:700;">{red_antal:,}</td></tr>'
             '</table>'
-            f'<div class="sys-green">{totalt:,}/{totalt:,} rader analyserade (100,0 %) — {red_antal:,} rader kvar</div>'
+            f'<div class="sys-green"><span style="white-space:nowrap;">{totalt:,}/{totalt:,}</span> rader analyserade (100,0 %) — <span style="white-space:nowrap;">{red_antal:,} rader</span> kvar</div>'
             '</div>'
         ).replace(",", " ")
 
