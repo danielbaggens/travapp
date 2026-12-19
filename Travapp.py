@@ -820,16 +820,7 @@ with flik_bygg:
             col_order = st.session_state.setdefault("hpt_col_order", senaste_data.get("col_order", ALL_COLS))
             if set(col_order) != set(ALL_COLS): col_order = ALL_COLS
 
-            with st.expander("↔️ Dra och släpp rubriker i sidled / Visa proposition"):
-                st.caption(lopp_a.get("prop_text", ""))
-                try:
-                    from streamlit_sortables import sort_items
-                    ny_ord = sort_items(col_order, direction="horizontal", key=f"dnd_cols_{gid}_{vald_avd_nr}")
-                except Exception:
-                    ny_ord = st.multiselect("Ordning på kolumnerna", ALL_COLS, default=col_order, key=f"ord_ms_{gid}")
-                if ny_ord and len(ny_ord) == len(ALL_COLS) and ny_ord != col_order:
-                    st.session_state["hpt_col_order"] = ny_ord
-                    senaste_data["col_order"] = ny_ord; spara_senaste_state(senaste_data); st.rerun()
+
 
             sort_col_key = f"avd_sort_col_{gid}_{vald_avd_nr}"
             sort_asc_key = f"avd_sort_asc_{gid}_{vald_avd_nr}"
@@ -865,6 +856,15 @@ with flik_bygg:
 
             sorterade_hastar = sorted(lopp_a["hastar"].items(), key=_sort_key_avd, reverse=(not st.session_state[sort_asc_key]))
             COL_W_MAP = {"Nr": 0.45, "Prio": 1.35, "Namn": 1.45, "Ålder": 0.4, "Kön": 0.4, "Distans": 0.5, "Bana": 0.9, "Kusk": 1.15, "Tränare": 1.15, "Insats%": 0.72, "Täckning": 0.9, "Vagn": 0.72, "Skor": 0.48, "Poäng": 0.68, "Egen rank": 0.65, "Reserver": 0.88, "Intjänat": 0.85, "Senaste": 0.85, "Streckb.": 0.55, "ATG-Rank": 0.82, "Odds": 0.55, "Snittrank": 0.6, "Lås": 0.5, "Info": 0.65}
+            # Dra och släpp direkt på rubrikerna för att byta plats i sidled!
+            try:
+                from streamlit_sortables import sort_items
+                ny_ord = sort_items(col_order, direction="horizontal", key=f"dnd_hdr_{gid}_{vald_avd_nr}")
+                if ny_ord and len(ny_ord) == len(ALL_COLS) and ny_ord != col_order:
+                    st.session_state["hpt_col_order"] = ny_ord
+                    senaste_data["col_order"] = ny_ord; spara_senaste_state(senaste_data); st.rerun()
+            except Exception:
+                pass
             w_list = [COL_W_MAP[c] for c in col_order]
             hdr_cols = st.columns(w_list, gap="small")
             for hc, cname in zip(hdr_cols, col_order):
