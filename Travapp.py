@@ -32,12 +32,17 @@ st.markdown("""
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] { gap: 1px !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] div.stButton > button { border-radius: 0px !important; padding: 0.1rem 0.05rem !important; min-width: 19px !important; font-weight: 700 !important; }
     div[data-baseweb="select"] > div { min-height: 24px !important; height: 24px !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 0.73rem !important; }
+@media (orientation: landscape) {
+    div[data-testid="stHorizontalBlock"] { flex-direction: row !important; flex-wrap: nowrap !important; }
+    .block-container { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+}
 @media (max-width: 680px) and (orientation: portrait) {
     div[data-testid="stHorizontalBlock"] { flex-direction: column !important; flex-wrap: wrap !important; }
     div[data-testid="stHorizontalBlock"] > div[data-testid="column"],
     div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] { width: 100% !important; min-width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important; }
 }
 </style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 """, unsafe_allow_html=True)
 
 st.title("🐎 Travapp")
@@ -684,7 +689,9 @@ with flik_bygg:
     if senaste_data.get("valt_spel_namn") in kalender_nycklar:
         default_idx = kalender_nycklar.index(senaste_data["valt_spel_namn"])
 
-    c_top1, c_top2 = st.columns([1.3, 3.2])
+    c_top0, c_top1, c_top2 = st.columns([0.85, 1.25, 3.0], gap="small")
+    system_rubrik = c_top0.text_input("Systemnamn", value=senaste_data.get("system_rubrik", "Klon"), key=f"sys_lbl_{gid}", label_visibility="collapsed")
+    senaste_data["system_rubrik"] = system_rubrik
     valt_spel_namn = c_top1.selectbox("📅 Välj omgång ur kalendern", kalender_nycklar, index=default_idx, label_visibility="collapsed")
     valt_spel = kalender[valt_spel_namn]
     speltyp, gid = valt_spel["speltyp"], valt_spel["id"]
@@ -780,7 +787,7 @@ with flik_bygg:
         if st.session_state.get(f"chk_m_{mn}", False):
             gr, sr = tolka_hpt_mall(mp)
             alla_grupp_regler.extend(gr); alla_summa_regler.extend(sr)
-    alla_grupp_regler.extend(st.session_state.get(f"gi_list_{gid}", []))
+    alla_grupp_regler.extend([g for g in st.session_state.get(f"gi_list_{gid}", []) if g.get("aktiv", True)])
 
     valda_hastar_pre = [[l["hastar"][nr] for nr in sorted(st.session_state[f"sel_{gid}_{l['avd']}"]) if nr in l["hastar"] and not l["hastar"][nr]["Struken"]] for l in lopp_lista]
     tackning_counts = {l["avd"]: {} for l in lopp_lista}
@@ -856,15 +863,94 @@ with flik_bygg:
 
             sorterade_hastar = sorted(lopp_a["hastar"].items(), key=_sort_key_avd, reverse=(not st.session_state[sort_asc_key]))
             COL_W_MAP = {"Nr": 0.45, "Prio": 1.35, "Namn": 1.45, "Ålder": 0.4, "Kön": 0.4, "Distans": 0.5, "Bana": 0.9, "Kusk": 1.15, "Tränare": 1.15, "Insats%": 0.72, "Täckning": 0.9, "Vagn": 0.72, "Skor": 0.48, "Poäng": 0.68, "Egen rank": 0.65, "Reserver": 0.88, "Intjänat": 0.85, "Senaste": 0.85, "Streckb.": 0.55, "ATG-Rank": 0.82, "Odds": 0.55, "Snittrank": 0.6, "Lås": 0.5, "Info": 0.65}
-            # Dra och släpp direkt på rubrikerna för att byta plats i sidled!
-            try:
-                from streamlit_sortables import sort_items
-                ny_ord = sort_items(col_order, direction="horizontal", key=f"dnd_hdr_{gid}_{vald_avd_nr}")
-                if ny_ord and len(ny_ord) == len(ALL_COLS) and ny_ord != col_order:
-                    st.session_state["hpt_col_order"] = ny_ord
-                    senaste_data["col_order"] = ny_ord; spara_senaste_state(senaste_data); st.rerun()
-            except Exception:
-                pass
+
+            # Popup-ruta vid klick på Häst, Kusk eller Tränare
+            pop = st.session_state.get(f"popup_typ_{gid}")
+            if pop:
+                st.markdown('<div class="hpt-box" style="border:2px solid #2563eb; background:#eff6ff;">', unsafe_allow_html=True)
+                cp1, cp2 = st.columns([5, 1])
+                if pop[0] == "hast":
+                    _, p_avd, p_nr = pop
+                    ph = lopp_lista[p_avd - 1]["hastar"][p_nr]
+                    cp1.markdown(f"**🐎 {p_nr}. {ph['Namn']}** — Kusk: {ph.get('Kusk','-')} | Tränare: {ph.get('Tranare','-')} | Intjänat: {ph.get('IntjanatKr',0):,} kr | Startpoäng: {ph.get('StartPoang',0)}".replace(",", " "))
+                    if cp2.button("✖ Stäng", key=f"cls_pop_{gid}"): del st.session_state[f"popup_typ_{gid}"]; st.rerun()
+
+                    hid = ph.get("HorseId")
+                    h_detalj = {}
+                    if hid:
+                        try:
+                            hid_clean = str(hid).split("/")[-1]; resp_h = requests.get(f"https://atg.se{hid_clean}", timeout=6)
+                            if resp_h.status_code == 200:
+                                h_detalj = resp_h.json()
+                        except Exception:
+                            pass
+
+                    # 1. Fem senaste starter (tabell som i HPT)
+                    st.markdown("**Fem senaste**")
+                    fem_lista = h_detalj.get("results", {}).get("records", []) or ph.get("FemSenaste", [])
+                    if fem_lista:
+                        f_tbl = ["| Bana | Datum | Spår | Distans | Skoinfo | Plac | Tid | Odds | Kusk | Intjänat | Förstapris |", "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: |"]
+                        for st_rec in fem_lista[:8]:
+                            tr_b = st_rec.get("track", {}).get("name", "-")[:3]
+                            dt_s = (st_rec.get("date") or "-")[:10]
+                            sp_s = st_rec.get("start", {}).get("postPosition", "-")
+                            ds_s = st_rec.get("start", {}).get("distance", "-")
+                            sh_r = st_rec.get("start", {}).get("horse", {}).get("shoes", {})
+                            sk_s = ("C" if sh_r.get("front", {}).get("hasShoe") else "¢") + ("C" if sh_r.get("back", {}).get("hasShoe") else "¢")
+                            pl_s = st_rec.get("place", "-")
+                            km_t = st_rec.get("kmTime", {})
+                            tid_s = f"{km_t.get('minutes','')}.{km_t.get('seconds','')},{km_t.get('tenths','')}" if isinstance(km_t, dict) and km_t.get("seconds") else "-"
+                            od_s = f"{(st_rec.get('odds', 0) or 0)/100:.1f}" if st_rec.get("odds") else "-"
+                            ku_s = st_rec.get("start", {}).get("driver", {}).get("lastName", "-")
+                            in_s = f"{int((st_rec.get('earnings', 0) or 0)/100):,}".replace(",", " ")
+                            pr_s = f"{int((st_rec.get('firstPrize', 0) or 0)/100):,}".replace(",", " ")
+                            f_tbl.append(f"| {tr_b} | {dt_s} | {sp_s} | {ds_s} | {sk_s} | {pl_s} | {tid_s} | {od_s} | {ku_s} | {in_s} | {pr_s} |")
+                        st.markdown("\n".join(f_tbl))
+                    else:
+                        st.caption(f"Senaste start: {ph.get('SenasteDatum','-')}")
+
+                    # 2. Årsstatistik & 3. Rekord
+                    c_st1, c_st2 = st.columns(2)
+                    with c_st1:
+                        st.markdown("**Årsstatistik**")
+                        stats_obj = h_detalj.get("statistics", {}) or ph.get("ArsStat", {})
+                        yrs = stats_obj.get("years", {})
+                        a_tbl = ["| År | Vinstsumma | Starter | 1:a | 2:a | 3:a | Vinst% | Plats% |", "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"]
+                        for yr_k in sorted(yrs.keys(), reverse=True)[:3]:
+                            yd = yrs[yr_k]
+                            st_c = yd.get("starts", 0) or 0
+                            pl_c = yd.get("placement", {})
+                            p1, p2, p3 = pl_c.get("1", 0), pl_c.get("2", 0), pl_c.get("3", 0)
+                            vp = int(round((p1 / max(st_c, 1)) * 100))
+                            pp = int(round(((p1 + p2 + p3) / max(st_c, 1)) * 100))
+                            a_tbl.append(f"| {yr_k} | {int((yd.get('earnings',0) or 0)/100):,} | {st_c} | {p1} | {p2} | {p3} | {vp}% | {pp}% |".replace(",", " "))
+                        life_d = stats_obj.get("life", {})
+                        if life_d:
+                            st_l = life_d.get("starts", 0) or 0
+                            pl_l = life_d.get("placement", {})
+                            p1, p2, p3 = pl_l.get("1", 0), pl_l.get("2", 0), pl_l.get("3", 0)
+                            a_tbl.append(f"| **Totalt** | **{int((life_d.get('earnings',0) or 0)/100):,}** | **{st_l}** | **{p1}** | **{p2}** | **{p3}** | **{int(round((p1/max(st_l,1))*100))}%** | **{int(round(((p1+p2+p3)/max(st_l,1))*100))}%** |".replace(",", " "))
+                        st.markdown("\n".join(a_tbl))
+                    with c_st2:
+                        st.markdown("**Rekord**")
+                        recs_list = h_detalj.get("records", [])
+                        if recs_list:
+                            r_tbl = ["| Distans | Datum | Plac | Tid | Typ | Bana |", "| :---: | :---: | :---: | :---: | :---: | :---: |"]
+                            for rc_i in recs_list[:6]:
+                                tm_r = rc_i.get("time", {})
+                                t_str = f"{tm_r.get('minutes','')}.{tm_r.get('seconds','')},{tm_r.get('tenths','')}" if isinstance(tm_r, dict) else "-"
+                                r_tbl.append(f"| {rc_i.get('distance','-')} | {(rc_i.get('date') or '-')[:10]} | {rc_i.get('place','-')} | {t_str} | {rc_i.get('startMethod','-')} | {rc_i.get('track',{}).get('name','-')[:3]} |")
+                            st.markdown("\n".join(r_tbl))
+                elif pop[0] in ("kusk", "tranare"):
+                    typ_kt, namn_kt, _ = pop
+                    cp1.markdown(f"**{'👤 Kusk' if typ_kt=='kusk' else '🏠 Tränare'}: {namn_kt}** — Alla starter i {speltyp} {valt_spel['bana']}")
+                    if cp2.button("✖ Stäng", key=f"cls_pop_{gid}"): del st.session_state[f"popup_typ_{gid}"]; st.rerun()
+                    for l_kt in lopp_lista:
+                        for nr_kt, h_kt in sorted(l_kt["hastar"].items()):
+                            if not h_kt["Struken"] and ((typ_kt == "kusk" and h_kt.get("Kusk") == namn_kt) or (typ_kt == "tranare" and h_kt.get("Tranare") == namn_kt)):
+                                st.write(f"• **{speltyp}-{l_kt['avd']}**: **{nr_kt}. {h_kt['Namn']}** — Insats: **{h_kt['StakeDistributionPercent']:.2f}%** | Odds: **{h_kt['VinnarOdds']:.2f}**")
+                st.markdown('</div>', unsafe_allow_html=True)
+
             w_list = [COL_W_MAP[c] for c in col_order]
             hdr_cols = st.columns(w_list, gap="small")
             for hc, cname in zip(hdr_cols, col_order):
@@ -949,96 +1035,48 @@ with flik_bygg:
                         if nl != h_last: st.session_state[f"hlas_{gid}_{vald_avd_nr}_{nr}"] = nl; st.rerun()
                     elif cname == "Info":
                         info_map[str(nr)] = cell.text_input("I", value=info_map.get(str(nr), ""), key=f"ei_{gid}_{vald_avd_nr}_{nr}", label_visibility="collapsed")
+            import streamlit.components.v1 as components
+            components.html("""
+            <script>
+            (function() {
+                const doc = window.parent.document;
+                const attachDnd = () => {
+                    const hdrRow = doc.querySelector('div[data-testid="stHorizontalBlock"]:has(button[key*="srt_h_"])') ||
+                                   Array.from(doc.querySelectorAll('div[data-testid="stHorizontalBlock"]')).find(r => r.innerText.includes('Prio') && r.innerText.includes('Insats%'));
+                    if (!hdrRow || hdrRow.dataset.dndReady) return;
+                    hdrRow.dataset.dndReady = "1";
+                    const cols = Array.from(hdrRow.children);
+                    cols.forEach((col, idx) => {
+                        col.setAttribute('draggable', 'true');
+                        col.style.cursor = 'grab';
+                        col.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', idx); col.style.opacity = '0.5'; });
+                        col.addEventListener('dragend', () => { col.style.opacity = '1'; });
+                        col.addEventListener('dragover', e => { e.preventDefault(); col.style.borderLeft = '2px solid #2563eb'; });
+                        col.addEventListener('dragleave', () => { col.style.borderLeft = ''; });
+                        col.addEventListener('drop', e => {
+                            e.preventDefault();
+                            col.style.borderLeft = '';
+                            const fromIdx = parseInt(e.dataTransfer.getData('text/plain'));
+                            if (!isNaN(fromIdx) && fromIdx !== idx) {
+                                const blocks = Array.from(doc.querySelectorAll('div[data-testid="stHorizontalBlock"]')).filter(b => b.children.length === cols.length);
+                                blocks.forEach(b => {
+                                    const ch = Array.from(b.children);
+                                    if (fromIdx < idx) b.insertBefore(ch[fromIdx], ch[idx].nextSibling);
+                                    else b.insertBefore(ch[fromIdx], ch[idx]);
+                                });
+                            }
+                        });
+                    });
+                };
+                setTimeout(attachDnd, 400);
+                setTimeout(attachDnd, 1200);
+            })();
+            </script>
+            """, height=0)
             senaste_data.setdefault("egen_rk", {})[f"{gid}_{vald_avd_nr}"] = egen_rk_map
             senaste_data.setdefault("prio", {})[f"{gid}_{vald_avd_nr}"] = prio_map
             spara_senaste_state(senaste_data)
 
-            # Popup-ruta vid klick på Häst, Kusk eller Tränare
-            pop = st.session_state.get(f"popup_typ_{gid}")
-            if pop:
-                st.markdown('<div class="hpt-box" style="border:2px solid #2563eb; background:#eff6ff;">', unsafe_allow_html=True)
-                cp1, cp2 = st.columns([5, 1])
-                if pop[0] == "hast":
-                    _, p_avd, p_nr = pop
-                    ph = lopp_lista[p_avd - 1]["hastar"][p_nr]
-                    cp1.markdown(f"**🐎 {p_nr}. {ph['Namn']}** — Kusk: {ph.get('Kusk','-')} | Tränare: {ph.get('Tranare','-')} | Intjänat: {ph.get('IntjanatKr',0):,} kr | Startpoäng: {ph.get('StartPoang',0)}".replace(",", " "))
-                    if cp2.button("✖ Stäng", key=f"cls_pop_{gid}"): del st.session_state[f"popup_typ_{gid}"]; st.rerun()
-
-                    hid = ph.get("HorseId")
-                    h_detalj = {}
-                    if hid:
-                        try:
-                            resp_h = requests.get(f"https://atg.se{hid}", timeout=6)
-                            if resp_h.status_code == 200:
-                                h_detalj = resp_h.json()
-                        except Exception:
-                            pass
-
-                    # 1. Fem senaste starter (tabell som i HPT)
-                    st.markdown("**Fem senaste**")
-                    fem_lista = h_detalj.get("results", {}).get("records", []) or ph.get("FemSenaste", [])
-                    if fem_lista:
-                        f_tbl = ["| Bana | Datum | Spår | Distans | Skoinfo | Plac | Tid | Odds | Kusk | Intjänat | Förstapris |", "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: |"]
-                        for st_rec in fem_lista[:8]:
-                            tr_b = st_rec.get("track", {}).get("name", "-")[:3]
-                            dt_s = (st_rec.get("date") or "-")[:10]
-                            sp_s = st_rec.get("start", {}).get("postPosition", "-")
-                            ds_s = st_rec.get("start", {}).get("distance", "-")
-                            sh_r = st_rec.get("start", {}).get("horse", {}).get("shoes", {})
-                            sk_s = ("C" if sh_r.get("front", {}).get("hasShoe") else "¢") + ("C" if sh_r.get("back", {}).get("hasShoe") else "¢")
-                            pl_s = st_rec.get("place", "-")
-                            km_t = st_rec.get("kmTime", {})
-                            tid_s = f"{km_t.get('minutes','')}.{km_t.get('seconds','')},{km_t.get('tenths','')}" if isinstance(km_t, dict) and km_t.get("seconds") else "-"
-                            od_s = f"{(st_rec.get('odds', 0) or 0)/100:.1f}" if st_rec.get("odds") else "-"
-                            ku_s = st_rec.get("start", {}).get("driver", {}).get("lastName", "-")
-                            in_s = f"{int((st_rec.get('earnings', 0) or 0)/100):,}".replace(",", " ")
-                            pr_s = f"{int((st_rec.get('firstPrize', 0) or 0)/100):,}".replace(",", " ")
-                            f_tbl.append(f"| {tr_b} | {dt_s} | {sp_s} | {ds_s} | {sk_s} | {pl_s} | {tid_s} | {od_s} | {ku_s} | {in_s} | {pr_s} |")
-                        st.markdown("\n".join(f_tbl))
-                    else:
-                        st.caption(f"Senaste start: {ph.get('SenasteDatum','-')}")
-
-                    # 2. Årsstatistik & 3. Rekord
-                    c_st1, c_st2 = st.columns(2)
-                    with c_st1:
-                        st.markdown("**Årsstatistik**")
-                        stats_obj = h_detalj.get("statistics", {}) or ph.get("ArsStat", {})
-                        yrs = stats_obj.get("years", {})
-                        a_tbl = ["| År | Vinstsumma | Starter | 1:a | 2:a | 3:a | Vinst% | Plats% |", "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"]
-                        for yr_k in sorted(yrs.keys(), reverse=True)[:3]:
-                            yd = yrs[yr_k]
-                            st_c = yd.get("starts", 0) or 0
-                            pl_c = yd.get("placement", {})
-                            p1, p2, p3 = pl_c.get("1", 0), pl_c.get("2", 0), pl_c.get("3", 0)
-                            vp = int(round((p1 / max(st_c, 1)) * 100))
-                            pp = int(round(((p1 + p2 + p3) / max(st_c, 1)) * 100))
-                            a_tbl.append(f"| {yr_k} | {int((yd.get('earnings',0) or 0)/100):,} | {st_c} | {p1} | {p2} | {p3} | {vp}% | {pp}% |".replace(",", " "))
-                        life_d = stats_obj.get("life", {})
-                        if life_d:
-                            st_l = life_d.get("starts", 0) or 0
-                            pl_l = life_d.get("placement", {})
-                            p1, p2, p3 = pl_l.get("1", 0), pl_l.get("2", 0), pl_l.get("3", 0)
-                            a_tbl.append(f"| **Totalt** | **{int((life_d.get('earnings',0) or 0)/100):,}** | **{st_l}** | **{p1}** | **{p2}** | **{p3}** | **{int(round((p1/max(st_l,1))*100))}%** | **{int(round(((p1+p2+p3)/max(st_l,1))*100))}%** |".replace(",", " "))
-                        st.markdown("\n".join(a_tbl))
-                    with c_st2:
-                        st.markdown("**Rekord**")
-                        recs_list = h_detalj.get("records", [])
-                        if recs_list:
-                            r_tbl = ["| Distans | Datum | Plac | Tid | Typ | Bana |", "| :---: | :---: | :---: | :---: | :---: | :---: |"]
-                            for rc_i in recs_list[:6]:
-                                tm_r = rc_i.get("time", {})
-                                t_str = f"{tm_r.get('minutes','')}.{tm_r.get('seconds','')},{tm_r.get('tenths','')}" if isinstance(tm_r, dict) else "-"
-                                r_tbl.append(f"| {rc_i.get('distance','-')} | {(rc_i.get('date') or '-')[:10]} | {rc_i.get('place','-')} | {t_str} | {rc_i.get('startMethod','-')} | {rc_i.get('track',{}).get('name','-')[:3]} |")
-                            st.markdown("\n".join(r_tbl))
-                elif pop[0] in ("kusk", "tranare"):
-                    typ_kt, namn_kt, _ = pop
-                    cp1.markdown(f"**{'👤 Kusk' if typ_kt=='kusk' else '🏠 Tränare'}: {namn_kt}** — Alla starter i {speltyp} {valt_spel['bana']}")
-                    if cp2.button("✖ Stäng", key=f"cls_pop_{gid}"): del st.session_state[f"popup_typ_{gid}"]; st.rerun()
-                    for l_kt in lopp_lista:
-                        for nr_kt, h_kt in sorted(l_kt["hastar"].items()):
-                            if not h_kt["Struken"] and ((typ_kt == "kusk" and h_kt.get("Kusk") == namn_kt) or (typ_kt == "tranare" and h_kt.get("Tranare") == namn_kt)):
-                                st.write(f"• **{speltyp}-{l_kt['avd']}**: **{nr_kt}. {h_kt['Namn']}** — Insats: **{h_kt['StakeDistributionPercent']:.2f}%** | Odds: **{h_kt['VinnarOdds']:.2f}**")
-                st.markdown('</div>', unsafe_allow_html=True)
     with tab_oversikt:
         c_ov1, c_ov2, c_ov3, c_ov4 = st.columns([1.4, 0.9, 0.9, 0.9])
         sort_val = c_ov1.selectbox("Sortering", ["Streckprocent", "Startnummer", "ATG-rank"], index=0, key=f"ov_sort_v2_{gid}")
@@ -1112,11 +1150,70 @@ with flik_bygg:
                             fp = hist_list[0].get("streck", {}).get(f"{lopp['avd']}_{nr}", h["StakeDistributionPercent"])
                             dp = ((h["StakeDistributionPercent"] - fp) / max(fp, 0.1)) * 100.0
                             st.write(f"{'🟢' if dp > 5 else ('🔴' if dp < -5 else '⚪')} **{nr}. {h['Namn']}**: Nu **{h['StakeDistributionPercent']:.2f}%** (Start: {fp:.2f}% | {dp:+.1f}%)")
+    def las_alla_mallregler_komplett(mall_sokvag):
+        gr_out, sr_out = [], []
+        try:
+            tree = ET.parse(mall_sokvag)
+            root = tree.getroot()
+            for elem in root.iter():
+                tag = elem.tag.split("}")[-1]
+                if "NumberOfWinnersReductionRule" in tag or "GroupIntervalRule" in tag:
+                    use_el = next((c for c in elem if c.tag.endswith("Use")), None)
+                    prop_el = next((c for c in elem if c.tag.endswith("PropertyName")), None)
+                    lo_el = next((c for c in elem if c.tag.endswith("LowerBoundary")), None)
+                    hi_el = next((c for c in elem if c.tag.endswith("UpperBoundary")), None)
+                    vinnare_set = set()
+                    for nw in elem.iter():
+                        if nw.tag.endswith("HPTNumberOfWinners"):
+                            num_e = next((x for x in nw if x.tag.endswith("NumberOfWinners")), None)
+                            sel_e = next((x for x in nw if x.tag.endswith("Selected")), None)
+                            if num_e is not None and sel_e is not None and str(sel_e.text).lower() == "true":
+                                vinnare_set.add(int(float(num_e.text)))
+                    if prop_el is not None and prop_el.text:
+                        gr_out.append({
+                            "aktiv": (use_el is None or str(use_el.text).lower() == "true"),
+                            "falt": prop_el.text.strip(),
+                            "min": float(lo_el.text) if (lo_el is not None and lo_el.text) else 0.0,
+                            "max": float(hi_el.text) if (hi_el is not None and hi_el.text) else 999999.0,
+                            "vinnare": vinnare_set if vinnare_set else {0, 1, 2, 3, 4, 5, 6, 7},
+                            "lopp": set(range(1, len(lopp_lista) + 1)),
+                            "namn": f"{prop_el.text.strip()} [{lo_el.text if lo_el is not None else 0}–{hi_el.text if hi_el is not None else ''}]"
+                        })
+                elif "RankSumReductionRule" in tag or "IntervalRule" in tag:
+                    prop_el = next((c for c in elem if c.tag.endswith("PropertyName")), None)
+                    lo_el = next((c for c in elem if c.tag.endswith("LowerBoundary")), None)
+                    hi_el = next((c for c in elem if c.tag.endswith("UpperBoundary")), None)
+                    if prop_el is not None and prop_el.text and lo_el is not None and hi_el is not None:
+                        sr_out.append({
+                            "aktiv": True,
+                            "falt": prop_el.text.strip(),
+                            "min_sum": float(lo_el.text or 0),
+                            "max_sum": float(hi_el.text or 999999),
+                            "namn": prop_el.text.strip()
+                        })
+        except Exception:
+            pass
+        if not gr_out and not sr_out:
+            gr_out, sr_out = tolka_hpt_mall(mall_sokvag)
+            for g in gr_out:
+                g.setdefault("aktiv", True)
+                g.setdefault("lopp", set(range(1, len(lopp_lista) + 1)))
+        return gr_out, sr_out
     with tab_rankred:
         nya_mf = st.file_uploader("Lägg till mallar (.hptgim / .hptrsm / .hptrvm)", type=["hptgim", "hptrsm", "hptrvm", "xml"], accept_multiple_files=True, key="up_m_all")
         if nya_mf:
             for mf in nya_mf: open(os.path.join(mall_mapp, mf.name), "wb").write(mf.getbuffer())
             st.success("Mallar sparade! Ladda om sidan.")
+
+        alla_mall_filer = sorted(glob.glob(os.path.join(mall_mapp, "*.*")))
+        if alla_mall_filer:
+            vald_mall_view = st.selectbox("Visa och redigera alla regler i mall:", [os.path.basename(p) for p in alla_mall_filer], key=f"vm_view_{gid}")
+            gr_m, sr_m = las_alla_mallregler_komplett(os.path.join(mall_mapp, vald_mall_view))
+            st.caption(f"Visar samtliga **{len(gr_m) + len(sr_m)} regler** i **{vald_mall_view}** (inga regler klipps bort):")
+            for idx_r, reg_item in enumerate(gr_m):
+                st.markdown(f"**{idx_r+1}. {reg_item.get('namn', reg_item['falt'])}** — Vinnare: `{sorted(list(reg_item['vinnare']))}` | Intervall: `{reg_item['min']} – {reg_item['max']}`")
+            for idx_s, s_item in enumerate(sr_m):
+                st.markdown(f"• Summa **{s_item.get('namn', s_item['falt'])}**: `{s_item['min_sum']} – {s_item['max_sum']}`")
 
     with tab_intervall:
         int_krav = {}
@@ -1127,16 +1224,72 @@ with flik_bygg:
 
     with tab_grupp:
         egna_gi = st.session_state.setdefault(f"gi_list_{gid}", [])
-        cg1, cg2, cg3, cg4 = st.columns([2, 1, 1, 1])
-        gf = cg1.selectbox("Fält", ["StartNr", "RankATG", "StakeDistributionPercent", "VinnarOdds", "StartPoang"], key=f"gi_f_{gid}")
-        gmn, gmx = cg2.number_input("Min", value=1.0, key=f"gi_mn_{gid}"), cg3.number_input("Max", value=3.0, key=f"gi_mx_{gid}")
-        gv = cg4.multiselect("Vinnare", list(range(0, len(lopp_lista)+1)), default=[1, 2], key=f"gi_v_{gid}")
-        if st.button("➕ Lägg till regel", key=f"gi_add_{gid}") and gv:
-            egna_gi.append({"falt": gf, "min": gmn, "max": gmx, "vinnare": set(gv), "namn": f"{gf} [{gmn}-{gmx}] -> {sorted(gv)}"})
-        for ig, rg in enumerate(list(egna_gi)):
-            ca, cb = st.columns([4, 1]); ca.write(f"✅ {rg['namn']}")
-            if cb.button("Ta bort", key=f"gi_del_{gid}_{ig}"): egna_gi.pop(ig); st.rerun()
+        cg_top1, cg_top2, cg_top3 = st.columns([1.2, 1.8, 1.0], gap="small")
+        if cg_top1.button("➕ Ny regel", key=f"gi_new_{gid}", use_container_width=True):
+            egna_gi.append({"aktiv": True, "falt": "RankATG", "min": 1.0, "max": 3.0, "vinnare": {1, 2}, "lopp": set(range(1, len(lopp_lista)+1)), "namn": "Ny gruppregel"})
+            st.rerun()
+        gim_filer = [os.path.basename(p) for p in sorted(glob.glob(os.path.join(mall_mapp, "*.hptgim")))]
+        if gim_filer:
+            val_gim = cg_top2.selectbox("Ladda in alla regler från mall", gim_filer, key=f"gim_ld_sel_{gid}", label_visibility="collapsed")
+            if cg_top3.button("📥 Ladda mallregler", key=f"gim_ld_btn_{gid}", use_container_width=True):
+                gr_in, _ = las_alla_mallregler_komplett(os.path.join(mall_mapp, val_gim))
+                egna_gi.extend(gr_in)
+                st.rerun()
 
+        FALT_VAL = ["StartNr", "RankATG", "StakeDistributionPercent", "VinnarOdds", "StartPoang", "RankOwn", "Streckbarhet", "PercentFirstPlaceTotal", "PercentTop3Total", "RecordTime", "IntjanatKr"]
+        for ig, rg in enumerate(list(egna_gi)):
+            rc_g = st.columns([0.35, 1.4, 2.2, 0.7, 0.7, 1.8, 0.75, 0.55], gap="small")
+            rg["aktiv"] = rc_g[0].checkbox("A", value=rg.get("aktiv", True), key=f"gi_akt_{gid}_{ig}", label_visibility="collapsed")
+            cur_f = rg["falt"] if rg["falt"] in FALT_VAL else FALT_VAL[0]
+            rg["falt"] = rc_g[1].selectbox("Fält", FALT_VAL, index=FALT_VAL.index(cur_f), key=f"gi_fl_{gid}_{ig}", label_visibility="collapsed")
+
+            # Klickbara rutor 0..7 för Antal vinnare (precis som HPT)
+            vw_cols = rc_g[2].columns(len(lopp_lista) + 1, gap="small")
+            for w_i in range(len(lopp_lista) + 1):
+                ar_w = w_i in rg["vinnare"]
+                if vw_cols[w_i].button(str(w_i), key=f"gi_w_{gid}_{ig}_{w_i}", type="primary" if ar_w else "secondary"):
+                    if ar_w: rg["vinnare"].remove(w_i)
+                    else: rg["vinnare"].add(w_i)
+                    st.rerun()
+
+            rg["min"] = rc_g[3].number_input("Min", value=float(rg["min"]), key=f"gi_mn_{gid}_{ig}", label_visibility="collapsed")
+            rg["max"] = rc_g[4].number_input("Max", value=float(rg["max"]), key=f"gi_mx_{gid}_{ig}", label_visibility="collapsed")
+
+            # Klickbara rutor 1..7 för Lopp
+            lp_set = rg.setdefault("lopp", set(range(1, len(lopp_lista) + 1)))
+            lp_cols = rc_g[5].columns(len(lopp_lista), gap="small")
+            for l_i in range(1, len(lopp_lista) + 1):
+                ar_lp = l_i in lp_set
+                if lp_cols[l_i - 1].button(str(l_i), key=f"gi_lp_{gid}_{ig}_{l_i}", type="primary" if ar_lp else "secondary"):
+                    if ar_lp: lp_set.remove(l_i)
+                    else: lp_set.add(l_i)
+                    st.rerun()
+
+            if rc_g[6].button("Hästar", key=f"gi_vh_{gid}_{ig}", use_container_width=True):
+                st.session_state[f"gi_show_h_{gid}"] = ig
+            if rc_g[7].button("✖", key=f"gi_del_{gid}_{ig}", use_container_width=True):
+                egna_gi.pop(ig); st.rerun()
+            rg["namn"] = f"{rg['falt']} [{rg['min']}–{rg['max']}] -> {sorted(list(rg['vinnare']))}"
+
+        if st.session_state.get(f"gi_show_h_{gid}") is not None and st.session_state[f"gi_show_h_{gid}"] < len(egna_gi):
+            r_vis = egna_gi[st.session_state[f"gi_show_h_{gid}"]]
+            st.info(f"**Hästar som träffar regeln {r_vis['namn']}:**")
+            for l_v in lopp_lista:
+                if l_v["avd"] in r_vis.get("lopp", set(range(1, len(lopp_lista)+1))):
+                    traff = [f"{nr} {h['Namn']}" for nr, h in sorted(l_v["hastar"].items()) if not h["Struken"] and r_vis["min"] <= h.get(r_vis["falt"], 0) <= r_vis["max"]]
+                    st.write(f"• **{speltyp}-{l_v['avd']}**: {', '.join(traff) if traff else 'Inga'}")
+
+        if egna_gi:
+            cs_g1, cs_g2 = st.columns([2, 1])
+            ny_gim_namn = cs_g1.text_input("Spara som mall (.hptgim)", value="Min_GruppMall", key=f"save_gim_n_{gid}")
+            if cs_g2.button("💾 Spara gruppintervallmall", use_container_width=True):
+                xml_g = ['<?xml version="1.0" encoding="utf-8"?><HPTGroupIntervalModel xmlns="http://datacontract.org"><NumberOfWinnersRules>']
+                for rg in egna_gi:
+                    nw_xml = "".join(f"<HPTNumberOfWinners><NumberOfWinners>{v}</NumberOfWinners><Selected>true</Selected></HPTNumberOfWinners>" for v in sorted(rg["vinnare"]))
+                    xml_g.append(f'<HPTNumberOfWinnersReductionRule><Use>{"true" if rg.get("aktiv",True) else "false"}</Use><PropertyName>{rg["falt"]}</PropertyName><LowerBoundary>{rg["min"]}</LowerBoundary><UpperBoundary>{rg["max"]}</UpperBoundary><NumberOfWinnersList>{nw_xml}</NumberOfWinnersList></HPTNumberOfWinnersReductionRule>')
+                xml_g.append('</NumberOfWinnersRules></HPTGroupIntervalModel>')
+                open(os.path.join(mall_mapp, f"{ny_gim_namn.strip()}.hptgim"), "w", encoding="utf-8").write("".join(xml_g))
+                st.success(f"Sparade {ny_gim_namn.strip()}.hptgim!")
     with tab_multi:
         anv_multi = st.checkbox("Aktivera Multi-ABCD", value=False, key=f"use_mabcd_{gid}")
         multi_rader = st.text_area("Kombinationer (en per rad)", value="A:2-4, B:1-3, C:0-2, D:0-1", key=f"mabcd_txt_{gid}")
@@ -1252,7 +1405,7 @@ with flik_bygg:
             totalt += 1
             ok = True
             if r_gi and alla_grupp_regler:
-                ok = all(sum(1 for h in rad if r["min"] <= h.get(r["falt"], 0) <= r["max"]) in r["vinnare"] for r in alla_grupp_regler)
+                ok = all(sum(1 for li, h in enumerate(rad) if (lopp_lista[li]["avd"] in r.get("lopp", set(range(1, 15)))) and r["min"] <= h.get(r["falt"], 0) <= r["max"]) in r["vinnare"] for r in alla_grupp_regler)
             if ok and alla_summa_regler:
                 ok = all(sr["min_sum"] <= sum(h.get(sr["falt"], 0) for h in rad) <= sr["max_sum"] for sr in alla_summa_regler)
             if ok and int_krav:
@@ -1282,13 +1435,83 @@ with flik_bygg:
             st.caption(f"**{idx_r}.** Radvärde: **{r_utd:,} kr** — " + " | ".join(f"{h['StartNr']} {h['Namn']}" for h in rad))
 
     with tab_villkor:
+        cv_top1, cv_top2 = st.columns([1.2, 3.5])
+        if cv_top1.button("🧮 Beräkna villkorsstatistik", key=f"btn_calc_vk_{gid}", type="primary", use_container_width=True):
+            st.session_state[f"show_vk_{gid}"] = True
+
         if godkanda_rader:
             utd_l = sorted(x[1] for x in godkanda_rader)
-            c1, c2, c3 = st.columns(3)
-            c1.metric("Sannolikhet", f"{sum(x[2] for x in godkanda_rader)*100:.2f}%")
-            c2.metric("Medianutdelning", f"{utd_l[len(utd_l)//2]:,} kr".replace(",", " "))
-            c3.metric("Maxutdelning", f"{utd_l[-1]:,} kr".replace(",", " "))
+            n_u = len(utd_l)
+            ram_prob = sum(
+                math.prod(max(h.get("StakeDistributionPercent", 0.5) / 100.0, 0.001) for h in r_ram)
+                for r_ram in itertools.product(*valda_hastar)
+            ) * 100.0 if not any(len(v) == 0 for v in valda_hastar) else 0.0
+            red_prob = sum(x[2] for x in godkanda_rader) * 100.0
+            kvot_p = (red_prob / max(ram_prob, 1e-6)) * 100.0
 
+            c_s1, c_s2, c_s3 = st.columns(3)
+            with c_s1:
+                st.markdown("**Systemstatistik**")
+                st.write(f"Ramsystemets sannolikhet: **{ram_prob:.2f}%**")
+                st.write(f"Reducerat systems sannolikhet: **{red_prob:.2f}%**")
+                st.write(f"Sannolikhetskvot: **{kvot_p:.1f}%**")
+            with c_s2:
+                st.markdown("**Radvärdesintervall**")
+                st.write(f"Min: **{utd_l[0]:,} kr** | Undre kvartil: **{utd_l[n_u//4]:,} kr**".replace(",", " "))
+                st.write(f"Median: **{utd_l[n_u//2]:,} kr** | Övre kvartil: **{utd_l[(3*n_u)//4]:,} kr**".replace(",", " "))
+                st.write(f"Max: **{utd_l[-1]:,} kr**".replace(",", " "))
+            with c_s3:
+                st.markdown("**Radvärdesfördelning**")
+                intervall_bins = [(0, 1000, "- 1 000"), (1000, 5000, "1 000 - 5 000"), (5000, 10000, "5 000 - 10 000"), (10000, 50000, "10 000 - 50 000"), (50000, 100000, "50 000 - 100 000"), (100000, 500000, "100 000 - 500 000"), (500000, 1000000, "500 000 - 1 000 000"), (1000000, 10**12, "1 000 000 -")]
+                for b_lo, b_hi, b_lbl in intervall_bins:
+                    cnt_b = sum(1 for u in utd_l if b_lo <= u < b_hi)
+                    st.caption(f"{b_lbl} kr: **{cnt_b:,}** ({(cnt_b/max(n_u,1))*100:.2f}%)".replace(",", " "))
+
+        if st.session_state.get(f"show_vk_{gid}", False) and not any(len(v) == 0 for v in valda_hastar):
+            st.divider()
+            st.markdown("**Information om reduceringsvillkor**")
+            # Hämta eventuella vinnare från ATG om loppen avgjorts
+            vinnare_per_avd = {}
+            for idx_rc, rc_v in enumerate(raw_races):
+                for s_v in rc_v.get("starts", []):
+                    if s_v.get("result", {}).get("place") == 1:
+                        vinnare_per_avd[idx_rc + 1] = s_v.get("number")
+
+            alla_ram_rader = list(itertools.product(*valda_hastar))
+            tot_ram = len(alla_ram_rader)
+            v_rows = ["| Reduceringstyp | Reduceringsvillkor | Kvarvarande rader | Sannolik | Kvot | Resultat | Alla rätt | 1 fel | 2 fel |", "| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"]
+
+            def _utvardera_villkor(typ_lbl, namn_lbl, pred_fn):
+                godk = [r for r in alla_ram_rader if pred_fn(r)]
+                kvar = len(godk)
+                pct_k = (kvar / max(tot_ram, 1)) * 100.0
+                sann = sum(math.prod(max(h.get("StakeDistributionPercent", 0.5) / 100.0, 0.001) for h in r) for r in godk) * 100.0
+                kv = (sann / max(ram_prob, 1e-6)) * 100.0
+                r0 = r1 = r2 = 0
+                if len(vinnare_per_avd) == len(lopp_lista):
+                    for r in godk:
+                        fel = sum(1 for li, h in enumerate(r) if h["StartNr"] != vinnare_per_avd.get(lopp_lista[li]["avd"]))
+                        if fel == 0: r0 += 1
+                        elif fel == 1: r1 += 1
+                        elif fel == 2: r2 += 1
+                    res_str = "✅ Satt" if r0 >= 1 else "❌ Sprack"
+                else:
+                    res_str = "Ej avgjort"
+                v_rows.append(f"| {typ_lbl} | {namn_lbl} | {kvar:,} ({pct_k:.1f}%) | {sann:.1f}% | {kv:.1f}% | {res_str} | **{r0}** | {r1} | {r2} |".replace(",", " "))
+
+            for gr in alla_grupp_regler:
+                _utvardera_villkor("GRUPPINTERVALL", f"{gr.get('namn', gr['falt'])}", lambda r, reg=gr: sum(1 for h in r if reg["min"] <= h.get(reg["falt"], 0) <= reg["max"]) in reg["vinnare"])
+            for sr in alla_summa_regler:
+                _utvardera_villkor("RANKPOÄNGSVILLKOR", f"{sr.get('namn', sr['falt'])} ({sr['min_sum']}-{sr['max_sum']})", lambda r, reg=sr: reg["min_sum"] <= sum(h.get(reg["falt"], 0) for h in r) <= reg["max_sum"])
+            if anvand_abcd:
+                _utvardera_villkor("ABCD-REDUCERING", "Valda ABCD-krav", lambda r: all((len(abcd_krav[k]) == 0 or sum(1 for li, h in enumerate(r) if st.session_state.get(f"prio_{gid}_{lopp_lista[li]['avd']}", {}).get(str(h["StartNr"])) == k) in abcd_krav[k]) for k in abcd_krav))
+            if anvand_utg and utg_val:
+                _utvardera_villkor("UTGÅNGAR", f"{min_utg}–{max_utg} vinnare", lambda r: min_utg <= sum(1 for li, h in enumerate(r) if h["StartNr"] in utg_val.get(lopp_lista[li]["avd"], set())) <= max_utg)
+
+            if len(v_rows) > 2:
+                st.markdown("\n".join(v_rows))
+            else:
+                st.info("Aktivera minst ett reduceringsvillkor (t.ex. Gruppintervall, ABCD eller Utgångar) och klicka på **Beräkna villkorsstatistik**.")
     rena_rader = [x[0] for x in godkanda_rader]
     with col_sys:
         red_antal = len(rena_rader)
@@ -1316,7 +1539,7 @@ with flik_bygg:
         st.markdown('<div class="hpt-box"><div class="hpt-hdr">Fil</div>', unsafe_allow_html=True)
         _d_xml = (raw_races[0].get("startTime", "")[:10] if raw_races else str(valt_spel.get("datum", ""))[:10])
         _b_xml = str(valt_spel.get("bana") or "ATG")
-        v_fn = st.text_input("Filnamn", value=f"{speltyp}_{_b_xml}_{_d_xml}", key=f"fn_xml_{speltyp}_{_b_xml}_{_d_xml}", label_visibility="collapsed")
+        v_fn = st.text_input("Filnamn", value=(system_rubrik.strip() if system_rubrik.strip() and system_rubrik.strip() != "Klon" else f"{speltyp}_{_b_xml}_{_d_xml}"), key=f"fn_xml_{speltyp}_{_b_xml}_{_d_xml}", label_visibility="collapsed")
         spara_mapp = os.path.join(bas_mapp, "sparade")
         os.makedirs(spara_mapp, exist_ok=True)
 
@@ -1362,4 +1585,93 @@ with flik_bygg:
         st.markdown('</div>', unsafe_allow_html=True)
 
     with tab_kuponger:
-        st.info(f"Totalt **{len(grupper) if rena_rader else 0} kuponger** ({len(rena_rader)} rader) klara för inlämning och rättning.")
+        ck1, ck2, ck3, ck4 = st.columns(4)
+        anv_res_ratta = ck1.checkbox("☑️ Ersätt strukna med reserver i rättningen", value=True, key=f"kup_res_{gid}")
+        sim_utfall = ck2.checkbox("Simulera utfall (välj tänkta vinnare)", value=False, key=f"kup_sim_{gid}")
+        bara_vinst = ck3.checkbox("Bara kuponger med vinstchans", value=False, key=f"kup_bv_{gid}")
+        visa_res_kol = ck4.checkbox("Visa reserver på kupongerna", value=True, key=f"kup_vr_{gid}")
+
+        vinnare_map = {}
+        for idx_rc, rc_v in enumerate(raw_races):
+            avd_n = idx_rc + 1
+            for s_v in rc_v.get("starts", []):
+                if s_v.get("result", {}).get("place") == 1:
+                    vinnare_map[avd_n] = s_v.get("number")
+
+        if sim_utfall:
+            sim_cols = st.columns(len(lopp_lista))
+            for idx_s, l_s in enumerate(lopp_lista):
+                avd_s = l_s["avd"]
+                akt_s = [0] + [nr for nr, h in sorted(l_s["hastar"].items()) if not h["Struken"]]
+                val_sim = sim_cols[idx_s].selectbox(f"Vinnare {speltyp}-{avd_s}", akt_s, format_func=lambda n, hd=l_s["hastar"]: "Ej avgjort" if n == 0 else f"{n}. {hd[n]['Namn']}", key=f"sim_v_{gid}_{avd_s}")
+                if val_sim > 0:
+                    vinnare_map[avd_s] = val_sim
+
+        res_ordning = {}
+        for l_r in lopp_lista:
+            avd_r = l_r["avd"]
+            rm_l = st.session_state.get(f"res_avd_{gid}_{avd_r}", {})
+            r1 = next((int(k) for k, v in rm_l.items() if v == "1"), None)
+            r2 = next((int(k) for k, v in rm_l.items() if v == "2"), None)
+            atg_ord = [nr for nr, h in sorted(l_r["hastar"].items(), key=lambda x: -x[1]["StakeDistributionPercent"]) if not h["Struken"]]
+            res_ordning[avd_r] = [x for x in ([r1, r2] + atg_ord) if x is not None and not l_r["hastar"][x]["Struken"]]
+        kupong_resultat = []
+        for k_idx, (pref, sset) in enumerate(grupper.items(), start=1):
+            avd_val_lista = list(pref) + [sset]
+            effektiva_avd = []
+            for avd_i, val in enumerate(avd_val_lista, start=1):
+                orig_set = set(val) if isinstance(val, set) else {val}
+                eff_set = set()
+                h_dict_avd = lopp_lista[avd_i - 1]["hastar"]
+                for h_nr in orig_set:
+                    if h_nr in h_dict_avd and not h_dict_avd[h_nr]["Struken"]:
+                        eff_set.add(h_nr)
+                    elif anv_res_ratta:
+                        kand_res = [r_nr for r_nr in res_ordning.get(avd_i, []) if r_nr not in orig_set and r_nr not in eff_set]
+                        if kand_res:
+                            eff_set.add(kand_res[0])
+                effektiva_avd.append(eff_set)
+
+            avgjorda_cnt = len(vinnare_map)
+            traffar = sum(1 for avd_i, v_nr in vinnare_map.items() if v_nr in effektiva_avd[avd_i - 1])
+            fel_hittills = avgjorda_cnt - traffar
+            max_mojliga_ratt = len(lopp_lista) - fel_hittills
+            kup_rader = math.prod(max(len(s), 1) for s in effektiva_avd)
+
+            if bara_vinst and max_mojliga_ratt < len(lopp_lista) - 2:
+                continue
+            kupong_resultat.append({"nr": k_idx, "rader": kup_rader, "ratt": traffar, "max_ratt": max_mojliga_ratt, "avd_sets": effektiva_avd})
+
+        tot_kup = len(kupong_resultat)
+        nasta_avd = next((l["avd"] for l in lopp_lista if l["avd"] not in vinnare_map), None)
+
+        c_kr1, c_kr2 = st.columns([2.6, 1.4])
+        with c_kr1:
+            st.markdown(f"**Kuponger ({tot_kup} st)** — Avgjorda lopp: **{len(vinnare_map)} / {len(lopp_lista)}**")
+            k_tbl = [f"| Kupong | Rader | Rätt | Max möjliga | " + " | ".join(f"{speltyp}-{l['avd']}" for l in lopp_lista) + " |",
+                     "| :---: | :---: | :---: | :---: | " + " | ".join(":---:" for _ in lopp_lista) + " |"]
+            for kr in kupong_resultat[:100]:
+                avd_cells = []
+                for ai, aset in enumerate(kr["avd_sets"], start=1):
+                    v_h = vinnare_map.get(ai)
+                    s_txt = ",".join(str(x) for x in sorted(aset))
+                    if v_h is not None:
+                        s_txt = f"✅ **{s_txt}**" if v_h in aset else f"❌ {s_txt}"
+                    avd_cells.append(s_txt)
+                k_tbl.append(f"| {kr['nr']} | {kr['rader']} | **{kr['ratt']}** | {kr['max_ratt']} | " + " | ".join(avd_cells) + " |")
+            st.markdown("\n".join(k_tbl))
+
+        with c_kr2:
+            st.markdown("**Fördelning: Med från början & Kvar till nästa lopp**")
+            for l_f in lopp_lista:
+                avd_f = l_f["avd"]
+                orig_valda = sorted(list(st.session_state[f"sel_{gid}_{avd_f}"]))
+                if not orig_valda: continue
+                status_icon = "🏁" if avd_f in vinnare_map else ("➡️ **NÄSTA LOPP**" if avd_f == nasta_avd else "⏳")
+                st.markdown(f"**{speltyp}-{avd_f}** ({status_icon})")
+                for h_nr in orig_valda:
+                    h_obj = l_f["hastar"][h_nr]
+                    kup_med_hast = sum(1 for kr in kupong_resultat if kr["max_ratt"] == len(lopp_lista) and h_nr in kr["avd_sets"][avd_f - 1])
+                    kup_med_tot = sum(1 for kr in kupong_resultat if h_nr in kr["avd_sets"][avd_f - 1])
+                    ar_vinnare = (vinnare_map.get(avd_f) == h_nr)
+                    st.caption(f"{'🏆 ' if ar_vinnare else ''}**{h_nr}. {h_obj['Namn']}** ({h_obj['StakeDistributionPercent']:.1f}%) — Kvar med alla rätt: **{kup_med_hast} / {tot_kup} kuponger** (totalt {kup_med_tot})")
