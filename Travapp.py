@@ -1513,6 +1513,22 @@ with flik_bygg:
         return varde_rader
 
     init_hast_db()
+    def las_senaste_state():
+        if os.path.exists(senaste_fil):
+            try:
+                d = json.load(open(senaste_fil, "r", encoding="utf-8"))
+                if d.get("schema_v") == "tom_default_v2":
+                    return d
+            except Exception:
+                pass
+        return {"schema_v": "tom_default_v2", "spel_val": {}}
+
+    def spara_senaste_state(d):
+        try:
+            json.dump(d, open(senaste_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        except Exception:
+            pass
+
     senaste_data = las_senaste_state()
     kalender = hamta_kalender()
     if not kalender: st.error("Kunde inte hämta kalendern från ATG."); st.stop()
