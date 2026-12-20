@@ -766,64 +766,6 @@ with flik_bygg:
         except Exception:
             return "-"
 
-    def analysera_omgong_trender(lopp_lista_in, tavlings_bana, tavlings_datum):
-        varde_rader = []
-        for l_v in lopp_lista_in:
-            avd_v = l_v["avd"]
-            aktiva = [(nr, h) for nr, h in l_v["hastar"].items() if not h["Struken"]]
-            if not aktiva:
-                continue
-
-            # Normalisera vinnarodds till sannolikhet (0-100%) så det blir rättvist mot streckprocenten
-            raw_probs = {nr: (1.0 / max(float(h.get("VinnarOdds", 50.0) or 50.0), 1.01)) for nr, h in aktiva}
-            sum_prob = sum(raw_probs.values()) or 1.0
-
-            scored = []
-            for nr, h in aktiva:
-                odds_pct = (raw_probs[nr] / sum_prob) * 100.0
-                streck_pct = float(h.get("StakeDistributionPercent", 0.0) or 0.0)
-                diff_pct = round(odds_pct - streck_pct, 1)  # Positivt = spelvärd (understreckad), Negativt = överstreckad
-
-                # Status-etikett
-                if streck_pct >= odds_pct * 1.25 and (streck_pct - odds_pct) >= 4.0:
-                    status = f"Överstreckad ({diff_pct:+.1f}%)"
-                elif odds_pct >= streck_pct * 1.25 and (odds_pct - streck_pct) >= 2.5:
-                    status = f"Spelvärd / Lyft ({diff_pct:+.1f}%)"
-                else:
-                    status = f"Balanserad ({diff_pct:+.1f}%)"
-
-                # Samlat poängvärde för Egen Rank (odds-chans + spelvärde + databas-form)
-                taggar_str = h.get("AnalysTaggar", "")
-                bonus = 0.0
-                if "Bantrivsel" in taggar_str: bonus += vk.get("w_bana", 3.0)
-                if "Form" in taggar_str: bonus += vk.get("w_form", 3.5)
-                if "häst" in taggar_str: bonus += vk.get("w_arstid", 2.5)
-                if "Kusk i form" in taggar_str: bonus += vk.get("w_kusk", 2.0)
-                if "Lång vila" in taggar_str: bonus += vk.get("w_vila", -3.0)
-
-                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * vk.get("w_diff", 0.65)) + bonus
-                h["OddsPct"] = round(odds_pct, 1)
-                h["VardeDiff"] = diff_pct
-                h["VardeStatus"] = status
-                scored.append((total_score, nr, h))
-
-            scored.sort(key=lambda x: -x[0])
-            for rk_idx, (sc_val, nr, h) in enumerate(scored, start=1):
-                h["AutoEgenRank"] = rk_idx
-                varde_rader.append({
-                    "avd": avd_v,
-                    "nr": nr,
-                    "namn": h["Namn"],
-                    "streck": h["StakeDistributionPercent"],
-                    "odds_pct": h["OddsPct"],
-                    "diff": h["VardeDiff"],
-                    "status": h["VardeStatus"],
-                    "auto_rank": rk_idx,
-                    "taggar": h.get("AnalysTaggar", "-")
-                })
-        return varde_rader
-
-    def analysera_omgong_trender(lopp_lista_in, tavlings_bana, tavlings_datum):
         init_hast_db()
         conn = sqlite3.connect(db_fil)
         c = conn.cursor()
@@ -833,7 +775,6 @@ with flik_bygg:
         except Exception:
             dt_tavling = datetime.now(ZoneInfo("Europe/Stockholm")).replace(tzinfo=None)
 
-        # Kuskform: segrar & starter senaste 60 dagarna i databasen
         grans_60d = (dt_tavling - timedelta(days=60)).strftime("%Y-%m-%d")
         c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >= ? AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
         kusk_stat = {}
@@ -854,250 +795,173 @@ with flik_bygg:
                 starter = c.fetchall()
                 taggar = []
 
-                # 1. Dagar sedan förra start
                 dagar_vila = None
                 sen_dt = starter[0][0] if starter else h_a.get("SenasteDatum", "-")
                 if sen_dt and len(str(sen_dt)) >= 10 and sen_dt != "-":
                     try:
                         dagar_vila = (dt_tavling - datetime.strptime(str(sen_dt)[:10], "%Y-%m-%d")).days
                         if dagar_vila >= 35:
-                            taggar.append(f"⏳ Lång vila ({dagar_vila} dgr)")
+                            taggar.append(f"Lång vila ({dagar_vila} dgr)")
                         elif 0 <= dagar_vila <= 10:
-                            taggar.append(f"⚡ Tät start ({dagar_vila} dgr)")
+                            taggar.append(f"Tät start ({dagar_vila} dgr)")
                     except Exception:
                         pass
 
-                # 2. Bantrivsel
                 ban_st = [s for s in starter if tavlings_bana and tavlings_bana.lower() in str(s[1]).lower()]
                 if len(ban_st) >= 2:
                     ban_p3 = sum(1 for s in ban_st if str(s[2]) in ("1", "2", "3"))
                     ban_v = sum(1 for s in ban_st if str(s[2]) == "1")
                     if (ban_p3 / len(ban_st)) >= 0.50 or ban_v >= 2:
-                        taggar.append(f"🏟️ Bantrivsel ({ban_v}v/{ban_p3}p på {len(ban_st)} st)")
+                        taggar.append(f"Bantrivsel ({ban_v}v/{ban_p3}p på {len(ban_st)} st)")
 
-                # 3. Årstidare (t.ex. Vinterhäst)
                 ars_st = [s for s in starter if hamta_arstid(s[0]) == nu_arstid]
                 ovr_st = [s for s in starter if hamta_arstid(s[0]) != nu_arstid]
                 if len(ars_st) >= 3:
                     ars_v_pct = sum(1 for s in ars_st if str(s[2]) == "1") / len(ars_st)
                     ovr_v_pct = (sum(1 for s in ovr_st if str(s[2]) == "1") / len(ovr_st)) if ovr_st else 0.0
                     if ars_v_pct >= 0.25 and ars_v_pct >= ovr_v_pct + 0.12:
-                        taggar.append(f"❄️ {nu_arstid}häst ({int(ars_v_pct*100)}% vinst)")
+                        taggar.append(f"{nu_arstid}häst ({int(ars_v_pct*100)}% vinst)")
 
-                # 4. Aktuell hästform (senaste 3 starter)
                 sen3 = starter[:3]
                 if len(sen3) >= 2:
                     p3_sen3 = sum(1 for s in sen3 if str(s[2]) in ("1", "2", "3"))
                     v_sen3 = sum(1 for s in sen3 if str(s[2]) == "1")
                     if p3_sen3 >= 2 or v_sen3 >= 1:
-                        taggar.append(f"🔥 Form ({v_sen3}v/{p3_sen3}p sen 3)")
+                        taggar.append(f"Form ({v_sen3}v/{p3_sen3}p sen 3)")
 
-                # 5. Kuskform
                 k_efternamn = h_a.get("Kusk", "-").split()[-1] if h_a.get("Kusk") else "-"
                 ks = kusk_stat.get(k_efternamn)
                 if ks and ks[0] >= 5 and (ks[1] / ks[0]) >= 0.18:
-                    taggar.append(f"🏆 Kusk i form ({ks[1]}v/{ks[0]} st, {int((ks[1]/ks[0])*100)}%)")
+                    taggar.append(f"Kusk i form ({ks[1]}v/{ks[0]} st, {int((ks[1]/ks[0])*100)}%)")
 
                 h_a["AnalysTaggar"] = " | ".join(taggar) if taggar else "-"
                 if taggar:
-                    rapport.append({
-                        "avd": avd_a,
-                        "nr": nr_a,
-                        "namn": h_a["Namn"],
-                        "kusk": h_a.get("Kusk", "-"),
-                        "streck": h_a["StakeDistributionPercent"],
-                        "dagar": dagar_vila if dagar_vila is not None else "-",
-                        "taggar": " • ".join(taggar)
-                    })
+                    rapport.append({"avd": avd_a, "nr": nr_a, "namn": h_a["Namn"], "kusk": h_a.get("Kusk", "-"), "streck": h_a["StakeDistributionPercent"], "dagar": dagar_vila if dagar_vila is not None else "-", "taggar": " • ".join(taggar)})
         conn.close()
         return rapport, kusk_stat
 
-    def berakna_alla_hpt_variabler(lopp_lista_in):
-        conn_v = sqlite3.connect(db_fil)
-        c_v = conn_v.cursor()
-        for l_v in lopp_lista_in:
-            akt = [h for h in l_v["hastar"].values() if not h["Struken"]]
-            for h in akt:
-                hid = str(h.get("HorseId") or "").split("/")[-1]
-                c_v.execute("SELECT datum, placering, intjanat, tid, distans FROM hast_starter WHERE horse_id = ? ORDER BY datum DESC", (hid,))
-                st_rows = c_v.fetchall()
-                s3 = st_rows[:3]
-                s5 = st_rows[:5]
-                def _snitt_intj(lst): return round(sum(int(x[2] or 0) for x in lst) / len(lst), 0) if lst else 0
-                def _snitt_plac(lst):
-                    pls = [int(x[1]) for x in lst if str(x[1]).isdigit()]
-                    return round(sum(pls) / len(pls), 1) if pls else 9.9
-                h["Intj_Sen3"] = _snitt_intj(s3)
-                h["Intj_Sen5"] = _snitt_intj(s5)
-                h["Intj_Tot"] = int(h.get("IntjanatKr", 0) or 0)
-                h["Plac_Sen3"] = _snitt_plac(s3)
-                h["Plac_Sen5"] = _snitt_plac(s5)
-                h["Vinst_Andel"] = round(float(h.get("PercentFirstPlaceTotal", 0) or 0), 0)
-                h["Plats_Andel"] = round(float(h.get("PercentTop3Total", 0) or 0), 0)
-                h["Rek_Tot"] = round(float(h.get("RecordTime", 30.0) or 30.0), 1)
-                h["Spar_Rank"] = int(h.get("StartNr", 8) or 8)
-            # Räkna ut rank (1..N) inom loppet för de viktigaste HPT-kolumnerna
-            for fld, rk_key, asc in [
-                ("Intj_Sen3", "Rk_Intj3", False), ("Intj_Sen5", "Rk_Intj5", False), ("Intj_Tot", "Rk_IntjTot", False),
-                ("Plac_Sen3", "Rk_Plac3", True), ("Plac_Sen5", "Rk_Plac5", True), ("Vinst_Andel", "Rk_Vinst", False),
-                ("Plats_Andel", "Rk_Plats", False), ("Rek_Tot", "Rk_Rek", True), ("Streckbarhet", "Rk_Streckb", False)
-            ]:
-                srt_h = sorted(akt, key=lambda x: x.get(fld, 0), reverse=(not asc))
-                for r_i, h_obj in enumerate(srt_h, start=1):
-                    h_obj[rk_key] = r_i
-        conn_v.close()
-    vikter_fil = os.path.join(bas_mapp, "modell_vikter.json")
-
-    def las_modell_vikter():
-        std = {
-            "w_odds": 1.0, "w_diff": 0.75, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0,
-            "w_intj3": 2.5, "w_plac3": 2.5, "w_vinst": 2.0, "w_plats": 1.5, "w_rek": 2.0, "w_streckb": 2.0, "w_spar": 1.5,
-            "version": "Komplett HPT + DB-modell v1"
-        }
-        if os.path.exists(vikter_fil):
-            try: std.update(json.load(open(vikter_fil, "r", encoding="utf-8")))
-            except Exception: pass
-        return std
-
-    def berakna_varde_och_egen_rank(lopp_lista_in, custom_vikter=None):
-        vk = custom_vikter or las_modell_vikter()
-        berakna_alla_hpt_variabler(lopp_lista_in)
-        varde_rader = []
-        for l_v in lopp_lista_in:
-            avd_v = l_v["avd"]
-            aktiva = [(nr, h) for nr, h in l_v["hastar"].items() if not h["Struken"]]
-            if not aktiva: continue
-            n_akt = max(len(aktiva), 1)
-            raw_probs = {nr: (1.0 / max(float(h.get("VinnarOdds", 50.0) or 50.0), 1.01)) for nr, h in aktiva}
-            sum_prob = sum(raw_probs.values()) or 1.0
-
-            scored = []
-            for nr, h in aktiva:
-                odds_pct = (raw_probs[nr] / sum_prob) * 100.0
-                streck_pct = float(h.get("StakeDistributionPercent", 0.0) or 0.0)
-                diff_pct = round(odds_pct - streck_pct, 1)
-                if streck_pct >= odds_pct * 1.25 and (streck_pct - odds_pct) >= 4.0:
-                    status = f"Överstreckad ({diff_pct:+.1f}%)"
-                elif odds_pct >= streck_pct * 1.25 and (odds_pct - streck_pct) >= 2.5:
-                    status = f"Spelvärd / Lyft ({diff_pct:+.1f}%)"
-                else:
-                    status = f"Balanserad ({diff_pct:+.1f}%)"
-
-                taggar_str = h.get("AnalysTaggar", "")
-                bonus = 0.0
-                if "Bantrivsel" in taggar_str: bonus += vk.get("w_bana", 3.0)
-                if "Form" in taggar_str: bonus += vk.get("w_form", 3.5)
-                if "häst" in taggar_str: bonus += vk.get("w_arstid", 2.5)
-                if "Kusk i form" in taggar_str: bonus += vk.get("w_kusk", 2.0)
-                if "Lång vila" in taggar_str: bonus += vk.get("w_vila", -3.0)
-
-                # HPT-variabelpoäng (ju lägre rank 1..N desto högre poäng)
-                hpt_pts = (
-                    ((n_akt - h.get("Rk_Intj3", n_akt)) / n_akt) * vk.get("w_intj3", 2.5) +
-                    ((n_akt - h.get("Rk_Plac3", n_akt)) / n_akt) * vk.get("w_plac3", 2.5) +
-                    ((n_akt - h.get("Rk_Vinst", n_akt)) / n_akt) * vk.get("w_vinst", 2.0) +
-                    ((n_akt - h.get("Rk_Plats", n_akt)) / n_akt) * vk.get("w_plats", 1.5) +
-                    ((n_akt - h.get("Rk_Rek", n_akt)) / n_akt) * vk.get("w_rek", 2.0) +
-                    ((n_akt - h.get("Rk_Streckb", n_akt)) / n_akt) * vk.get("w_streckb", 2.0) +
-                    ((n_akt - min(nr, n_akt)) / n_akt) * vk.get("w_spar", 1.5)
-                )
-
-                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * vk.get("w_diff", 0.75)) + bonus + hpt_pts
-                h["OddsPct"], h["VardeDiff"], h["VardeStatus"] = round(odds_pct, 1), diff_pct, status
-                scored.append((total_score, nr, h))
-
-            scored.sort(key=lambda x: -x[0])
-            for rk_idx, (_, nr, h) in enumerate(scored, start=1):
-                h["AutoEgenRank"] = rk_idx
-                varde_rader.append({"avd": avd_v, "nr": nr, "namn": h["Namn"], "streck": h["StakeDistributionPercent"], "odds_pct": h["OddsPct"], "diff": h["VardeDiff"], "status": h["VardeStatus"], "auto_rank": rk_idx, "taggar": h.get("AnalysTaggar", "-")})
-        return varde_rader
-
-    def synka_omgong_till_db(lopp_lista_in, tvinga_alla=False):
+    def torrkor_modell_mot_historik(antal_omgangar=30, kalibrera_forst=True):
         init_hast_db()
-        conn = sqlite3.connect(db_fil)
-        c = conn.cursor()
-        kandidater = []
-        idag_str = datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d")
-        for l_db in lopp_lista_in:
-            for nr_db, h_db in l_db["hastar"].items():
-                hid = str(h_db.get("HorseId") or "").split("/")[-1]
-                if not hid:
+        conn_tk = sqlite3.connect(db_fil)
+        c_tk = conn_tk.cursor()
+        c_tk.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum ASC")
+        alla_omgs = c_tk.fetchall()
+        conn_tk.close()
+
+        if len(alla_omgs) < max(10, antal_omgangar):
+            hamta_historiska_omgongar_till_db(max(90, antal_omgangar * 4))
+            conn_tk = sqlite3.connect(db_fil)
+            c_tk = conn_tk.cursor()
+            c_tk.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum ASC")
+            alla_omgs = c_tk.fetchall()
+            conn_tk.close()
+        if not alla_omgs:
+            return None
+
+        valda_omgs = alla_omgs[-antal_omgangar:]
+        grund_vk = {"w_odds": 1.0, "w_diff": 0.75, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "w_intj3": 2.5, "w_plac3": 2.5, "w_vinst": 2.0, "w_plats": 1.5, "w_rek": 2.0, "w_streckb": 2.0, "w_spar": 1.5}
+        kalib_vk = dict(las_modell_vikter())
+
+        split_idx = max(1, int(len(valda_omgs) * 0.6)) if (kalibrera_forst and len(valda_omgs) >= 5) else 0
+        tranings_omgs = valda_omgs[:split_idx]
+        test_omgs = valda_omgs[split_idx:] if split_idx > 0 else valda_omgs
+
+        prog_tk = st.progress(0, text="Återskapar historiska tävlingsvärden & kör backtest...")
+        tot_steg = len(tranings_omgs) + len(test_omgs)
+        steg_nu = 0
+
+        def _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s):
+            rg = requests.get(f"https://atg.se{g_id}", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+            if rg.status_code != 200:
+                return None, {}
+            gj = rg.json()
+            h_races = gj.get("races", [])
+            h_lopp = berakna_lopp_data(h_races, sp_t)
+            vinnare_map = {}
+            for ir, rc in enumerate(h_races):
+                for st_i in rc.get("starts", []):
+                    nr_i = st_i.get("number")
+                    if str(st_i.get("result", {}).get("place")) == "1":
+                        vinnare_map[ir + 1] = nr_i
+                    if ir < len(h_lopp) and nr_i in h_lopp[ir]["hastar"]:
+                        h_obj = h_lopp[ir]["hastar"][nr_i]
+                        h_obj["HorseId"] = st_i.get("horse", {}).get("id", "")
+                        h_obj["Kusk"] = f"{st_i.get('driver',{}).get('firstName','')} {st_i.get('driver',{}).get('lastName','')}".strip()
+                        bd = st_i.get("pools", {}).get(sp_t, {}).get("betDistribution", 0)
+                        if bd:
+                            h_obj["StakeDistributionPercent"] = float(bd) / 100.0
+                        wo = st_i.get("pools", {}).get("WIN", {}).get("odds", 0)
+                        if wo:
+                            h_obj["VinnarOdds"] = float(wo) / 100.0
+            if not vinnare_map:
+                return None, {}
+            analysera_omgong_trender(h_lopp, b_namn, dt_s)
+            return h_lopp, vinnare_map
+
+        for g_id, sp_t, b_namn, dt_s in tranings_omgs:
+            steg_nu += 1
+            prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Tränar på {sp_t} {b_namn} ({dt_s})...")
+            try:
+                h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+                if not h_lopp:
                     continue
-                if not tvinga_alla:
-                    c.execute("SELECT uppdaterad FROM hast_statistik WHERE horse_id = ?", (hid,))
-                    r = c.fetchone()
-                    if r and r[0] and r[0].startswith(idag_str):
-                        continue
-                kandidater.append((hid, h_db["Namn"]))
-        if kandidater:
-            prog = st.progress(0, text=f"Uppdaterar hästdatabas (0/{len(kandidater)} hästar)...")
-            nu_ts = datetime.now(ZoneInfo("Europe/Stockholm")).strftime("%Y-%m-%d %H:%M")
-            for idx_k, (hid, hnamn) in enumerate(kandidater, start=1):
-                try:
-                    resp = requests.get(f"https://atg.se{hid}", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
-                    if resp.status_code == 200:
-                        h_json = resp.json()
-                        alla_starter_h = list(h_json.get("results", {}).get("records", []))
-                        try:
-                            resp_hist = requests.get(f"https://atg.se{hid}/results?limit=200", headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
-                            if resp_hist.status_code == 200:
-                                hist_data = resp_hist.json()
-                                extra_recs = hist_data if isinstance(hist_data, list) else hist_data.get("records", [])
-                                if extra_recs:
-                                    alla_starter_h = extra_recs
-                                    h_json.setdefault("results", {})["records"] = extra_recs
-                        except Exception:
-                            pass
+                berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+                for l_c in h_lopp:
+                    vn = v_map.get(l_c["avd"])
+                    if vn and vn in l_c["hastar"]:
+                        vh = l_c["hastar"][vn]
+                        if vh.get("AutoEgenRank", 99) > 3:
+                            t_str = vh.get("AnalysTaggar", "")
+                            if vh.get("VardeDiff", 0) > 0: kalib_vk["w_diff"] = round(min(2.5, kalib_vk["w_diff"] + 0.08), 2)
+                            if vh.get("Rk_Intj3", 9) <= 3: kalib_vk["w_intj3"] = round(min(8.0, kalib_vk["w_intj3"] + 0.3), 2)
+                            if vh.get("Rk_Plac3", 9) <= 3: kalib_vk["w_plac3"] = round(min(8.0, kalib_vk["w_plac3"] + 0.3), 2)
+                            if "Bantrivsel" in t_str: kalib_vk["w_bana"] = round(min(9.0, kalib_vk["w_bana"] + 0.35), 2)
+                            if "Form" in t_str: kalib_vk["w_form"] = round(min(9.0, kalib_vk["w_form"] + 0.35), 2)
+                            if "häst" in t_str: kalib_vk["w_arstid"] = round(min(8.0, kalib_vk["w_arstid"] + 0.3), 2)
+                            if "Kusk i form" in t_str: kalib_vk["w_kusk"] = round(min(8.0, kalib_vk["w_kusk"] + 0.3), 2)
+            except Exception:
+                pass
 
-                        c.execute("INSERT OR REPLACE INTO hast_statistik (horse_id, namn, uppdaterad, raw_json) VALUES (?, ?, ?, ?)", (hid, hnamn, nu_ts, json.dumps(h_json, ensure_ascii=False)))
-                        for st_rec in alla_starter_h:
-                            tr_obj = st_rec.get("track", {})
-                            tr_namn = tr_obj.get("name", "-")
-                            tr_land = tr_obj.get("countryCode", "")
-                            tr_b = f"{tr_namn} ({tr_land})" if tr_land and tr_land != "SE" else tr_namn
-                            dt_s = (st_rec.get("date") or "-")[:10]
-                            sp_s = str(st_rec.get("start", {}).get("postPosition", "-"))
-                            ds_s = str(st_rec.get("start", {}).get("distance", "-"))
-                            sh_r = st_rec.get("start", {}).get("horse", {}).get("shoes", {})
-                            sk_s = ("C" if sh_r.get("front", {}).get("hasShoe") else "¢") + ("C" if sh_r.get("back", {}).get("hasShoe") else "¢")
-                            pl_s = str(st_rec.get("place", "-"))
-                            km_t = st_rec.get("kmTime", {})
-                            tid_s = f"{km_t.get('minutes','')}.{km_t.get('seconds','')},{km_t.get('tenths','')}" if isinstance(km_t, dict) and km_t.get("seconds") else "-"
-                            od_s = f"{(st_rec.get('odds', 0) or 0)/100:.1f}" if st_rec.get("odds") else "-"
-                            ku_s = st_rec.get("start", {}).get("driver", {}).get("lastName", "-")
-                            in_s = int((st_rec.get("earnings", 0) or 0) / 100)
-                            pr_s = int((st_rec.get("firstPrize", 0) or 0) / 100)
-                            sm_raw = st_rec.get("start", {}).get("startMethod", "") or st_rec.get("startMethod", "")
-                            sm_s = "Auto" if sm_raw == "auto" else ("Volt" if sm_raw == "volt" else "-")
-                            rc_namn_h = st_rec.get("race", {}).get("name", "") or ""
-                            prop_h = (st_rec.get("race", {}).get("terms", [""])[0] if isinstance(st_rec.get("race", {}).get("terms"), list) and st_rec.get("race", {}).get("terms") else "")
-                            kl_s = tolka_lopp_klass(rc_namn_h, prop_h)
-                            c.execute("INSERT OR REPLACE INTO hast_starter (horse_id, datum, bana, spar, distans, startmetod, klass, lopp_namn, skor, placering, tid, odds, kusk, intjanat, forstapris) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (hid, dt_s, tr_b, sp_s, ds_s, sm_s, kl_s, rc_namn_h, sk_s, pl_s, tid_s, od_s, ku_s, in_s, pr_s))
-                except Exception:
-                    pass
-                prog.progress(idx_k / len(kandidater), text=f"Uppdaterar hästdatabas ({idx_k}/{len(kandidater)}): {hnamn}...")
-            conn.commit()
-            prog.empty()
-        dt_omg = str(valt_spel.get("datum", ""))[:10]
-        for l_save in lopp_lista_in:
-            c.execute("INSERT OR REPLACE INTO lopp_historik (game_id, avd, datum, bana, speltyp, lopp_namn, klass, distans, startmetod, prop_text) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (gid, l_save["avd"], dt_omg, valt_spel["bana"], speltyp, l_save["namn"], l_save.get("klass", "Övrig klass"), int(l_save.get("distans", 0) or 0), l_save.get("startmetod", ""), l_save.get("prop_text", "")))
-        conn.commit()
-        c.execute("SELECT COUNT(*) FROM hast_statistik")
-        tot_hastar_db = c.fetchone()[0]
-        c.execute("SELECT COUNT(*) FROM hast_starter")
-        tot_starter_db = c.fetchone()[0]
-        conn.close()
-        return tot_hastar_db, tot_starter_db
+        res_rader = []
+        stats = {"tot_lopp": 0, "g_top1": 0, "g_top3": 0, "k_top1": 0, "k_top3": 0, "k_top5": 0, "k_odds_sum": 0.0}
+        for g_id, sp_t, b_namn, dt_s in test_omgs:
+            steg_nu += 1
+            prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Torrkör mot facit: {sp_t} {b_namn} ({dt_s})...")
+            try:
+                h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+                if not h_lopp:
+                    continue
+                berakna_varde_och_egen_rank(h_lopp, custom_vikter=grund_vk)
+                g_ranks = {l["avd"]: {nr: h.get("AutoEgenRank", 99) for nr, h in l["hastar"].items()} for l in h_lopp}
+                berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+                g1 = g3 = k1 = k3 = 0
+                vinnar_info = []
+                for l_c in h_lopp:
+                    avd_i = l_c["avd"]
+                    vn = v_map.get(avd_i)
+                    if vn and vn in l_c["hastar"]:
+                        vh = l_c["hastar"][vn]
+                        stats["tot_lopp"] += 1
+                        grk = g_ranks[avd_i].get(vn, 99)
+                        krk = vh.get("AutoEgenRank", 99)
+                        if grk == 1: stats["g_top1"] += 1; g1 += 1
+                        if grk <= 3: stats["g_top3"] += 1; g3 += 1
+                        if krk == 1:
+                            stats["k_top1"] += 1; k1 += 1
+                            stats["k_odds_sum"] += float(vh.get("VinnarOdds", 0) or 0)
+                        if krk <= 3: stats["k_top3"] += 1; k3 += 1
+                        if krk <= 5: stats["k_top5"] += 1
+                        vinnar_info.append(f"Avd {avd_i}: {vn}.{vh['Namn']} (Rank {krk}, {vh['StakeDistributionPercent']:.0f}%)")
+                res_rader.append(f"| {dt_s} | {sp_t} {b_namn} | {g1}/{len(v_map)} ({g3} T3) | **{k1}/{len(v_map)} ({k3} T3)** | {', '.join(vinnar_info[:4])}... |")
+            except Exception:
+                pass
+        prog_tk.empty()
 
-    def hamta_historiska_omgongar_till_db(antal_dagar=21):
-        try:
-            m = int(str(datum_str)[5:7])
-            if m in (12, 1, 2): return "Vinter"
-            if m in (3, 4, 5): return "Vår"
-            if m in (6, 7, 8): return "Sommar"
-            return "Höst"
-        except Exception:
-            return "-"
+        if kalibrera_forst:
+            kalib_vk["version"] = f"Torrkörd & Kalibrerad ({len(tranings_omgs)} tr / {len(test_omgs)} test)"
+            json.dump(kalib_vk, open(vikter_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+        return stats, res_rader, kalib_vk
 
     def analysera_omgong_trender(lopp_lista_in, tavlings_bana, tavlings_datum):
         varde_rader = []
@@ -1156,96 +1020,117 @@ with flik_bygg:
                 })
         return varde_rader
 
-    def analysera_omgong_trender(lopp_lista_in, tavlings_bana, tavlings_datum):
+    def torrkor_modell_mot_historik(antal_omgangar=30, kalibrera_forst=True):
         init_hast_db()
-        conn = sqlite3.connect(db_fil)
-        c = conn.cursor()
-        nu_arstid = hamta_arstid(tavlings_datum)
-        try:
-            dt_tavling = datetime.strptime(str(tavlings_datum)[:10], "%Y-%m-%d")
-        except Exception:
-            dt_tavling = datetime.now(ZoneInfo("Europe/Stockholm")).replace(tzinfo=None)
 
-        # Kuskform: segrar & starter senaste 60 dagarna i databasen
-        grans_60d = (dt_tavling - timedelta(days=60)).strftime("%Y-%m-%d")
-        c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >= ? AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
-        kusk_stat = {}
-        for k_nm, pl_v in c.fetchall():
-            st_k = kusk_stat.setdefault(k_nm, [0, 0, 0])
-            st_k[0] += 1
-            if str(pl_v) == "1": st_k[1] += 1
-            if str(pl_v) in ("1", "2", "3"): st_k[2] += 1
 
-        rapport = []
-        for l_a in lopp_lista_in:
-            avd_a = l_a["avd"]
-            for nr_a, h_a in sorted(l_a["hastar"].items()):
-                if h_a["Struken"]:
-                    continue
-                hid = str(h_a.get("HorseId") or "").split("/")[-1]
-                c.execute("SELECT datum, bana, placering, distans, startmetod, klass FROM hast_starter WHERE horse_id = ? ORDER BY datum DESC", (hid,))
-                starter = c.fetchall()
-                taggar = []
+      grund_vk = {"w_odds": 1.0, "w_diff": 0.75, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "w_intj3": 2.5, "w_plac3": 2.5, "w_vinst": 2.0, "w_plats": 1.5, "w_rek": 2.0, "w_streckb": 2.0, "w_spar": 1.5}
+      kalib_vk = dict(las_modell_vikter())
 
-                # 1. Dagar sedan förra start
-                dagar_vila = None
-                sen_dt = starter[0][0] if starter else h_a.get("SenasteDatum", "-")
-                if sen_dt and len(str(sen_dt)) >= 10 and sen_dt != "-":
-                    try:
-                        dagar_vila = (dt_tavling - datetime.strptime(str(sen_dt)[:10], "%Y-%m-%d")).days
-                        if dagar_vila >= 35:
-                            taggar.append(f"⏳ Lång vila ({dagar_vila} dgr)")
-                        elif 0 <= dagar_vila <= 10:
-                            taggar.append(f"⚡ Tät start ({dagar_vila} dgr)")
-                    except Exception:
-                        pass
+      # Dela upp i träningsdel (första 60%) och torrkörningsdel (sista 40%) om kalibrering valts
+      split_idx = max(1, int(len(valda_omgs) * 0.6)) if (kalibrera_forst and len(valda_omgs) >= 5) else 0
+      tranings_omgs = valda_omgs[:split_idx]
+      test_omgs = valda_omgs[split_idx:] if split_idx > 0 else valda_omgs
 
-                # 2. Bantrivsel
-                ban_st = [s for s in starter if tavlings_bana and tavlings_bana.lower() in str(s[1]).lower()]
-                if len(ban_st) >= 2:
-                    ban_p3 = sum(1 for s in ban_st if str(s[2]) in ("1", "2", "3"))
-                    ban_v = sum(1 for s in ban_st if str(s[2]) == "1")
-                    if (ban_p3 / len(ban_st)) >= 0.50 or ban_v >= 2:
-                        taggar.append(f"🏟️ Bantrivsel ({ban_v}v/{ban_p3}p på {len(ban_st)} st)")
+      prog_tk = st.progress(0, text="Återskapar historiska tävlingsvärden & kör backtest...")
+      tot_steg = len(tranings_omgs) + len(test_omgs)
+      steg_nu = 0
 
-                # 3. Årstidare (t.ex. Vinterhäst)
-                ars_st = [s for s in starter if hamta_arstid(s[0]) == nu_arstid]
-                ovr_st = [s for s in starter if hamta_arstid(s[0]) != nu_arstid]
-                if len(ars_st) >= 3:
-                    ars_v_pct = sum(1 for s in ars_st if str(s[2]) == "1") / len(ars_st)
-                    ovr_v_pct = (sum(1 for s in ovr_st if str(s[2]) == "1") / len(ovr_st)) if ovr_st else 0.0
-                    if ars_v_pct >= 0.25 and ars_v_pct >= ovr_v_pct + 0.12:
-                        taggar.append(f"❄️ {nu_arstid}häst ({int(ars_v_pct*100)}% vinst)")
+      def _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s):
+            rg = requests.get(f"https://atg.se{g_id}", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+            if rg.status_code != 200:
+              return None, {}
+            gj = rg.json()
+            h_races = gj.get("races", [])
+            h_lopp = berakna_lopp_data(h_races, sp_t)
+            vinnare_map = {}
+            for ir, rc in enumerate(h_races):
+              for st_i in rc.get("starts", []):
+                  nr_i = st_i.get("number")
+                  if str(st_i.get("result", {}).get("place")) == "1":
+                      vinnare_map[ir + 1] = nr_i
+                  if ir < len(h_lopp) and nr_i in h_lopp[ir]["hastar"]:
+                      h_obj = h_lopp[ir]["hastar"][nr_i]
+                      h_obj["HorseId"] = st_i.get("horse", {}).get("id", "")
+                      h_obj["Kusk"] = f"{st_i.get('driver',{}).get('firstName','')} {st_i.get('driver',{}).get('lastName','')}".strip()
+                      # Hämta exakt historisk streckprocent & vinnarodds från tävlingsdagen
+                      bd = st_i.get("pools", {}).get(sp_t, {}).get("betDistribution", 0)
+                      if bd:
+                          h_obj["StakeDistributionPercent"] = float(bd) / 100.0
+                      wo = st_i.get("pools", {}).get("WIN", {}).get("odds", 0)
+                      if wo:
+                          h_obj["VinnarOdds"] = float(wo) / 100.0
+            if not vinnare_map:
+              return None, {}
+            analysera_omgong_trender(h_lopp, b_namn, dt_s)
+            return h_lopp, vinnare_map
 
-                # 4. Aktuell hästform (senaste 3 starter)
-                sen3 = starter[:3]
-                if len(sen3) >= 2:
-                    p3_sen3 = sum(1 for s in sen3 if str(s[2]) in ("1", "2", "3"))
-                    v_sen3 = sum(1 for s in sen3 if str(s[2]) == "1")
-                    if p3_sen3 >= 2 or v_sen3 >= 1:
-                        taggar.append(f"🔥 Form ({v_sen3}v/{p3_sen3}p sen 3)")
+      # 1. Träningsfas (kalibrera vikterna på historiska omgångar före torrkörningen)
+      for g_id, sp_t, b_namn, dt_s in tranings_omgs:
+          steg_nu += 1
+          prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Tränar på {sp_t} {b_namn} ({dt_s})...")
+          try:
+              h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+              if not h_lopp: continue
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+              for l_c in h_lopp:
+                  vn = v_map.get(l_c["avd"])
+                  if vn and vn in l_c["hastar"]:
+                      vh = l_c["hastar"][vn]
+                      if vh.get("AutoEgenRank", 99) > 3:
+                          t_str = vh.get("AnalysTaggar", "")
+                          if vh.get("VardeDiff", 0) > 0: kalib_vk["w_diff"] = round(min(2.5, kalib_vk["w_diff"] + 0.08), 2)
+                          if vh.get("Rk_Intj3", 9) <= 3: kalib_vk["w_intj3"] = round(min(8.0, kalib_vk["w_intj3"] + 0.3), 2)
+                          if vh.get("Rk_Plac3", 9) <= 3: kalib_vk["w_plac3"] = round(min(8.0, kalib_vk["w_plac3"] + 0.3), 2)
+                          if "Bantrivsel" in t_str: kalib_vk["w_bana"] = round(min(9.0, kalib_vk["w_bana"] + 0.35), 2)
+                          if "Form" in t_str: kalib_vk["w_form"] = round(min(9.0, kalib_vk["w_form"] + 0.35), 2)
+                          if "häst" in t_str: kalib_vk["w_arstid"] = round(min(8.0, kalib_vk["w_arstid"] + 0.3), 2)
+                          if "Kusk i form" in t_str: kalib_vk["w_kusk"] = round(min(8.0, kalib_vk["w_kusk"] + 0.3), 2)
+          except Exception:
+              pass
 
-                # 5. Kuskform
-                k_efternamn = h_a.get("Kusk", "-").split()[-1] if h_a.get("Kusk") else "-"
-                ks = kusk_stat.get(k_efternamn)
-                if ks and ks[0] >= 5 and (ks[1] / ks[0]) >= 0.18:
-                    taggar.append(f"🏆 Kusk i form ({ks[1]}v/{ks[0]} st, {int((ks[1]/ks[0])*100)}%)")
+      # 2. Torrkörningsfas: Jämför Grundmodell vs. Kalibrerad modell på testomgångarna
+      res_rader = []
+      stats = {"tot_lopp": 0, "g_top1": 0, "g_top3": 0, "k_top1": 0, "k_top3": 0, "k_top5": 0, "k_odds_sum": 0.0}
+      for g_id, sp_t, b_namn, dt_s in test_omgs:
+          steg_nu += 1
+          prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Torrkör mot facit: {sp_t} {b_namn} ({dt_s})...")
+          try:
+              h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+              if not h_lopp: continue
 
-                h_a["AnalysTaggar"] = " | ".join(taggar) if taggar else "-"
-                if taggar:
-                    rapport.append({
-                        "avd": avd_a,
-                        "nr": nr_a,
-                        "namn": h_a["Namn"],
-                        "kusk": h_a.get("Kusk", "-"),
-                        "streck": h_a["StakeDistributionPercent"],
-                        "dagar": dagar_vila if dagar_vila is not None else "-",
-                        "taggar": " • ".join(taggar)
-                    })
-        conn.close()
-        return rapport, kusk_stat
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=grund_vk)
+              g_ranks = {l["avd"]: {nr: h.get("AutoEgenRank", 99) for nr, h in l["hastar"].items()} for l in h_lopp}
 
-    vikter_fil = os.path.join(bas_mapp, "modell_vikter.json")
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+              g1 = g3 = k1 = k3 = 0
+              vinnar_info = []
+              for l_c in h_lopp:
+                  avd_i = l_c["avd"]
+                  vn = v_map.get(avd_i)
+                  if vn and vn in l_c["hastar"]:
+                      vh = l_c["hastar"][vn]
+                      stats["tot_lopp"] += 1
+                      grk = g_ranks[avd_i].get(vn, 99)
+                      krk = vh.get("AutoEgenRank", 99)
+                      if grk == 1: stats["g_top1"] += 1; g1 += 1
+                      if grk <= 3: stats["g_top3"] += 1; g3 += 1
+                      if krk == 1:
+                          stats["k_top1"] += 1; k1 += 1
+                          stats["k_odds_sum"] += float(vh.get("VinnarOdds", 0) or 0)
+                      if krk <= 3: stats["k_top3"] += 1; k3 += 1
+                      if krk <= 5: stats["k_top5"] += 1
+                      vinnar_info.append(f"Avd {avd_i}: {vn}.{vh['Namn']} (Rank {krk}, {vh['StakeDistributionPercent']:.0f}%)")
+              res_rader.append(f"| {dt_s} | {sp_t} {b_namn} | {g1}/{len(v_map)} ({g3} T3) | **{k1}/{len(v_map)} ({k3} T3)** | {', '.join(vinnar_info[:4])}... |")
+          except Exception:
+              pass
+      prog_tk.empty()
+
+      if kalibrera_forst:
+          kalib_vk["version"] = f"Torrkörd & Kalibrerad ({len(tranings_omgs)} tr / {len(test_omgs)} test)"
+          json.dump(kalib_vk, open(vikter_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+      return stats, res_rader, kalib_vk
 
     def las_modell_vikter():
         std = {"w_odds": 1.0, "w_diff": 0.65, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "version": "Grundmodell v1"}
@@ -1314,60 +1199,186 @@ with flik_bygg:
                 })
         return varde_rader
 
-    def hamta_historiska_omgongar_till_db(antal_dagar=365):
+    def torrkor_modell_mot_historik(antal_omgangar=30, kalibrera_forst=True):
         init_hast_db()
-        conn = sqlite3.connect(db_fil)
-        c = conn.cursor()
-        c.execute("SELECT DISTINCT datum, game_id FROM lopp_historik")
-        redan_sparade_gids = {r[1] for r in c.fetchall()}
-        nu_dt = datetime.now(ZoneInfo("Europe/Stockholm"))
-        prog_h = st.progress(0, text=f"Söker historiska omgångar ({antal_dagar} dagar bakåt) hos ATG...")
-        hittade_games = []
-        for d_i in range(1, antal_dagar + 1):
-            dag_str = (nu_dt - timedelta(days=d_i)).strftime("%Y-%m-%d")
-            try:
-                r_cal = requests.get(f"https://atg.se{dag_str}", headers={"User-Agent": "Mozilla/5.0"}, timeout=5)
-                if r_cal.status_code == 200:
-                    cal_j = r_cal.json()
-                    for sp_typ in list(cal_j.get("games", {}).keys()):
-                        for g_item in cal_j.get("games", {}).get(sp_typ, []):
-                            gid_found = g_item.get("id")
-                            if gid_found and gid_found not in redan_sparade_gids:
-                                hittade_games.append((sp_typ, gid_found, dag_str))
-            except Exception:
-                pass
-            if d_i % 5 == 0 or d_i == antal_dagar:
-                prog_h.progress(d_i / antal_dagar, text=f"Skannar kalender {dag_str} ({d_i}/{antal_dagar} dgr — {len(hittade_games)} nya omgångar hittade)...")
-        for idx_g, (sp_typ, g_id, dag_str) in enumerate(hittade_games, start=1):
-            prog_h.progress(idx_g / max(len(hittade_games), 1), text=f"Sparar historisk omgång {sp_typ} {dag_str} ({idx_g}/{len(hittade_games)})...")
-            try:
-                r_gm = requests.get(f"https://atg.se{g_id}", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
-                if r_gm.status_code == 200:
-                    gm_j = r_gm.json()
-                    for avd_i, rc in enumerate(gm_j.get("races", []), start=1):
-                        bana_n = rc.get("track", {}).get("name", "-")
-                        rc_n = rc.get("name", "")
-                        pr_t = rc.get("terms", [""])[0] if isinstance(rc.get("terms"), list) and rc.get("terms") else ""
-                        kl_n = tolka_lopp_klass(rc_n, pr_t)
-                        dist_n = int(rc.get("distance", 0) or 0)
-                        sm_n = "Auto" if rc.get("startMethod") == "auto" else ("Volt" if rc.get("startMethod") == "volt" else "-")
-                        c.execute("INSERT OR REPLACE INTO lopp_historik (game_id, avd, datum, bana, speltyp, lopp_namn, klass, distans, startmetod, prop_text) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (g_id, avd_i, dag_str, bana_n, sp_typ, rc_n, kl_n, dist_n, sm_n, pr_t))
-                        for s_item in rc.get("starts", []):
-                            hr_i = s_item.get("horse", {})
-                            hid_i = str(hr_i.get("id") or "").split("/")[-1]
-                            if not hid_i: continue
-                            pl_i = str(s_item.get("result", {}).get("place", "-"))
-                            od_i = f"{(s_item.get('pools', {}).get('WIN', {}).get('odds', 0) or 0)/100:.1f}"
-                            ku_i = s_item.get("driver", {}).get("lastName", "-")
-                            sh_i = hr_i.get("shoes", {})
-                            sk_i = ("C" if sh_i.get("front", {}).get("hasShoe") else "¢") + ("C" if sh_i.get("back", {}).get("hasShoe") else "¢")
-                            c.execute("INSERT OR REPLACE INTO hast_starter (horse_id, datum, bana, spar, distans, startmetod, klass, lopp_namn, skor, placering, tid, odds, kusk, intjanat, forstapris) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (hid_i, dag_str, bana_n, str(s_item.get("number", "-")), str(s_item.get("distance", dist_n)), sm_n, kl_n, rc_n, sk_i, pl_i, "-", od_i, ku_i, int((s_item.get("result", {}).get("prizeMoney", 0) or 0)/100), int((rc.get("prize", {}).get("first", 0) or 0)/100)))
-            except Exception:
-                pass
-        conn.commit()
-        conn.close()
-        prog_h.empty()
-        return len(hittade_games)
+      conn_tk = sqlite3.connect(db_fil)
+      c_tk = conn_tk.cursor()
+      c_tk.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum ASC")
+      alla_omgs = c_tk.fetchall()
+      conn_tk.close()
+
+      if len(alla_omgs) < max(10, antal_omgangar):
+          hamta_historiska_omgongar_till_db(max(90, antal_omgangar * 4))
+          conn_tk = sqlite3.connect(db_fil)
+          c_tk = conn_tk.cursor()
+          c_tk.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum ASC")
+          alla_omgs = c_tk.fetchall()
+          conn_tk.close()
+      if not alla_omgs:
+          return None
+
+      valda_omgs = alla_omgs[-antal_omgangar:]
+      grund_vk = {"w_odds": 1.0, "w_diff": 0.75, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "w_intj3": 2.5, "w_plac3": 2.5, "w_vinst": 2.0, "w_plats": 1.5, "w_rek": 2.0, "w_streckb": 2.0, "w_spar": 1.5}
+      kalib_vk = dict(las_modell_vikter())
+
+      # Dela upp i träningsdel (första 60%) och torrkörningsdel (sista 40%) om kalibrering valts
+      split_idx = max(1, int(len(valda_omgs) * 0.6)) if (kalibrera_forst and len(valda_omgs) >= 5) else 0
+      tranings_omgs = valda_omgs[:split_idx]
+      test_omgs = valda_omgs[split_idx:] if split_idx > 0 else valda_omgs
+
+      prog_tk = st.progress(0, text="Återskapar historiska tävlingsvärden & kör backtest...")
+      tot_steg = len(tranings_omgs) + len(test_omgs)
+      steg_nu = 0
+
+      def _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s):
+            rg = requests.get(f"https://atg.se{g_id}", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+            if rg.status_code != 200:
+              return None, {}
+            gj = rg.json()
+            h_races = gj.get("races", [])
+            h_lopp = berakna_lopp_data(h_races, sp_t)
+            vinnare_map = {}
+            for ir, rc in enumerate(h_races):
+              for st_i in rc.get("starts", []):
+                  nr_i = st_i.get("number")
+                  if str(st_i.get("result", {}).get("place")) == "1":
+                      vinnare_map[ir + 1] = nr_i
+                  if ir < len(h_lopp) and nr_i in h_lopp[ir]["hastar"]:
+                      h_obj = h_lopp[ir]["hastar"][nr_i]
+                      h_obj["HorseId"] = st_i.get("horse", {}).get("id", "")
+                      h_obj["Kusk"] = f"{st_i.get('driver',{}).get('firstName','')} {st_i.get('driver',{}).get('lastName','')}".strip()
+                      # Hämta exakt historisk streckprocent & vinnarodds från tävlingsdagen
+                      bd = st_i.get("pools", {}).get(sp_t, {}).get("betDistribution", 0)
+                      if bd:
+                          h_obj["StakeDistributionPercent"] = float(bd) / 100.0
+                      wo = st_i.get("pools", {}).get("WIN", {}).get("odds", 0)
+                      if wo:
+                          h_obj["VinnarOdds"] = float(wo) / 100.0
+            if not vinnare_map:
+              return None, {}
+            analysera_omgong_trender(h_lopp, b_namn, dt_s)
+            return h_lopp, vinnare_map
+
+      # 1. Träningsfas (kalibrera vikterna på historiska omgångar före torrkörningen)
+      for g_id, sp_t, b_namn, dt_s in tranings_omgs:
+          steg_nu += 1
+          prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Tränar på {sp_t} {b_namn} ({dt_s})...")
+          try:
+              h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+              if not h_lopp: continue
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+              for l_c in h_lopp:
+                  vn = v_map.get(l_c["avd"])
+                  if vn and vn in l_c["hastar"]:
+                      vh = l_c["hastar"][vn]
+                      if vh.get("AutoEgenRank", 99) > 3:
+                          t_str = vh.get("AnalysTaggar", "")
+                          if vh.get("VardeDiff", 0) > 0: kalib_vk["w_diff"] = round(min(2.5, kalib_vk["w_diff"] + 0.08), 2)
+                          if vh.get("Rk_Intj3", 9) <= 3: kalib_vk["w_intj3"] = round(min(8.0, kalib_vk["w_intj3"] + 0.3), 2)
+                          if vh.get("Rk_Plac3", 9) <= 3: kalib_vk["w_plac3"] = round(min(8.0, kalib_vk["w_plac3"] + 0.3), 2)
+                          if "Bantrivsel" in t_str: kalib_vk["w_bana"] = round(min(9.0, kalib_vk["w_bana"] + 0.35), 2)
+                          if "Form" in t_str: kalib_vk["w_form"] = round(min(9.0, kalib_vk["w_form"] + 0.35), 2)
+                          if "häst" in t_str: kalib_vk["w_arstid"] = round(min(8.0, kalib_vk["w_arstid"] + 0.3), 2)
+                          if "Kusk i form" in t_str: kalib_vk["w_kusk"] = round(min(8.0, kalib_vk["w_kusk"] + 0.3), 2)
+          except Exception:
+              pass
+
+      # 2. Torrkörningsfas: Jämför Grundmodell vs. Kalibrerad modell på testomgångarna
+      res_rader = []
+      stats = {"tot_lopp": 0, "g_top1": 0, "g_top3": 0, "k_top1": 0, "k_top3": 0, "k_top5": 0, "k_odds_sum": 0.0}
+      for g_id, sp_t, b_namn, dt_s in test_omgs:
+          steg_nu += 1
+          prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Torrkör mot facit: {sp_t} {b_namn} ({dt_s})...")
+          try:
+              h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+              if not h_lopp: continue
+
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=grund_vk)
+              g_ranks = {l["avd"]: {nr: h.get("AutoEgenRank", 99) for nr, h in l["hastar"].items()} for l in h_lopp}
+
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+              g1 = g3 = k1 = k3 = 0
+              vinnar_info = []
+              for l_c in h_lopp:
+                  avd_i = l_c["avd"]
+                  vn = v_map.get(avd_i)
+                  if vn and vn in l_c["hastar"]:
+                      vh = l_c["hastar"][vn]
+                      stats["tot_lopp"] += 1
+                      grk = g_ranks[avd_i].get(vn, 99)
+                      krk = vh.get("AutoEgenRank", 99)
+                      if grk == 1: stats["g_top1"] += 1; g1 += 1
+                      if grk <= 3: stats["g_top3"] += 1; g3 += 1
+                      if krk == 1:
+                          stats["k_top1"] += 1; k1 += 1
+                          stats["k_odds_sum"] += float(vh.get("VinnarOdds", 0) or 0)
+                      if krk <= 3: stats["k_top3"] += 1; k3 += 1
+                      if krk <= 5: stats["k_top5"] += 1
+                      vinnar_info.append(f"Avd {avd_i}: {vn}.{vh['Namn']} (Rank {krk}, {vh['StakeDistributionPercent']:.0f}%)")
+              res_rader.append(f"| {dt_s} | {sp_t} {b_namn} | {g1}/{len(v_map)} ({g3} T3) | **{k1}/{len(v_map)} ({k3} T3)** | {', '.join(vinnar_info[:4])}... |")
+          except Exception:
+              pass
+      prog_tk.empty()
+
+      if kalibrera_forst:
+          kalib_vk["version"] = f"Torrkörd & Kalibrerad ({len(tranings_omgs)} tr / {len(test_omgs)} test)"
+          json.dump(kalib_vk, open(vikter_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+      return stats, res_rader, kalib_vk
+
+    init_hast_db()
+      conn = sqlite3.connect(db_fil)
+      c = conn.cursor()
+      c.execute("SELECT DISTINCT datum, game_id FROM lopp_historik")
+      redan_sparade_gids = {r[1] for r in c.fetchall()}
+      nu_dt = datetime.now(ZoneInfo("Europe/Stockholm"))
+      prog_h = st.progress(0, text=f"Söker historiska omgångar ({antal_dagar} dagar bakåt) hos ATG...")
+      hittade_games = []
+      for d_i in range(1, antal_dagar + 1):
+          dag_str = (nu_dt - timedelta(days=d_i)).strftime("%Y-%m-%d")
+          try:
+              r_cal = requests.get(f"https://atg.se{dag_str}", headers={"User-Agent": "Mozilla/5.0"}, timeout=5)
+              if r_cal.status_code == 200:
+                  cal_j = r_cal.json()
+                  for sp_typ in list(cal_j.get("games", {}).keys()):
+                      for g_item in cal_j.get("games", {}).get(sp_typ, []):
+                          gid_found = g_item.get("id")
+                          if gid_found and gid_found not in redan_sparade_gids:
+                              hittade_games.append((sp_typ, gid_found, dag_str))
+          except Exception:
+              pass
+          if d_i % 5 == 0 or d_i == antal_dagar:
+              prog_h.progress(d_i / antal_dagar, text=f"Skannar kalender {dag_str} ({d_i}/{antal_dagar} dgr — {len(hittade_games)} nya omgångar hittade)...")
+      for idx_g, (sp_typ, g_id, dag_str) in enumerate(hittade_games, start=1):
+          prog_h.progress(idx_g / max(len(hittade_games), 1), text=f"Sparar historisk omgång {sp_typ} {dag_str} ({idx_g}/{len(hittade_games)})...")
+          try:
+              r_gm = requests.get(f"https://atg.se{g_id}", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+              if r_gm.status_code == 200:
+                  gm_j = r_gm.json()
+                  for avd_i, rc in enumerate(gm_j.get("races", []), start=1):
+                      bana_n = rc.get("track", {}).get("name", "-")
+                      rc_n = rc.get("name", "")
+                      pr_t = rc.get("terms", [""])[0] if isinstance(rc.get("terms"), list) and rc.get("terms") else ""
+                      kl_n = tolka_lopp_klass(rc_n, pr_t)
+                      dist_n = int(rc.get("distance", 0) or 0)
+                      sm_n = "Auto" if rc.get("startMethod") == "auto" else ("Volt" if rc.get("startMethod") == "volt" else "-")
+                      c.execute("INSERT OR REPLACE INTO lopp_historik (game_id, avd, datum, bana, speltyp, lopp_namn, klass, distans, startmetod, prop_text) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (g_id, avd_i, dag_str, bana_n, sp_typ, rc_n, kl_n, dist_n, sm_n, pr_t))
+                      for s_item in rc.get("starts", []):
+                          hr_i = s_item.get("horse", {})
+                          hid_i = str(hr_i.get("id") or "").split("/")[-1]
+                          if not hid_i: continue
+                          pl_i = str(s_item.get("result", {}).get("place", "-"))
+                          od_i = f"{(s_item.get('pools', {}).get('WIN', {}).get('odds', 0) or 0)/100:.1f}"
+                          ku_i = s_item.get("driver", {}).get("lastName", "-")
+                          sh_i = hr_i.get("shoes", {})
+                          sk_i = ("C" if sh_i.get("front", {}).get("hasShoe") else "¢") + ("C" if sh_i.get("back", {}).get("hasShoe") else "¢")
+                          c.execute("INSERT OR REPLACE INTO hast_starter (horse_id, datum, bana, spar, distans, startmetod, klass, lopp_namn, skor, placering, tid, odds, kusk, intjanat, forstapris) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (hid_i, dag_str, bana_n, str(s_item.get("number", "-")), str(s_item.get("distance", dist_n)), sm_n, kl_n, rc_n, sk_i, pl_i, "-", od_i, ku_i, int((s_item.get("result", {}).get("prizeMoney", 0) or 0)/100), int((rc.get("prize", {}).get("first", 0) or 0)/100)))
+          except Exception:
+              pass
+      conn.commit()
+      conn.close()
+      prog_h.empty()
+      return len(hittade_games)
 
     def hamta_arstid(datum_str):
         try:
@@ -1436,94 +1447,220 @@ with flik_bygg:
                 })
         return varde_rader
 
-    def analysera_omgong_trender(lopp_lista_in, tavlings_bana, tavlings_datum):
+    def torrkor_modell_mot_historik(antal_omgangar=30, kalibrera_forst=True):
         init_hast_db()
-        conn = sqlite3.connect(db_fil)
-        c = conn.cursor()
-        nu_arstid = hamta_arstid(tavlings_datum)
-        try:
-            dt_tavling = datetime.strptime(str(tavlings_datum)[:10], "%Y-%m-%d")
-        except Exception:
-            dt_tavling = datetime.now(ZoneInfo("Europe/Stockholm")).replace(tzinfo=None)
+      conn_tk = sqlite3.connect(db_fil)
+      c_tk = conn_tk.cursor()
+      c_tk.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum ASC")
+      alla_omgs = c_tk.fetchall()
+      conn_tk.close()
 
-        # Kuskform: segrar & starter senaste 60 dagarna i databasen
-        grans_60d = (dt_tavling - timedelta(days=60)).strftime("%Y-%m-%d")
-        c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >= ? AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
-        kusk_stat = {}
-        for k_nm, pl_v in c.fetchall():
-            st_k = kusk_stat.setdefault(k_nm, [0, 0, 0])
-            st_k[0] += 1
-            if str(pl_v) == "1": st_k[1] += 1
-            if str(pl_v) in ("1", "2", "3"): st_k[2] += 1
+      if len(alla_omgs) < max(10, antal_omgangar):
+          hamta_historiska_omgongar_till_db(max(90, antal_omgangar * 4))
+          conn_tk = sqlite3.connect(db_fil)
+          c_tk = conn_tk.cursor()
+          c_tk.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum ASC")
+          alla_omgs = c_tk.fetchall()
+          conn_tk.close()
+      if not alla_omgs:
+          return None
 
-        rapport = []
-        for l_a in lopp_lista_in:
-            avd_a = l_a["avd"]
-            for nr_a, h_a in sorted(l_a["hastar"].items()):
-                if h_a["Struken"]:
-                    continue
-                hid = str(h_a.get("HorseId") or "").split("/")[-1]
-                c.execute("SELECT datum, bana, placering, distans, startmetod, klass FROM hast_starter WHERE horse_id = ? ORDER BY datum DESC", (hid,))
-                starter = c.fetchall()
-                taggar = []
+      valda_omgs = alla_omgs[-antal_omgangar:]
+      grund_vk = {"w_odds": 1.0, "w_diff": 0.75, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "w_intj3": 2.5, "w_plac3": 2.5, "w_vinst": 2.0, "w_plats": 1.5, "w_rek": 2.0, "w_streckb": 2.0, "w_spar": 1.5}
+      kalib_vk = dict(las_modell_vikter())
 
-                # 1. Dagar sedan förra start
-                dagar_vila = None
-                sen_dt = starter[0][0] if starter else h_a.get("SenasteDatum", "-")
-                if sen_dt and len(str(sen_dt)) >= 10 and sen_dt != "-":
-                    try:
-                        dagar_vila = (dt_tavling - datetime.strptime(str(sen_dt)[:10], "%Y-%m-%d")).days
-                        if dagar_vila >= 35:
-                            taggar.append(f"⏳ Lång vila ({dagar_vila} dgr)")
-                        elif 0 <= dagar_vila <= 10:
-                            taggar.append(f"⚡ Tät start ({dagar_vila} dgr)")
-                    except Exception:
-                        pass
+      # Dela upp i träningsdel (första 60%) och torrkörningsdel (sista 40%) om kalibrering valts
+      split_idx = max(1, int(len(valda_omgs) * 0.6)) if (kalibrera_forst and len(valda_omgs) >= 5) else 0
+      tranings_omgs = valda_omgs[:split_idx]
+      test_omgs = valda_omgs[split_idx:] if split_idx > 0 else valda_omgs
 
-                # 2. Bantrivsel
-                ban_st = [s for s in starter if tavlings_bana and tavlings_bana.lower() in str(s[1]).lower()]
-                if len(ban_st) >= 2:
-                    ban_p3 = sum(1 for s in ban_st if str(s[2]) in ("1", "2", "3"))
-                    ban_v = sum(1 for s in ban_st if str(s[2]) == "1")
-                    if (ban_p3 / len(ban_st)) >= 0.50 or ban_v >= 2:
-                        taggar.append(f"🏟️ Bantrivsel ({ban_v}v/{ban_p3}p på {len(ban_st)} st)")
+      prog_tk = st.progress(0, text="Återskapar historiska tävlingsvärden & kör backtest...")
+      tot_steg = len(tranings_omgs) + len(test_omgs)
+      steg_nu = 0
 
-                # 3. Årstidare (t.ex. Vinterhäst)
-                ars_st = [s for s in starter if hamta_arstid(s[0]) == nu_arstid]
-                ovr_st = [s for s in starter if hamta_arstid(s[0]) != nu_arstid]
-                if len(ars_st) >= 3:
-                    ars_v_pct = sum(1 for s in ars_st if str(s[2]) == "1") / len(ars_st)
-                    ovr_v_pct = (sum(1 for s in ovr_st if str(s[2]) == "1") / len(ovr_st)) if ovr_st else 0.0
-                    if ars_v_pct >= 0.25 and ars_v_pct >= ovr_v_pct + 0.12:
-                        taggar.append(f"❄️ {nu_arstid}häst ({int(ars_v_pct*100)}% vinst)")
+      def _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s):
+            rg = requests.get(f"https://atg.se{g_id}", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+            if rg.status_code != 200:
+              return None, {}
+            gj = rg.json()
+            h_races = gj.get("races", [])
+            h_lopp = berakna_lopp_data(h_races, sp_t)
+            vinnare_map = {}
+            for ir, rc in enumerate(h_races):
+              for st_i in rc.get("starts", []):
+                  nr_i = st_i.get("number")
+                  if str(st_i.get("result", {}).get("place")) == "1":
+                      vinnare_map[ir + 1] = nr_i
+                  if ir < len(h_lopp) and nr_i in h_lopp[ir]["hastar"]:
+                      h_obj = h_lopp[ir]["hastar"][nr_i]
+                      h_obj["HorseId"] = st_i.get("horse", {}).get("id", "")
+                      h_obj["Kusk"] = f"{st_i.get('driver',{}).get('firstName','')} {st_i.get('driver',{}).get('lastName','')}".strip()
+                      # Hämta exakt historisk streckprocent & vinnarodds från tävlingsdagen
+                      bd = st_i.get("pools", {}).get(sp_t, {}).get("betDistribution", 0)
+                      if bd:
+                          h_obj["StakeDistributionPercent"] = float(bd) / 100.0
+                      wo = st_i.get("pools", {}).get("WIN", {}).get("odds", 0)
+                      if wo:
+                          h_obj["VinnarOdds"] = float(wo) / 100.0
+            if not vinnare_map:
+              return None, {}
+            analysera_omgong_trender(h_lopp, b_namn, dt_s)
+            return h_lopp, vinnare_map
 
-                # 4. Aktuell hästform (senaste 3 starter)
-                sen3 = starter[:3]
-                if len(sen3) >= 2:
-                    p3_sen3 = sum(1 for s in sen3 if str(s[2]) in ("1", "2", "3"))
-                    v_sen3 = sum(1 for s in sen3 if str(s[2]) == "1")
-                    if p3_sen3 >= 2 or v_sen3 >= 1:
-                        taggar.append(f"🔥 Form ({v_sen3}v/{p3_sen3}p sen 3)")
+      # 1. Träningsfas (kalibrera vikterna på historiska omgångar före torrkörningen)
+      for g_id, sp_t, b_namn, dt_s in tranings_omgs:
+          steg_nu += 1
+          prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Tränar på {sp_t} {b_namn} ({dt_s})...")
+          try:
+              h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+              if not h_lopp: continue
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+              for l_c in h_lopp:
+                  vn = v_map.get(l_c["avd"])
+                  if vn and vn in l_c["hastar"]:
+                      vh = l_c["hastar"][vn]
+                      if vh.get("AutoEgenRank", 99) > 3:
+                          t_str = vh.get("AnalysTaggar", "")
+                          if vh.get("VardeDiff", 0) > 0: kalib_vk["w_diff"] = round(min(2.5, kalib_vk["w_diff"] + 0.08), 2)
+                          if vh.get("Rk_Intj3", 9) <= 3: kalib_vk["w_intj3"] = round(min(8.0, kalib_vk["w_intj3"] + 0.3), 2)
+                          if vh.get("Rk_Plac3", 9) <= 3: kalib_vk["w_plac3"] = round(min(8.0, kalib_vk["w_plac3"] + 0.3), 2)
+                          if "Bantrivsel" in t_str: kalib_vk["w_bana"] = round(min(9.0, kalib_vk["w_bana"] + 0.35), 2)
+                          if "Form" in t_str: kalib_vk["w_form"] = round(min(9.0, kalib_vk["w_form"] + 0.35), 2)
+                          if "häst" in t_str: kalib_vk["w_arstid"] = round(min(8.0, kalib_vk["w_arstid"] + 0.3), 2)
+                          if "Kusk i form" in t_str: kalib_vk["w_kusk"] = round(min(8.0, kalib_vk["w_kusk"] + 0.3), 2)
+          except Exception:
+              pass
 
-                # 5. Kuskform
-                k_efternamn = h_a.get("Kusk", "-").split()[-1] if h_a.get("Kusk") else "-"
-                ks = kusk_stat.get(k_efternamn)
-                if ks and ks[0] >= 5 and (ks[1] / ks[0]) >= 0.18:
-                    taggar.append(f"🏆 Kusk i form ({ks[1]}v/{ks[0]} st, {int((ks[1]/ks[0])*100)}%)")
+      # 2. Torrkörningsfas: Jämför Grundmodell vs. Kalibrerad modell på testomgångarna
+      res_rader = []
+      stats = {"tot_lopp": 0, "g_top1": 0, "g_top3": 0, "k_top1": 0, "k_top3": 0, "k_top5": 0, "k_odds_sum": 0.0}
+      for g_id, sp_t, b_namn, dt_s in test_omgs:
+          steg_nu += 1
+          prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Torrkör mot facit: {sp_t} {b_namn} ({dt_s})...")
+          try:
+              h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+              if not h_lopp: continue
 
-                h_a["AnalysTaggar"] = " | ".join(taggar) if taggar else "-"
-                if taggar:
-                    rapport.append({
-                        "avd": avd_a,
-                        "nr": nr_a,
-                        "namn": h_a["Namn"],
-                        "kusk": h_a.get("Kusk", "-"),
-                        "streck": h_a["StakeDistributionPercent"],
-                        "dagar": dagar_vila if dagar_vila is not None else "-",
-                        "taggar": " • ".join(taggar)
-                    })
-        conn.close()
-        return rapport, kusk_stat
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=grund_vk)
+              g_ranks = {l["avd"]: {nr: h.get("AutoEgenRank", 99) for nr, h in l["hastar"].items()} for l in h_lopp}
+
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+              g1 = g3 = k1 = k3 = 0
+              vinnar_info = []
+              for l_c in h_lopp:
+                  avd_i = l_c["avd"]
+                  vn = v_map.get(avd_i)
+                  if vn and vn in l_c["hastar"]:
+                      vh = l_c["hastar"][vn]
+                      stats["tot_lopp"] += 1
+                      grk = g_ranks[avd_i].get(vn, 99)
+                      krk = vh.get("AutoEgenRank", 99)
+                      if grk == 1: stats["g_top1"] += 1; g1 += 1
+                      if grk <= 3: stats["g_top3"] += 1; g3 += 1
+                      if krk == 1:
+                          stats["k_top1"] += 1; k1 += 1
+                          stats["k_odds_sum"] += float(vh.get("VinnarOdds", 0) or 0)
+                      if krk <= 3: stats["k_top3"] += 1; k3 += 1
+                      if krk <= 5: stats["k_top5"] += 1
+                      vinnar_info.append(f"Avd {avd_i}: {vn}.{vh['Namn']} (Rank {krk}, {vh['StakeDistributionPercent']:.0f}%)")
+              res_rader.append(f"| {dt_s} | {sp_t} {b_namn} | {g1}/{len(v_map)} ({g3} T3) | **{k1}/{len(v_map)} ({k3} T3)** | {', '.join(vinnar_info[:4])}... |")
+          except Exception:
+              pass
+      prog_tk.empty()
+
+      if kalibrera_forst:
+          kalib_vk["version"] = f"Torrkörd & Kalibrerad ({len(tranings_omgs)} tr / {len(test_omgs)} test)"
+          json.dump(kalib_vk, open(vikter_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+      return stats, res_rader, kalib_vk
+
+    init_hast_db()
+      conn = sqlite3.connect(db_fil)
+      c = conn.cursor()
+      nu_arstid = hamta_arstid(tavlings_datum)
+      try:
+          dt_tavling = datetime.strptime(str(tavlings_datum)[:10], "%Y-%m-%d")
+      except Exception:
+          dt_tavling = datetime.now(ZoneInfo("Europe/Stockholm")).replace(tzinfo=None)
+
+      # Kuskform: segrar & starter senaste 60 dagarna i databasen
+      grans_60d = (dt_tavling - timedelta(days=60)).strftime("%Y-%m-%d")
+      c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >= ? AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
+      kusk_stat = {}
+      for k_nm, pl_v in c.fetchall():
+          st_k = kusk_stat.setdefault(k_nm, [0, 0, 0])
+          st_k[0] += 1
+          if str(pl_v) == "1": st_k[1] += 1
+          if str(pl_v) in ("1", "2", "3"): st_k[2] += 1
+
+      rapport = []
+      for l_a in lopp_lista_in:
+          avd_a = l_a["avd"]
+          for nr_a, h_a in sorted(l_a["hastar"].items()):
+              if h_a["Struken"]:
+                  continue
+              hid = str(h_a.get("HorseId") or "").split("/")[-1]
+              c.execute("SELECT datum, bana, placering, distans, startmetod, klass FROM hast_starter WHERE horse_id = ? ORDER BY datum DESC", (hid,))
+              starter = c.fetchall()
+              taggar = []
+
+              # 1. Dagar sedan förra start
+              dagar_vila = None
+              sen_dt = starter[0][0] if starter else h_a.get("SenasteDatum", "-")
+              if sen_dt and len(str(sen_dt)) >= 10 and sen_dt != "-":
+                  try:
+                      dagar_vila = (dt_tavling - datetime.strptime(str(sen_dt)[:10], "%Y-%m-%d")).days
+                      if dagar_vila >= 35:
+                          taggar.append(f"⏳ Lång vila ({dagar_vila} dgr)")
+                      elif 0 <= dagar_vila <= 10:
+                          taggar.append(f"⚡ Tät start ({dagar_vila} dgr)")
+                  except Exception:
+                      pass
+
+              # 2. Bantrivsel
+              ban_st = [s for s in starter if tavlings_bana and tavlings_bana.lower() in str(s[1]).lower()]
+              if len(ban_st) >= 2:
+                  ban_p3 = sum(1 for s in ban_st if str(s[2]) in ("1", "2", "3"))
+                  ban_v = sum(1 for s in ban_st if str(s[2]) == "1")
+                  if (ban_p3 / len(ban_st)) >= 0.50 or ban_v >= 2:
+                      taggar.append(f"🏟️ Bantrivsel ({ban_v}v/{ban_p3}p på {len(ban_st)} st)")
+
+              # 3. Årstidare (t.ex. Vinterhäst)
+              ars_st = [s for s in starter if hamta_arstid(s[0]) == nu_arstid]
+              ovr_st = [s for s in starter if hamta_arstid(s[0]) != nu_arstid]
+              if len(ars_st) >= 3:
+                  ars_v_pct = sum(1 for s in ars_st if str(s[2]) == "1") / len(ars_st)
+                  ovr_v_pct = (sum(1 for s in ovr_st if str(s[2]) == "1") / len(ovr_st)) if ovr_st else 0.0
+                  if ars_v_pct >= 0.25 and ars_v_pct >= ovr_v_pct + 0.12:
+                      taggar.append(f"❄️ {nu_arstid}häst ({int(ars_v_pct*100)}% vinst)")
+
+              # 4. Aktuell hästform (senaste 3 starter)
+              sen3 = starter[:3]
+              if len(sen3) >= 2:
+                  p3_sen3 = sum(1 for s in sen3 if str(s[2]) in ("1", "2", "3"))
+                  v_sen3 = sum(1 for s in sen3 if str(s[2]) == "1")
+                  if p3_sen3 >= 2 or v_sen3 >= 1:
+                      taggar.append(f"🔥 Form ({v_sen3}v/{p3_sen3}p sen 3)")
+
+              # 5. Kuskform
+              k_efternamn = h_a.get("Kusk", "-").split()[-1] if h_a.get("Kusk") else "-"
+              ks = kusk_stat.get(k_efternamn)
+              if ks and ks[0] >= 5 and (ks[1] / ks[0]) >= 0.18:
+                  taggar.append(f"🏆 Kusk i form ({ks[1]}v/{ks[0]} st, {int((ks[1]/ks[0])*100)}%)")
+
+              h_a["AnalysTaggar"] = " | ".join(taggar) if taggar else "-"
+              if taggar:
+                  rapport.append({
+                      "avd": avd_a,
+                      "nr": nr_a,
+                      "namn": h_a["Namn"],
+                      "kusk": h_a.get("Kusk", "-"),
+                      "streck": h_a["StakeDistributionPercent"],
+                      "dagar": dagar_vila if dagar_vila is not None else "-",
+                      "taggar": " • ".join(taggar)
+                  })
+      conn.close()
+      return rapport, kusk_stat
 
     vikter_fil = os.path.join(bas_mapp, "modell_vikter.json")
 
@@ -1593,6 +1730,133 @@ with flik_bygg:
                     "taggar": h.get("AnalysTaggar", "-")
                 })
         return varde_rader
+
+    def torrkor_modell_mot_historik(antal_omgangar=30, kalibrera_forst=True):
+        init_hast_db()
+      conn_tk = sqlite3.connect(db_fil)
+      c_tk = conn_tk.cursor()
+      c_tk.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum ASC")
+      alla_omgs = c_tk.fetchall()
+      conn_tk.close()
+
+      if len(alla_omgs) < max(10, antal_omgangar):
+          hamta_historiska_omgongar_till_db(max(90, antal_omgangar * 4))
+          conn_tk = sqlite3.connect(db_fil)
+          c_tk = conn_tk.cursor()
+          c_tk.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum ASC")
+          alla_omgs = c_tk.fetchall()
+          conn_tk.close()
+      if not alla_omgs:
+          return None
+
+      valda_omgs = alla_omgs[-antal_omgangar:]
+      grund_vk = {"w_odds": 1.0, "w_diff": 0.75, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "w_intj3": 2.5, "w_plac3": 2.5, "w_vinst": 2.0, "w_plats": 1.5, "w_rek": 2.0, "w_streckb": 2.0, "w_spar": 1.5}
+      kalib_vk = dict(las_modell_vikter())
+
+      # Dela upp i träningsdel (första 60%) och torrkörningsdel (sista 40%) om kalibrering valts
+      split_idx = max(1, int(len(valda_omgs) * 0.6)) if (kalibrera_forst and len(valda_omgs) >= 5) else 0
+      tranings_omgs = valda_omgs[:split_idx]
+      test_omgs = valda_omgs[split_idx:] if split_idx > 0 else valda_omgs
+
+      prog_tk = st.progress(0, text="Återskapar historiska tävlingsvärden & kör backtest...")
+      tot_steg = len(tranings_omgs) + len(test_omgs)
+      steg_nu = 0
+
+      def _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s):
+            rg = requests.get(f"https://atg.se{g_id}", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+            if rg.status_code != 200:
+              return None, {}
+            gj = rg.json()
+            h_races = gj.get("races", [])
+            h_lopp = berakna_lopp_data(h_races, sp_t)
+            vinnare_map = {}
+            for ir, rc in enumerate(h_races):
+              for st_i in rc.get("starts", []):
+                  nr_i = st_i.get("number")
+                  if str(st_i.get("result", {}).get("place")) == "1":
+                      vinnare_map[ir + 1] = nr_i
+                  if ir < len(h_lopp) and nr_i in h_lopp[ir]["hastar"]:
+                      h_obj = h_lopp[ir]["hastar"][nr_i]
+                      h_obj["HorseId"] = st_i.get("horse", {}).get("id", "")
+                      h_obj["Kusk"] = f"{st_i.get('driver',{}).get('firstName','')} {st_i.get('driver',{}).get('lastName','')}".strip()
+                      # Hämta exakt historisk streckprocent & vinnarodds från tävlingsdagen
+                      bd = st_i.get("pools", {}).get(sp_t, {}).get("betDistribution", 0)
+                      if bd:
+                          h_obj["StakeDistributionPercent"] = float(bd) / 100.0
+                      wo = st_i.get("pools", {}).get("WIN", {}).get("odds", 0)
+                      if wo:
+                          h_obj["VinnarOdds"] = float(wo) / 100.0
+            if not vinnare_map:
+              return None, {}
+            analysera_omgong_trender(h_lopp, b_namn, dt_s)
+            return h_lopp, vinnare_map
+
+      # 1. Träningsfas (kalibrera vikterna på historiska omgångar före torrkörningen)
+      for g_id, sp_t, b_namn, dt_s in tranings_omgs:
+          steg_nu += 1
+          prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Tränar på {sp_t} {b_namn} ({dt_s})...")
+          try:
+              h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+              if not h_lopp: continue
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+              for l_c in h_lopp:
+                  vn = v_map.get(l_c["avd"])
+                  if vn and vn in l_c["hastar"]:
+                      vh = l_c["hastar"][vn]
+                      if vh.get("AutoEgenRank", 99) > 3:
+                          t_str = vh.get("AnalysTaggar", "")
+                          if vh.get("VardeDiff", 0) > 0: kalib_vk["w_diff"] = round(min(2.5, kalib_vk["w_diff"] + 0.08), 2)
+                          if vh.get("Rk_Intj3", 9) <= 3: kalib_vk["w_intj3"] = round(min(8.0, kalib_vk["w_intj3"] + 0.3), 2)
+                          if vh.get("Rk_Plac3", 9) <= 3: kalib_vk["w_plac3"] = round(min(8.0, kalib_vk["w_plac3"] + 0.3), 2)
+                          if "Bantrivsel" in t_str: kalib_vk["w_bana"] = round(min(9.0, kalib_vk["w_bana"] + 0.35), 2)
+                          if "Form" in t_str: kalib_vk["w_form"] = round(min(9.0, kalib_vk["w_form"] + 0.35), 2)
+                          if "häst" in t_str: kalib_vk["w_arstid"] = round(min(8.0, kalib_vk["w_arstid"] + 0.3), 2)
+                          if "Kusk i form" in t_str: kalib_vk["w_kusk"] = round(min(8.0, kalib_vk["w_kusk"] + 0.3), 2)
+          except Exception:
+              pass
+
+      # 2. Torrkörningsfas: Jämför Grundmodell vs. Kalibrerad modell på testomgångarna
+      res_rader = []
+      stats = {"tot_lopp": 0, "g_top1": 0, "g_top3": 0, "k_top1": 0, "k_top3": 0, "k_top5": 0, "k_odds_sum": 0.0}
+      for g_id, sp_t, b_namn, dt_s in test_omgs:
+          steg_nu += 1
+          prog_tk.progress(steg_nu / max(tot_steg, 1), text=f"Torrkör mot facit: {sp_t} {b_namn} ({dt_s})...")
+          try:
+              h_lopp, v_map = _ladda_historisk_omgang(g_id, sp_t, b_namn, dt_s)
+              if not h_lopp: continue
+
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=grund_vk)
+              g_ranks = {l["avd"]: {nr: h.get("AutoEgenRank", 99) for nr, h in l["hastar"].items()} for l in h_lopp}
+
+              berakna_varde_och_egen_rank(h_lopp, custom_vikter=kalib_vk)
+              g1 = g3 = k1 = k3 = 0
+              vinnar_info = []
+              for l_c in h_lopp:
+                  avd_i = l_c["avd"]
+                  vn = v_map.get(avd_i)
+                  if vn and vn in l_c["hastar"]:
+                      vh = l_c["hastar"][vn]
+                      stats["tot_lopp"] += 1
+                      grk = g_ranks[avd_i].get(vn, 99)
+                      krk = vh.get("AutoEgenRank", 99)
+                      if grk == 1: stats["g_top1"] += 1; g1 += 1
+                      if grk <= 3: stats["g_top3"] += 1; g3 += 1
+                      if krk == 1:
+                          stats["k_top1"] += 1; k1 += 1
+                          stats["k_odds_sum"] += float(vh.get("VinnarOdds", 0) or 0)
+                      if krk <= 3: stats["k_top3"] += 1; k3 += 1
+                      if krk <= 5: stats["k_top5"] += 1
+                      vinnar_info.append(f"Avd {avd_i}: {vn}.{vh['Namn']} (Rank {krk}, {vh['StakeDistributionPercent']:.0f}%)")
+              res_rader.append(f"| {dt_s} | {sp_t} {b_namn} | {g1}/{len(v_map)} ({g3} T3) | **{k1}/{len(v_map)} ({k3} T3)** | {', '.join(vinnar_info[:4])}... |")
+          except Exception:
+              pass
+      prog_tk.empty()
+
+      if kalibrera_forst:
+          kalib_vk["version"] = f"Torrkörd & Kalibrerad ({len(tranings_omgs)} tr / {len(test_omgs)} test)"
+          json.dump(kalib_vk, open(vikter_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+      return stats, res_rader, kalib_vk
 
     init_hast_db()
     def las_senaste_state():
@@ -2824,6 +3088,28 @@ with flik_bygg:
                 st.markdown("\n".join(m_tbl))
                 st.success(f"🎉 Ny modell **{basta_vk_save['version']}** har sparats och aktiverats automatiskt för alla framtida analyser!")
 
+        st.divider()
+        st.subheader("🧪 Torrkörning & Backtest mot historiska omgångar (Före vs. Efter kalibrering)")
+        st.caption("Återskapar exakt de streckprocenter, vinnarodds, formkurvor och kuskvärden som gällde innan start, kalibrerar modellen på äldre omgångar och torrkör den blint mot facit.")
+        ctk1, ctk2, ctk3 = st.columns([1.1, 1.1, 2.0])
+        antal_tk = ctk1.selectbox("Antal historiska omgångar att torrköras på", [10, 25, 50, 100], index=1, key=f"sel_tk_ant_{gid}")
+        gor_kalib = ctk2.checkbox("Kalibrera på första 60 % & torrkör på sista 40 %", value=True, key=f"chk_tk_kal_{gid}")
+        if ctk3.button("▶️ Starta torrkörning tillbaka mot historiska omgångar", key=f"btn_run_tk_{gid}", type="primary", use_container_width=True):
+            tk_res = torrkor_modell_mot_historik(antal_omgangar=int(antal_tk), kalibrera_forst=gor_kalib)
+            if not tk_res:
+                st.warning("Databasen saknar historiska omgångar ännu. Klicka först på 'Hämta historik' ovan.")
+            else:
+                st_tk, rader_tk, ny_vk_tk = tk_res
+                tl = max(st_tk["tot_lopp"], 1)
+                c_m1, c_m2, c_m3, c_m4 = st.columns(4)
+                c_m1.metric("Grundmodell Topp 3", f"{st_tk['g_top3']}/{tl} ({int(round(st_tk['g_top3']/tl*100))}%)")
+                c_m2.metric("Kalibrerad Topp 3", f"{st_tk['k_top3']}/{tl} ({int(round(st_tk['k_top3']/tl*100))}%)", delta=f"{st_tk['k_top3'] - st_tk['g_top3']} lopp")
+                c_m3.metric("Kalibrerad Rank 1", f"{st_tk['k_top1']}/{tl} ({int(round(st_tk['k_top1']/tl*100))}%)", delta=f"{st_tk['k_top1'] - st_tk['g_top1']} vinnare")
+                c_m4.metric("Kalibrerad Topp 5", f"{st_tk['k_top5']}/{tl} ({int(round(st_tk['k_top5']/tl*100))}%)")
+
+                st.markdown("\n".join(["| Datum | Omgång | Grundmodell (1:a / T3) | Ny Kalibrerad (1:a / T3) | Verkliga vinnare & modellens rank |", "| :---: | :--- | :---: | :---: | :--- |"] + rader_tk))
+                st.success(f"✅ **Ny kalibrerad modell sparad & aktiverad ({ny_vk_tk.get('version')})!** Valda vikter: Odds=`{ny_vk_tk['w_odds']}`, Spelvärde=`{ny_vk_tk['w_diff']}`, Bantrivsel=`{ny_vk_tk['w_bana']}`, Form=`{ny_vk_tk['w_form']}`, Årstid=`{ny_vk_tk['w_arstid']}`, Kusk=`{ny_vk_tk['w_kusk']}`, Intjänat3=`{ny_vk_tk['w_intj3']}`, Placering3=`{ny_vk_tk['w_plac3']}`, Rekord=`{ny_vk_tk['w_rek']}`")
+
         st.subheader("🗄️ Sök & filtrera i historiska starter och klasser")
         conn_v = sqlite3.connect(db_fil)
         c_v = conn_v.cursor()
@@ -2971,3 +3257,4 @@ with flik_bygg:
                     st.caption(f"{'🏆 ' if ar_vinnare else ''}**{h_nr} {h_obj['Namn']}** ({h_obj['StakeDistributionPercent']:.1f}%) — **({r_alla}/{r_1fel}/{r_2fel})**")
             max_vinst_est = int(oms_est * aterbet) if any(kr["max_ratt"] == len(lopp_lista) for kr in kupong_resultat) else 0
             st.markdown(f"**Maxvinst: {max_vinst_est:,} kr**".replace(",", " "))
+
