@@ -690,7 +690,7 @@ with flik_bygg:
         default_idx = kalender_nycklar.index(senaste_data["valt_spel_namn"])
 
     c_top0, c_top1, c_top2 = st.columns([0.85, 1.25, 3.0], gap="small")
-    system_rubrik = c_top0.text_input("Systemnamn", value=senaste_data.get("system_rubrik", "Klon"), key=f"sys_lbl_{gid}", label_visibility="collapsed")
+    system_rubrik = c_top0.text_input("Systemnamn", value=senaste_data.get("system_rubrik", "Klon"), key="sys_lbl_top", label_visibility="collapsed")
     senaste_data["system_rubrik"] = system_rubrik
     valt_spel_namn = c_top1.selectbox("📅 Välj omgång ur kalendern", kalender_nycklar, index=default_idx, label_visibility="collapsed")
     valt_spel = kalender[valt_spel_namn]
