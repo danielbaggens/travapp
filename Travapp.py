@@ -735,7 +735,7 @@ with flik_bygg:
         try:
             conn = sqlite3.connect(db_fil)
             c = conn.cursor()
-            c.execute("SELECT raw_json, uppdaterad FROM hast_statistik WHERE horse_id = ", (hid_clean,))
+            c.execute("SELECT raw_json, uppdaterad FROM hast_statistik WHERE horse_id = ?", (hid_clean,))
             row = c.fetchone()
             conn.close()
             if row and row[0]:
@@ -971,7 +971,7 @@ with flik_bygg:
                 if not hid:
                     continue
                 if not tvinga_alla:
-                    c.execute("SELECT uppdaterad FROM hast_statistik WHERE horse_id = ", (hid,))
+                    c.execute("SELECT uppdaterad FROM hast_statistik WHERE horse_id = ?", (hid,))
                     r = c.fetchone()
                     if r and r[0] and r[0].startswith(idag_str):
                         continue
@@ -996,7 +996,7 @@ with flik_bygg:
                         except Exception:
                             pass
 
-                        c.execute("INSERT OR REPLACE INTO hast_statistik (horse_id, namn, uppdaterad, raw_json) VALUES (, , , )", (hid, hnamn, nu_ts, json.dumps(h_json, ensure_ascii=False)))
+                        c.execute("INSERT OR REPLACE INTO hast_statistik (horse_id, namn, uppdaterad, raw_json) VALUES (?, ?, ?, ?)", (hid, hnamn, nu_ts, json.dumps(h_json, ensure_ascii=False)))
                         for st_rec in alla_starter_h:
                             tr_obj = st_rec.get("track", {})
                             tr_namn = tr_obj.get("name", "-")
@@ -1019,7 +1019,7 @@ with flik_bygg:
                             rc_namn_h = st_rec.get("race", {}).get("name", "") or ""
                             prop_h = (st_rec.get("race", {}).get("terms", [""])[0] if isinstance(st_rec.get("race", {}).get("terms"), list) and st_rec.get("race", {}).get("terms") else "")
                             kl_s = tolka_lopp_klass(rc_namn_h, prop_h)
-                            c.execute("INSERT OR REPLACE INTO hast_starter (horse_id, datum, bana, spar, distans, startmetod, klass, lopp_namn, skor, placering, tid, odds, kusk, intjanat, forstapris) VALUES (, , , , , , , , , , , , , , )", (hid, dt_s, tr_b, sp_s, ds_s, sm_s, kl_s, rc_namn_h, sk_s, pl_s, tid_s, od_s, ku_s, in_s, pr_s))
+                            c.execute("INSERT OR REPLACE INTO hast_starter (horse_id, datum, bana, spar, distans, startmetod, klass, lopp_namn, skor, placering, tid, odds, kusk, intjanat, forstapris) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (hid, dt_s, tr_b, sp_s, ds_s, sm_s, kl_s, rc_namn_h, sk_s, pl_s, tid_s, od_s, ku_s, in_s, pr_s))
                 except Exception:
                     pass
                 prog.progress(idx_k / len(kandidater), text=f"Uppdaterar hästdatabas ({idx_k}/{len(kandidater)}): {hnamn}...")
@@ -1027,7 +1027,7 @@ with flik_bygg:
             prog.empty()
         dt_omg = str(valt_spel.get("datum", ""))[:10]
         for l_save in lopp_lista_in:
-            c.execute("INSERT OR REPLACE INTO lopp_historik (game_id, avd, datum, bana, speltyp, lopp_namn, klass, distans, startmetod, prop_text) VALUES (, , , , , , , , , )", (gid, l_save["avd"], dt_omg, valt_spel["bana"], speltyp, l_save["namn"], l_save.get("klass", "Övrig klass"), int(l_save.get("distans", 0) or 0), l_save.get("startmetod", ""), l_save.get("prop_text", "")))
+            c.execute("INSERT OR REPLACE INTO lopp_historik (game_id, avd, datum, bana, speltyp, lopp_namn, klass, distans, startmetod, prop_text) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (gid, l_save["avd"], dt_omg, valt_spel["bana"], speltyp, l_save["namn"], l_save.get("klass", "Övrig klass"), int(l_save.get("distans", 0) or 0), l_save.get("startmetod", ""), l_save.get("prop_text", "")))
         conn.commit()
         c.execute("SELECT COUNT(*) FROM hast_statistik")
         tot_hastar_db = c.fetchone()[0]
@@ -1282,7 +1282,7 @@ with flik_bygg:
                         kl_n = tolka_lopp_klass(rc_n, pr_t)
                         dist_n = int(rc.get("distance", 0) or 0)
                         sm_n = "Auto" if rc.get("startMethod") == "auto" else ("Volt" if rc.get("startMethod") == "volt" else "-")
-                        c.execute("INSERT OR REPLACE INTO lopp_historik (game_id, avd, datum, bana, speltyp, lopp_namn, klass, distans, startmetod, prop_text) VALUES (, , , , , , , , , )", (g_id, avd_i, dag_str, bana_n, sp_typ, rc_n, kl_n, dist_n, sm_n, pr_t))
+                        c.execute("INSERT OR REPLACE INTO lopp_historik (game_id, avd, datum, bana, speltyp, lopp_namn, klass, distans, startmetod, prop_text) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (g_id, avd_i, dag_str, bana_n, sp_typ, rc_n, kl_n, dist_n, sm_n, pr_t))
                         for s_item in rc.get("starts", []):
                             hr_i = s_item.get("horse", {})
                             hid_i = str(hr_i.get("id") or "").split("/")[-1]
@@ -1292,7 +1292,7 @@ with flik_bygg:
                             ku_i = s_item.get("driver", {}).get("lastName", "-")
                             sh_i = hr_i.get("shoes", {})
                             sk_i = ("C" if sh_i.get("front", {}).get("hasShoe") else "¢") + ("C" if sh_i.get("back", {}).get("hasShoe") else "¢")
-                            c.execute("INSERT OR REPLACE INTO hast_starter (horse_id, datum, bana, spar, distans, startmetod, klass, lopp_namn, skor, placering, tid, odds, kusk, intjanat, forstapris) VALUES (, , , , , , , , , , , , , , )", (hid_i, dag_str, bana_n, str(s_item.get("number", "-")), str(s_item.get("distance", dist_n)), sm_n, kl_n, rc_n, sk_i, pl_i, "-", od_i, ku_i, int((s_item.get("result", {}).get("prizeMoney", 0) or 0)/100), int((rc.get("prize", {}).get("first", 0) or 0)/100)))
+                            c.execute("INSERT OR REPLACE INTO hast_starter (horse_id, datum, bana, spar, distans, startmetod, klass, lopp_namn, skor, placering, tid, odds, kusk, intjanat, forstapris) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (hid_i, dag_str, bana_n, str(s_item.get("number", "-")), str(s_item.get("distance", dist_n)), sm_n, kl_n, rc_n, sk_i, pl_i, "-", od_i, ku_i, int((s_item.get("result", {}).get("prizeMoney", 0) or 0)/100), int((rc.get("prize", {}).get("first", 0) or 0)/100)))
             except Exception:
                 pass
         conn.commit()
