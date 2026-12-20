@@ -32,7 +32,13 @@ st.markdown("""
     div[data-testid="stNumberInput"] input { padding: 2px 4px !important; text-align: center !important; font-size: 0.76rem !important; }
     div.stButton > button { padding: 0.12rem 0.18rem !important; min-height: 1.55rem !important; font-size: 0.72rem !important; line-height: 1.1 !important; border-radius: 3px !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] { gap: 1px !important; }
+    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]),
+    div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]),
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] { gap: 0px !important; column-gap: 0px !important; }
+    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div,
+    div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]) > div,
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; margin: 0 !important; min-width: 0 !important; }
+    button[key*="mini_b_"], button[key*="abb_"] { border-radius: 0px !important; padding: 0 !important; min-width: 21px !important; width: 100% !important; height: 22px !important; min-height: 22px !important; font-size: 0.72rem !important; font-weight: 700 !important; margin: 0 !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; margin: 0 !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] div.stButton > button { border-radius: 0px !important; padding: 0 !important; min-width: 17px !important; width: 100% !important; font-weight: 700 !important; border-right: none !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div:last-child div.stButton > button { border-right: 1px solid #cbd5e1 !important; }
@@ -1304,12 +1310,14 @@ with flik_bygg:
                 })
         return varde_rader
 
-    def hamta_historiska_omgongar_till_db(antal_dagar=21):
+    def hamta_historiska_omgongar_till_db(antal_dagar=365):
         init_hast_db()
         conn = sqlite3.connect(db_fil)
         c = conn.cursor()
+        c.execute("SELECT DISTINCT datum, game_id FROM lopp_historik")
+        redan_sparade_gids = {r[1] for r in c.fetchall()}
         nu_dt = datetime.now(ZoneInfo("Europe/Stockholm"))
-        prog_h = st.progress(0, text="Söker historiska V75/V86/GS75-omgångar hos ATG...")
+        prog_h = st.progress(0, text=f"Söker historiska omgångar ({antal_dagar} dagar bakåt) hos ATG...")
         hittade_games = []
         for d_i in range(1, antal_dagar + 1):
             dag_str = (nu_dt - timedelta(days=d_i)).strftime("%Y-%m-%d")
@@ -1317,13 +1325,15 @@ with flik_bygg:
                 r_cal = requests.get(f"https://atg.se{dag_str}", headers={"User-Agent": "Mozilla/5.0"}, timeout=5)
                 if r_cal.status_code == 200:
                     cal_j = r_cal.json()
-                    for sp_typ in ("V75", "V86", "GS75"):
+                    for sp_typ in ("V75", "V86", "GS75", "V64", "V65"):
                         for g_item in cal_j.get("games", {}).get(sp_typ, []):
-                            if g_item.get("id"):
-                                hittade_games.append((sp_typ, g_item["id"], dag_str))
+                            gid_found = g_item.get("id")
+                            if gid_found and gid_found not in redan_sparade_gids:
+                                hittade_games.append((sp_typ, gid_found, dag_str))
             except Exception:
                 pass
-            prog_h.progress(d_i / antal_dagar, text=f"Skannar kalender {dag_str} ({len(hittade_games)} omgångar)...")
+            if d_i % 5 == 0 or d_i == antal_dagar:
+                prog_h.progress(d_i / antal_dagar, text=f"Skannar kalender {dag_str} ({d_i}/{antal_dagar} dgr — {len(hittade_games)} nya omgångar hittade)...")
         for idx_g, (sp_typ, g_id, dag_str) in enumerate(hittade_games, start=1):
             prog_h.progress(idx_g / max(len(hittade_games), 1), text=f"Sparar historisk omgång {sp_typ} {dag_str} ({idx_g}/{len(hittade_games)})...")
             try:
@@ -2375,7 +2385,7 @@ with flik_bygg:
             max_nr = max(h_dict.keys()) if h_dict else 12
             v_set = st.session_state[f"sel_v3_{gid}_{avd}"]
             ar_l = st.session_state.setdefault(f"las_{gid}_{avd}", False)
-            row_c = st.columns([0.85] + [0.34]*glob_max_nr + [0.34, 0.58], gap="small")
+            row_c = st.columns([0.95] + [0.24]*glob_max_nr + [0.35, 0.62], gap="small")
             row_c[0].markdown(f"<div style='font-weight:700; font-size:0.74rem; padding-top:2px;'>{speltyp}-{avd}</div>", unsafe_allow_html=True)
             for idx_n in range(1, max_nr + 1):
                 if idx_n not in h_dict or h_dict[idx_n]["Struken"]:
@@ -2409,8 +2419,8 @@ with flik_bygg:
         if cdb2.button("Synka DB", key=f"btn_db_sync_{gid}", use_container_width=True):
             st.session_state["tvinga_db_sync"] = True
             st.rerun()
-        if st.button("📚 Hämta historiska omgångar (21 dgr)", key=f"btn_hist_db_{gid}", use_container_width=True):
-            ant_omg = hamta_historiska_omgongar_till_db(21)
+        if st.button("📚 Hämta historiska omgångar (1 år / 365 dgr)", key=f"btn_hist_db_{gid}", use_container_width=True):
+            ant_omg = hamta_historiska_omgongar_till_db(365)
             st.success(f"Hämtade och sparade {ant_omg} historiska omgångar till databasen!")
             st.rerun()
         st.markdown('</div>', unsafe_allow_html=True)
@@ -2424,13 +2434,13 @@ with flik_bygg:
         if not mall_filer:
             st.caption("Inga sparade mallar ännu (ladda upp under Rankreducering).")
         st.markdown('</div>', unsafe_allow_html=True)
-    col_sys, col_abcd, col_red, col_fil = st.columns([1.35, 1.05, 1.15, 0.95], gap="small")
+    col_sys, col_abcd, col_red, col_fil = st.columns([1.35, 0.95, 1.2, 0.95], gap="small")
 
     with col_abcd:
         st.markdown('<div class="hpt-box"><div class="hpt-hdr">ABCD-reducering</div>', unsafe_allow_html=True)
         abcd_krav = {}
         for bl in ["A", "B", "C", "D"]:
-            ab_row = st.columns([1.2] + [0.42]*(len(lopp_lista)+1), gap="small")
+            ab_row = st.columns([1.3] + [0.25]*(len(lopp_lista)+1) + [1.2], gap="small")
             ab_row[0].markdown(f"<b style='font-size:0.72rem;'>{bl}-Hästar</b>", unsafe_allow_html=True)
             sel_counts = st.session_state.setdefault(f"abcd_set_{gid}_{bl}", set())
             for cnt_i in range(len(lopp_lista) + 1):
