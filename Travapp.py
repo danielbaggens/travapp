@@ -1529,6 +1529,30 @@ with flik_bygg:
         except Exception:
             pass
 
+    BAN_KOORD = {
+        "Solvalla": ("S", 59.366, 17.938), "Åby": ("Å", 57.646, 12.012), "Jägersro": ("J", 55.568, 13.063),
+        "Bergsåker": ("B", 62.408, 17.243), "Boden": ("Bo", 65.816, 21.663), "Bollnäs": ("Bs", 61.348, 16.376),
+        "Dannero": ("D", 63.012, 17.781), "Eskilstuna": ("E", 59.363, 16.467), "Färjestad": ("F", 59.406, 13.504),
+        "Gävle": ("G", 60.692, 17.132), "Hagmyren": ("H", 61.751, 16.968), "Halmstad": ("Hd", 56.663, 12.885),
+        "Kalmar": ("Kr", 56.678, 16.314), "Lindesberg": ("L", 59.589, 15.224), "Mantorp": ("Mp", 58.352, 15.284),
+        "Romme": ("Ro", 60.435, 15.495), "Rättvik": ("Rä", 60.887, 15.134), "Skellefteå": ("Sk", 64.756, 20.985),
+        "Solänget": ("Sä", 63.308, 18.672), "Tingsryd": ("Ti", 56.519, 14.983), "Umåker": ("U", 63.837, 20.165),
+        "Vaggeryd": ("Vg", 57.495, 14.142), "Visby": ("Vi", 57.641, 18.328), "Axevalla": ("Ax", 58.391, 13.589),
+        "Åmål": ("Åm", 59.048, 12.694), "Årjäng": ("År", 59.389, 12.138), "Örebro": ("Ö", 59.243, 15.174),
+        "Östersund": ("Ös", 63.186, 14.664)
+    }
+
+    def berakna_bana_avstand(hemma_namn, tavling_namn):
+        if not hemma_namn: return "-"
+        h_info = next((v for k, v in BAN_KOORD.items() if k.lower() in hemma_namn.lower()), None)
+        t_info = next((v for k, v in BAN_KOORD.items() if k.lower() in tavling_namn.lower()), None)
+        if not h_info: return hemma_namn[:3]
+        if not t_info or h_info[0] == t_info[0]: return h_info[0]
+        r_lat1, r_lon1 = math.radians(h_info[1]), math.radians(h_info[2])
+        r_lat2, r_lon2 = math.radians(t_info[1]), math.radians(t_info[2])
+        d = 2 * 6371 * math.asin(math.sqrt(math.sin((r_lat2-r_lat1)/2)**2 + math.cos(r_lat1)*math.cos(r_lat2)*math.sin((r_lon2-r_lon1)/2)**2))
+        return f"{h_info[0]} ({int(round(d * 1.22))} km)"
+
     senaste_data = las_senaste_state()
     kalender = hamta_kalender()
     if not kalender: st.error("Kunde inte hämta kalendern från ATG."); st.stop()
