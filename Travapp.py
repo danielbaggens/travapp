@@ -825,7 +825,7 @@ with flik_bygg:
 
         # Kuskform: segrar & starter senaste 60 dagarna i databasen
         grans_60d = (dt_tavling - timedelta(days=60)).strftime("%Y-%m-%d")
-        c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >=  AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
+        c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >= ? AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
         kusk_stat = {}
         for k_nm, pl_v in c.fetchall():
             st_k = kusk_stat.setdefault(k_nm, [0, 0, 0])
@@ -840,7 +840,7 @@ with flik_bygg:
                 if h_a["Struken"]:
                     continue
                 hid = str(h_a.get("HorseId") or "").split("/")[-1]
-                c.execute("SELECT datum, bana, placering, distans, startmetod, klass FROM hast_starter WHERE horse_id =  ORDER BY datum DESC", (hid,))
+                c.execute("SELECT datum, bana, placering, distans, startmetod, klass FROM hast_starter WHERE horse_id = ? ORDER BY datum DESC", (hid,))
                 starter = c.fetchall()
                 taggar = []
 
@@ -1115,7 +1115,7 @@ with flik_bygg:
 
         # Kuskform: segrar & starter senaste 60 dagarna i databasen
         grans_60d = (dt_tavling - timedelta(days=60)).strftime("%Y-%m-%d")
-        c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >=  AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
+        c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >= ? AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
         kusk_stat = {}
         for k_nm, pl_v in c.fetchall():
             st_k = kusk_stat.setdefault(k_nm, [0, 0, 0])
@@ -1130,7 +1130,7 @@ with flik_bygg:
                 if h_a["Struken"]:
                     continue
                 hid = str(h_a.get("HorseId") or "").split("/")[-1]
-                c.execute("SELECT datum, bana, placering, distans, startmetod, klass FROM hast_starter WHERE horse_id =  ORDER BY datum DESC", (hid,))
+                c.execute("SELECT datum, bana, placering, distans, startmetod, klass FROM hast_starter WHERE horse_id = ? ORDER BY datum DESC", (hid,))
                 starter = c.fetchall()
                 taggar = []
 
@@ -1379,7 +1379,7 @@ with flik_bygg:
 
         # Kuskform: segrar & starter senaste 60 dagarna i databasen
         grans_60d = (dt_tavling - timedelta(days=60)).strftime("%Y-%m-%d")
-        c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >=  AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
+        c.execute("SELECT kusk, placering FROM hast_starter WHERE datum >= ? AND kusk IS NOT NULL AND kusk != '-'", (grans_60d,))
         kusk_stat = {}
         for k_nm, pl_v in c.fetchall():
             st_k = kusk_stat.setdefault(k_nm, [0, 0, 0])
@@ -1394,7 +1394,7 @@ with flik_bygg:
                 if h_a["Struken"]:
                     continue
                 hid = str(h_a.get("HorseId") or "").split("/")[-1]
-                c.execute("SELECT datum, bana, placering, distans, startmetod, klass FROM hast_starter WHERE horse_id =  ORDER BY datum DESC", (hid,))
+                c.execute("SELECT datum, bana, placering, distans, startmetod, klass FROM hast_starter WHERE horse_id = ? ORDER BY datum DESC", (hid,))
                 starter = c.fetchall()
                 taggar = []
 
@@ -2665,19 +2665,19 @@ with flik_bygg:
         """
         params = []
         if sok_hast.strip():
-            sql_q += " AND COALESCE(hs.namn, '') LIKE "
+            sql_q += " AND COALESCE(hs.namn, '') LIKE ?"
             params.append(f"%{sok_hast.strip()}%")
         if vald_bana != "Alla banor":
-            sql_q += " AND st.bana = "
+            sql_q += " AND st.bana = ?"
             params.append(vald_bana)
         if vald_klass != "Alla klasser":
-            sql_q += " AND st.klass = "
+            sql_q += " AND st.klass = ?"
             params.append(vald_klass)
         if vald_dist != "Alla distanser":
-            sql_q += " AND st.distans = "
+            sql_q += " AND st.distans = ?"
             params.append(vald_dist)
         if vald_sm != "Alla":
-            sql_q += " AND st.startmetod = "
+            sql_q += " AND st.startmetod = ?"
             params.append(vald_sm)
         sql_q += " ORDER BY st.datum DESC LIMIT 300"
 
