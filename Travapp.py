@@ -30,8 +30,14 @@ st.markdown("""
     div[data-testid="stNumberInput"] input { padding: 2px 4px !important; text-align: center !important; font-size: 0.76rem !important; }
     div.stButton > button { padding: 0.12rem 0.18rem !important; min-height: 1.55rem !important; font-size: 0.72rem !important; line-height: 1.1 !important; border-radius: 3px !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] { gap: 1px !important; }
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] div.stButton > button { border-radius: 0px !important; padding: 0.1rem 0.05rem !important; min-width: 19px !important; font-weight: 700 !important; }
-    div[data-baseweb="select"] > div { min-height: 24px !important; height: 24px !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 0.73rem !important; }
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] { gap: 0px !important; column-gap: 0px !important; }
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; margin: 0 !important; }
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] div.stButton > button { border-radius: 0px !important; padding: 0 !important; min-width: 17px !important; width: 100% !important; font-weight: 700 !important; border-right: none !important; }
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div:last-child div.stButton > button { border-right: 1px solid #cbd5e1 !important; }
+    div[data-baseweb="select"] { min-height: 24px !important; height: 24px !important; }
+    div[data-baseweb="select"] > div { min-height: 24px !important; height: 24px !important; padding: 0 4px !important; font-size: 0.72rem !important; line-height: 22px !important; }
+    div[data-baseweb="select"] div[value] { padding-top: 0 !important; padding-bottom: 0 !important; line-height: 22px !important; }
+    div[data-testid="stSelectbox"] { margin-bottom: 0 !important; padding-bottom: 0 !important; }
 @media (orientation: landscape) {
     div[data-testid="stHorizontalBlock"] { flex-direction: row !important; flex-wrap: nowrap !important; }
     .block-container { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
@@ -788,6 +794,9 @@ with flik_bygg:
             gr, sr = tolka_hpt_mall(mp)
             alla_grupp_regler.extend(gr); alla_summa_regler.extend(sr)
     alla_grupp_regler.extend([g for g in st.session_state.get(f"gi_list_{gid}", []) if g.get("aktiv", True)])
+    if st.session_state.get(f"use_rr_{gid}", True):
+        alla_grupp_regler.extend([g for g in st.session_state.get(f"rr_list_{gid}", []) if g.get("aktiv", True)])
+        alla_summa_regler.extend([s for s in st.session_state.get(f"rr_sum_{gid}", []) if s.get("aktiv", True)])
 
     valda_hastar_pre = [[l["hastar"][nr] for nr in sorted(st.session_state[f"sel_{gid}_{l['avd']}"]) if nr in l["hastar"] and not l["hastar"][nr]["Struken"]] for l in lopp_lista]
     tackning_counts = {l["avd"]: {} for l in lopp_lista}
@@ -862,7 +871,7 @@ with flik_bygg:
                 return nr_k
 
             sorterade_hastar = sorted(lopp_a["hastar"].items(), key=_sort_key_avd, reverse=(not st.session_state[sort_asc_key]))
-            COL_W_MAP = {"Nr": 0.45, "Prio": 1.35, "Namn": 1.45, "Ålder": 0.4, "Kön": 0.4, "Distans": 0.5, "Bana": 0.9, "Kusk": 1.15, "Tränare": 1.15, "Insats%": 0.72, "Täckning": 0.9, "Vagn": 0.72, "Skor": 0.48, "Poäng": 0.68, "Egen rank": 0.65, "Reserver": 0.88, "Intjänat": 0.85, "Senaste": 0.85, "Streckb.": 0.55, "ATG-Rank": 0.82, "Odds": 0.55, "Snittrank": 0.6, "Lås": 0.5, "Info": 0.65}
+            COL_W_MAP = {"Nr": 0.45, "Prio": 0.78, "Namn": 1.45, "Ålder": 0.4, "Kön": 0.4, "Distans": 0.5, "Bana": 0.9, "Kusk": 1.15, "Tränare": 1.15, "Insats%": 0.72, "Täckning": 0.9, "Vagn": 0.72, "Skor": 0.48, "Poäng": 0.68, "Egen rank": 0.65, "Reserver": 0.56, "Intjänat": 0.85, "Senaste": 0.85, "Streckb.": 0.55, "ATG-Rank": 0.82, "Odds": 0.55, "Snittrank": 0.6, "Lås": 0.5, "Info": 0.65}
 
             # Popup-ruta vid klick på Häst, Kusk eller Tränare
             pop = st.session_state.get(f"popup_typ_{gid}")
@@ -985,7 +994,7 @@ with flik_bygg:
                                 st.rerun()
                     elif cname == "Namn":
                         if cell.button(h["Namn"], key=f"h_pop_{gid}_{vald_avd_nr}_{nr}", use_container_width=True):
-                            st.session_state[f"popup_typ_{gid}"] = ("hast", vald_avd_nr, nr)
+                            st.session_state[f"popup_typ_{gid}"] = ("hast", vald_avd_nr, nr); st.rerun()
                     elif cname == "Ålder": cell.markdown(f"<div style='{c_base} text-align:center;'>{h.get('Alder','')}</div>", unsafe_allow_html=True)
                     elif cname == "Kön": cell.markdown(f"<div style='{c_base} text-align:center; font-weight:700;'>{h.get('Kon','')}</div>", unsafe_allow_html=True)
                     elif cname == "Distans": cell.markdown(f"<div style='{c_base} text-align:center;'>{h.get('Distans','')}</div>", unsafe_allow_html=True)
@@ -993,10 +1002,10 @@ with flik_bygg:
                     elif cname == "Kusk":
                         k_lbl = f"*{h.get('Kusk','-')}*" if h.get("KuskAndrad") else h.get("Kusk", "-")
                         if cell.button(k_lbl, key=f"k_pop_{gid}_{vald_avd_nr}_{nr}", use_container_width=True):
-                            st.session_state[f"popup_typ_{gid}"] = ("kusk", h.get("Kusk", "-"), None)
+                            st.session_state[f"popup_typ_{gid}"] = ("kusk", h.get("Kusk", "-"), None); st.rerun()
                     elif cname == "Tränare":
                         if cell.button(h.get("Tranare", "-"), key=f"t_pop_{gid}_{vald_avd_nr}_{nr}", use_container_width=True):
-                            st.session_state[f"popup_typ_{gid}"] = ("tranare", h.get("Tranare", "-"), None)
+                            st.session_state[f"popup_typ_{gid}"] = ("tranare", h.get("Tranare", "-"), None); st.rerun()
                     elif cname == "Insats%": cell.markdown(f"<div style='{c_base} text-align:right; font-weight:700;'>{h['StakeDistributionPercent']:.2f}%</div>", unsafe_allow_html=True)
                     elif cname == "Täckning":
                         t_cnt = tackning_counts.get(vald_avd_nr, {}).get(nr, 0)
@@ -1010,12 +1019,16 @@ with flik_bygg:
                         s_html = h.get("SkorHtml") or f"<b>{h.get('Skor','CC')}</b>"
                         cell.markdown(f"<div style='background:#fff; border:1px solid #94a3b8; border-radius:2px; font-size:0.78rem; height:24px; line-height:22px; text-align:center; letter-spacing:1px;'>{s_html}</div>", unsafe_allow_html=True)
                     elif cname == "Poäng":
+                        poang_map = st.session_state.setdefault(f"poang_rk_{gid}_{vald_avd_nr}", {})
+                        cur_p_v = int(poang_map.get(str(nr), min(int(h["StakeShareRank"]), antal_i_lopp)))
+                        ny_p_v = cell.selectbox("Pg", list(range(1, antal_i_lopp + 1)), index=max(0, cur_p_v - 1), key=f"pg_dd_{gid}_{vald_avd_nr}_{nr}", label_visibility="collapsed", disabled=h["Struken"])
+                        poang_map[str(nr)] = ny_p_v
+                    elif cname == "Egen rank":
                         cur_v = int(egen_rk_map.get(str(nr), min(int(h["StakeShareRank"]), antal_i_lopp)))
-                        ny_v = cell.selectbox("Pg", list(range(1, antal_i_lopp + 1)), index=max(0, cur_v - 1), key=f"rk_dd_{gid}_{vald_avd_nr}_{nr}", label_visibility="collapsed", disabled=h["Struken"])
+                        ny_v = cell.selectbox("Er", list(range(1, antal_i_lopp + 1)), index=max(0, cur_v - 1), key=f"rk_dd_{gid}_{vald_avd_nr}_{nr}", label_visibility="collapsed", disabled=h["Struken"])
                         egen_rk_map[str(nr)] = ny_v; h["RankOwn"] = ny_v
-                    elif cname == "Egen rank": cell.markdown(f"<div style='{c_base} text-align:center;'>{egen_rk_map.get(str(nr), int(h['StakeShareRank']))}</div>", unsafe_allow_html=True)
                     elif cname == "Reserver":
-                        r_btns = cell.columns(2, gap="small")
+                        r_btns = cell.columns([1, 1], gap="small")
                         for ir, r_lbl in enumerate(["1", "2"]):
                             ar_r = (res_map.get(str(nr)) == r_lbl)
                             if r_btns[ir].button(r_lbl, key=f"rsb_{gid}_{vald_avd_nr}_{nr}_{r_lbl}", type="primary" if ar_r else "secondary", disabled=h["Struken"]):
@@ -1200,21 +1213,93 @@ with flik_bygg:
                 g.setdefault("lopp", set(range(1, len(lopp_lista) + 1)))
         return gr_out, sr_out
     with tab_rankred:
-        nya_mf = st.file_uploader("Lägg till mallar (.hptgim / .hptrsm / .hptrvm)", type=["hptgim", "hptrsm", "hptrvm", "xml"], accept_multiple_files=True, key="up_m_all")
-        if nya_mf:
-            for mf in nya_mf: open(os.path.join(mall_mapp, mf.name), "wb").write(mf.getbuffer())
-            st.success("Mallar sparade! Ladda om sidan.")
+        c_rr_top1, c_rr_top2, c_rr_top3 = st.columns([1.2, 1.8, 1.0], gap="small")
+        anv_rr_mall = c_rr_top1.checkbox("Använd rankvariabelreducering", value=True, key=f"use_rr_{gid}")
+        rr_lista = st.session_state.setdefault(f"rr_list_{gid}", [])
+        rr_summor = st.session_state.setdefault(f"rr_sum_{gid}", [])
 
         alla_mall_filer = sorted(glob.glob(os.path.join(mall_mapp, "*.*")))
         if alla_mall_filer:
-            vald_mall_view = st.selectbox("Visa och redigera alla regler i mall:", [os.path.basename(p) for p in alla_mall_filer], key=f"vm_view_{gid}")
-            gr_m, sr_m = las_alla_mallregler_komplett(os.path.join(mall_mapp, vald_mall_view))
-            st.caption(f"Visar samtliga **{len(gr_m) + len(sr_m)} regler** i **{vald_mall_view}** (inga regler klipps bort):")
-            for idx_r, reg_item in enumerate(gr_m):
-                st.markdown(f"**{idx_r+1}. {reg_item.get('namn', reg_item['falt'])}** — Vinnare: `{sorted(list(reg_item['vinnare']))}` | Intervall: `{reg_item['min']} – {reg_item['max']}`")
-            for idx_s, s_item in enumerate(sr_m):
-                st.markdown(f"• Summa **{s_item.get('namn', s_item['falt'])}**: `{s_item['min_sum']} – {s_item['max_sum']}`")
+            vald_rr_mall = c_rr_top2.selectbox("Välj mall", [os.path.basename(p) for p in alla_mall_filer], key=f"rr_mall_sel_{gid}", label_visibility="collapsed")
+            if c_rr_top3.button("📥 Ladda in mallregler", key=f"rr_ld_btn_{gid}", use_container_width=True):
+                gr_m, sr_m = las_alla_mallregler_komplett(os.path.join(mall_mapp, vald_rr_mall))
+                rr_lista.extend(gr_m)
+                rr_summor.extend(sr_m)
+                st.rerun()
 
+        c_rr_b1, c_rr_b2 = st.columns([1.2, 3.0], gap="small")
+        if c_rr_b1.button("➕ Ny gruppregel", key=f"rr_new_btn_{gid}", use_container_width=True):
+            rr_lista.append({"aktiv": True, "falt": "StakeShareRank", "min": 1.0, "max": 3.0, "vinnare": {1, 2}, "lopp": set(range(1, len(lopp_lista)+1)), "namn": "Ny rankregel"})
+            st.rerun()
+        with c_rr_b2.expander("➕ Ladda upp ny mallfil (.hptrsm / .hptrvm / .hptgim)"):
+            nya_mf = st.file_uploader("Välj mallar", type=["hptgim", "hptrsm", "hptrvm", "xml"], accept_multiple_files=True, key="up_m_all")
+            if nya_mf:
+                for mf in nya_mf: open(os.path.join(mall_mapp, mf.name), "wb").write(mf.getbuffer())
+                st.success("Mallar sparade! Ladda om sidan.")
+
+        # Redigerbara summaintervall i mallen (t.ex. Min summa / Max summa)
+        for isum, sreg in enumerate(list(rr_summor)):
+            cs_r = st.columns([0.35, 1.8, 0.85, 0.85, 0.55], gap="small")
+            sreg["aktiv"] = cs_r[0].checkbox("A", value=sreg.get("aktiv", True), key=f"rrs_akt_{gid}_{isum}", label_visibility="collapsed")
+            cs_r[1].markdown(f"<div style='font-size:0.78rem; padding-top:4px;'><b>Summa: {sreg.get('namn', sreg['falt'])}</b></div>", unsafe_allow_html=True)
+            sreg["min_sum"] = cs_r[2].number_input("Min", value=float(sreg["min_sum"]), key=f"rrs_mn_{gid}_{isum}", label_visibility="collapsed")
+            sreg["max_sum"] = cs_r[3].number_input("Max", value=float(sreg["max_sum"]), key=f"rrs_mx_{gid}_{isum}", label_visibility="collapsed")
+            if cs_r[4].button("✖", key=f"rrs_del_{gid}_{isum}"):
+                rr_summor.pop(isum); st.rerun()
+
+        # Redigerbara underregler (Antal vinnare 0-7, Min rank, Max rank, Lopp 1-7, Visa hästar, Ta bort)
+        RR_FALT = ["StakeShareRank", "VinnarOddsRank", "RankATG", "RankOwn", "StartNr", "StartPoang", "Streckbarhet", "RecordTime", "RecordWeighedTotal", "TotalEarningsMean", "PercentFirstPlaceTotal", "PercentTop3Total"]
+        for irr, rreg in enumerate(list(rr_lista)):
+            rc_r = st.columns([0.35, 1.4, 2.2, 0.7, 0.7, 1.8, 0.75, 0.55], gap="small")
+            rreg["aktiv"] = rc_r[0].checkbox("A", value=rreg.get("aktiv", True), key=f"rrr_akt_{gid}_{irr}", label_visibility="collapsed")
+            cur_rf = rreg["falt"] if rreg["falt"] in RR_FALT else RR_FALT[0]
+            rreg["falt"] = rc_r[1].selectbox("Fält", RR_FALT, index=RR_FALT.index(cur_rf), key=f"rrr_fl_{gid}_{irr}", label_visibility="collapsed")
+
+            vw_c = rc_r[2].columns(len(lopp_lista) + 1, gap="small")
+            for wi in range(len(lopp_lista) + 1):
+                ar_w = wi in rreg["vinnare"]
+                if vw_c[wi].button(str(wi), key=f"rrr_w_{gid}_{irr}_{wi}", type="primary" if ar_w else "secondary"):
+                    if ar_w: rreg["vinnare"].remove(wi)
+                    else: rreg["vinnare"].add(wi)
+                    st.rerun()
+
+            rreg["min"] = rc_r[3].number_input("Min", value=float(rreg["min"]), key=f"rrr_mn_{gid}_{irr}", label_visibility="collapsed")
+            rreg["max"] = rc_r[4].number_input("Max", value=float(rreg["max"]), key=f"rrr_mx_{gid}_{irr}", label_visibility="collapsed")
+
+            lps = rreg.setdefault("lopp", set(range(1, len(lopp_lista) + 1)))
+            lpc = rc_r[5].columns(len(lopp_lista), gap="small")
+            for li in range(1, len(lopp_lista) + 1):
+                ar_l = li in lps
+                if lpc[li - 1].button(str(li), key=f"rrr_lp_{gid}_{irr}_{li}", type="primary" if ar_l else "secondary"):
+                    if ar_l: lps.remove(li)
+                    else: lps.add(li)
+                    st.rerun()
+
+            if rc_r[6].button("Hästar", key=f"rrr_vh_{gid}_{irr}", use_container_width=True):
+                st.session_state[f"rr_show_h_{gid}"] = irr
+            if rc_r[7].button("✖", key=f"rrr_del_{gid}_{irr}", use_container_width=True):
+                rr_lista.pop(irr); st.rerun()
+            rreg["namn"] = f"{rreg['falt']} [{rreg['min']}–{rreg['max']}] -> {sorted(list(rreg['vinnare']))}"
+
+        if st.session_state.get(f"rr_show_h_{gid}") is not None and st.session_state[f"rr_show_h_{gid}"] < len(rr_lista):
+            rv_h = rr_lista[st.session_state[f"rr_show_h_{gid}"]]
+            st.info(f"**Hästar som träffar rankregeln {rv_h['namn']}:**")
+            for lv in lopp_lista:
+                if lv["avd"] in rv_h.get("lopp", set(range(1, len(lopp_lista)+1))):
+                    tr = [f"{nr} {h['Namn']}" for nr, h in sorted(lv["hastar"].items()) if not h["Struken"] and rv_h["min"] <= h.get(rv_h["falt"], 0) <= rv_h["max"]]
+                    st.write(f"• **{speltyp}-{lv['avd']}**: {', '.join(tr) if tr else 'Inga'}")
+
+        if rr_lista or rr_summor:
+            csr1, csr2 = st.columns([2, 1])
+            ny_rsm_n = csr1.text_input("Spara som mall (.hptrsm)", value="Min_RankMall", key=f"save_rsm_n_{gid}")
+            if csr2.button("💾 Spara rankmall", use_container_width=True):
+                xml_r = ['<?xml version="1.0" encoding="utf-8"?><HPTRankSumModel xmlns="http://datacontract.org"><NumberOfWinnersRules>']
+                for rg in rr_lista:
+                    nw_x = "".join(f"<HPTNumberOfWinners><NumberOfWinners>{v}</NumberOfWinners><Selected>true</Selected></HPTNumberOfWinners>" for v in sorted(rg["vinnare"]))
+                    xml_r.append(f'<HPTNumberOfWinnersReductionRule><Use>{"true" if rg.get("aktiv",True) else "false"}</Use><PropertyName>{rg["falt"]}</PropertyName><LowerBoundary>{rg["min"]}</LowerBoundary><UpperBoundary>{rg["max"]}</UpperBoundary><NumberOfWinnersList>{nw_x}</NumberOfWinnersList></HPTNumberOfWinnersReductionRule>')
+                xml_r.append('</NumberOfWinnersRules></HPTRankSumModel>')
+                open(os.path.join(mall_mapp, f"{ny_rsm_n.strip()}.hptrsm"), "w", encoding="utf-8").write("".join(xml_r))
+                st.success(f"Sparade {ny_rsm_n.strip()}.hptrsm!")
     with tab_intervall:
         int_krav = {}
         for lbl, fld, d_mn, d_mx in [("Insatsfördelningssumma (%)", "StakeDistributionPercent", 0.0, 700.0), ("Spårsumma", "StartNr", 0.0, 105.0), ("ATG-ranksumma", "RankATG", 0.0, 105.0), ("Summa Egen rank", "RankOwn", 0.0, 105.0), ("Summa Poäng", "StartPoang", 0.0, 30000.0), ("Oddssumma", "VinnarOdds", 0.0, 7000.0)]:
