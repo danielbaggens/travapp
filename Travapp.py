@@ -38,7 +38,11 @@ st.markdown("""
     div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div,
     div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]) > div,
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; margin: 0 !important; min-width: 0 !important; }
-    button[key*="mini_b_"], button[key*="abb_"] { border-radius: 0px !important; padding: 0 !important; min-width: 21px !important; width: 100% !important; height: 22px !important; min-height: 22px !important; font-size: 0.72rem !important; font-weight: 700 !important; margin: 0 !important; }
+    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div[data-testid="stColumn"]:has(button[key*="mini_b_"]),
+    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div[data-testid="column"]:has(button[key*="mini_b_"]) {
+        flex: 0 0 21px !important; width: 21px !important; min-width: 21px !important; max-width: 21px !important; padding: 0 !important; margin: 0 !important;
+    }
+    button[key*="mini_b_"], button[key*="abb_"] { border-radius: 0px !important; padding: 0 !important; min-width: 20px !important; width: 100% !important; height: 22px !important; min-height: 22px !important; font-size: 0.72rem !important; font-weight: 700 !important; margin: 0 !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; margin: 0 !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] div.stButton > button { border-radius: 0px !important; padding: 0 !important; min-width: 17px !important; width: 100% !important; font-weight: 700 !important; border-right: none !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div:last-child div.stButton > button { border-right: 1px solid #cbd5e1 !important; }
@@ -1325,7 +1329,7 @@ with flik_bygg:
                 r_cal = requests.get(f"https://atg.se{dag_str}", headers={"User-Agent": "Mozilla/5.0"}, timeout=5)
                 if r_cal.status_code == 200:
                     cal_j = r_cal.json()
-                    for sp_typ in ("V75", "V86", "GS75", "V64", "V65"):
+                    for sp_typ in list(cal_j.get("games", {}).keys()):
                         for g_item in cal_j.get("games", {}).get(sp_typ, []):
                             gid_found = g_item.get("id")
                             if gid_found and gid_found not in redan_sparade_gids:
@@ -1636,7 +1640,7 @@ with flik_bygg:
     if not kalender: st.error("Kunde inte hämta kalendern från ATG."); st.stop()
 
     kalender_nycklar = list(kalender.keys())
-    default_idx = next((i for i, k in enumerate(kalender_nycklar) if any(s in k for s in ("| V75 ", "| V86 ", "| GS75 "))), 0)
+    default_idx = next((i for i, k in enumerate(kalender_nycklar) if any(s in k for s in ("| V85 ", "| V75 ", "| V86 ", "| GS75 "))), 0)
     if senaste_data.get("valt_spel_namn") in kalender_nycklar:
         default_idx = kalender_nycklar.index(senaste_data["valt_spel_namn"])
 
@@ -2374,7 +2378,7 @@ with flik_bygg:
     with tab_v6:
         flerbong_mult = st.number_input("Flerbong (antal gånger systemet spelas)", 1, 50, 1, key=f"fb_mult_{gid}")
     st.divider()
-    col_m_ov, col_m_inst, col_m_mall = st.columns([1.45, 1.25, 1.1], gap="small")
+    col_m_ov, col_m_inst, col_m_mall = st.columns([1.15, 1.35, 1.2], gap="small")
 
     with col_m_ov:
         st.markdown('<div class="hpt-box"><div class="hpt-hdr">Översikt</div>', unsafe_allow_html=True)
@@ -2385,7 +2389,7 @@ with flik_bygg:
             max_nr = max(h_dict.keys()) if h_dict else 12
             v_set = st.session_state[f"sel_v3_{gid}_{avd}"]
             ar_l = st.session_state.setdefault(f"las_{gid}_{avd}", False)
-            row_c = st.columns([0.95] + [0.24]*glob_max_nr + [0.35, 0.62], gap="small")
+            row_c = st.columns([0.8] + [0.16]*glob_max_nr + [0.3, 0.5] + [1.8], gap="small")
             row_c[0].markdown(f"<div style='font-weight:700; font-size:0.74rem; padding-top:2px;'>{speltyp}-{avd}</div>", unsafe_allow_html=True)
             for idx_n in range(1, max_nr + 1):
                 if idx_n not in h_dict or h_dict[idx_n]["Struken"]:
@@ -2470,7 +2474,7 @@ with flik_bygg:
     radpris = RADPRIS.get(speltyp, 0.50) * flerbong_mult
     godkanda_rader, totalt = [], 0
     oms_est = float(pool_info.get("turnover", 2500000000) or 2500000000) / 100.0
-    aterbet = 0.26 if speltyp in ("V75", "V86", "GS75") else 0.30
+    aterbet = 0.26 if speltyp in ("V85", "V75", "V86", "GS75") else 0.30
     slut_tackning = {l["avd"]: {} for l in lopp_lista}
 
     if auto_berakna and not any(len(v) == 0 for v in valda_hastar):
@@ -2645,7 +2649,7 @@ with flik_bygg:
 
         if rena_rader:
             nu = datetime.now(ZoneInfo("Europe/Stockholm"))
-            ctag = {"V75": "v75Coupon", "V86": "v86Coupon", "GS75": "gs75Coupon", "V64": "v64Coupon", "V65": "v65Coupon", "V5": "v5Coupon", "V4": "v4Coupon"}.get(speltyp, f"{speltyp.lower()}Coupon")
+            ctag = {"V85": "v85Coupon", "V75": "v75Coupon", "V86": "v86Coupon", "GS75": "gs75Coupon", "V64": "v64Coupon", "V65": "v65Coupon", "V5": "v5Coupon", "V4": "v4Coupon"}.get(speltyp, f"{speltyp.lower()}Coupon")
             xml_d = ['<xml version="1.0" encoding="utf-8">', f'<issuer xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" company="Travapp" product="Travapp" version="1.0" createddate="{nu.strftime("%Y-%m-%d")}" createdtime="{nu.strftime("%H:%M:%S")}" schemaversion="ATG File Betting XSD ver 1.8"><betcoupons>']
             for idx, (pref, sset) in enumerate(grupper.items(), start=1):
                 xml_d.append(f'<{ctag} couponid="{idx}" date="{_d_xml}" betmultiplier="{flerbong_mult}">')
@@ -2730,7 +2734,11 @@ with flik_bygg:
         akt_vk = las_modell_vikter()
         st.caption(f"Aktiv modell: **{akt_vk.get('version', 'Grundmodell v1')}** — Vikter: Odds `{akt_vk['w_odds']}`, Spelvärde `{akt_vk['w_diff']}`, Bantrivsel `{akt_vk['w_bana']}`, Form `{akt_vk['w_form']}`, Årstid `{akt_vk['w_arstid']}`, Kusk `{akt_vk['w_kusk']}`, Lång vila `{akt_vk['w_vila']}`")
 
-        if st.button("🚀 Analysera alla gamla omgångar mot facit & träna fram ny modell", key=f"btn_train_model_{gid}", type="primary"):
+        ct_c1, ct_c2 = st.columns([1.3, 2.5])
+        dagar_hist = ct_c1.selectbox("Välj tidsperiod bakåt", [365, 730, 1825, 2555, 3650], index=2, format_func=lambda d: f"{int(round(d/365))} år bakåt ({d} dgr — alla spelformer: V85, V75, V86, GS75, V64, V65, V5, V4, DD)", key=f"sel_dagar_5y_{gid}")
+        if ct_c2.button("🚀 Hämta minst 5 år historik (V85/V75/V86/GS75/V64/V65/V5/V4) & kalibrera modell", key=f"btn_train_model_{gid}", type="primary", use_container_width=True):
+            with st.spinner(f"Hämtar alla historiska omgångar {int(round(dagar_hist/365))} år ({dagar_hist} dagar) bakåt från ATG..."):
+                hamta_historiska_omgongar_till_db(int(dagar_hist))
             conn_t = sqlite3.connect(db_fil)
             c_t = conn_t.cursor()
             c_t.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum DESC")
