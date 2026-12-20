@@ -37,7 +37,7 @@ st.markdown("""
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] div.stButton > button { border-radius: 0px !important; padding: 0 !important; min-width: 17px !important; width: 100% !important; font-weight: 700 !important; border-right: none !important; }
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div:last-child div.stButton > button { border-right: 1px solid #cbd5e1 !important; }
     div[data-testid="stSelectbox"], div[data-testid="stSelectbox"] > div { min-height: 24px !important; height: 24px !important; max-height: 24px !important; margin: 0 !important; padding: 0 !important; }
-    div[data-baseweb="select"], div[data-baseweb="select"] > div, div[data-baseweb="select"] > div > div { min-height: 24px !important; height: 24px !important; max-height: 24px !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 0.72rem !important; line-height: 22px !important; overflow: hidden !important; }
+    div[data-baseweb="select"], div[data-baseweb="select"] > div, div[data-baseweb="select"] > div > div { min-height: 24px !important; height: 24px !important; max-height: 24px !important; padding: 0 2px !important; font-size: 0.72rem !important; line-height: 22px !important; overflow: hidden !important; } div[data-baseweb="select"] svg { width: 12px !important; height: 12px !important; }
 @media (orientation: landscape) {
     div[data-testid="stHorizontalBlock"] { flex-direction: row !important; flex-wrap: nowrap !important; }
     .block-container { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
@@ -785,13 +785,13 @@ with flik_bygg:
                 # Samlat poängvärde för Egen Rank (odds-chans + spelvärde + databas-form)
                 taggar_str = h.get("AnalysTaggar", "")
                 bonus = 0.0
-                if "Bantrivsel" in taggar_str: bonus += 3.0
-                if "Form" in taggar_str: bonus += 3.5
-                if "häst" in taggar_str: bonus += 2.5
-                if "Kusk i form" in taggar_str: bonus += 2.0
-                if "Lång vila" in taggar_str: bonus -= 3.0
+                if "Bantrivsel" in taggar_str: bonus += vk.get("w_bana", 3.0)
+                if "Form" in taggar_str: bonus += vk.get("w_form", 3.5)
+                if "häst" in taggar_str: bonus += vk.get("w_arstid", 2.5)
+                if "Kusk i form" in taggar_str: bonus += vk.get("w_kusk", 2.0)
+                if "Lång vila" in taggar_str: bonus += vk.get("w_vila", -3.0)
 
-                total_score = odds_pct + (diff_pct * 0.65) + bonus
+                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * vk.get("w_diff", 0.65)) + bonus
                 h["OddsPct"] = round(odds_pct, 1)
                 h["VardeDiff"] = diff_pct
                 h["VardeStatus"] = status
@@ -902,7 +902,19 @@ with flik_bygg:
         conn.close()
         return rapport, kusk_stat
 
-    def berakna_varde_och_egen_rank(lopp_lista_in):
+    vikter_fil = os.path.join(bas_mapp, "modell_vikter.json")
+
+    def las_modell_vikter():
+        std = {"w_odds": 1.0, "w_diff": 0.65, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "version": "Grundmodell v1"}
+        if os.path.exists(vikter_fil):
+            try:
+                std.update(json.load(open(vikter_fil, "r", encoding="utf-8")))
+            except Exception:
+                pass
+        return std
+
+    def berakna_varde_och_egen_rank(lopp_lista_in, custom_vikter=None):
+        vk = custom_vikter or las_modell_vikter()
         varde_rader = []
         for l_v in lopp_lista_in:
             avd_v = l_v["avd"]
@@ -931,13 +943,13 @@ with flik_bygg:
                 # Samlat poängvärde för Egen Rank (odds-chans + spelvärde + databas-form)
                 taggar_str = h.get("AnalysTaggar", "")
                 bonus = 0.0
-                if "Bantrivsel" in taggar_str: bonus += 3.0
-                if "Form" in taggar_str: bonus += 3.5
-                if "häst" in taggar_str: bonus += 2.5
-                if "Kusk i form" in taggar_str: bonus += 2.0
-                if "Lång vila" in taggar_str: bonus -= 3.0
+                if "Bantrivsel" in taggar_str: bonus += vk.get("w_bana", 3.0)
+                if "Form" in taggar_str: bonus += vk.get("w_form", 3.5)
+                if "häst" in taggar_str: bonus += vk.get("w_arstid", 2.5)
+                if "Kusk i form" in taggar_str: bonus += vk.get("w_kusk", 2.0)
+                if "Lång vila" in taggar_str: bonus += vk.get("w_vila", -3.0)
 
-                total_score = odds_pct + (diff_pct * 0.65) + bonus
+                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * vk.get("w_diff", 0.65)) + bonus
                 h["OddsPct"] = round(odds_pct, 1)
                 h["VardeDiff"] = diff_pct
                 h["VardeStatus"] = status
@@ -1075,13 +1087,13 @@ with flik_bygg:
                 # Samlat poängvärde för Egen Rank (odds-chans + spelvärde + databas-form)
                 taggar_str = h.get("AnalysTaggar", "")
                 bonus = 0.0
-                if "Bantrivsel" in taggar_str: bonus += 3.0
-                if "Form" in taggar_str: bonus += 3.5
-                if "häst" in taggar_str: bonus += 2.5
-                if "Kusk i form" in taggar_str: bonus += 2.0
-                if "Lång vila" in taggar_str: bonus -= 3.0
+                if "Bantrivsel" in taggar_str: bonus += vk.get("w_bana", 3.0)
+                if "Form" in taggar_str: bonus += vk.get("w_form", 3.5)
+                if "häst" in taggar_str: bonus += vk.get("w_arstid", 2.5)
+                if "Kusk i form" in taggar_str: bonus += vk.get("w_kusk", 2.0)
+                if "Lång vila" in taggar_str: bonus += vk.get("w_vila", -3.0)
 
-                total_score = odds_pct + (diff_pct * 0.65) + bonus
+                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * vk.get("w_diff", 0.65)) + bonus
                 h["OddsPct"] = round(odds_pct, 1)
                 h["VardeDiff"] = diff_pct
                 h["VardeStatus"] = status
@@ -1192,7 +1204,19 @@ with flik_bygg:
         conn.close()
         return rapport, kusk_stat
 
-    def berakna_varde_och_egen_rank(lopp_lista_in):
+    vikter_fil = os.path.join(bas_mapp, "modell_vikter.json")
+
+    def las_modell_vikter():
+        std = {"w_odds": 1.0, "w_diff": 0.65, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "version": "Grundmodell v1"}
+        if os.path.exists(vikter_fil):
+            try:
+                std.update(json.load(open(vikter_fil, "r", encoding="utf-8")))
+            except Exception:
+                pass
+        return std
+
+    def berakna_varde_och_egen_rank(lopp_lista_in, custom_vikter=None):
+        vk = custom_vikter or las_modell_vikter()
         varde_rader = []
         for l_v in lopp_lista_in:
             avd_v = l_v["avd"]
@@ -1221,13 +1245,13 @@ with flik_bygg:
                 # Samlat poängvärde för Egen Rank (odds-chans + spelvärde + databas-form)
                 taggar_str = h.get("AnalysTaggar", "")
                 bonus = 0.0
-                if "Bantrivsel" in taggar_str: bonus += 3.0
-                if "Form" in taggar_str: bonus += 3.5
-                if "häst" in taggar_str: bonus += 2.5
-                if "Kusk i form" in taggar_str: bonus += 2.0
-                if "Lång vila" in taggar_str: bonus -= 3.0
+                if "Bantrivsel" in taggar_str: bonus += vk.get("w_bana", 3.0)
+                if "Form" in taggar_str: bonus += vk.get("w_form", 3.5)
+                if "häst" in taggar_str: bonus += vk.get("w_arstid", 2.5)
+                if "Kusk i form" in taggar_str: bonus += vk.get("w_kusk", 2.0)
+                if "Lång vila" in taggar_str: bonus += vk.get("w_vila", -3.0)
 
-                total_score = odds_pct + (diff_pct * 0.65) + bonus
+                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * vk.get("w_diff", 0.65)) + bonus
                 h["OddsPct"] = round(odds_pct, 1)
                 h["VardeDiff"] = diff_pct
                 h["VardeStatus"] = status
@@ -1339,13 +1363,13 @@ with flik_bygg:
                 # Samlat poängvärde för Egen Rank (odds-chans + spelvärde + databas-form)
                 taggar_str = h.get("AnalysTaggar", "")
                 bonus = 0.0
-                if "Bantrivsel" in taggar_str: bonus += 3.0
-                if "Form" in taggar_str: bonus += 3.5
-                if "häst" in taggar_str: bonus += 2.5
-                if "Kusk i form" in taggar_str: bonus += 2.0
-                if "Lång vila" in taggar_str: bonus -= 3.0
+                if "Bantrivsel" in taggar_str: bonus += vk.get("w_bana", 3.0)
+                if "Form" in taggar_str: bonus += vk.get("w_form", 3.5)
+                if "häst" in taggar_str: bonus += vk.get("w_arstid", 2.5)
+                if "Kusk i form" in taggar_str: bonus += vk.get("w_kusk", 2.0)
+                if "Lång vila" in taggar_str: bonus += vk.get("w_vila", -3.0)
 
-                total_score = odds_pct + (diff_pct * 0.65) + bonus
+                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * vk.get("w_diff", 0.65)) + bonus
                 h["OddsPct"] = round(odds_pct, 1)
                 h["VardeDiff"] = diff_pct
                 h["VardeStatus"] = status
@@ -1456,7 +1480,19 @@ with flik_bygg:
         conn.close()
         return rapport, kusk_stat
 
-    def berakna_varde_och_egen_rank(lopp_lista_in):
+    vikter_fil = os.path.join(bas_mapp, "modell_vikter.json")
+
+    def las_modell_vikter():
+        std = {"w_odds": 1.0, "w_diff": 0.65, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "version": "Grundmodell v1"}
+        if os.path.exists(vikter_fil):
+            try:
+                std.update(json.load(open(vikter_fil, "r", encoding="utf-8")))
+            except Exception:
+                pass
+        return std
+
+    def berakna_varde_och_egen_rank(lopp_lista_in, custom_vikter=None):
+        vk = custom_vikter or las_modell_vikter()
         varde_rader = []
         for l_v in lopp_lista_in:
             avd_v = l_v["avd"]
@@ -1485,13 +1521,13 @@ with flik_bygg:
                 # Samlat poängvärde för Egen Rank (odds-chans + spelvärde + databas-form)
                 taggar_str = h.get("AnalysTaggar", "")
                 bonus = 0.0
-                if "Bantrivsel" in taggar_str: bonus += 3.0
-                if "Form" in taggar_str: bonus += 3.5
-                if "häst" in taggar_str: bonus += 2.5
-                if "Kusk i form" in taggar_str: bonus += 2.0
-                if "Lång vila" in taggar_str: bonus -= 3.0
+                if "Bantrivsel" in taggar_str: bonus += vk.get("w_bana", 3.0)
+                if "Form" in taggar_str: bonus += vk.get("w_form", 3.5)
+                if "häst" in taggar_str: bonus += vk.get("w_arstid", 2.5)
+                if "Kusk i form" in taggar_str: bonus += vk.get("w_kusk", 2.0)
+                if "Lång vila" in taggar_str: bonus += vk.get("w_vila", -3.0)
 
-                total_score = odds_pct + (diff_pct * 0.65) + bonus
+                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * vk.get("w_diff", 0.65)) + bonus
                 h["OddsPct"] = round(odds_pct, 1)
                 h["VardeDiff"] = diff_pct
                 h["VardeStatus"] = status
@@ -1638,7 +1674,7 @@ with flik_bygg:
                     hd[nr_s]["SkorAndrad"] = (f_and or b_and)
                     hd[nr_s]["IntjanatKr"] = int(hr.get("money", 0) or hr.get("statistics", {}).get("life", {}).get("earnings", 0) or 0)
                     hd[nr_s]["StartPoang"] = int(hr.get("points", 0) or s_r.get("points", 0) or 0); hd[nr_s]["HorseId"] = hr.get("id", "")
-                    hd[nr_s]["SenasteDatum"] = (hr.get("lastStartDate") or "-")[:10]
+                    hd[nr_s]["SenasteDatum"] = (hr.get("lastStartDate") or (hr.get("results", {}).get("records", [{}])[0].get("date") if hr.get("results", {}).get("records") else "-"))[:10]
                     hd[nr_s]["FemSenaste"] = hr.get("results", {}).get("records", []) or s_r.get("lastFiveStarts", [])
                     hd[nr_s]["ArsStat"] = hr.get("statistics", {})
                     imp_p = (100.0 / max(hd[nr_s]["VinnarOdds"], 1.01))
@@ -1742,7 +1778,7 @@ with flik_bygg:
                 return nr_k
 
             sorterade_hastar = sorted(lopp_a["hastar"].items(), key=_sort_key_avd, reverse=(not st.session_state[sort_asc_key]))
-            COL_W_MAP = {"Nr": 0.45, "Prio": 0.78, "Namn": 1.45, "Ålder": 0.4, "Kön": 0.4, "Distans": 0.5, "Bana": 0.9, "Kusk": 1.15, "Tränare": 1.15, "Insats%": 0.72, "Täckning": 0.9, "Vagn": 0.72, "Skor": 0.48, "Poäng": 0.68, "Egen rank": 0.65, "Reserver": 0.42, "Intjänat": 0.85, "Senaste": 0.85, "Streckb.": 0.55, "ATG-Rank": 0.82, "Odds": 0.55, "Snittrank": 0.6, "Lås": 0.5, "Info": 0.65}
+            COL_W_MAP = {"Nr": 0.45, "Prio": 0.78, "Namn": 1.45, "Ålder": 0.4, "Kön": 0.4, "Distans": 0.5, "Bana": 0.9, "Kusk": 1.15, "Tränare": 1.15, "Insats%": 0.72, "Täckning": 0.9, "Vagn": 0.72, "Skor": 0.48, "Poäng": 0.68, "Egen rank": 0.65, "Reserver": 0.36, "Intjänat": 0.85, "Senaste": 0.85, "Streckb.": 0.55, "ATG-Rank": 0.82, "Odds": 0.55, "Snittrank": 0.6, "Lås": 0.5, "Info": 0.65}
 
             # Popup-ruta vid klick på Häst, Kusk eller Tränare
             pop = st.session_state.get(f"popup_typ_{gid}")
@@ -1781,6 +1817,14 @@ with flik_bygg:
                         or h_detalj.get("lastFiveStarts", [])
                         or ph.get("FemSenaste", [])
                     )
+                    if not fem_lista and hid:
+                        try:
+                            r_res = requests.get(f"https://atg.se{str(hid).split('/')[-1]}/results?limit=15", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+                            if r_res.status_code == 200:
+                                r_j = r_res.json()
+                                fem_lista = r_j if isinstance(r_j, list) else r_j.get("records", [])
+                        except Exception:
+                            pass
                     if fem_lista:
                         max_rader_f = 15 if visa_fler_res else 5
                         auto_st = [r for r in fem_lista if (r.get("start", {}).get("startMethod") == "auto" or r.get("startMethod") == "auto")]
@@ -2639,6 +2683,97 @@ with flik_bygg:
                         f_tbl.append(f"| {speltyp}-{avd_fc} | {etta_txt} | {lyft_txt} | {over_txt} | **🏆 {v_nr}. {vh['Namn']}** | **{v_rk}** | {vh['StakeDistributionPercent']:.1f}% | {vh['VinnarOdds']:.1f} | {vh.get('AnalysTaggar','-')} |")
                 st.markdown("\n".join(f_tbl))
                 st.success(f"**Sammanfattning av modellen:** Modellens 1:a vann **{top1_traff} av {len(vinnare_facit)}** lopp, och vinnaren låg bland **Topp 3 i Auto Egen Rank i {top3_traff} av {len(vinnare_facit)}** lopp!")
+
+        st.divider()
+        st.subheader("🧠 Självlärande Modellkalibrering (Testa alla gamla omgångar mot facit -> Ny modell)")
+        akt_vk = las_modell_vikter()
+        st.caption(f"Aktiv modell: **{akt_vk.get('version', 'Grundmodell v1')}** — Vikter: Odds `{akt_vk['w_odds']}`, Spelvärde `{akt_vk['w_diff']}`, Bantrivsel `{akt_vk['w_bana']}`, Form `{akt_vk['w_form']}`, Årstid `{akt_vk['w_arstid']}`, Kusk `{akt_vk['w_kusk']}`, Lång vila `{akt_vk['w_vila']}`")
+
+        if st.button("🚀 Analysera alla gamla omgångar mot facit & träna fram ny modell", key=f"btn_train_model_{gid}", type="primary"):
+            conn_t = sqlite3.connect(db_fil)
+            c_t = conn_t.cursor()
+            c_t.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum DESC")
+            hist_omgs = c_t.fetchall()
+            conn_t.close()
+
+            if len(hist_omgs) < 3:
+                with st.spinner("Hämtar senaste 14 dagarnas avgjorda omgångar från ATG för att träna modellen..."):
+                    hamta_historiska_omgongar_till_db(14)
+                conn_t = sqlite3.connect(db_fil)
+                c_t = conn_t.cursor()
+                c_t.execute("SELECT DISTINCT game_id, speltyp, bana, datum FROM lopp_historik ORDER BY datum DESC")
+                hist_omgs = c_t.fetchall()
+                conn_t.close()
+
+            # Utvärdera varje historisk omgång mot verkliga vinnare
+            omg_detaljer = []
+            kandidat_modeller = [
+                ("Grundmodell v1", {"w_odds": 1.0, "w_diff": 0.65, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0}),
+                ("Värde- & Formfokus v2", {"w_odds": 0.85, "w_diff": 1.15, "w_bana": 4.5, "w_form": 5.0, "w_arstid": 3.5, "w_kusk": 3.0, "w_vila": -4.0}),
+                ("Bana- & Kusk-specialisten v3", {"w_odds": 0.90, "w_diff": 0.95, "w_bana": 6.0, "w_form": 4.0, "w_arstid": 4.0, "w_kusk": 4.5, "w_vila": -5.0}),
+                ("Odds- & Skrällbalans v4", {"w_odds": 1.10, "w_diff": 1.30, "w_bana": 3.5, "w_form": 4.5, "w_arstid": 3.0, "w_kusk": 2.5, "w_vila": -3.5})
+            ]
+            modell_poang = {m[0]: [0, 0, 0] for m in kandidat_modeller}  # [top1, top3, antal_lopp]
+
+            prog_t = st.progress(0, text="Utvärderar historiska omgångar mot facit...")
+            for idx_o, (h_gid, h_sp, h_bana, h_dt) in enumerate(hist_omgs[:12], start=1):
+                prog_t.progress(idx_o / min(len(hist_omgs), 12), text=f"Backtestar {h_sp} {h_bana} ({h_dt})...")
+                try:
+                    rg = requests.get(f"https://atg.se{h_gid}", headers={"User-Agent": "Mozilla/5.0"}, timeout=6)
+                    if rg.status_code != 200: continue
+                    gj = rg.json()
+                    h_races = gj.get("races", [])
+                    h_lopp = berakna_lopp_data(h_races, h_sp)
+                    vinnare_h = {}
+                    for ir_h, rc_h in enumerate(h_races):
+                        for st_h in rc_h.get("starts", []):
+                            nr_h = st_h.get("number")
+                            if str(st_h.get("result", {}).get("place")) == "1":
+                                vinnare_h[ir_h + 1] = nr_h
+                            if ir_h < len(h_lopp) and nr_h in h_lopp[ir_h]["hastar"]:
+                                h_lopp[ir_h]["hastar"][nr_h]["HorseId"] = st_h.get("horse", {}).get("id", "")
+                                h_lopp[ir_h]["hastar"][nr_h]["Kusk"] = f"{st_h.get('driver',{}).get('firstName','')} {st_h.get('driver',{}).get('lastName','')}".strip()
+
+                    if not vinnare_h: continue
+                    analysera_omgong_trender(h_lopp, h_bana, h_dt)
+
+                    for m_namn, m_vk in kandidat_modeller:
+                        berakna_varde_och_egen_rank(h_lopp, custom_vikter=m_vk)
+                        for l_chk in h_lopp:
+                            vn = vinnare_h.get(l_chk["avd"])
+                            if vn and vn in l_chk["hastar"]:
+                                rk = l_chk["hastar"][vn].get("AutoEgenRank", 99)
+                                modell_poang[m_namn][2] += 1
+                                if rk == 1: modell_poang[m_namn][0] += 1
+                                if rk <= 3: modell_poang[m_namn][1] += 1
+
+                    # Spara sammanfattning av omgången
+                    berakna_varde_och_egen_rank(h_lopp, custom_vikter=akt_vk)
+                    t1_o = sum(1 for l_c in h_lopp if vinnare_h.get(l_c["avd"]) in l_c["hastar"] and l_c["hastar"][vinnare_h[l_c["avd"]]].get("AutoEgenRank") == 1)
+                    t3_o = sum(1 for l_c in h_lopp if vinnare_h.get(l_c["avd"]) in l_c["hastar"] and l_c["hastar"][vinnare_h[l_c["avd"]]].get("AutoEgenRank", 99) <= 3)
+                    omg_detaljer.append(f"| {h_dt} | {h_sp} {h_bana} | {len(vinnare_h)} lopp | **{t1_o}** vinnare som 1:a | **{t3_o}** vinnare Topp 3 |")
+                except Exception:
+                    pass
+            prog_t.empty()
+
+            if omg_detaljer:
+                st.markdown("**1. Resultat per historisk omgång (före ny kalibrering):**")
+                st.markdown("\n".join(["| Datum | Omgång | Avgjorda | Träff som 1:a | Träff Topp 3 |", "| :---: | :--- | :---: | :---: | :---: |"] + omg_detaljer))
+
+                # Välj den kandidatmodell som fick flest Topp 3- och Topp 1-träffar i backtestet
+                basta_namn, basta_vk = max(kandidat_modeller, key=lambda m: (modell_poang[m[0]][1] * 2 + modell_poang[m[0]][0]))
+                basta_vk_save = dict(basta_vk)
+                basta_vk_save["version"] = f"{basta_namn} (Kalibrerad {datetime.now(ZoneInfo('Europe/Stockholm')).strftime('%Y-%m-%d %H:%M')})"
+                json.dump(basta_vk_save, open(vikter_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+                st.markdown("**2. Jämförelse av modeller på alla analyserade lopp:**")
+                m_tbl = ["| Modell | Analyserade lopp | Vinnare som 1:a | Vinnare Topp 3 | Status |", "| :--- | :---: | :---: | :---: | :--- |"]
+                for m_n, _ in kandidat_modeller:
+                    p1, p3, tot_l = modell_poang[m_n]
+                    st_lbl = "✅ **VALD NY MODELL**" if m_n == basta_namn else "Testad"
+                    m_tbl.append(f"| {m_n} | {tot_l} | **{p1}** ({int(round(p1/max(tot_l,1)*100))}%) | **{p3}** ({int(round(p3/max(tot_l,1)*100))}%) | {st_lbl} |")
+                st.markdown("\n".join(m_tbl))
+                st.success(f"🎉 Ny modell **{basta_vk_save['version']}** har sparats och aktiverats automatiskt för alla framtida analyser!")
 
         st.subheader("🗄️ Sök & filtrera i historiska starter och klasser")
         conn_v = sqlite3.connect(db_fil)
