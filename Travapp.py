@@ -1518,11 +1518,11 @@ with flik_bygg:
         if os.path.exists(senaste_fil):
             try:
                 d = json.load(open(senaste_fil, "r", encoding="utf-8"))
-                if d.get("schema_v") == "tom_default_v2":
+                if d.get("schema_v") == "tom_default_v3":
                     return d
             except Exception:
                 pass
-        return {"schema_v": "tom_default_v2", "spel_val": {}}
+        return {"schema_v": "tom_default_v3", "spel_val": {}}
 
     def spara_senaste_state(d):
         try:
@@ -1648,7 +1648,7 @@ with flik_bygg:
     sparade_for_gid = senaste_data.get("spel_val", {}).get(gid, {})
     for lopp in lopp_lista:
         avd, h_dict = lopp["avd"], lopp["hastar"]
-        sk = f"sel_{gid}_{avd}"
+        sk = f"sel_v3_{gid}_{avd}"
         if sk not in st.session_state:
             st.session_state[sk] = {nr for nr in sparade_for_gid.get(str(avd), []) if nr in h_dict and not h_dict[nr]["Struken"]}
 
@@ -1669,7 +1669,7 @@ with flik_bygg:
         alla_grupp_regler.extend([g for g in st.session_state.get(f"rr_list_{gid}", []) if g.get("aktiv", True)])
         alla_summa_regler.extend([s for s in st.session_state.get(f"rr_sum_{gid}", []) if s.get("aktiv", True)])
 
-    valda_hastar_pre = [[l["hastar"][nr] for nr in sorted(st.session_state[f"sel_{gid}_{l['avd']}"]) if nr in l["hastar"] and not l["hastar"][nr]["Struken"]] for l in lopp_lista]
+    valda_hastar_pre = [[l["hastar"][nr] for nr in sorted(st.session_state[f"sel_v3_{gid}_{l['avd']}"]) if nr in l["hastar"] and not l["hastar"][nr]["Struken"]] for l in lopp_lista]
     tackning_counts = {l["avd"]: {} for l in lopp_lista}
     pre_red_total = 0
     if not any(len(v) == 0 for v in valda_hastar_pre):
@@ -1864,7 +1864,7 @@ with flik_bygg:
                     st.rerun()
 
             for nr, h in sorterade_hastar:
-                ar_v = nr in st.session_state[f"sel_{gid}_{vald_avd_nr}"]
+                ar_v = nr in st.session_state[f"sel_v3_{gid}_{vald_avd_nr}"]
                 h_last = st.session_state.get(f"hlas_{gid}_{vald_avd_nr}_{nr}", False)
                 bg = "#e5e7eb" if h["Struken"] else ("#86efac" if ar_v else ("#fca5a5" if h["StakeDistributionPercent"] < 3.0 else "#fef08a"))
                 c_base = f"background:{bg}; color:#111; font-size:0.71rem; height:24px; line-height:22px; padding:0 3px; border-bottom:1px solid #cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"
@@ -1875,8 +1875,8 @@ with flik_bygg:
                     if cname == "Nr":
                         if h["Struken"]: cell.button(str(nr), key=f"avd_nr_{gid}_{vald_avd_nr}_{nr}", disabled=True)
                         elif cell.button(str(nr), key=f"avd_nr_{gid}_{vald_avd_nr}_{nr}", type="primary" if ar_v else "secondary", disabled=h_last):
-                            if ar_v: st.session_state[f"sel_{gid}_{vald_avd_nr}"].remove(nr)
-                            else: st.session_state[f"sel_{gid}_{vald_avd_nr}"].add(nr)
+                            if ar_v: st.session_state[f"sel_v3_{gid}_{vald_avd_nr}"].remove(nr)
+                            else: st.session_state[f"sel_v3_{gid}_{vald_avd_nr}"].add(nr)
                             st.rerun()
                     elif cname == "Prio":
                         p_btns = cell.columns(4, gap="small")
@@ -1990,12 +1990,12 @@ with flik_bygg:
         dolj_strukna = c_ov2.checkbox("Dölj strukna", value=False, key=f"ov_ds_{gid}")
         visa_bara_valda = c_ov3.checkbox("Visa bara valda", value=False, key=f"ov_vv_{gid}")
         if c_ov4.button("🗑️ Rensa val", key=f"ov_clr_{gid}", use_container_width=True):
-            for l_clr in lopp_lista: st.session_state[f"sel_{gid}_{l_clr['avd']}"] = set()
+            for l_clr in lopp_lista: st.session_state[f"sel_v3_{gid}_{l_clr['avd']}"] = set()
             st.rerun()
 
         for lopp in lopp_lista:
             avd, h_dict = lopp["avd"], lopp["hastar"]
-            valda_set = st.session_state[f"sel_{gid}_{avd}"]
+            valda_set = st.session_state[f"sel_v3_{gid}_{avd}"]
             ar_last = st.session_state.setdefault(f"las_{gid}_{avd}", False)
             h_items = [h for _, h in sorted(h_dict.items()) if not (dolj_strukna and h["Struken"])]
             if sort_val == "ATG-rank": h_items.sort(key=lambda x: x["RankATG"])
@@ -2297,7 +2297,7 @@ with flik_bygg:
         for lopp in lopp_lista:
             avd, h_dict = lopp["avd"], lopp["hastar"]
             max_nr = max(h_dict.keys()) if h_dict else 12
-            v_set = st.session_state[f"sel_{gid}_{avd}"]
+            v_set = st.session_state[f"sel_v3_{gid}_{avd}"]
             ar_l = st.session_state.setdefault(f"las_{gid}_{avd}", False)
             row_c = st.columns([0.9] + [0.48]*max_nr + [0.42, 0.72], gap="small")
             row_c[0].markdown(f"**{speltyp}-{avd}**")
@@ -2316,8 +2316,8 @@ with flik_bygg:
                 st.rerun()
             valda_hastar.append([h_dict[nr] for nr in sorted(v_set) if nr in h_dict])
         st.markdown('</div>', unsafe_allow_html=True)
-        senaste_data["schema_v"] = "tom_default_v2"; senaste_data["valt_spel_namn"], senaste_data["gid"] = valt_spel_namn, gid
-        senaste_data.setdefault("spel_val", {})[gid] = {str(l["avd"]): sorted(list(st.session_state[f"sel_{gid}_{l['avd']}"])) for l in lopp_lista}
+        senaste_data["schema_v"] = "tom_default_v3"; senaste_data["valt_spel_namn"], senaste_data["gid"] = valt_spel_namn, gid
+        senaste_data.setdefault("spel_val", {})[gid] = {str(l["avd"]): sorted(list(st.session_state[f"sel_v3_{gid}_{l['avd']}"])) for l in lopp_lista}
         spara_senaste_state(senaste_data)
 
     with col_m_inst:
@@ -2517,7 +2517,7 @@ with flik_bygg:
             noll_hastar = []
             for l_chk in lopp_lista:
                 avd_c = l_chk["avd"]
-                for nr_c in sorted(st.session_state[f"sel_{gid}_{avd_c}"]):
+                for nr_c in sorted(st.session_state[f"sel_v3_{gid}_{avd_c}"]):
                     if slut_tackning.get(avd_c, {}).get(nr_c, 0) == 0:
                         noll_hastar.append(f"{speltyp}-{avd_c}: **{nr_c}. {l_chk['hastar'][nr_c]['Namn']}**")
             if noll_hastar:
@@ -2533,10 +2533,10 @@ with flik_bygg:
 
         cf1, cf2 = st.columns(2, gap="small")
         if cf1.button("Spara", key=f"btn_sp_{gid}", use_container_width=True):
-            json.dump({"gid": gid, "speltyp": speltyp, "val": {str(l["avd"]): sorted(list(st.session_state[f"sel_{gid}_{l['avd']}"])) for l in lopp_lista}}, open(os.path.join(spara_mapp, f"{v_fn.strip()}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            json.dump({"gid": gid, "speltyp": speltyp, "val": {str(l["avd"]): sorted(list(st.session_state[f"sel_v3_{gid}_{l['avd']}"])) for l in lopp_lista}}, open(os.path.join(spara_mapp, f"{v_fn.strip()}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             st.toast(f"Sparade {v_fn.strip()}.json!")
         if cf2.button("Rensa", key=f"btn_clr_all_{gid}", use_container_width=True):
-            for l_c in lopp_lista: st.session_state[f"sel_{gid}_{l_c['avd']}"] = set()
+            for l_c in lopp_lista: st.session_state[f"sel_v3_{gid}_{l_c['avd']}"] = set()
             st.rerun()
 
         cf3, cf4 = st.columns(2, gap="small")
@@ -2548,7 +2548,7 @@ with flik_bygg:
         if st.session_state.get(f"visa_spara_som_{gid}", False):
             nytt_sp = st.text_input("Nytt filnamn", value=f"{v_fn.strip()}_kopia", key=f"nytt_sp_{gid}")
             if st.button("💾 Spara kopia", key=f"ok_sps_{gid}"):
-                json.dump({"gid": gid, "speltyp": speltyp, "val": {str(l["avd"]): sorted(list(st.session_state[f"sel_{gid}_{l['avd']}"])) for l in lopp_lista}}, open(os.path.join(spara_mapp, f"{nytt_sp.strip()}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+                json.dump({"gid": gid, "speltyp": speltyp, "val": {str(l["avd"]): sorted(list(st.session_state[f"sel_v3_{gid}_{l['avd']}"])) for l in lopp_lista}}, open(os.path.join(spara_mapp, f"{nytt_sp.strip()}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
                 st.session_state[f"visa_spara_som_{gid}"] = False; st.success("Sparat!")
 
         if st.session_state.get(f"visa_kopiera_{gid}", False):
@@ -2774,7 +2774,7 @@ with flik_bygg:
             st.markdown("**Fördelning: Med från början & Kvar till nästa lopp**")
             for l_f in lopp_lista:
                 avd_f = l_f["avd"]
-                orig_valda = sorted(list(st.session_state[f"sel_{gid}_{avd_f}"]))
+                orig_valda = sorted(list(st.session_state[f"sel_v3_{gid}_{avd_f}"]))
                 if not orig_valda: continue
                 status_icon = "🏁" if avd_f in vinnare_map else ("➡️ **NÄSTA LOPP**" if avd_f == nasta_avd else "⏳")
                 st.markdown(f"**{speltyp}-{avd_f}** ({status_icon})")
