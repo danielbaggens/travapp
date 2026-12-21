@@ -986,13 +986,13 @@ with flik_bygg:
                 if ks and ks[0] >= 5 and (ks[1] / ks[0]) >= 0.18:
                     taggar.append("Kusk i form")
                 if int(nr_a) in j_ins.get("basta_spar", set()):
-                    taggar.append("Jens-sp?r (+)")
+                    taggar.append("Jens-spår (+)")
                 elif int(nr_a) in j_ins.get("varning_spar", set()):
-                    taggar.append("Jens-sp?r (-)")
+                    taggar.append("Jens-spår (-)")
                 if int(nr_a) in j_ins.get("basta_spar", set()):
-                    taggar.append("Jens-sp?r (+)")
+                    taggar.append("Jens-spår (+)")
                 elif int(nr_a) in j_ins.get("varning_spar", set()):
-                    taggar.append("Jens-sp?r (-)")
+                    taggar.append("Jens-spår (-)")
                 tr_extra = st.session_state.get(f"tr_taggar_{gid}", {}).get(f"{l_a['avd']}_{nr_a}")
                 if tr_extra: taggar.append(tr_extra)
                 h_a["AnalysTaggar"] = " | ".join(taggar) if taggar else "-"
