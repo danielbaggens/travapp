@@ -1069,6 +1069,8 @@ with flik_bygg:
                 g.setdefault("aktiv", True)
                 g.setdefault("lopp", set(range(1, len(lopp_lista) + 1)))
         return gr_out, sr_out
+    tab_rankred, tab_intervall, tab_grupp, tab_multi, tab_utg = st.tabs(["Rankreducering", "Intervallreducering", "Gruppintervall", "Multireducering", "Utg?ngar"])
+
     with tab_rankred:
         c_rr_top1, c_rr_top2, c_rr_top3 = st.columns([1.2, 1.8, 1.0], gap="small")
         anv_rr_mall = c_rr_top1.checkbox("Använd rankvariabelreducering", value=True, key=f"use_rr_{gid}")
