@@ -1914,8 +1914,8 @@ with flik_bygg:
         st.subheader("🧪 Torrkörning & Backtest mot historiska omgångar (5-10 år bakåt -> Kalibrering)")
         ctk1, ctk2, ctk3 = st.columns([1.2, 1.1, 2.0])
         dagar_hist = ctk1.selectbox("Hämta historik bakåt", [365, 730, 1825, 2555, 3650], index=2, format_func=lambda d: f"{int(round(d/365))} år bakåt ({d} dgr ? V85/V75/V86/GS75/V64/V65/V5/V4)", key=f"sel_dagar_5y_{gid}")
-        antal_tk = ctk2.selectbox("Omgångar i torrkörning", [15, 30, 50, 100], index=1, key=f"sel_tk_ant_{gid}")
-        if ctk3.button("?? Hämta historik & kör torrkörning + modellkalibrering", key=f"btn_run_tk_{gid}", type="primary", use_container_width=True):
+        antal_tk = ctk2.selectbox("Omgångar i torrkörning", [25, 50, 100, 250, 500, 1000, "Alla i databasen"], index=1, key=f"sel_tk_ant_{gid}")
+        if ctk3.button("▶️ Hämta historik & kör torrkörning + modellkalibrering", key=f"btn_run_tk_{gid}", type="primary", use_container_width=True):
             hamta_historiska_omgongar_till_db(int(dagar_hist))
             ant_num = 999999 if antal_tk == "Alla i databasen" else int(antal_tk)
             tk_res = torrkor_modell_mot_historik(antal_omgangar=ant_num, kalibrera_forst=True)
