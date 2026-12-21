@@ -891,7 +891,7 @@ with flik_bygg:
         conn_j.close()
         return sparade_cnt, len(kandidat_urls)
 
-    def hamta_jens_insikter_for_lopp(bana_namn, speltyp_in, klass_in, startmetod_in, distans_in):
+    def hamta_jens_insikter_for_lopp(bana_tavling, speltyp_in, klass_in, startmetod_in, distans_in):
         insikter = {"basta_spar": set(), "varning_spar": set(), "barfota_bonus": False, "bike_bonus": False, "sammanfattning": []}
         try:
             conn_ji = sqlite3.connect(db_fil)
@@ -920,7 +920,7 @@ with flik_bygg:
             pass
         return insikter
 
-    def hamta_jens_insikter_for_lopp(bana_namn, speltyp_in, klass_in, startmetod_in, distans_in):
+    def hamta_jens_insikter_for_lopp(bana_tavling, speltyp_in, klass_in, startmetod_in, distans_in):
         insikter = {"basta_spar": set(), "varning_spar": set(), "sammanfattning": []}
         try:
             conn_ji = sqlite3.connect(db_fil)
@@ -985,10 +985,12 @@ with flik_bygg:
                 ks = kusk_stat.get(h_a.get("Kusk", "-").split()[-1])
                 if ks and ks[0] >= 5 and (ks[1] / ks[0]) >= 0.18:
                     taggar.append("Kusk i form")
+                j_ins = hamta_jens_insikter_for_lopp(tavlings_bana, "", l_a.get("klass", ""), l_a.get("startmetod", ""), l_a.get("distans", 2140))
                 if int(nr_a) in j_ins.get("basta_spar", set()):
                     taggar.append("Jens-spår (+)")
                 elif int(nr_a) in j_ins.get("varning_spar", set()):
                     taggar.append("Jens-spår (-)")
+                j_ins = hamta_jens_insikter_for_lopp(tavlings_bana, "", l_a.get("klass", ""), l_a.get("startmetod", ""), l_a.get("distans", 2140))
                 if int(nr_a) in j_ins.get("basta_spar", set()):
                     taggar.append("Jens-spår (+)")
                 elif int(nr_a) in j_ins.get("varning_spar", set()):
