@@ -956,7 +956,7 @@ with flik_bygg:
         prog_h.empty()
         return nya_omg
 
-    def hamta_jens_insikter_for_lopp(bana_tavling, speltyp_in, klass_in, startmetod_in, distans_in):
+    def hamta_jens_insikter_for_lopp(tavlings_bana, speltyp_in, klass_in, startmetod_in, distans_in):
         insikter = {"basta_spar": set(), "varning_spar": set(), "barfota_bonus": False, "bike_bonus": False, "sammanfattning": []}
         try:
             conn_ji = sqlite3.connect(db_fil)
@@ -985,7 +985,7 @@ with flik_bygg:
             pass
         return insikter
 
-    def hamta_jens_insikter_for_lopp(bana_tavling, speltyp_in, klass_in, startmetod_in, distans_in):
+    def hamta_jens_insikter_for_lopp(tavlings_bana, speltyp_in, klass_in, startmetod_in, distans_in):
         insikter = {"basta_spar": set(), "varning_spar": set(), "sammanfattning": []}
         try:
             conn_ji = sqlite3.connect(db_fil)
@@ -1058,7 +1058,7 @@ with flik_bygg:
                     taggar.append("Spetsbud")
 
                 # 2. Banprofil (Kort upplopp, Open Stretch & L?ngt upplopp)
-                b_low = bana_tavling.lower()
+                b_low = tavlings_bana.lower()
                 if any(b in b_low for b in ["g?vle", "eskilstuna", "bolln?s", "hagmyren", "romme"]) and "Spetsbud" in taggar:
                     taggar.append("Kort upplopp (+)")
                 elif any(b in b_low for b in ["?by", "skellefte?"]) and "auto" in sm_lopp and int(nr_a) in (1, 8, 9):
