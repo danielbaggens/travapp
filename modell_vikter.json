@@ -12,7 +12,7 @@
   "w_plats": 1.5,
   "w_rek": 2.0,
   "w_streckb": 2.0,
-  "w_spar": 0.579,
+  "w_spar": 0.594,
   "w_barfota": 3.5,
   "w_skor_pa": -2.0,
   "w_vagn": 2.5,
@@ -27,16 +27,16 @@
   "w_kuskplus": 2.0,
   "w_galopp": 0.575,
   "w_jens_spar": 0.654,
-  "version": "100%-Kalibrerad Global 2026-12-23 22:04",
+  "version": "100%-Kalibrerad Global 2026-12-23 22:58",
   "w_streck": 1.0,
   "w_varde": 0.5,
   "w_vinter": 1.0,
   "w_form_t3": 0.427,
-  "w_seger_sen": 0.364,
+  "w_seger_sen": 0.342,
   "w_tatt": 0.401,
   "w_dist": 0.431,
   "w_rekord": 0.138,
   "w_kusk_form": 0.764,
   "w_st12": 1.5,
-  "w_volt58": 1.274
+  "w_volt58": 1.26
 }

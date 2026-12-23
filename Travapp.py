@@ -1665,7 +1665,7 @@ with flik_bygg:
                     (w_form_eff if "Toppform" in t_str else 0) +
                     (vk.get("w_arstid", 2.5) if any(w in t_str for w in ["Vinterhäst", "Vårhäst", "Sommarhäst", "Hösthäst"]) else 0) +
                     (w_kusk_eff if "Kusk i form" in t_str else 0) +
-                    (-abs(vk.get("w_vila", 3.0)) if "Lång vila" in t_str else 0) +
+                    ((-0.5 * abs(vk.get("w_vila", 3.0)) if l_v.get("klass") == "Kallblod" else -abs(vk.get("w_vila", 3.0))) if "Lång vila" in t_str else 0) +
                     (vk.get("w_barfota", 3.5) if ("Barfota" in t_str or "Vårbarfota" in t_str) else 0) +
                     (vk.get("w_skor_pa", -2.0) if "Skor på" in t_str else 0) +
                     (vk.get("w_vinter", 3.0) if "Skovan på vintern" in t_str else 0) +
@@ -1707,7 +1707,7 @@ with flik_bygg:
             for s_idx, h_strk in enumerate([x for x in l_v["hastar"].values() if x["Struken"]], start=len(scored) + 1):
                 h_strk["AutoEgenRank"] = s_idx
                 h_strk["SpikForslag"] = False
-        rank1_kand = [r for r in varde_rader if r["auto_rank"] == 1 and r["diff"] >= -2.0]
+        rank1_kand = [r for r in varde_rader if r["auto_rank"] == 1 and r["diff"] >= -2.0 and r["spik_styrka"] >= 4.2]
         rank1_kand.sort(key=lambda x: -x["spik_styrka"])
         basta_spik_nycklar = {(r["avd"], r["nr"]) for r in rank1_kand[:2]}
         for r in varde_rader:
@@ -3088,6 +3088,34 @@ with flik_bygg:
         st.markdown("\n".join(dv_rows))
         st.divider()
 
+        st.markdown("### 📋 Detaljerad vinnarinformation")
+        dv_rows = [
+            "| Avd | System kvar | Värde | Nr | Prio | Namn | Bana | Kusk | Tränare | Insats% | Täckning |",
+            "| :---: | :---: | :---: | :---: | :---: | :--- | :---: | :--- | :--- | :---: | :---: |"
+        ]
+        kvar_system = oms_est / max(radpris, 0.1)
+        for l_dv in lopp_lista:
+            avd_d = l_dv["avd"]
+            v_nr_d = vinnare_map.get(avd_d)
+            if v_nr_d and v_nr_d in l_dv["hastar"]:
+                hd_v = l_dv["hastar"][v_nr_d]
+                ins_pct = float(hd_v.get("StakeDistributionPercent", 0) or 0)
+                kvar_system = max(1, int(round(kvar_system * max(ins_pct / 100.0, 0.005))))
+                varde_kr = int(round((oms_est * aterbet) / max(kvar_system, 1)))
+                prio_d = st.session_state.get(f"prio_{gid}_{avd_d}", {}).get(str(v_nr_d), "-") or "-"
+                bana_d = berakna_bana_avstand(hd_v.get("HemmaBana", ""), valt_spel["bana"]).split()[0]
+                tack_rader = sum(kr["rader"] for kr in kupong_resultat if v_nr_d in kr["avd_sets"][avd_d - 1])
+                tot_k_rader = max(sum(kr["rader"] for kr in kupong_resultat), 1)
+                tack_pct = (tack_rader / tot_k_rader) * 100.0
+                mark_s = "✅" if tack_rader > 0 else "❌"
+                dv_rows.append(
+                    f"| {mark_s} **{speltyp}-{avd_d}** | {kvar_system:,} | **{varde_kr:,} kr** | **{v_nr_d}** | **{prio_d}** | **{hd_v['Namn']}** | {bana_d} | {hd_v.get('Kusk','-')} | {hd_v.get('Tranare','-')} | {ins_pct:.2f}% | {tack_pct:.1f}% ({tack_rader}) |".replace(",", " ")
+                )
+            else:
+                dv_rows.append(f"| ⏳ **{speltyp}-{avd_d}** | - | - | - | - | *Ej avgjort* | - | - | - | - | - |")
+        st.markdown("\n".join(dv_rows))
+        st.divider()
+
         c_kr1, c_kr2 = st.columns([2.5, 1.5])
         with c_kr1:
             st.markdown(f"**Kuponger ({len(kupong_resultat)} st)** • Avgjorda lopp: **{len(vinnare_map)} / {len(lopp_lista)}**")
@@ -3097,20 +3125,117 @@ with flik_bygg:
                 k_tbl.append(f"| {kr['nr']} | {kr['rader']} | **{kr['ratt']}** | {kr['max_ratt']} | " + " | ".join(avd_cells) + " |")
             st.markdown("\n".join(k_tbl))
         with c_kr2:
-            st.markdown("**Fördelning: Med från början & Kvar till nästa lopp**")
-            for l_f in lopp_lista:
-                avd_f = l_f["avd"]
-                orig_valda = sorted(list(st.session_state[f"sel_v3_{gid}_{avd_f}"]))
-                if not orig_valda: continue
-                st.markdown(f"**{speltyp}-{avd_f}**")
-                for h_nr in orig_valda:
-                    h_obj = l_f["hastar"][h_nr]
-                    r_alla = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == len(lopp_lista) and h_nr in kr["avd_sets"][avd_f - 1])
-                    r_1fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == len(lopp_lista) - 1 and h_nr in kr["avd_sets"][avd_f - 1])
-                    r_2fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == len(lopp_lista) - 2 and h_nr in kr["avd_sets"][avd_f - 1])
-                    st.caption(f"**{h_nr} {h_obj['Namn']}** ({h_obj['StakeDistributionPercent']:.1f}%) • **({r_alla}/{r_1fel}/{r_2fel})**")
-            max_vinst_est = int(oms_est * aterbet) if any(kr["max_ratt"] == len(lopp_lista) for kr in kupong_resultat) else 0
-            st.markdown(f"**Maxvinst: {max_vinst_est:,} kr**".replace(",", " "))
+            n_avd_tot = len(lopp_lista)
+            r_tot_alla = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot)
+            r_tot_1fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 1)
+            r_tot_2fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 2)
+            st.markdown(
+                f"<div class='hpt-box'><div class='hpt-hdr'>Status</div>"
+                f"<div style='font-size:0.76rem; line-height:1.45;'>"
+                f"<b>{r_tot_alla:,}</b> rader med {n_avd_tot} rätt<br>"
+                f"<b>{r_tot_1fel:,}</b> rader med {n_avd_tot - 1} rätt<br>"
+                f"<b>{r_tot_2fel:,}</b> rader med {n_avd_tot - 2} rätt</div></div>".replace(",", " "),
+                unsafe_allow_html=True
+            )
+
+            nasta_avd = next((l["avd"] for l in lopp_lista if l["avd"] not in vinnare_map), None)
+            nasta_rader = []
+            if nasta_avd:
+                l_nx = lopp_lista[nasta_avd - 1]
+                for h_nr in sorted(list(st.session_state[f"sel_v3_{gid}_{nasta_avd}"])):
+                    if h_nr not in l_nx["hastar"]: continue
+                    h_obj = l_nx["hastar"][h_nr]
+                    ra = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot and h_nr in kr["avd_sets"][nasta_avd - 1])
+                    r1 = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 1 and h_nr in kr["avd_sets"][nasta_avd - 1])
+                    r2 = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 2 and h_nr in kr["avd_sets"][nasta_avd - 1])
+                    nasta_rader.append(f"<b>{h_nr}</b> {h_obj['Namn']} <span style='float:right;'>({ra}/{r1}/{r2})</span>")
+            max_vinst_est = int(oms_est * aterbet) if r_tot_alla > 0 else 0
+            nx_html = "<br>".join(nasta_rader) if nasta_rader else "<i>Alla avdelningar avgjorda</i>"
+            st.markdown(
+                f"<div class='hpt-box'><div class='hpt-hdr'>Nästa lopp {f'({speltyp}-{nasta_avd})' if nasta_avd else ''}</div>"
+                f"<div style='font-size:0.75rem; line-height:1.45;'>{nx_html}<br><br>"
+                f"<b>Maxvinst: {max_vinst_est:,} kr</b></div></div>".replace(",", " "),
+                unsafe_allow_html=True
+            )
+
+            payouts_raw = pool_info.get("result", {}).get("payouts", {}) or pool_info.get("payouts", {}) or {}
+            utd_map_kr = {}
+            utd_rader = []
+            for k_p in sorted(payouts_raw.keys(), key=lambda x: -int(x) if str(x).isdigit() else 0):
+                p_obj = payouts_raw[k_p]
+                amt = p_obj.get("amount", 0) if isinstance(p_obj, dict) else p_obj
+                if amt:
+                    kr_v = int(amt / 100)
+                    if str(k_p).isdigit(): utd_map_kr[int(k_p)] = kr_v
+                    utd_rader.append(f"<b>{k_p} rätt:</b> {kr_v:,} kr".replace(",", " "))
+            if not utd_rader and r_tot_alla > 0 and godkanda_rader:
+                utd_rader.append(f"<b>{n_avd_tot} rätt (uppsk.):</b> {min(x[1] for x in godkanda_rader):,} kr".replace(",", " "))
+            utd_html = "<br>".join(utd_rader) if utd_rader else "<i>Väntar på ATG-utdelning...</i>"
+            st.markdown(
+                f"<div class='hpt-box'><div class='hpt-hdr'>Lägsta utdelning</div>"
+                f"<div style='font-size:0.75rem; line-height:1.45;'>{utd_html}</div></div>",
+                unsafe_allow_html=True
+            )
+
+            # Resultat-box (vinnare avd 1..N + antal vinnande rader & total vinst)
+            res_lista_html = []
+            for l_rs in lopp_lista:
+                a_rs = l_rs["avd"]
+                vn_rs = vinnare_map.get(a_rs)
+                if vn_rs and vn_rs in l_rs["hastar"]:
+                    res_lista_html.append(f"<b>{a_rs}:</b> {vn_rs} {l_rs['hastar'][vn_rs]['Namn']}")
+                else:
+                    res_lista_html.append(f"<b>{a_rs}:</b> -")
+            vinst_rader_html = []
+            total_vinst_kr = 0
+            if len(vinnare_map) == n_avd_tot:
+                for grp_r in [n_avd_tot, n_avd_tot - 1, n_avd_tot - 2]:
+                    if grp_r < 4: continue
+                    ant_v_rader = 0
+                    for kr in kupong_resultat:
+                        # Räkna hur många rader på kupongen som fick exakt grp_r rätt
+                        antal_träff_avd = [1 if vinnare_map.get(ai) in aset else 0 for ai, aset in enumerate(kr["avd_sets"], start=1)]
+                        if sum(antal_träff_avd) == grp_r:
+                            ant_v_rader += math.prod(max(len(aset) - (1 if vinnare_map.get(ai) in aset else 0), 1) if vinnare_map.get(ai) not in aset else 1 for ai, aset in enumerate(kr["avd_sets"], start=1))
+                    grp_vinst = ant_v_rader * utd_map_kr.get(grp_r, 0) * flerbong_mult
+                    total_vinst_kr += grp_vinst
+                    vinst_rader_html.append(f"<b>{grp_r} rätt ({ant_v_rader}):</b> {grp_vinst:,} kr".replace(",", " "))
+                vinst_rader_html.append(f"<hr style='margin:4px 0;'><b>Total Vinst: {total_vinst_kr:,} kr</b>".replace(",", " "))
+            st.markdown(
+                f"<div class='hpt-box'><div class='hpt-hdr'>Resultat</div>"
+                f"<div style='font-size:0.75rem; line-height:1.45;'>{'<br>'.join(res_lista_html)}"
+                f"{'<br><br>' + '<br>'.join(vinst_rader_html) if vinst_rader_html else ''}</div></div>",
+                unsafe_allow_html=True
+            )
+        ev_avd = nasta_avd or len(lopp_lista)
+        l_ev = lopp_lista[ev_avd - 1]
+        rc_ev = raw_races[ev_avd - 1] if ev_avd - 1 < len(raw_races) else {}
+        atg_ev_map = {s_ev.get("number"): s_ev.get("pools", {}).get(speltyp, {}).get("potentialPayouts", {}) for s_ev in rc_ev.get("starts", []) if s_ev.get("pools", {}).get(speltyp, {}).get("potentialPayouts")}
+        with st.expander(f"💰 EVENTUELLA VÄRDEN INFÖR AVD {ev_avd} ({speltyp}-{ev_avd})", expanded=True):
+            st.caption("Tabellen visar vad utdelningen blir om hästen vinner (* = Över 1 000 000 kr / Jackpot).")
+            ev_rows = [f"| Häst | {n_avd_tot} RÄTT | {n_avd_tot - 1} RÄTT | {n_avd_tot - 2} RÄTT |", "| :--- | :---: | :---: | :---: |"]
+            prob_hittills = 1.0
+            for a_done, w_done in vinnare_map.items():
+                if a_done != ev_avd and w_done in lopp_lista[a_done - 1]["hastar"]:
+                    prob_hittills *= max(float(lopp_lista[a_done - 1]["hastar"][w_done].get("StakeDistributionPercent", 1.0) or 1.0) / 100.0, 0.002)
+            pott_topp = oms_est * (0.40 if speltyp == "V75" else 0.35) * aterbet / 0.26
+            pott_1fel, pott_2fel = oms_est * 0.20, oms_est * 0.40
+            for nr_e, h_e in sorted(l_ev["hastar"].items()):
+                if h_e["Struken"]:
+                    ev_rows.append(f"| {nr_e} {h_e['Namn']} | Struken | Struken | Struken |")
+                    continue
+                if nr_e in atg_ev_map:
+                    ep = atg_ev_map[nr_e]
+                    v_top = ep.get(str(n_avd_tot), {}).get("amount", 0) / 100.0
+                    v_1f = ep.get(str(n_avd_tot - 1), {}).get("amount", 0) / 100.0
+                    v_2f = ep.get(str(n_avd_tot - 2), {}).get("amount", 0) / 100.0
+                else:
+                    p_h = max(float(h_e.get("StakeDistributionPercent", 0.5) or 0.5) / 100.0, 0.001)
+                    sys_top = max((oms_est / max(radpris, 0.1)) * prob_hittills * p_h, 0.2)
+                    v_top, v_1f, v_2f = pott_topp / sys_top, pott_1fel / max(sys_top * 18.0, 1.0), pott_2fel / max(sys_top * 160.0, 1.0)
+                s_top = "*" if v_top > 1000000 else f"{int(round(v_top)):,} kr".replace(",", " ")
+                ev_rows.append(f"| **{nr_e}** {h_e['Namn']} | **{s_top}** | {int(round(v_1f)):,} kr | {int(round(v_2f)):,} kr |".replace(",", " "))
+            st.markdown("\n".join(ev_rows))
 
 with flik_ratta:
     st.subheader("🔴 Live-rättning – Följ ditt system lopp för lopp")
