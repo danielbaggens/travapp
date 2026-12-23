@@ -1,139 +1,492 @@
 {
-  "uppdaterad": "2026-12-23 21:19",
-  "antal_kronikor": 1536,
-  "ban_spar_plus": {},
-  "ban_spar_minus": {},
-  "specialregler": {
-    "spartrappa_12_fav_eller_skrall": true,
-    "volt_spar_5_8_varning": true,
-    "ny_regi_bonus": true,
-    "vinter_spets_damping": true
+  "uppdaterad": "2026-12-23 22:00",
+  "antal_kronikor": 1595,
+  "ban_spar_plus": {
+    "Åby": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "Östersund": [
+      1,
+      2,
+      5,
+      7,
+      8,
+      10,
+      12
+    ],
+    "Solvalla": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "Jägersro": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+    ],
+    "Kalmar": [
+      1,
+      2,
+      5,
+      6,
+      8,
+      10,
+      11
+    ],
+    "Eskilstuna": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      11,
+      12
+    ],
+    "Bergsåker": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12
+    ],
+    "Boden": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      10,
+      11,
+      12
+    ],
+    "Umåker": [
+      2,
+      5,
+      6,
+      8
+    ],
+    "Årjäng": [
+      1,
+      4,
+      5,
+      8,
+      11
+    ],
+    "Gävle": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "Färjestad": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      11,
+      12
+    ],
+    "Axevalla": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "Dannero": [
+      2,
+      5,
+      8
+    ],
+    "Vaggeryd": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9
+    ],
+    "Örebro": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12
+    ],
+    "Lindesberg": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      12
+    ],
+    "Mantorp": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      12
+    ],
+    "Bollnäs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      12
+    ],
+    "Rättvik": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      11,
+      12
+    ],
+    "Visby": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      11
+    ],
+    "Halmstad": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "Solänget": [
+      1,
+      4,
+      5,
+      8,
+      12
+    ],
+    "Tingsryd": [
+      1,
+      3,
+      5,
+      8,
+      10
+    ],
+    "Romme": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12
+    ],
+    "Åmål": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9
+    ],
+    "Hagmyren": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      9
+    ],
+    "Skellefteå": [
+      1,
+      6,
+      9
+    ],
+    "Global": [
+      4,
+      5,
+      11
+    ]
   },
-  "senaste_kronikor": [
-    {
-      "datum": "2026-12-23",
-      "titel": "Jens Sjödén: \"Statistikkollen Bollnäs\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-12-23",
-      "titel": "Statistikanalys V75 uppesittarkv?llen (Bolln?s)",
-      "division": "V75"
-    },
-    {
-      "datum": "2026-12-21",
-      "titel": "omgangen-med-flest-spetsvinnare",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-12-21",
-      "titel": "Jens Sjödén: \"Statistikkollen Bollnäs\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-12-18",
-      "titel": "V75 från alla håll: Halmstad 19 december",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-12-18",
-      "titel": "Jens Sjödén: \"Statistikanalys V75\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-12-15",
-      "titel": "Jens Sjödén: \"Statistikkollen Halmstad\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-12-08",
-      "titel": "Jens Sjödén: \"Statistikkollen Östersund\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-12-04",
-      "titel": "Jens Sjödén: \"Statistikanalys V75\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-12-02",
-      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-12-01",
-      "titel": "Jens Sjödén: \"Statistikkollen Åby\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-27",
-      "titel": "Jens Sjödén: \"Statistikanalys V75\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-25",
-      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-18",
-      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-17",
-      "titel": "Jens Sjödén: \"Statistikkollen Jägersro\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-13",
-      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-13",
-      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-11",
-      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-10",
-      "titel": "Jens Sjödén: \"Statistikkollen Eskilstuna\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-06",
-      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-06",
-      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-04",
-      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-11-03",
-      "titel": "Jens Sjödén: \"Statistikkollen Bergsåker\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-10-30",
-      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
-      "division": "Övrig klass"
-    },
-    {
-      "datum": "2026-10-30",
-      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
-      "division": "Övrig klass"
-    }
-  ]
+  "ban_spar_minus": {
+    "Solvalla": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "Jägersro": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "Bollnäs": [
+      1,
+      2,
+      5,
+      12
+    ],
+    "Halmstad": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      12
+    ],
+    "Kalmar": [
+      1,
+      3,
+      5,
+      7,
+      8,
+      10,
+      12
+    ],
+    "Vaggeryd": [
+      1,
+      4,
+      5,
+      8,
+      10,
+      11,
+      12
+    ],
+    "Axevalla": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "Östersund": [
+      1,
+      5,
+      9,
+      10,
+      12
+    ],
+    "Åby": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "Visby": [
+      1,
+      2,
+      8,
+      12
+    ],
+    "Årjäng": [
+      2,
+      5,
+      10
+    ],
+    "Bergsåker": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9
+    ],
+    "Örebro": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      11,
+      12
+    ],
+    "Gävle": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      9,
+      10,
+      12
+    ],
+    "Åmål": [
+      5,
+      8,
+      10
+    ],
+    "Eskilstuna": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "Romme": [
+      1,
+      2,
+      4,
+      10
+    ],
+    "Boden": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "Umåker": [
+      8
+    ],
+    "Hagmyren": [
+      2,
+      5
+    ],
+    "Tingsryd": [
+      2,
+      5
+    ],
+    "Färjestad": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      10,
+      12
+    ],
+    "Lindesberg": [
+      1,
+      2,
+      5,
+      8,
+      10,
+      12
+    ],
+    "Solänget": [
+      2,
+      10
+    ],
+    "Mantorp": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "Skellefteå": [
+      10
+    ],
+    "Rättvik": [
+      10,
+      12
+    ],
+    "Global": [
+      1
+    ]
+  }
 }

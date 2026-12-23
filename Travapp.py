@@ -3060,6 +3060,34 @@ with flik_bygg:
             if bara_vinst and max_mojliga < len(lopp_lista) - 2: continue
             kupong_resultat.append({"nr": k_idx, "rader": kup_rader, "ratt": traffar, "max_ratt": max_mojliga, "avd_sets": effektiva_avd})
 
+        st.markdown("### ?? Detaljerad vinnarinformation")
+        dv_rows = [
+            "| Avd | System kvar | V?rde | Nr | Prio | Namn | Bana | Kusk | Tr?nare | Insats% | T?ckning |",
+            "| :---: | :---: | :---: | :---: | :---: | :--- | :---: | :--- | :--- | :---: | :---: |"
+        ]
+        kvar_system = oms_est / max(radpris, 0.1)
+        for l_dv in lopp_lista:
+            avd_d = l_dv["avd"]
+            v_nr_d = vinnare_map.get(avd_d)
+            if v_nr_d and v_nr_d in l_dv["hastar"]:
+                hd_v = l_dv["hastar"][v_nr_d]
+                ins_pct = float(hd_v.get("StakeDistributionPercent", 0) or 0)
+                kvar_system = max(1, int(round(kvar_system * max(ins_pct / 100.0, 0.005))))
+                varde_kr = int(round((oms_est * aterbet) / max(kvar_system, 1)))
+                prio_d = st.session_state.get(f"prio_{gid}_{avd_d}", {}).get(str(v_nr_d), "-") or "-"
+                bana_d = berakna_bana_avstand(hd_v.get("HemmaBana", ""), valt_spel["bana"]).split()[0]
+                tack_rader = sum(kr["rader"] for kr in kupong_resultat if v_nr_d in kr["avd_sets"][avd_d - 1])
+                tot_k_rader = max(sum(kr["rader"] for kr in kupong_resultat), 1)
+                tack_pct = (tack_rader / tot_k_rader) * 100.0
+                mark_s = "?" if tack_rader > 0 else "?"
+                dv_rows.append(
+                    f"| {mark_s} **{speltyp}-{avd_d}** | {kvar_system:,} | **{varde_kr:,} kr** | **{v_nr_d}** | **{prio_d}** | **{hd_v['Namn']}** | {bana_d} | {hd_v.get('Kusk','-')} | {hd_v.get('Tranare','-')} | {ins_pct:.2f}% | {tack_pct:.1f}% ({tack_rader}) |".replace(",", " ")
+                )
+            else:
+                dv_rows.append(f"| ? **{speltyp}-{avd_d}** | - | - | - | - | *Ej avgjort* | - | - | - | - | - |")
+        st.markdown("\n".join(dv_rows))
+        st.divider()
+
         c_kr1, c_kr2 = st.columns([2.5, 1.5])
         with c_kr1:
             st.markdown(f"**Kuponger ({len(kupong_resultat)} st)** • Avgjorda lopp: **{len(vinnare_map)} / {len(lopp_lista)}**")
