@@ -37,15 +37,15 @@ st.markdown("""
     /* Streamlits riktiga DOM-klasser (st-key-...) för Översikt (1..15), ABCD (0..7), Prio (ABCD) och Reserver (12) */
     div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]),
     div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]),
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]),
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) {
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]),
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) {
         display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
         gap: 0px !important; column-gap: 0px !important; align-items: center !important;
     }
     div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:nth-child(n+2):nth-child(-n+16),
     div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) > div:nth-child(n+2):nth-child(-n+9),
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]) > div,
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) > div {
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]) > div,
+    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) > div {
         flex: 0 0 21px !important; width: 21px !important; min-width: 21px !important; max-width: 21px !important;
         padding: 0 !important; margin: 0 !important;
     }
@@ -85,6 +85,21 @@ st.markdown("""
         }
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) {
             overflow-x: auto !important; -webkit-overflow-scrolling: touch !important;
+        }
+    }
+    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) {
+        width: 100% !important; max-width: 100% !important; display: flex !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(2) div[data-testid="stHorizontalBlock"],
+    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(9) div[data-testid="stHorizontalBlock"] {
+        width: auto !important; display: inline-flex !important;
+    }
+    @media (max-width: 768px) {
+        div[data-testid="stHorizontalBlock"]:has(> div > div[data-testid="stVerticalBlock"] > div > div[data-testid="stMarkdownContainer"] .hpt-hdr) {
+            display: flex !important; flex-direction: column !important; flex-wrap: wrap !important; width: 100% !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(> div > div[data-testid="stVerticalBlock"] > div > div[data-testid="stMarkdownContainer"] .hpt-hdr) > div {
+            width: 100% !important; min-width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important; margin-bottom: 6px !important;
         }
     }
 </style>
@@ -1385,6 +1400,14 @@ with flik_bygg:
     def hamta_jens_insikter_for_lopp(tavlings_bana, speltyp_in, klass_in, startmetod_in, distans_in):
         insikter = {"basta_spar": set(), "varning_spar": set(), "sammanfattning": []}
         try:
+            jsr_p = os.path.join(bas_mapp, "jens_stat_regler.json")
+            if os.path.exists(jsr_p):
+                jsr = json.load(open(jsr_p, "r", encoding="utf-8"))
+                insikter["basta_spar"].update(jsr.get("ban_spar_plus", {}).get(tavlings_bana, []))
+                insikter["varning_spar"].update(jsr.get("ban_spar_minus", {}).get(tavlings_bana, []))
+        except Exception:
+            pass
+        try:
             conn_ji = sqlite3.connect(db_fil)
             c_ji = conn_ji.cursor()
             c_ji.execute("SELECT datum, titel, division, tabeller_md, brodtext FROM statistik_jens_kronikor WHERE brodtext LIKE ? OR division = ? ORDER BY datum DESC LIMIT 12", (f"%{tavlings_bana}%", klass_in))
@@ -1487,6 +1510,20 @@ with flik_bygg:
                 gal_cnt = sum(1 for s in starter[:5] if str(s[2]).lower() in ("d", "g", "0", "dg"))
                 if gal_cnt >= 2 or ("volt" in sm_lopp and int(nr_a) in (2, 4, 5) and gal_cnt >= 1):
                     taggar.append(f"Galoppvarning ({gal_cnt}/5)")
+
+                # 7. Statistik-Jens specialregler (Sp?rtrappa <=12 hästar, snävt voltspår 5/8, Ny regi)
+                prop_low = f"{l_a.get('namn','')} {l_a.get('klass','')}".lower()
+                tot_anm = len(l_a.get("hastar", {}))
+                if "spårtrappa" in prop_low and tot_anm <= 12:
+                    st_p_h = float(h_a.get("StakeDistributionPercent", 0) or 0)
+                    if h_a.get("StakeShareRank", 99) == 1 or st_p_h <= 8.0:
+                        taggar.append("Spårtrappa 12h: Favorit/Skräll (+)")
+                    elif h_a.get("StakeShareRank", 99) in (2, 3):
+                        taggar.append("Spårtrappa 12h: 2a/3e-handare (-)")
+                if "volt" in sm_lopp and int(nr_a) in (5, 8):
+                    taggar.append("Volt spår 5/8 (-)")
+                if any(w in str(h_a.get("RawHorse", {})).lower() for w in ["newtrainer", "ny regi"]) or (len(starter) == 1 and starter[0][0] >= str(dt_tavling - timedelta(days=25))[:10]):
+                    taggar.append("Ny regi (+)")
 
                 if ar_svenskt_barfotaforbud(tavlings_datum, tavlings_bana):
                     taggar.append("Barfotaförbud (1 dec-feb)")
@@ -1643,7 +1680,7 @@ with flik_bygg:
                     (vk.get("w_dist", vk.get("w_dist_spec", 2.5)) if "Distansspecialist" in t_str else 0) +
                     (vk.get("w_kuskplus", 2.0) if "Kuskplus" in t_str else 0) +
                     (-abs(vk.get("w_galopp", 3.5)) if "Galoppvarning" in t_str else 0) +
-                    (vk.get("w_jens_spar", 2.5) if "Jens-spår (+)" in t_str else (-2.0 if "Jens-spår (-)" in t_str else 0)) +
+                    (vk.get("w_jens_spar", 2.5) if "Jens-spår (+)" in t_str else (-2.0 if "Jens-spår (-)" in t_str else 0)) + (2.0 if "Spårtrappa 12h: Favorit/Skräll (+)" in t_str else (-2.0 if "Spårtrappa 12h: 2a/3e-handare (-)" in t_str else 0)) + (-2.0 if "Volt spår 5/8 (-)" in t_str else 0) + (2.5 if "Ny regi (+)" in t_str else 0) +
                     (vk.get("w_tr_tips", 3.0) if "Travronden" in t_str else 0)
                 )
                 hpt_pts = (

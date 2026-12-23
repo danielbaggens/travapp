@@ -1,0 +1,139 @@
+{
+  "uppdaterad": "2026-12-23 21:19",
+  "antal_kronikor": 1536,
+  "ban_spar_plus": {},
+  "ban_spar_minus": {},
+  "specialregler": {
+    "spartrappa_12_fav_eller_skrall": true,
+    "volt_spar_5_8_varning": true,
+    "ny_regi_bonus": true,
+    "vinter_spets_damping": true
+  },
+  "senaste_kronikor": [
+    {
+      "datum": "2026-12-23",
+      "titel": "Jens Sjödén: \"Statistikkollen Bollnäs\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-12-23",
+      "titel": "Statistikanalys V75 uppesittarkv?llen (Bolln?s)",
+      "division": "V75"
+    },
+    {
+      "datum": "2026-12-21",
+      "titel": "omgangen-med-flest-spetsvinnare",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-12-21",
+      "titel": "Jens Sjödén: \"Statistikkollen Bollnäs\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-12-18",
+      "titel": "V75 från alla håll: Halmstad 19 december",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-12-18",
+      "titel": "Jens Sjödén: \"Statistikanalys V75\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-12-15",
+      "titel": "Jens Sjödén: \"Statistikkollen Halmstad\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-12-08",
+      "titel": "Jens Sjödén: \"Statistikkollen Östersund\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-12-04",
+      "titel": "Jens Sjödén: \"Statistikanalys V75\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-12-02",
+      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-12-01",
+      "titel": "Jens Sjödén: \"Statistikkollen Åby\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-27",
+      "titel": "Jens Sjödén: \"Statistikanalys V75\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-25",
+      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-18",
+      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-17",
+      "titel": "Jens Sjödén: \"Statistikkollen Jägersro\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-13",
+      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-13",
+      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-11",
+      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-10",
+      "titel": "Jens Sjödén: \"Statistikkollen Eskilstuna\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-06",
+      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-06",
+      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-04",
+      "titel": "Jens Sjödén: \"Statistikanalys V86\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-11-03",
+      "titel": "Jens Sjödén: \"Statistikkollen Bergsåker\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-10-30",
+      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
+      "division": "Övrig klass"
+    },
+    {
+      "datum": "2026-10-30",
+      "titel": "Jens Sjödén: \"Statistikanalys V85\"",
+      "division": "Övrig klass"
+    }
+  ]
+}
