@@ -34,7 +34,7 @@ st.markdown("""
     div[data-testid="stNumberInput"] input { padding: 2px 4px !important; text-align: center !important; font-size: 0.76rem !important; }
     div.stButton > button { padding: 0.12rem 0.18rem !important; min-height: 1.55rem !important; font-size: 0.72rem !important; line-height: 1.1 !important; border-radius: 3px !important; }
 
-    /* Streamlits riktiga DOM-klasser (st-key-...) f?r ?versikt (1..15), ABCD (0..7), Prio (ABCD) och Reserver (12) */
+    /* Streamlits riktiga DOM-klasser (st-key-...) för Översikt (1..15), ABCD (0..7), Prio (ABCD) och Reserver (12) */
     div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]),
     div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]),
     div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]),
@@ -66,7 +66,7 @@ st.markdown("""
     }
     div[data-baseweb="select"] svg { width: 11px !important; height: 11px !important; }
 
-    /* Mobilvy (st?ende & liggande): bevara horisontella rader med mjuk svepning i st?llet f?r att stapla kolumner vertikalt */
+    /* Mobilvy (stående & liggande): bevara horisontella rader med mjuk svepning i stället för att stapla kolumner vertikalt */
     @media (max-width: 768px) {
         .block-container { padding-left: 0.25rem !important; padding-right: 0.25rem !important; }
         div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)) {
@@ -640,10 +640,6 @@ def tolka_hpt_mall(fil_kalla):
         "TotalEarnings", "TotalEarningsMean", "RecordTime", "RecordWeighedTotal",
         "PercentTop3Total", "PercentFirstPlaceTotal", "EarningsMeanThisYear"
     }
-    # Kontrollera antal lopp i mallen vs aktuellt spel
-    mall_races_el = root.find('.//hpt:NumberOfRaces', ns)
-    mall_races = int(mall_races_el.text) if (mall_races_el is not None and mall_races_el.text) else 0
-
     for sum_rule in root.findall('.//hpt:HPTHorseRankSumReductionRule', ns):
         use = sum_rule.find('hpt:Use', ns)
         if use is None or use.text != 'true':
@@ -1623,17 +1619,43 @@ with flik_bygg:
                 diff_pct = round(odds_pct - streck_pct, 1)
                 status = f"Överstreckad ({diff_pct:+.1f}%)" if (streck_pct >= odds_pct * 1.25 and (streck_pct - odds_pct) >= 4.0) else (f"Spelvärd / Lyft ({diff_pct:+.1f}%)" if (odds_pct >= streck_pct * 1.25 and (odds_pct - streck_pct) >= 2.5) else f"Balanserad ({diff_pct:+.1f}%)")
                 t_str = h.get("AnalysTaggar", "")
-                bonus = (vk.get("w_bana", 3.0) if "Bantrivsel" in t_str else 0) + (vk.get("w_form", 3.5) if "Toppform" in t_str else 0) + (vk.get("w_arstid", 2.5) if "häst" in t_str else 0) + (vk.get("w_kusk", 2.0) if "Kusk i form" in t_str else 0) + (vk.get("w_vila", -3.0) if "Lång vila" in t_str else 0)
+                w_form_eff = vk.get("w_form_t3", vk.get("w_form", 3.5))
+                w_rek_eff = vk.get("w_rekord", vk.get("w_rek", 2.0))
+                w_kusk_eff = vk.get("w_kusk_form", vk.get("w_kusk", 2.0))
+                w_diff_eff = vk.get("w_varde", vk.get("w_diff", 0.75))
+                bonus = (
+                    (vk.get("w_bana", 3.0) if "Bantrivsel" in t_str else 0) +
+                    (w_form_eff if "Toppform" in t_str else 0) +
+                    (vk.get("w_arstid", 2.5) if any(w in t_str for w in ["Vinterhäst", "Vårhäst", "Sommarhäst", "Hösthäst"]) else 0) +
+                    (w_kusk_eff if "Kusk i form" in t_str else 0) +
+                    (-abs(vk.get("w_vila", 3.0)) if "Lång vila" in t_str else 0) +
+                    (vk.get("w_barfota", 3.5) if ("Barfota" in t_str or "Vårbarfota" in t_str) else 0) +
+                    (vk.get("w_skor_pa", -2.0) if "Skor på" in t_str else 0) +
+                    (vk.get("w_vinter", 3.0) if "Skovan på vintern" in t_str else 0) +
+                    (-3.0 if "Barfotaberoende tapp" in t_str else 0) +
+                    (vk.get("w_vagn", 2.5) if "Amerikansk vagn" in t_str else 0) +
+                    (vk.get("w_tatt", vk.get("w_tatt7", 2.5)) if "Tätt starta" in t_str else 0) +
+                    (vk.get("w_seger_sen", vk.get("w_seger", 2.0)) if "Kommer från seger" in t_str else 0) +
+                    (vk.get("w_lutning", 3.0) if ("Positiv formkurva" in t_str or "Stigande form" in t_str) else 0) +
+                    (vk.get("w_spets", 3.0) if "Spetsbud" in t_str else 0) +
+                    (vk.get("w_banprofil", 2.0) if ("Kort upplopp (+)" in t_str or "Open Stretch (+)" in t_str or "Långt upplopp (+)" in t_str) else 0) +
+                    (vk.get("w_tak", 2.5) if "Perfekt inne på pengarna" in t_str else 0) +
+                    (vk.get("w_dist", vk.get("w_dist_spec", 2.5)) if "Distansspecialist" in t_str else 0) +
+                    (vk.get("w_kuskplus", 2.0) if "Kuskplus" in t_str else 0) +
+                    (-abs(vk.get("w_galopp", 3.5)) if "Galoppvarning" in t_str else 0) +
+                    (vk.get("w_jens_spar", 2.5) if "Jens-spår (+)" in t_str else (-2.0 if "Jens-spår (-)" in t_str else 0)) +
+                    (vk.get("w_tr_tips", 3.0) if "Travronden" in t_str else 0)
+                )
                 hpt_pts = (
                     ((n_akt - h.get("Rk_Intj3", n_akt)) / n_akt) * vk.get("w_intj3", 2.5) +
                     ((n_akt - h.get("Rk_Plac3", n_akt)) / n_akt) * vk.get("w_plac3", 2.5) +
                     ((n_akt - h.get("Rk_Vinst", n_akt)) / n_akt) * vk.get("w_vinst", 2.0) +
                     ((n_akt - h.get("Rk_Plats", n_akt)) / n_akt) * vk.get("w_plats", 1.5) +
-                    ((n_akt - h.get("Rk_Rek", n_akt)) / n_akt) * vk.get("w_rek", 2.0) +
+                    ((n_akt - h.get("Rk_Rek", n_akt)) / n_akt) * w_rek_eff +
                     ((n_akt - h.get("Rk_Streckb", n_akt)) / n_akt) * vk.get("w_streckb", 2.0) +
                     (vk.get("w_spar", 1.5) if h.get("EffektivtSpar", 9) <= 4 else 0)
                 )
-                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * vk.get("w_diff", 0.75)) + bonus + hpt_pts
+                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * w_diff_eff) + bonus + hpt_pts
                 h["OddsPct"], h["VardeDiff"], h["VardeStatus"] = round(odds_pct, 1), diff_pct, status
                 scored.append((total_score, nr, h))
             scored.sort(key=lambda x: -x[0])
