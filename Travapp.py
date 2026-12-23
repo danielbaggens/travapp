@@ -1839,7 +1839,7 @@ with flik_bygg:
         egen_rk_map = st.session_state.setdefault(f"egen_rk_{gid}_{vald_avd_nr}", {})
         antal_i_lopp = max(len([x for x in lopp_a["hastar"].values() if not x["Struken"]]), 1)
 
-        kol_vikter = [0.28, 0.65, 1.72, 0.44, 0.40, 0.44, 0.35, 0.35, 0.36, 0.40, 0.92, 0.92, 0.76, 1.85]
+        kol_vikter = [0.30, 0.72, 1.68, 0.52, 0.42, 0.46, 0.44, 0.56, 0.52, 0.40, 0.90, 0.90, 0.74, 1.80]
         import streamlit.components.v1 as components
         components.html("""<script>
         (function(){
@@ -1899,11 +1899,42 @@ with flik_bygg:
             setTimeout(initResize, 900);
         })();
         </script>""", height=0)
+        sort_col = st.session_state.setdefault(f"sort_col_{gid}", "Nr")
+        sort_asc = st.session_state.setdefault(f"sort_asc_{gid}", True)
         hdr_cols = st.columns(kol_vikter, gap="small")
-        for hc, htxt in zip(hdr_cols, ["Nr", "Prio", "Häst", "Streck%", "Odds", "Värde", "Poäng", "Egen rank", "Reserver", "Skor", "Kusk", "Tränare", "Bana/km", "Mönster"]):
-            hc.markdown(f"<div class='trav-col-hdr' style='font-weight:700; font-size:0.70rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:6px; user-select:none;'>{htxt}</div>", unsafe_allow_html=True)
+        hdr_namn = ["Nr", "Prio", "Häst", "Streck%", "Odds", "Värde", "Poäng", "Egen rank", "Reserver", "Skor", "Kusk", "Tränare", "Bana/km", "Mönster"]
+        for hi, (hc, htxt) in enumerate(zip(hdr_cols, hdr_namn)):
+            pil_s = (" ▲" if sort_asc else " ▼") if sort_col == htxt else ""
+            if hc.button(f"{htxt}{pil_s}", key=f"hdr_sort_{gid}_{hi}", use_container_width=True):
+                if sort_col == htxt:
+                    st.session_state[f"sort_asc_{gid}"] = not sort_asc
+                else:
+                    st.session_state[f"sort_col_{gid}"] = htxt
+                    st.session_state[f"sort_asc_{gid}"] = (htxt in ("Nr", "Häst", "Odds", "Poäng", "Egen rank", "Kusk", "Tränare", "Skor", "Bana/km"))
+                st.rerun()
 
-        for nr, h in sorted(lopp_a["hastar"].items()):
+        def _sort_key_hast(item_kv):
+            nr_k, h_k = item_kv
+            if h_k.get("Struken"):
+                return (1 if sort_asc else -1, nr_k)
+            if sort_col == "Nr": val = nr_k
+            elif sort_col == "Prio": val = {"A": 1, "B": 2, "C": 3, "D": 4}.get(prio_map.get(str(nr_k), ""), 9)
+            elif sort_col == "Häst": val = h_k.get("Namn", "")
+            elif sort_col == "Streck%": val = float(h_k.get("StakeDistributionPercent", 0) or 0)
+            elif sort_col == "Odds": val = float(h_k.get("VinnarOdds", 999) or 999)
+            elif sort_col == "Värde": val = float(h_k.get("VardeDiff", 0) or 0)
+            elif sort_col == "Poäng": val = int(st.session_state.get(f"poang_rk_{gid}_{vald_avd_nr}", {}).get(str(nr_k), h_k.get("StakeShareRank", 99)))
+            elif sort_col == "Egen rank": val = int(egen_rk_map.get(str(nr_k), h_k.get("AutoEgenRank", 99)))
+            elif sort_col == "Reserver": val = {"1": 1, "2": 2}.get(res_map.get(str(nr_k), ""), 9)
+            elif sort_col == "Skor": val = h_k.get("Skor", "")
+            elif sort_col == "Kusk": val = h_k.get("Kusk", "")
+            elif sort_col == "Tränare": val = h_k.get("Tranare", "")
+            elif sort_col == "Bana/km": val = berakna_bana_avstand(h_k.get("HemmaBana", ""), valt_spel["bana"])
+            elif sort_col == "Mönster": val = 0 if h_k.get("SpikForslag") else (1 if h_k.get("AnalysTaggar", "-") != "-" else 2)
+            else: val = nr_k
+            return (0, val)
+
+        for nr, h in sorted(lopp_a["hastar"].items(), key=_sort_key_hast, reverse=(not sort_asc)):
             rc = st.columns(kol_vikter, gap="small")
             ar_vald = nr in v_set_avd
             if rc[0].button(str(nr), key=f"h_btn_{gid}_{vald_avd_nr}_{nr}", type="primary" if ar_vald else "secondary", disabled=h["Struken"], use_container_width=True):
@@ -2440,7 +2471,7 @@ with flik_bygg:
             for vr in varde_lista:
                 if v_filter == "Endast Spelvärda / Lyft" and not vr["status"].startswith("Spelvärd"): continue
                 if v_filter == "Endast Överstreckade" and not vr["status"].startswith("Överstreckad"): continue
-                v_tbl.append(f"| {speltyp}-{vr['avd']} | **{vr['nr']}** | {'?? ***' + vr['namn'] + ' (SPIK)***' if vr.get('spik') else '**' + vr['namn'] + '**'} | {vr['streck']:.1f}% | {vr['odds_pct']:.1f}% | **{vr['diff']:+.1f}%** | {vr['status']} | **{vr['auto_rank']}** | {vr['taggar']} |")
+                v_tbl.append(f"| {speltyp}-{vr['avd']} | **{vr['nr']}** | {'[SPIK] ***' + vr['namn'] + '***' if vr.get('spik') else '**' + vr['namn'] + '**'} | {vr['streck']:.1f}% | {vr['odds_pct']:.1f}% | **{vr['diff']:+.1f}%** | {vr['status']} | **{vr['auto_rank']}** | {vr['taggar']} |")
             st.markdown("\n".join(v_tbl))
 
         st.divider()
