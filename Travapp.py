@@ -5,7 +5,6 @@ import io
 import streamlit as st
 import requests
 import itertools
-from collections import Counter
 import json
 import os
 import glob
@@ -59,9 +58,24 @@ st.markdown("""
     .block-container { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
 }
 @media (max-width: 680px) and (orientation: portrait) {
-    div[data-testid="stHorizontalBlock"] { flex-direction: column !important; flex-wrap: wrap !important; }
-    div[data-testid="stHorizontalBlock"] > div[data-testid="column"],
-    div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] { width: 100% !important; min-width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important; }
+    .block-container { padding-left: 0.35rem !important; padding-right: 0.35rem !important; }
+    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)) {
+        flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important;
+        min-width: 980px !important; -webkit-overflow-scrolling: touch !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(button[key*="hpt_ov_btn_"]) {
+        flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important;
+        min-width: 860px !important; -webkit-overflow-scrolling: touch !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]),
+    div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]) {
+        flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important;
+        min-width: 430px !important; -webkit-overflow-scrolling: touch !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]),
+    div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]) {
+        flex-direction: row !important; flex-wrap: nowrap !important;
+    }
 }
     div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]),
     div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]),
@@ -653,8 +667,25 @@ def berakna_lopp_data(races, speltyp):
     return alla_lopp
 
 def tolka_hpt_mall(fil_kalla):
-    tree = ET.parse(fil_kalla)
-    root = tree.getroot()
+    try:
+        tree = ET.parse(fil_kalla)
+        root = tree.getroot()
+    except Exception:
+        try:
+            raw_b = fil_kalla.read() if hasattr(fil_kalla, "read") else open(fil_kalla, "rb").read()
+            for enc in ("utf-8-sig", "utf-16", "latin-1"):
+                try:
+                    s_xml = raw_b.decode(enc)
+                    idx_lt = s_xml.find("<")
+                    if idx_lt != -1:
+                        root = ET.fromstring(s_xml[idx_lt:])
+                        break
+                except Exception:
+                    continue
+            else:
+                return [], []
+        except Exception:
+            return [], []
     ns = {'hpt': DC_NS}
     grupp_regler = []
     summa_regler = []
@@ -754,6 +785,314 @@ with flik_bygg:
     def synka_mallar_fran_hpt():
         import shutil
         kand_mappar = [
+            r"D:\Daniel\Documents\HPT Travsystem\2026-12-19 Halmstad\Historik",
+            r"D:\Daniel\Documents\HPT Travsystem\HPTossa RC3\HPTOSSA-rc3 (1)\HPTOSSA-rc3\Mallar",
+            r"D:\Daniel\Documents\HPT Travsystem\HPTossa RC3\KOPIA PÅ MALLAR 261208",
+            r"D:\Daniel\Documents\HPT Travsystem\HPTossa RC3\KOPIA PÅ MALLAR 261208\Konverterade_HPT7",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\151115",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\160817",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\161207",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170107",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170107 senare",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170112",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170125",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170208",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170310",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\180712",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\Mallar 151013",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\150920\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\151026\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\151026\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\151026\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V64\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\10000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\30000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\5000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\5000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V64\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\10000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\30000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\5000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\5000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Documents\dokument\HPT 171004",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\151115",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\160817",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\161207",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170107",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170107 senare",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170112",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170125",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170208",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170310",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170328",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170503",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170527",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\Mallar 151013",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\151115",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\160817",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\161207",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170107",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170107 senare",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170112",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170125",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170208",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170310",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170328",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170503",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170527",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\180324",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\Mallar 151013",
+            r"D:\Daniel\Documents\dokument\Trav\Travapp\mallar_arkiv_V85",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\10000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Hämtade Filer",
+            r"D:\Daniel\USB 200420\HPT Travsystem",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\151115",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\160817",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\161207",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170107",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170107 senare",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170112",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170125",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170208",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170310",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170328",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170503",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170527",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\Mallar 151013",
+            r"D:\Daniel\Documents\HPT Travsystem\2026-12-19 Halmstad\Historik",
+            r"D:\Daniel\Documents\HPT Travsystem\HPTossa RC3\HPTOSSA-rc3 (1)\HPTOSSA-rc3\Mallar",
+            r"D:\Daniel\Documents\HPT Travsystem\HPTossa RC3\KOPIA PÅ MALLAR 261208",
+            r"D:\Daniel\Documents\HPT Travsystem\HPTossa RC3\KOPIA PÅ MALLAR 261208\Konverterade_HPT7",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\151115",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\160817",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\161207",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170107",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170107 senare",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170112",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170125",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170208",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\170310",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\180712",
+            r"D:\Daniel\Documents\HPT Travsystem\Mallar\Mallar 151013",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\150920\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\151026\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\151026\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\151026\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V64\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\10000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\30000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\5000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V75\Aktuella mallar\5000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160104\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V64\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\10000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\30000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\5000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V75\Aktuella mallar\5000\Utan summor",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160123\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160323\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Documents\dokument\Dropboxkopia\160406\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Documents\dokument\HPT 171004",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\151115",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\160817",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\161207",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170107",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170107 senare",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170112",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170125",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170208",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170310",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170328",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170503",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\170527",
+            r"D:\Daniel\Documents\dokument\HPT 171004\Mallar\Mallar 151013",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\151115",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\160817",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\161207",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170107",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170107 senare",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170112",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170125",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170208",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170310",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170328",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170503",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\170527",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\180324",
+            r"D:\Daniel\Documents\dokument\HPT Travsystem\Mallar\Mallar 151013",
+            r"D:\Daniel\Documents\dokument\Trav\Travapp\mallar_arkiv_V85",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\Snittmall",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V64\Aktuella\10000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V64\Aktuella\3000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V64\Aktuella\3000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\10000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\10000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\30000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\30000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V75\Aktuella mallar\5000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\10000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\10000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\30000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\30000\Arkiv",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\50000",
+            r"D:\Daniel\Dropbox\Danne & Micke projekt\V86\Aktuella\50000\Arkiv",
+            r"D:\Daniel\Hämtade Filer",
+            r"D:\Daniel\USB 200420\HPT Travsystem",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\151115",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\160817",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\161207",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170107",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170107 senare",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170112",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170125",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170208",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170310",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170328",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170503",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\170527",
+            r"D:\Daniel\USB 200420\HPT Travsystem\Mallar\Mallar 151013",
             os.path.join(os.path.expanduser("~"), "Documents", "HPT", "Mallar"),
             os.path.join(os.path.expanduser("~"), "Documents", "HPT6", "Mallar"),
             os.path.join(os.path.expanduser("~"), "Dokument", "HPT", "Mallar"),
@@ -764,10 +1103,41 @@ with flik_bygg:
             if os.path.isdir(km):
                 for ext in ("*.hptgim", "*.hptrsm", "*.hptrvm", "*.xml"):
                     for src_f in glob.glob(os.path.join(km, ext)):
-                        dst_f = os.path.join(mall_mapp, os.path.basename(src_f))
+                        bn_s = os.path.basename(src_f)
+                        if not (re.match(r'^(v75|v85|v86)\b', bn_s, re.IGNORECASE) and (lambda _m: bool(_m and int(_m.group(1)) >= 260901))(re.search(r'(?<!\d)(?:20)?(26\d{4})(?!\d)', bn_s))):
+                            continue
+                        dst_f = os.path.join(mall_mapp, bn_s)
                         if not os.path.exists(dst_f) or os.path.getmtime(src_f) > os.path.getmtime(dst_f):
                             try: shutil.copy2(src_f, dst_f)
                             except Exception: pass
+        # Sök även efter HPTConfig-filer (där HPT6 sparar inbyggda mallar som V75 30K 261219 Från V86)
+        cfg_sokvagar = []
+        for rot_c in [os.path.join(os.path.expanduser("~"), "AppData"), os.path.join(os.path.expanduser("~"), "Documents"), r"C:\ProgramData", r"D:\Daniel"]:
+            if os.path.isdir(rot_c):
+                for rd, dirs, files in os.walk(rot_c):
+                    dirs[:] = [d for d in dirs if d not in ("Microsoft", "Google", "Python", "Temp", "Cache", ".git", "node_modules", "playwright_profil")]
+                    for fn in files:
+                        if "hptconfig" in fn.lower() or fn.lower() == "user.config":
+                            cfg_sokvagar.append(os.path.join(rd, fn))
+        for cfg_f in cfg_sokvagar:
+            try:
+                raw_c = open(cfg_f, "r", encoding="utf-8", errors="ignore").read()
+                if "HPTConfig" not in raw_c: continue
+                idx_s = raw_c.find("<HPTConfig")
+                idx_e = raw_c.rfind("</HPTConfig>")
+                if idx_s == -1 or idx_e == -1: continue
+                root_c = ET.fromstring(raw_c[idx_s:idx_e + 12])
+                for tag_coll, ext_out in [("RankSumReductionRuleCollection", ".hptrsm"), ("GroupIntervalRulesCollectionList", ".hptgim")]:
+                    for coll in root_c.findall(f".//{{*}}{tag_coll}/*"):
+                        nm_el = coll.find("{*}Name")
+                        nm_txt = (nm_el.text or "").strip() if nm_el is not None else ""
+                        if nm_txt and re.match(r'^(v75|v85|v86)\b', nm_txt, re.IGNORECASE) and (lambda _m: bool(_m and int(_m.group(1)) >= 260901))(re.search(r'(?<!\d)(?:20)?(26\d{4})(?!\d)', nm_txt)):
+                            safe_fn = re.sub(r'[\\/:*?"<>|]', "_", nm_txt) + ext_out
+                            dst_xml = os.path.join(mall_mapp, safe_fn)
+                            if not os.path.exists(dst_xml) or os.path.getmtime(cfg_f) > os.path.getmtime(dst_xml):
+                                open(dst_xml, "w", encoding="utf-8").write(ET.tostring(coll, encoding="unicode"))
+            except Exception:
+                pass
     synka_mallar_fran_hpt()
     senaste_fil = os.path.join(bas_mapp, "senaste_spel.json")
     db_fil = os.path.join(bas_mapp, "trav_statistik.db")
@@ -1039,7 +1409,6 @@ with flik_bygg:
         nya_omg = 0
         for d_i in range(1, dagar_bakat + 1):
             d_str = (nu_dt - timedelta(days=d_i)).strftime("%Y-%m-%d")
-            dt_str = d_str
             if d_i % 5 == 0 or d_i == 1:
                 prog_h.progress(min(d_i / max(dagar_bakat, 1), 1.0), text=f"Skannar {d_str} ({nya_omg} nya omgångar sparade)...")
             try:
@@ -2370,7 +2739,7 @@ with flik_bygg:
                 else:
                     bg_c, brd_c = "#f1f5f9", "#94a3b8"
 
-                spik_s = " ?" if ho.get("SpikForslag") else ""
+                spik_s = " ★" if ho.get("SpikForslag") else ""
                 pr_tag = f" [{pr_lbl}]" if pr_lbl else ""
                 kort_html = f"<div style='background:{bg_c};border:2px solid {brd_c};border-radius:4px;padding:3px 4px;font-size:0.66rem;line-height:1.2;color:#0f172a;margin-bottom:2px;'><b>{nr_o}{pr_tag}{spik_s}</b><br><span style='white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;'>{ho['Namn']}</span><span style='color:#334155;'>{ho.get('Kusk','-').split()[-1]}</span><br><b>{ho['VinnarOdds']:.1f}</b> | Rk<b>{erk_o}</b> | <b>{ho['StakeDistributionPercent']:.1f}%</b></div>"
                 cols_o[idx_ho].markdown(kort_html, unsafe_allow_html=True)
