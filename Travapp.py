@@ -23,149 +23,69 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .block-container { padding-top: 2.0rem !important; padding-bottom: 1rem !important; width: 100% !important; max-width: 100% !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+    .block-container { padding-top: 2.0rem !important; padding-bottom: 1rem !important; width: 100% !important; max-width: 100% !important; padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
     .hpt-box { background: #f3f4f6; border: 1px solid #9ca3af; border-radius: 5px; padding: 6px 8px; margin-bottom: 6px; color: #111; }
     .hpt-hdr { font-weight: 700; font-size: 0.80rem; color: #111; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin-bottom: 5px; }
     .sys-green { background: #16a34a; color: #fff; font-weight: 700; padding: 3px 6px; border-radius: 4px; margin-top: 5px; text-align: center; font-size: 0.76rem; }
+    div[data-testid="stColumn"]:has(.hpt-hdr), div[data-testid="column"]:has(.hpt-hdr) {
+        background: #f3f4f6 !important; border: 1px solid #9ca3af !important; border-radius: 6px !important; padding: 6px 8px !important;
+    }
     div[data-testid="stNumberInput"] button { display: none !important; }
     div[data-testid="stNumberInput"] input { padding: 2px 4px !important; text-align: center !important; font-size: 0.76rem !important; }
     div.stButton > button { padding: 0.12rem 0.18rem !important; min-height: 1.55rem !important; font-size: 0.72rem !important; line-height: 1.1 !important; border-radius: 3px !important; }
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] { gap: 1px !important; }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]),
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] { gap: 0px !important; column-gap: 0px !important; }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div,
-    div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]) > div,
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; margin: 0 !important; min-width: 0 !important; }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div[data-testid="stColumn"]:has(button[key*="mini_b_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div[data-testid="column"]:has(button[key*="mini_b_"]) {
-        flex: 0 0 21px !important; width: 21px !important; min-width: 21px !important; max-width: 21px !important; padding: 0 !important; margin: 0 !important;
+
+    /* Streamlits riktiga DOM-klasser (st-key-...) f?r ?versikt (1..15), ABCD (0..7), Prio (ABCD) och Reserver (12) */
+    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]),
+    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]),
+    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]),
+    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) {
+        display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+        gap: 0px !important; column-gap: 0px !important; align-items: center !important;
     }
-    button[key*="mini_b_"], button[key*="abb_"] { border-radius: 0px !important; padding: 0 !important; min-width: 20px !important; width: 100% !important; height: 22px !important; min-height: 22px !important; font-size: 0.72rem !important; font-weight: 700 !important; margin: 0 !important; }
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div { padding: 0 !important; margin: 0 !important; }
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] div.stButton > button { border-radius: 0px !important; padding: 0 !important; min-width: 17px !important; width: 100% !important; font-weight: 700 !important; border-right: none !important; }
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"] > div:last-child div.stButton > button { border-right: 1px solid #cbd5e1 !important; }
-    div[data-testid="stSelectbox"] { margin-bottom: 4px !important; } div[data-baseweb="select"], div[data-baseweb="select"] > div { min-height: 24px !important; height: 24px !important; padding-top: 0 !important; padding-bottom: 0 !important; font-size: 0.72rem !important; line-height: 22px !important; }
-    div[data-baseweb="select"], div[data-baseweb="select"] > div, div[data-baseweb="select"] > div > div { min-height: 22px !important; height: 22px !important; max-height: 22px !important; padding: 0 26px 0 6px !important; font-size: 0.72rem !important; line-height: 22px !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-    div[data-baseweb="select"] svg { width: 11px !important; height: 11px !important; }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]) ,
-    div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]) { gap: 0px !important; column-gap: 0px !important; }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]) > div,
-    div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]) > div { flex: 0 0 21px !important; width: 21px !important; min-width: 21px !important; max-width: 21px !important; padding: 0 !important; margin: 0 !important; }
-    button[key*="pr_"], button[key*="rs_"] { padding: 0 !important; min-width: 21px !important; width: 21px !important; height: 22px !important; min-height: 22px !important; border-radius: 0px !important; margin: 0 !important; }
-@media (orientation: landscape) {
-    div[data-testid="stHorizontalBlock"] { flex-direction: row !important; flex-wrap: nowrap !important; }
-    .block-container { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
-}
-@media (max-width: 680px) and (orientation: portrait) {
-    .block-container { padding-left: 0.35rem !important; padding-right: 0.35rem !important; }
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)) {
-        flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important;
-        min-width: 980px !important; -webkit-overflow-scrolling: touch !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="hpt_ov_btn_"]) {
-        flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important;
-        min-width: 860px !important; -webkit-overflow-scrolling: touch !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]) {
-        flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto !important;
-        min-width: 430px !important; -webkit-overflow-scrolling: touch !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]) {
-        flex-direction: row !important; flex-wrap: nowrap !important;
-    }
-}
-    div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]) { gap: 0px !important; column-gap: 0px !important; margin: 0 !important; padding: 0 !important; }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]) {
-        display: inline-flex !important; flex-wrap: nowrap !important; gap: 0px !important; column-gap: 0px !important; width: auto !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]) > div,
-    div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]) > div,
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div,
-    div[data-testid="stHorizontalBlock"]:has(button[key*="abb_"]) > div {
-        flex: 0 0 20px !important; width: 20px !important; min-width: 20px !important; max-width: 20px !important; padding: 0 !important; margin: 0 !important;
-    }
-    div[data-testid="stSelectbox"] { margin: 0 !important; padding: 0 !important; }
-    div[data-testid="stSelectbox"] div[data-baseweb="select"],
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div {
-        min-height: 22px !important; height: 22px !important; max-height: 22px !important; padding-top: 0 !important; padding-bottom: 0 !important; line-height: 20px !important;
-    }
-    button[key*="pr_"], button[key*="rs_"] {
-        padding: 0 !important; width: 20px !important; min-width: 20px !important; height: 22px !important; min-height: 22px !important; border-radius: 0px !important;
-    }
-    
-    div[data-testid="stSelectbox"] { margin: 0 !important; padding: 0 !important; }
-    div[data-testid="stColumn"]:has(.hpt-hdr),
-    div[data-testid="column"]:has(.hpt-hdr) {
-        background: #f3f4f6 !important; border: 1px solid #9ca3af !important; border-radius: 6px !important; padding: 6px 8px !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div:has(button[key*="mini_b_"]) {
-        flex: 0 0 20px !important; width: 20px !important; min-width: 20px !important; max-width: 20px !important; padding: 0 !important; margin: 0 !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) {
-        gap: 0px !important; column-gap: 0px !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div:nth-child(n+2):nth-child(-n+16) {
-        flex: 0 0 19px !important; width: 19px !important; min-width: 19px !important; max-width: 19px !important;
-        padding: 0 !important; margin: 0 !important; overflow: hidden !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div:nth-child(n+2):nth-child(-n+16) button {
-        width: 19px !important; min-width: 19px !important; max-width: 19px !important;
-        height: 22px !important; min-height: 22px !important; padding: 0 !important; margin: 0 !important;
-        border-radius: 0px !important; font-size: 0.70rem !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) [data-testid="stColumn"]:nth-child(n+2):nth-child(-n+16),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) [data-testid="column"]:nth-child(n+2):nth-child(-n+16) {
-        flex: 0 0 19px !important; width: 19px !important; min-width: 19px !important; max-width: 19px !important;
-        padding: 0 !important; margin: 0 !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) {
-        gap: 0px !important; column-gap: 0px !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div:nth-child(n+2):nth-child(-n+16) {
-        flex: 0 0 19px !important; width: 19px !important; min-width: 19px !important; max-width: 19px !important;
-        padding: 0 !important; margin: 0 !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) {
-        gap: 0px !important; column-gap: 0px !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) > div:has(button[key*="mini_b_"]) {
-        flex: 0 0 19px !important; width: 19px !important; min-width: 19px !important; max-width: 19px !important;
-        padding: 0 !important; margin: 0 !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="mini_b_"]) button[key*="mini_b_"] {
-        width: 19px !important; min-width: 19px !important; max-width: 19px !important;
-        height: 22px !important; min-height: 22px !important; padding: 0 !important; margin: 0 !important; border-radius: 0px !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]),
-    div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]) {
-        gap: 0px !important; column-gap: 0px !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(button[key*="pr_"]) > div,
-    div[data-testid="stHorizontalBlock"]:has(button[key*="rs_"]) > div {
+    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:nth-child(n+2):nth-child(-n+16),
+    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) > div:nth-child(n+2):nth-child(-n+9),
+    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]) > div,
+    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) > div {
         flex: 0 0 21px !important; width: 21px !important; min-width: 21px !important; max-width: 21px !important;
         padding: 0 !important; margin: 0 !important;
     }
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(2) div[data-testid="stHorizontalBlock"],
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(9) div[data-testid="stHorizontalBlock"] {
-        display: inline-flex !important; flex-wrap: nowrap !important; gap: 0px !important; column-gap: 0px !important; width: auto !important;
+    div[class*="st-key-mini_b_"] button,
+    div[class*="st-key-abb_"] button,
+    div[class*="st-key-pr_"] button,
+    div[class*="st-key-rs_"] button {
+        width: 21px !important; min-width: 21px !important; max-width: 21px !important;
+        height: 22px !important; min-height: 22px !important; padding: 0 !important; margin: 0 !important;
+        border-radius: 0px !important; font-size: 0.70rem !important; font-weight: 700 !important;
     }
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(2) div[data-testid="stHorizontalBlock"] > div,
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(9) div[data-testid="stHorizontalBlock"] > div {
-        flex: 0 0 21px !important; width: 21px !important; min-width: 21px !important; max-width: 21px !important; padding: 0 !important; margin: 0 !important;
+
+    div[data-testid="stSelectbox"] { margin: 0 !important; padding: 0 !important; }
+    div[data-baseweb="select"], div[data-baseweb="select"] > div, div[data-baseweb="select"] > div > div {
+        min-height: 22px !important; height: 22px !important; max-height: 22px !important;
+        padding: 0 22px 0 6px !important; font-size: 0.72rem !important; line-height: 22px !important;
+        overflow: hidden !important; text-overflow: ellipsis !important;
     }
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(2) button,
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(9) button {
-        width: 21px !important; min-width: 21px !important; max-width: 21px !important; padding: 0 !important; margin: 0 !important; border-radius: 0px !important;
+    div[data-baseweb="select"] svg { width: 11px !important; height: 11px !important; }
+
+    /* Mobilvy (st?ende & liggande): bevara horisontella rader med mjuk svepning i st?llet f?r att stapla kolumner vertikalt */
+    @media (max-width: 768px) {
+        .block-container { padding-left: 0.25rem !important; padding-right: 0.25rem !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)) {
+            display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+            overflow-x: auto !important; min-width: 960px !important; -webkit-overflow-scrolling: touch !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_ov_btn_"]) {
+            display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+            overflow-x: auto !important; min-width: 880px !important; -webkit-overflow-scrolling: touch !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) {
+            overflow-x: auto !important; -webkit-overflow-scrolling: touch !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:last-child {
+            display: none !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) {
+            overflow-x: auto !important; -webkit-overflow-scrolling: touch !important;
+        }
     }
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
@@ -2333,7 +2253,7 @@ with flik_bygg:
             ar_utfald = (cur_pop == ("hast", vald_avd_nr, nr))
             spik_mark = " ★ SPIK" if h.get("SpikForslag") else ""
             if h.get("SpikForslag"):
-                st.markdown(f"<style>button[key*='hn_btn_{gid}_{vald_avd_nr}_{nr}'] {{ color: #15803d !important; font-style: italic !important; font-weight: 700 !important; }}</style>", unsafe_allow_html=True)
+                st.markdown(f"<style>div[class*='st-key-hn_btn_{gid}_{vald_avd_nr}_{nr}'] button {{ color: #15803d !important; font-style: italic !important; font-weight: 700 !important; }}</style>", unsafe_allow_html=True)
             if rc[2].button(f"{'▼ ' if ar_utfald else '▶ '}{h['Namn']}{spik_mark}", key=f"hn_btn_{gid}_{vald_avd_nr}_{nr}", disabled=h["Struken"], use_container_width=True):
                 st.session_state[f"popup_typ_{gid}"] = None if ar_utfald else ("hast", vald_avd_nr, nr)
                 st.rerun()
