@@ -2334,7 +2334,7 @@ with flik_bygg:
         ov_c1, ov_c2, ov_c3 = st.columns([1.2, 1.2, 2.6], gap="small")
         ov_sort = ov_c1.selectbox("Sortering", ["Egen rank", "Streck%", "Startnummer", "Odds"], key=f"ov_sort_{gid}")
         ov_dolj_strk = ov_c2.checkbox("Dölj strukna", value=True, key=f"ov_dstrk_{gid}")
-        ov_c3.caption("Klicka p? ett h?stkort f?r att välja/ta bort hästen i systemet. Grönt = Topp 2 Egen rank, Blått = Rank 3–5, Röd ram = Vald i ditt system.")
+        ov_c3.caption("Klicka på ett hästkort för att välja/ta bort hästen i systemet. Grönt = Topp 2 Egen rank, Blått = Rank 3–5, Röd ram = Vald i ditt system.")
 
         for l_ov in lopp_lista:
             avd_o = l_ov["avd"]
