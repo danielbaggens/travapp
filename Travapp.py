@@ -1352,12 +1352,23 @@ with flik_bygg:
             sec_sc = scored[1][0] if len(scored) > 1 else 0
             for rk_idx, (sc_v, nr, h) in enumerate(scored, start=1):
                 h["AutoEgenRank"] = rk_idx
-                ar_spik = (rk_idx == 1 and ((top_sc - sec_sc) >= 3.2 or (h["StakeDistributionPercent"] >= 38.0 and h["VardeDiff"] >= -3.0)))
-                h["SpikForslag"] = ar_spik
-                varde_rader.append({"avd": l_v["avd"], "nr": nr, "namn": h["Namn"], "streck": h["StakeDistributionPercent"], "odds_pct": h["OddsPct"], "diff": h["VardeDiff"], "status": h["VardeStatus"], "auto_rank": rk_idx, "spik": ar_spik, "taggar": h.get("AnalysTaggar", "-")})
+                spik_styrka = round((top_sc - sec_sc) + max(0.0, h["VardeDiff"] * 0.35), 2)
+                h["SpikStyrka"] = spik_styrka
+                h["SpikForslag"] = False
+                varde_rader.append({"avd": l_v["avd"], "nr": nr, "namn": h["Namn"], "streck": h["StakeDistributionPercent"], "odds_pct": h["OddsPct"], "diff": h["VardeDiff"], "status": h["VardeStatus"], "auto_rank": rk_idx, "spik": False, "spik_styrka": spik_styrka, "taggar": h.get("AnalysTaggar", "-")})
             for s_idx, h_strk in enumerate([x for x in l_v["hastar"].values() if x["Struken"]], start=len(scored) + 1):
                 h_strk["AutoEgenRank"] = s_idx
                 h_strk["SpikForslag"] = False
+        rank1_kand = [r for r in varde_rader if r["auto_rank"] == 1 and r["diff"] >= -2.0]
+        rank1_kand.sort(key=lambda x: -x["spik_styrka"])
+        basta_spik_nycklar = {(r["avd"], r["nr"]) for r in rank1_kand[:2]}
+        for r in varde_rader:
+            if (r["avd"], r["nr"]) in basta_spik_nycklar:
+                r["spik"] = True
+        for l_v in lopp_lista_in:
+            for nr_s, h_s in l_v["hastar"].items():
+                if (l_v["avd"], nr_s) in basta_spik_nycklar:
+                    h_s["SpikForslag"] = True
         return varde_rader
 
     def iterativ_kalibrera_klass(flt_klass="Alla", flt_sm="Alla", flt_dist="Alla", flt_falt="Alla", flt_sasong="Alla", max_vandor=10, antal_lopp=600, spara_nyckel=""):
