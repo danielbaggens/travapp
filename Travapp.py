@@ -943,10 +943,10 @@ with flik_bygg:
                                 if ("travronden.se/" in low_h or "travrondenspel.se/" in low_h) and "/skribent/" not in low_h:
                                     if any(k in low_h for k in ["/kronikor/", "/nyheter/", "/analys/", "/v75/", "/v85/", "/v86/", "/gs75/", "sjoden", "statistik"]):
                                         kandidat_urls.add(hf.split("?")[0])
-                            prog_s.progress(min(0.15 + (step / max_sidor) * 0.6, 0.75), text=f"Sida {step+1} ({s_u.split('//')[1]}) ? {len(kandidat_urls)} kr?nikor & artiklar hittade...")
+                            prog_s.progress(min(0.15 + (step / max_sidor) * 0.6, 0.75), text=f"Sida {step+1} ({s_u.split('//')[1]}) • {len(kandidat_urls)} krönikor & artiklar hittade...")
 
                             # Hitta alla små pilknappar (<65x55 px) och gruppera radvis -> klicka ENDAST på HÖGER-pilen (stärst X-värde per rad)
-                            pilar = page.locator("button:has(svg), button:has-text('?'), a:has-text('?')")
+                            pilar = page.locator("button:has(svg), button:has-text('›'), a:has-text('›')")
                             kand_btns = []
                             for pi in range(pilar.count()):
                                 el_p = pilar.nth(pi)
@@ -984,7 +984,7 @@ with flik_bygg:
                 att_hamta = [u for u in sorted(kandidat_urls) if u not in redan_db]
 
                 for i_a, a_u in enumerate(att_hamta, start=1):
-                    prog_s.progress(min(0.75 + (i_a / max(len(att_hamta), 1)) * 0.25, 1.0), text=f"H?mtar artikel {i_a}/{len(att_hamta)} i inloggad webbl?sare...")
+                    prog_s.progress(min(0.75 + (i_a / max(len(att_hamta), 1)) * 0.25, 1.0), text=f"Hämtar artikel {i_a}/{len(att_hamta)} i inloggad webbläsare...")
                     try:
                         page.goto(a_u, wait_until="domcontentloaded", timeout=15000)
                         page.wait_for_timeout(1000)
@@ -1271,7 +1271,7 @@ with flik_bygg:
         try:
             m_i = int(str(datum_str)[5:7])
             if m_i in (12, 1, 2):
-                # G?ller alla svenska banor (ej Vincennes/Paris/Bjerke m.fl. om utl?ndsk bana)
+                # Gäller alla svenska banor (ej Vincennes/Paris/Bjerke m.fl. om utländsk bana)
                 utland = any(u in str(bana_str).lower() for u in ["vincennes", "paris", "enghien", "cagnes", "bjerke", "momarken", "jarlsberg", "forus", "leangen", "vermo", "charlottenlund"])
                 return not utland
         except Exception:
@@ -1392,7 +1392,7 @@ with flik_bygg:
             conn_i.close()
             return None
 
-        # Ladda in alla starter f?r dessa lopp i minnet f?r blixtsnabb iterativ optimering
+        # Ladda in alla starter för dessa lopp i minnet för blixtsnabb iterativ optimering
         dataset = []
         for dt_l, bn_l, ln_l, sm_l, ds_l in lopp_rows:
             ci.execute("SELECT spar, placering, odds, kusk, intjanat FROM hast_starter WHERE datum = ? AND bana = ? AND lopp_namn = ? AND placering != 'Struken' ORDER BY spar ASC", (dt_l, bn_l, ln_l))
@@ -2379,41 +2379,6 @@ with flik_bygg:
                     else: v_set_o.add(nr_o)
                     st.rerun()
 
-    with tab_hpt_ov:
-        ov_c1, ov_c2, ov_c3 = st.columns([1.2, 1.2, 2.6], gap="small")
-        ov_sort = ov_c1.selectbox("Sortering", ["Egen rank", "Streck%", "Startnummer", "Odds"], key=f"ov_sort_{gid}")
-        ov_dolj_strk = ov_c2.checkbox("Dölj strukna", value=True, key=f"ov_dstrk_{gid}")
-        ov_c3.caption("Klicka p? ett kort f?r att välja/ta bort hästen. Grönt = Topp 2 Egen rank, Blått = Rank 3–5, Röd ram = Vald i systemet.")
-        for l_ov in lopp_lista:
-            avd_o = l_ov["avd"]
-            v_set_o = st.session_state[f"sel_v3_{gid}_{avd_o}"]
-            prio_o = st.session_state.get(f"prio_{gid}_{avd_o}", {})
-            egen_o = st.session_state.get(f"egen_rk_{gid}_{avd_o}", {})
-            h_list_o = [h for h in l_ov["hastar"].values() if not (ov_dolj_strk and h["Struken"])]
-            if ov_sort == "Egen rank":
-                h_list_o.sort(key=lambda x: (1 if x["Struken"] else 0, int(egen_o.get(str(x["StartNr"]), x.get("AutoEgenRank", 99)))))
-            elif ov_sort == "Streck%":
-                h_list_o.sort(key=lambda x: (1 if x["Struken"] else 0, -float(x.get("StakeDistributionPercent", 0))))
-            elif ov_sort == "Odds":
-                h_list_o.sort(key=lambda x: (1 if x["Struken"] else 0, float(x.get("VinnarOdds", 999))))
-            else:
-                h_list_o.sort(key=lambda x: x["StartNr"])
-            cols_o = st.columns([0.85] + [1.0] * max(len(h_list_o), 1), gap="small")
-            cols_o[0].markdown(f"<div style='background:#0284c7;color:#fff;padding:4px;border-radius:4px;font-size:0.74rem;font-weight:700;line-height:1.25;'>{speltyp}-{avd_o}<br>{l_ov.get('distans','')}m<br>{l_ov.get('startmetod','')}<br>({len(v_set_o)} valda)</div>", unsafe_allow_html=True)
-            for idx_ho, ho in enumerate(h_list_o, start=1):
-                nr_o = ho["StartNr"]
-                erk_o = int(egen_o.get(str(nr_o), ho.get("AutoEgenRank", 99)))
-                pr_lbl = prio_o.get(str(nr_o), "")
-                ar_v = nr_o in v_set_o
-                bg_c, brd_c = ("#e2e8f0", "#94a3b8") if ho["Struken"] else (("#fecaca", "#dc2626") if ar_v else (("#bbf7d0", "#16a34a") if erk_o <= 2 else (("#bae6fd", "#0284c7") if erk_o <= 5 else ("#f1f5f9", "#94a3b8"))))
-                spik_s = " ?" if ho.get("SpikForslag") else ""
-                pr_tag = f" [{pr_lbl}]" if pr_lbl else ""
-                cols_o[idx_ho].markdown(f"<div style='background:{bg_c};border:2px solid {brd_c};border-radius:4px;padding:3px 4px;font-size:0.66rem;line-height:1.2;color:#0f172a;margin-bottom:2px;'><b>{nr_o}{pr_tag}{spik_s}</b><br><span style='white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;'>{ho['Namn']}</span><span style='color:#334155;'>{ho.get('Kusk','-').split()[-1]}</span><br><b>{ho['VinnarOdds']:.1f}</b> | Rk<b>{erk_o}</b> | <b>{ho['StakeDistributionPercent']:.1f}%</b></div>", unsafe_allow_html=True)
-                if cols_o[idx_ho].button("Vald" if ar_v else "Välj", key=f"hpt_ov_btn_{gid}_{avd_o}_{nr_o}", type="primary" if ar_v else "secondary", disabled=ho["Struken"], use_container_width=True):
-                    if ar_v: v_set_o.remove(nr_o)
-                    else: v_set_o.add(nr_o)
-                    st.rerun()
-
     with tab_enkel:
         for idx_r, (rad, r_utd, _) in enumerate(godkanda_rader[:50], start=1):
             st.caption(f"**{idx_r}.** Radvärde: **{r_utd:,} kr** • " + " | ".join(f"{h['StartNr']} {h['Namn']}" for h in rad))
@@ -2571,8 +2536,6 @@ with flik_bygg:
 
         st.divider()
         st.subheader("📈 Resultatanalys-matris (HPT-variabler för vinnare / rankettor)")
-        berakna_alla_hpt_variabler(lopp_lista)
-        berakna_varde_och_egen_rank(lopp_lista)
         v_facit_m = {}
         for ir_m, rc_m in enumerate(raw_races, start=1):
             for s_m in rc_m.get("starts", []):
