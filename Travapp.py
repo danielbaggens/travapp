@@ -751,6 +751,24 @@ with flik_bygg:
     mall_mapp = os.path.join(bas_mapp, "mallar")
     os.makedirs(cache_mapp, exist_ok=True)
     os.makedirs(mall_mapp, exist_ok=True)
+    def synka_mallar_fran_hpt():
+        import shutil
+        kand_mappar = [
+            os.path.join(os.path.expanduser("~"), "Documents", "HPT", "Mallar"),
+            os.path.join(os.path.expanduser("~"), "Documents", "HPT6", "Mallar"),
+            os.path.join(os.path.expanduser("~"), "Dokument", "HPT", "Mallar"),
+            r"D:\Daniel\Documents\HPT\Mallar",
+            r"D:\Daniel\Documents\dokument\HPT\Mallar"
+        ]
+        for km in kand_mappar:
+            if os.path.isdir(km):
+                for ext in ("*.hptgim", "*.hptrsm", "*.hptrvm", "*.xml"):
+                    for src_f in glob.glob(os.path.join(km, ext)):
+                        dst_f = os.path.join(mall_mapp, os.path.basename(src_f))
+                        if not os.path.exists(dst_f) or os.path.getmtime(src_f) > os.path.getmtime(dst_f):
+                            try: shutil.copy2(src_f, dst_f)
+                            except Exception: pass
+    synka_mallar_fran_hpt()
     senaste_fil = os.path.join(bas_mapp, "senaste_spel.json")
     db_fil = os.path.join(bas_mapp, "trav_statistik.db")
     vikter_fil = os.path.join(bas_mapp, "modell_vikter.json")
@@ -1841,7 +1859,7 @@ with flik_bygg:
                             col.style.minWidth = saved[idx] + 'px';
                             col.style.maxWidth = saved[idx] + 'px';
                         }
-                        const hdr = col.querySelector('.trav-col-hdr');
+                        const hdr = col.querySelector('button') || col.querySelector('.trav-col-hdr');
                         if (!hdr || hdr.dataset.resizerReady) return;
                         hdr.dataset.resizerReady = '1';
                         const grip = doc.createElement('span');
@@ -2422,7 +2440,7 @@ with flik_bygg:
             for vr in varde_lista:
                 if v_filter == "Endast Spelvärda / Lyft" and not vr["status"].startswith("Spelvärd"): continue
                 if v_filter == "Endast Överstreckade" and not vr["status"].startswith("Överstreckad"): continue
-                v_tbl.append(f"| {speltyp}-{vr['avd']} | **{vr['nr']}** | {'<span style="color:#15803d;font-style:italic;font-weight:700;">' + vr['namn'] + ' (SPIK)</span>' if vr.get('spik') else '**' + vr['namn'] + '**'} | {vr['streck']:.1f}% | {vr['odds_pct']:.1f}% | **{vr['diff']:+.1f}%** | {vr['status']} | **{vr['auto_rank']}** | {vr['taggar']} |")
+                v_tbl.append(f"| {speltyp}-{vr['avd']} | **{vr['nr']}** | {'?? ***' + vr['namn'] + ' (SPIK)***' if vr.get('spik') else '**' + vr['namn'] + '**'} | {vr['streck']:.1f}% | {vr['odds_pct']:.1f}% | **{vr['diff']:+.1f}%** | {vr['status']} | **{vr['auto_rank']}** | {vr['taggar']} |")
             st.markdown("\n".join(v_tbl))
 
         st.divider()
