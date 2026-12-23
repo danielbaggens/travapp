@@ -1776,8 +1776,8 @@ with flik_bygg:
         alla_summa_regler.extend([s for s in st.session_state.get(f"rr_sum_{gid}", []) if s.get("aktiv", True)])
     anv_snittrank, min_sr, max_sr = False, 7, 105
 
-    flikar = st.tabs(["Avdelningar", "Enkelrader", "Rankreducering", "Intervallreducering", "Gruppintervall", "Multireducering", "Utgångar", "V6", "Kuponger/Rättning", "Mallverkstad", "Villkorsstatistik", "Databas"])
-    tab_avd, tab_enkel, tab_rankred, tab_intervall, tab_grupp, tab_multi, tab_utg, tab_v6, tab_kuponger, tab_mallverk, tab_villkor, tab_databas = flikar
+    flikar = st.tabs(["Avdelningar", "Översikt", "Enkelrader", "Rankreducering", "Intervallreducering", "Gruppintervall", "Multireducering", "Utgångar", "V6", "Kuponger/Rättning", "Mallverkstad", "Villkorsstatistik", "Databas"])
+    tab_avd, tab_hpt_ov, tab_enkel, tab_rankred, tab_intervall, tab_grupp, tab_multi, tab_utg, tab_v6, tab_kuponger, tab_mallverk, tab_villkor, tab_databas = flikar
 
     with tab_avd:
         avd_knappar = st.columns(len(lopp_lista), gap="small")
@@ -2329,6 +2329,90 @@ with flik_bygg:
                 xml_d.append(f'</{ctag}>')
             xml_d.append('</betcoupons></issuer>')
             st.download_button("📥 Ladda ner ATG-fil (.xml)", data="".join(xml_d).encode("utf-8"), file_name=(v_fn.strip() if v_fn.strip().lower().endswith(".xml") else f"{v_fn.strip()}.xml"), mime="application/xml", use_container_width=True)
+
+    with tab_hpt_ov:
+        ov_c1, ov_c2, ov_c3 = st.columns([1.2, 1.2, 2.6], gap="small")
+        ov_sort = ov_c1.selectbox("Sortering", ["Egen rank", "Streck%", "Startnummer", "Odds"], key=f"ov_sort_{gid}")
+        ov_dolj_strk = ov_c2.checkbox("Dölj strukna", value=True, key=f"ov_dstrk_{gid}")
+        ov_c3.caption("Klicka p? ett h?stkort f?r att välja/ta bort hästen i systemet. Grönt = Topp 2 Egen rank, Blått = Rank 3–5, Röd ram = Vald i ditt system.")
+
+        for l_ov in lopp_lista:
+            avd_o = l_ov["avd"]
+            v_set_o = st.session_state[f"sel_v3_{gid}_{avd_o}"]
+            prio_o = st.session_state.get(f"prio_{gid}_{avd_o}", {})
+            egen_o = st.session_state.get(f"egen_rk_{gid}_{avd_o}", {})
+            h_list_o = [h for h in l_ov["hastar"].values() if not (ov_dolj_strk and h["Struken"])]
+            if ov_sort == "Egen rank":
+                h_list_o.sort(key=lambda x: (1 if x["Struken"] else 0, int(egen_o.get(str(x["StartNr"]), x.get("AutoEgenRank", 99)))))
+            elif ov_sort == "Streck%":
+                h_list_o.sort(key=lambda x: (1 if x["Struken"] else 0, -float(x.get("StakeDistributionPercent", 0))))
+            elif ov_sort == "Odds":
+                h_list_o.sort(key=lambda x: (1 if x["Struken"] else 0, float(x.get("VinnarOdds", 999))))
+            else:
+                h_list_o.sort(key=lambda x: x["StartNr"])
+
+            cols_o = st.columns([0.85] + [1.0] * max(len(h_list_o), 1), gap="small")
+            cols_o[0].markdown(f"<div style='background:#0284c7;color:#fff;padding:4px;border-radius:4px;font-size:0.74rem;font-weight:700;line-height:1.25;'>{speltyp}-{avd_o}<br>{l_ov.get('distans','')}m<br>{l_ov.get('startmetod','')}<br>({len(v_set_o)} valda)</div>", unsafe_allow_html=True)
+
+            for idx_ho, ho in enumerate(h_list_o, start=1):
+                nr_o = ho["StartNr"]
+                erk_o = int(egen_o.get(str(nr_o), ho.get("AutoEgenRank", 99)))
+                pr_lbl = prio_o.get(str(nr_o), "")
+                ar_v = nr_o in v_set_o
+                if ho["Struken"]:
+                    bg_c, brd_c = "#e2e8f0", "#94a3b8"
+                elif ar_v:
+                    bg_c, brd_c = "#fecaca", "#dc2626"
+                elif erk_o <= 2:
+                    bg_c, brd_c = "#bbf7d0", "#16a34a"
+                elif erk_o <= 5:
+                    bg_c, brd_c = "#bae6fd", "#0284c7"
+                else:
+                    bg_c, brd_c = "#f1f5f9", "#94a3b8"
+
+                spik_s = " ?" if ho.get("SpikForslag") else ""
+                pr_tag = f" [{pr_lbl}]" if pr_lbl else ""
+                kort_html = f"<div style='background:{bg_c};border:2px solid {brd_c};border-radius:4px;padding:3px 4px;font-size:0.66rem;line-height:1.2;color:#0f172a;margin-bottom:2px;'><b>{nr_o}{pr_tag}{spik_s}</b><br><span style='white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;'>{ho['Namn']}</span><span style='color:#334155;'>{ho.get('Kusk','-').split()[-1]}</span><br><b>{ho['VinnarOdds']:.1f}</b> | Rk<b>{erk_o}</b> | <b>{ho['StakeDistributionPercent']:.1f}%</b></div>"
+                cols_o[idx_ho].markdown(kort_html, unsafe_allow_html=True)
+                if cols_o[idx_ho].button("Vald" if ar_v else "Välj", key=f"hpt_ov_btn_{gid}_{avd_o}_{nr_o}", type="primary" if ar_v else "secondary", disabled=ho["Struken"], use_container_width=True):
+                    if ar_v: v_set_o.remove(nr_o)
+                    else: v_set_o.add(nr_o)
+                    st.rerun()
+
+    with tab_hpt_ov:
+        ov_c1, ov_c2, ov_c3 = st.columns([1.2, 1.2, 2.6], gap="small")
+        ov_sort = ov_c1.selectbox("Sortering", ["Egen rank", "Streck%", "Startnummer", "Odds"], key=f"ov_sort_{gid}")
+        ov_dolj_strk = ov_c2.checkbox("Dölj strukna", value=True, key=f"ov_dstrk_{gid}")
+        ov_c3.caption("Klicka p? ett kort f?r att välja/ta bort hästen. Grönt = Topp 2 Egen rank, Blått = Rank 3–5, Röd ram = Vald i systemet.")
+        for l_ov in lopp_lista:
+            avd_o = l_ov["avd"]
+            v_set_o = st.session_state[f"sel_v3_{gid}_{avd_o}"]
+            prio_o = st.session_state.get(f"prio_{gid}_{avd_o}", {})
+            egen_o = st.session_state.get(f"egen_rk_{gid}_{avd_o}", {})
+            h_list_o = [h for h in l_ov["hastar"].values() if not (ov_dolj_strk and h["Struken"])]
+            if ov_sort == "Egen rank":
+                h_list_o.sort(key=lambda x: (1 if x["Struken"] else 0, int(egen_o.get(str(x["StartNr"]), x.get("AutoEgenRank", 99)))))
+            elif ov_sort == "Streck%":
+                h_list_o.sort(key=lambda x: (1 if x["Struken"] else 0, -float(x.get("StakeDistributionPercent", 0))))
+            elif ov_sort == "Odds":
+                h_list_o.sort(key=lambda x: (1 if x["Struken"] else 0, float(x.get("VinnarOdds", 999))))
+            else:
+                h_list_o.sort(key=lambda x: x["StartNr"])
+            cols_o = st.columns([0.85] + [1.0] * max(len(h_list_o), 1), gap="small")
+            cols_o[0].markdown(f"<div style='background:#0284c7;color:#fff;padding:4px;border-radius:4px;font-size:0.74rem;font-weight:700;line-height:1.25;'>{speltyp}-{avd_o}<br>{l_ov.get('distans','')}m<br>{l_ov.get('startmetod','')}<br>({len(v_set_o)} valda)</div>", unsafe_allow_html=True)
+            for idx_ho, ho in enumerate(h_list_o, start=1):
+                nr_o = ho["StartNr"]
+                erk_o = int(egen_o.get(str(nr_o), ho.get("AutoEgenRank", 99)))
+                pr_lbl = prio_o.get(str(nr_o), "")
+                ar_v = nr_o in v_set_o
+                bg_c, brd_c = ("#e2e8f0", "#94a3b8") if ho["Struken"] else (("#fecaca", "#dc2626") if ar_v else (("#bbf7d0", "#16a34a") if erk_o <= 2 else (("#bae6fd", "#0284c7") if erk_o <= 5 else ("#f1f5f9", "#94a3b8"))))
+                spik_s = " ?" if ho.get("SpikForslag") else ""
+                pr_tag = f" [{pr_lbl}]" if pr_lbl else ""
+                cols_o[idx_ho].markdown(f"<div style='background:{bg_c};border:2px solid {brd_c};border-radius:4px;padding:3px 4px;font-size:0.66rem;line-height:1.2;color:#0f172a;margin-bottom:2px;'><b>{nr_o}{pr_tag}{spik_s}</b><br><span style='white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;'>{ho['Namn']}</span><span style='color:#334155;'>{ho.get('Kusk','-').split()[-1]}</span><br><b>{ho['VinnarOdds']:.1f}</b> | Rk<b>{erk_o}</b> | <b>{ho['StakeDistributionPercent']:.1f}%</b></div>", unsafe_allow_html=True)
+                if cols_o[idx_ho].button("Vald" if ar_v else "Välj", key=f"hpt_ov_btn_{gid}_{avd_o}_{nr_o}", type="primary" if ar_v else "secondary", disabled=ho["Struken"], use_container_width=True):
+                    if ar_v: v_set_o.remove(nr_o)
+                    else: v_set_o.add(nr_o)
+                    st.rerun()
 
     with tab_enkel:
         for idx_r, (rad, r_utd, _) in enumerate(godkanda_rader[:50], start=1):
