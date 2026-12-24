@@ -34,28 +34,78 @@ st.markdown("""
     div[data-testid="stNumberInput"] input { padding: 2px 4px !important; text-align: center !important; font-size: 0.76rem !important; }
     div.stButton > button { padding: 0.12rem 0.18rem !important; min-height: 1.55rem !important; font-size: 0.72rem !important; line-height: 1.1 !important; border-radius: 3px !important; }
 
-    /* Streamlits riktiga DOM-klasser (st-key-...) för Översikt (1..15), ABCD (0..7), Prio (ABCD) och Reserver (12) */
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]),
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]),
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]),
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) {
-        display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
-        gap: 0px !important; column-gap: 0px !important; align-items: center !important;
+    @media (min-width: 769px) {
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) {
+            width: 100% !important; max-width: 100% !important; display: flex !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]),
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]),
+        div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]),
+        div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) {
+            display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+            gap: 0px !important; column-gap: 0px !important; align-items: center !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:nth-child(n+2):nth-child(-n+16),
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) > div:nth-child(n+2):nth-child(-n+9),
+        div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]) > div,
+        div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) > div {
+            flex: 0 0 21px !important; width: 21px !important; min-width: 21px !important; max-width: 21px !important;
+            padding: 0 !important; margin: 0 !important;
+        }
+        div[class*="st-key-mini_b_"] button,
+        div[class*="st-key-abb_"] button,
+        div[class*="st-key-pr_"] button,
+        div[class*="st-key-rs_"] button {
+            width: 21px !important; min-width: 21px !important; max-width: 21px !important;
+            height: 22px !important; min-height: 22px !important; padding: 0 !important; margin: 0 !important;
+            border-radius: 0px !important; font-size: 0.70rem !important; font-weight: 700 !important;
+        }
     }
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:nth-child(n+2):nth-child(-n+16),
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) > div:nth-child(n+2):nth-child(-n+9),
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]) > div,
-    div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) > div {
-        flex: 0 0 21px !important; width: 21px !important; min-width: 21px !important; max-width: 21px !important;
-        padding: 0 !important; margin: 0 !important;
-    }
-    div[class*="st-key-mini_b_"] button,
-    div[class*="st-key-abb_"] button,
-    div[class*="st-key-pr_"] button,
-    div[class*="st-key-rs_"] button {
-        width: 21px !important; min-width: 21px !important; max-width: 21px !important;
-        height: 22px !important; min-height: 22px !important; padding: 0 !important; margin: 0 !important;
-        border-radius: 0px !important; font-size: 0.70rem !important; font-weight: 700 !important;
+
+    @media (max-width: 768px) {
+        .block-container { padding-left: 0.35rem !important; padding-right: 0.35rem !important; overflow-x: hidden !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:has(.hpt-hdr)) {
+            display: flex !important; flex-direction: column !important; flex-wrap: wrap !important;
+            width: 100% !important; max-width: 100% !important; gap: 6px !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(> div:has(.hpt-hdr)) > div {
+            width: 100% !important; min-width: 100% !important; max-width: 100% !important;
+            flex: 1 1 100% !important; margin-bottom: 6px !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]),
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) {
+            display: flex !important; flex-direction: row !important; flex-wrap: wrap !important;
+            gap: 2px !important; width: 100% !important; max-width: 100% !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:nth-child(n+2):nth-child(-n+16),
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) > div:nth-child(n+2):nth-child(-n+9) {
+            flex: 0 0 26px !important; width: 26px !important; min-width: 26px !important; max-width: 26px !important;
+            padding: 0 !important; margin: 0 !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:last-child {
+            display: none !important;
+        }
+        div[class*="st-key-mini_b_"] button,
+        div[class*="st-key-abb_"] button {
+            width: 26px !important; min-width: 26px !important; max-width: 26px !important;
+            height: 26px !important; min-height: 26px !important; padding: 0 !important; font-size: 0.72rem !important;
+        }
+        div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]),
+        div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) {
+            display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 1px !important;
+        }
+        div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]) > div,
+        div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) > div {
+            flex: 0 0 22px !important; width: 22px !important; min-width: 22px !important; max-width: 22px !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)) {
+            display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+            overflow-x: auto !important; min-width: 960px !important; -webkit-overflow-scrolling: touch !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_ov_btn_"]) {
+            display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+            overflow-x: auto !important; min-width: 880px !important; -webkit-overflow-scrolling: touch !important;
+        }
     }
 
     div[data-testid="stSelectbox"] { margin: 0 !important; padding: 0 !important; }
@@ -65,43 +115,6 @@ st.markdown("""
         overflow: hidden !important; text-overflow: ellipsis !important;
     }
     div[data-baseweb="select"] svg { width: 11px !important; height: 11px !important; }
-
-    /* Mobilvy (stående & liggande): bevara horisontella rader med mjuk svepning i stället för att stapla kolumner vertikalt */
-    @media (max-width: 768px) {
-        .block-container { padding-left: 0.25rem !important; padding-right: 0.25rem !important; }
-        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)) {
-            display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
-            overflow-x: auto !important; min-width: 960px !important; -webkit-overflow-scrolling: touch !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_ov_btn_"]) {
-            display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
-            overflow-x: auto !important; min-width: 880px !important; -webkit-overflow-scrolling: touch !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) {
-            overflow-x: auto !important; -webkit-overflow-scrolling: touch !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:last-child {
-            display: none !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) {
-            overflow-x: auto !important; -webkit-overflow-scrolling: touch !important;
-        }
-    }
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) {
-        width: 100% !important; max-width: 100% !important; display: flex !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(2) div[data-testid="stHorizontalBlock"],
-    div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(9) div[data-testid="stHorizontalBlock"] {
-        width: auto !important; display: inline-flex !important;
-    }
-    @media (max-width: 768px) {
-        div[data-testid="stHorizontalBlock"]:has(> div > div[data-testid="stVerticalBlock"] > div > div[data-testid="stMarkdownContainer"] .hpt-hdr) {
-            display: flex !important; flex-direction: column !important; flex-wrap: wrap !important; width: 100% !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(> div > div[data-testid="stVerticalBlock"] > div > div[data-testid="stMarkdownContainer"] .hpt-hdr) > div {
-            width: 100% !important; min-width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important; margin-bottom: 6px !important;
-        }
-    }
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 """, unsafe_allow_html=True)
@@ -1116,7 +1129,7 @@ with flik_bygg:
 
     def tolka_lopp_klass(lopp_namn, prop_txt=""):
         s = f"{lopp_namn} {prop_txt}".lower()
-        for k_ord, k_namn in [("guld", "Gulddivisionen"), ("silver", "Silverdivisionen"), ("brons", "Bronsdivisionen"), ("klass ii", "Klass II"), ("klass 2", "Klass II"), ("klass i", "Klass I"), ("klass 1", "Klass I"), ("diamantsto", "Diamantstoet"), ("stoelit", "Stoeliten"), ("sto", "Stolopp"), ("kallblod", "Kallblod"), ("v4", "V4-lopp"), ("v65", "V65-lopp"), ("v64", "V64-lopp"), ("v5", "V5-lopp")]:
+        for k_ord, k_namn in [("guld", "Gulddivisionen"), ("silver", "Silverdivisionen"), ("brons", "Bronsdivisionen"), ("klass iii", "Klass III"), ("klass 3", "Klass III"), ("klass ii", "Klass II"), ("klass 2", "Klass II"), ("klass i", "Klass I"), ("klass 1", "Klass I"), ("diamantsto", "Diamantstoet"), ("stoelit", "Stoeliten"), ("monté", "Montélopp"), ("monte", "Montélopp"), ("lärling", "Lärlingslopp"), ("3-åring", "3-åringslopp"), ("treåring", "3-åringslopp"), ("4-åring", "4-åringslopp"), ("fyråring", "4-åringslopp"), ("sto", "Stolopp"), ("kallblod", "Kallblod"), ("v4", "V4-lopp"), ("v65", "V65-lopp"), ("v64", "V64-lopp"), ("v5", "V5-lopp")]:
             if k_ord in s: return k_namn
         return "Övrig klass"
 
@@ -1403,8 +1416,9 @@ with flik_bygg:
             jsr_p = os.path.join(bas_mapp, "jens_stat_regler.json")
             if os.path.exists(jsr_p):
                 jsr = json.load(open(jsr_p, "r", encoding="utf-8"))
-                insikter["basta_spar"].update(jsr.get("ban_spar_plus", {}).get(tavlings_bana, []))
-                insikter["varning_spar"].update(jsr.get("ban_spar_minus", {}).get(tavlings_bana, []))
+                bn_sm_k = f"{tavlings_bana}|{startmetod_in}"
+                insikter["basta_spar"].update(jsr.get("ban_spar_plus", {}).get(bn_sm_k, jsr.get("ban_spar_plus", {}).get(tavlings_bana, [])))
+                insikter["varning_spar"].update(jsr.get("ban_spar_minus", {}).get(bn_sm_k, jsr.get("ban_spar_minus", {}).get(tavlings_bana, [])))
         except Exception:
             pass
         try:
@@ -1450,7 +1464,7 @@ with flik_bygg:
             for nr_a, h_a in sorted(l_a["hastar"].items()):
                 if h_a["Struken"]: continue
                 hid = str(h_a.get("HorseId") or "").split("/")[-1]
-                c.execute("SELECT datum, bana, placering FROM hast_starter WHERE horse_id = ? ORDER BY datum DESC", (hid,))
+                c.execute("SELECT datum, bana, placering, spar, startmetod, skor, kusk FROM hast_starter WHERE horse_id = ? ORDER BY datum DESC", (hid,))
                 starter = c.fetchall()
                 taggar = []
                 sen_dt = starter[0][0] if starter else h_a.get("SenasteDatum", "-")
@@ -1467,6 +1481,38 @@ with flik_bygg:
                     taggar.append(f"{nu_arstid}häst")
                 if len(starter[:3]) >= 2 and sum(1 for s in starter[:3] if str(s[2]) in ("1","2","3")) >= 2:
                     taggar.append("Toppform")
+                nu_sm_l = str(l_a.get("startmetod", "")).lower()
+                nu_sp_i = int(nr_a)
+                eff_sp_i = int(h_a.get("EffektivtSpar", nu_sp_i) or nu_sp_i)
+                # I autostart flyttar strykning in sp?r; i voltstart beh?ller h?starna sina fysiska sp?r!
+                if "auto" in nu_sm_l and eff_sp_i < nu_sp_i and eff_sp_i in (1, 2, 3, 4):
+                    taggar.append(f"Nedstruken till spår {eff_sp_i} auto (+)")
+
+                if starter:
+                    sen_pl = str(starter[0][2] or "")
+                    sen_sp_raw = str(starter[0][3] or "").strip()
+                    sen_sp_i = int(sen_sp_raw) if sen_sp_raw.isdigit() else 0
+                    sen_sm_l = str(starter[0][4] or "").lower()
+                    sen_skor = str(starter[0][5] or "")
+                    sen_kusk = str(starter[0][6] or "").strip().lower()
+                    nu_kusk = str(h_a.get("Kusk", "")).strip().lower()
+
+                    if sen_pl == "1":
+                        vann_fram = ("auto" in sen_sm_l and 1 <= sen_sp_i <= 5) or ("volt" in sen_sm_l and sen_sp_i in (1, 6, 7))
+                        nu_bak = ("auto" in nu_sm_l and nu_sp_i >= 9) or ("volt" in nu_sm_l and nu_sp_i >= 8)
+                        if vann_fram and nu_bak:
+                            taggar.append("Spetsvinst -> Bakspår (-)")
+                        elif sen_sp_i >= 9 and nu_sp_i <= 6:
+                            taggar.append("Bakspårsvinst -> Framspår (+)")
+                        else:
+                            taggar.append("Kommer från seger")
+                        if "¢" in sen_skor and "CC" in str(h_a.get("Skor", "")):
+                            taggar.append("Barfotavinst -> Skor på (-)")
+
+                    topp_k_list = ["kihlström", "mats e djuse", "magnus a djuse", "goop", "ohlsson", "wäjersten", "untersteiner", "skoglund", "adielsson", "lennartsson", "kontio"]
+                    if sen_kusk and nu_kusk and sen_kusk.split()[-1] != nu_kusk.split()[-1]:
+                        if any(tk in nu_kusk for tk in topp_k_list) and not any(tk in sen_kusk for tk in topp_k_list):
+                            taggar.append("Kuskbyte -> Toppkusk (+)")
                 ks = kusk_stat.get(h_a.get("Kusk", "-").split()[-1])
                 if ks and ks[0] >= 5 and (ks[1] / ks[0]) >= 0.18:
                     taggar.append("Kusk i form")
@@ -1476,6 +1522,8 @@ with flik_bygg:
                 dist_lopp = int(l_a.get("distans", 2140) or 2140)
                 if ("auto" in sm_lopp and int(nr_a) in (1, 3, 4, 5) and h_a.get("StakeDistributionPercent", 0) >= 8.0) or ("volt" in sm_lopp and int(nr_a) in (1, 6, 7) and h_a.get("StakeDistributionPercent", 0) >= 8.0):
                     taggar.append("Spetsbud")
+                elif h_a.get("StakeShareRank", 99) == 1 and float(h_a.get("StakeDistributionPercent", 0) or 0) >= 22.0 and int(nr_a) >= 8:
+                    taggar.append("Favorit utan spets (1/6-varning)")
 
                 # 2. Banprofil (Kort upplopp, Open Stretch & Långt upplopp)
                 b_low = tavlings_bana.lower()
@@ -1520,8 +1568,8 @@ with flik_bygg:
                         taggar.append("Spårtrappa 12h: Favorit/Skräll (+)")
                     elif h_a.get("StakeShareRank", 99) in (2, 3):
                         taggar.append("Spårtrappa 12h: 2a/3e-handare (-)")
-                if "volt" in sm_lopp and int(nr_a) in (5, 8):
-                    taggar.append("Volt spår 5/8 (-)")
+                if "volt" in sm_lopp and int(nr_a) in (4, 5, 8):
+                    taggar.append("Volt spår 4/5/8 (-)")
                 if any(w in str(h_a.get("RawHorse", {})).lower() for w in ["newtrainer", "ny regi"]) or (len(starter) == 1 and starter[0][0] >= str(dt_tavling - timedelta(days=25))[:10]):
                     taggar.append("Ny regi (+)")
 
@@ -1672,15 +1720,15 @@ with flik_bygg:
                     (-3.0 if "Barfotaberoende tapp" in t_str else 0) +
                     (vk.get("w_vagn", 2.5) if "Amerikansk vagn" in t_str else 0) +
                     (vk.get("w_tatt", vk.get("w_tatt7", 2.5)) if "Tätt starta" in t_str else 0) +
-                    (vk.get("w_seger_sen", vk.get("w_seger", 2.0)) if "Kommer från seger" in t_str else 0) +
+                    (vk.get("w_seger_sen", vk.get("w_seger", 2.0)) if "Kommer från seger" in t_str else (-2.5 if "Spetsvinst -> Bakspår (-)" in t_str else (3.5 if "Bakspårsvinst -> Framspår (+)" in t_str else 0))) + (1.5 if "Nedstruken till spår" in t_str else 0) + (-2.2 if "Barfotavinst -> Skor på (-)" in t_str else 0) + (2.4 if "Kuskbyte -> Toppkusk (+)" in t_str else 0) +
                     (vk.get("w_lutning", 3.0) if ("Positiv formkurva" in t_str or "Stigande form" in t_str) else 0) +
-                    (vk.get("w_spets", 3.0) if "Spetsbud" in t_str else 0) +
+                    (vk.get("w_spets", 3.0) if "Spetsbud" in t_str else (-abs(vk.get("w_fav_ej_spets", 2.5)) if "Favorit utan spets" in t_str else 0)) +
                     (vk.get("w_banprofil", 2.0) if ("Kort upplopp (+)" in t_str or "Open Stretch (+)" in t_str or "Långt upplopp (+)" in t_str) else 0) +
                     (vk.get("w_tak", 2.5) if "Perfekt inne på pengarna" in t_str else 0) +
                     (vk.get("w_dist", vk.get("w_dist_spec", 2.5)) if "Distansspecialist" in t_str else 0) +
                     (vk.get("w_kuskplus", 2.0) if "Kuskplus" in t_str else 0) +
                     (-abs(vk.get("w_galopp", 3.5)) if "Galoppvarning" in t_str else 0) +
-                    (vk.get("w_jens_spar", 2.5) if "Jens-spår (+)" in t_str else (-2.0 if "Jens-spår (-)" in t_str else 0)) + (2.0 if "Spårtrappa 12h: Favorit/Skräll (+)" in t_str else (-2.0 if "Spårtrappa 12h: 2a/3e-handare (-)" in t_str else 0)) + (-2.0 if "Volt spår 5/8 (-)" in t_str else 0) + (2.5 if "Ny regi (+)" in t_str else 0) +
+                    (vk.get("w_jens_spar", 2.5) if "Jens-spår (+)" in t_str else (-2.0 if "Jens-spår (-)" in t_str else 0)) + (2.0 if "Spårtrappa 12h: Favorit/Skräll (+)" in t_str else (-2.0 if "Spårtrappa 12h: 2a/3e-handare (-)" in t_str else 0)) + (-2.0 if "Volt spår 4/5/8 (-)" in t_str else 0) + (vk.get("w_spring67", 2.2) if "Ensamt springspår 6/7 (+)" in t_str else 0) + (-abs(vk.get("w_instangd", 1.8)) if "Instängningsrisk spår 1/8/9 (-)" in t_str else 0) + (vk.get("w_streckraket", 2.0) if "Streckraket (+)" in t_str else 0) + (2.5 if "Ny regi (+)" in t_str else 0) +
                     (vk.get("w_tr_tips", 3.0) if "Travronden" in t_str else 0)
                 )
                 hpt_pts = (
@@ -2840,7 +2888,7 @@ with flik_bygg:
         varde_lista = berakna_varde_och_egen_rank(lopp_lista, anvand_total_modell=(vk_mode == "Totalviktad modell för hela omgången"))
 
         klass_oversikt = [f"**{speltyp}-{l_k['avd']}** ({l_k.get('klass','')} / {l_k.get('startmetod','')}): `{las_klass_vikter(l_k.get('klass',''), l_k.get('startmetod',''), l_k.get('distans',2140), len([x for x in l_k['hastar'].values() if not x['Struken']]), dt_omg_nu).get('version','Standard')}`" for l_k in lopp_lista]
-        with st.expander("📐 Visa alla 22 parametrar som viktas historiskt & aktiva klassprofiler", expanded=False):
+        with st.expander("📐 Visa alla 23 parametrar som viktas historiskt & aktiva klassprofiler", expanded=False):
             st.markdown("**Aktiva viktprofiler:** " + " | ".join(klass_oversikt))
             st.markdown("""* **Marknad & Odds (5 st):** `VinnarOdds-chans %`, `Streck %`, `Värdedifferens`, `Streckbarhet`, `ATG Startpoäng`.
 * **Prestation & Kapacitet (6 st):** `Snittintjänat sen 3 & 5`, `Perfekt inne på pengarna (82–100% prop-tak)`, `Snittplacering sen 3 & 5`, `Vinst %`, `Plats %`, `Viktat/Exakt rekord`.
