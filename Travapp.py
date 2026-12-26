@@ -458,7 +458,7 @@ def las_hpt_oversikt_bild(bild_fil, lopp_lista):
         resultat[avd] = valda_nr
     return resultat
 
-@st.cache_data(ttl=180)
+@st.cache_data(ttl=1800, show_spinner=False)
 def hamta_kalender():
     spel_alternativ = {}
     idag = date.today()
@@ -486,7 +486,7 @@ def hamta_kalender():
             continue
     return spel_alternativ
 
-@st.cache_data(ttl=120)
+@st.cache_data(ttl=300, show_spinner=False)
 def hamta_spel_data(game_id: str):
     r = requests.get(f"{API_BASE}/games/{game_id}", headers=HEADERS, timeout=10)
     if r.status_code == 200:
@@ -677,6 +677,56 @@ def _server_cacha_databas_vy(gid_k, upp_tid, lopp_snap_json, bana_n, dt_s):
     rep, kusk_d = analysera_omgong_trender(l_k, bana_n, dt_s)
     vrd = berakna_varde_och_egen_rank(l_k)
     return rep, kusk_d, vrd
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _cacha_json_fil(sokvag, mtime_v):
+    try:
+        if os.path.exists(sokvag):
+            with open(sokvag, "r", encoding="utf-8") as f:
+                return json.load(f)
+    except Exception:
+        pass
+    return {}
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _cacha_hast_resultat_api(hid_clean):
+    try:
+        r_res = requests.get(f"{API_BASE}/horses/{hid_clean}/results?limit=25", headers=HEADERS, timeout=6)
+        if r_res.status_code == 200:
+            r_j = r_res.json()
+            return r_j if isinstance(r_j, list) else r_j.get("records", [])
+    except Exception:
+        pass
+    return []
+
+@st.cache_data(ttl=120, show_spinner=False)
+def _cacha_atg_utdelning(gid_u, speltyp_u):
+    utd_m = {}
+    try:
+        g_res = requests.get(f"{API_BASE}/games/{gid_u}", headers=HEADERS, timeout=6).json()
+        def _skanna(o):
+            if isinstance(o, dict):
+                if "payouts" in o and o["payouts"]:
+                    po = o["payouts"]
+                    if isinstance(po, dict):
+                        for kp, vp in po.items():
+                            if str(kp).strip().isdigit():
+                                amt = vp.get("amount", 0) if isinstance(vp, dict) else vp
+                                if amt: utd_m[int(str(kp).strip())] = int(round(float(amt) / 100.0))
+                    elif isinstance(po, list):
+                        for vp in po:
+                            if isinstance(vp, dict):
+                                kn = vp.get("numberOfCorrect") or vp.get("correct") or vp.get("winners")
+                                amt = vp.get("amount") or vp.get("payout") or 0
+                                if kn is not None and str(kn).strip().isdigit() and amt:
+                                    utd_m[int(str(kn).strip())] = int(round(float(amt) / 100.0))
+                for v in o.values(): _skanna(v)
+            elif isinstance(o, list):
+                for v in o: _skanna(v)
+        _skanna(g_res.get("pools", {}).get(speltyp_u, g_res))
+    except Exception:
+        pass
+    return utd_m
 
 @st.cache_data(show_spinner=False)
 def _cacha_mall_xml(mall_sokvag, mtime_val):
@@ -1828,7 +1878,7 @@ with flik_bygg:
     def las_modell_vikter():
         std = {"w_odds": 1.0, "w_diff": 0.75, "w_bana": 3.0, "w_form": 3.5, "w_arstid": 2.5, "w_kusk": 2.0, "w_vila": -3.0, "w_intj3": 2.5, "w_plac3": 2.5, "w_vinst": 2.0, "w_plats": 1.5, "w_rek": 2.0, "w_streckb": 2.0, "w_spar": 1.5, "w_barfota": 3.5, "w_skor_pa": -2.0, "w_vagn": 2.5, "w_tatt7": 2.5, "w_seger": 2.0, "w_lutning": 3.0, "w_tr_tips": 3.0, "w_spets": 3.0, "w_banprofil": 2.0, "w_tak": 2.5, "w_dist_spec": 2.5, "w_kuskplus": 2.0, "w_galopp": -3.5, "w_jens_spar": 2.5, "version": "Klass- & Totalviktad HPT+DB v3"}
         if os.path.exists(vikter_fil):
-            try: std.update(json.load(open(vikter_fil, "r", encoding="utf-8")))
+            try: std.update(_cacha_json_fil(vikter_fil, os.path.getmtime(vikter_fil) if os.path.exists(vikter_fil) else 0))
             except Exception: pass
         return std
 
@@ -1862,7 +1912,7 @@ with flik_bygg:
         bas_vk = las_modell_vikter()
         try:
             if os.path.exists(klass_vikter_fil):
-                alla_kv = json.load(open(klass_vikter_fil, "r", encoding="utf-8"))
+                alla_kv = _cacha_json_fil(klass_vikter_fil, os.path.getmtime(klass_vikter_fil) if os.path.exists(klass_vikter_fil) else 0)
                 for nyck in bygg_lopp_kontext_nycklar(klass_namn, startmetod, distans, aktiva_cnt, datum_str):
                     if nyck in alla_kv:
                         merged = dict(bas_vk); merged.update(alla_kv[nyck]); return merged
@@ -1874,7 +1924,7 @@ with flik_bygg:
         alla_kv = {}
         try:
             if os.path.exists(klass_vikter_fil):
-                alla_kv = json.load(open(klass_vikter_fil, "r", encoding="utf-8"))
+                alla_kv = _cacha_json_fil(klass_vikter_fil, os.path.getmtime(klass_vikter_fil) if os.path.exists(klass_vikter_fil) else 0)
         except Exception:
             alla_kv = {}
         alla_kv[nyckel] = vk_dict
@@ -2367,6 +2417,20 @@ with flik_bygg:
         alla_summa_regler.extend([s for s in st.session_state.get(f"rr_sum_{gid}", []) if s.get("aktiv", True)])
     anv_snittrank, min_sr, max_sr = False, 7, 105
 
+    _oms_kr_top = float(pool_info.get("turnover", 0) or 0) / 100.0
+    _ant_sys_top = int(pool_info.get("systemCount", 0) or pool_info.get("numberOfSystems", 0) or round(_oms_kr_top / max(RADPRIS.get(speltyp, 0.60), 0.1)))
+    _snitt_kup_top = (_oms_kr_top / max(_ant_sys_top, 1)) if _oms_kr_top > 0 else 0.0
+    _pott_tot_top = _oms_kr_top * (0.65 if speltyp in ("V85", "V75", "V86", "GS75") else 0.65)
+    _p7 = int(round(_pott_tot_top * 0.40))
+    _p6 = int(round(_pott_tot_top * 0.20))
+    _p5 = int(round(_pott_tot_top * 0.40))
+    if _oms_kr_top > 0:
+        st.markdown(
+            f"<div style='background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;padding:4px 10px;font-size:0.78rem;color:#0f172a;margin-bottom:6px;'>"
+            f"<b>Omsättning:</b> {_oms_kr_top:,.0f} kr ({_ant_sys_top:,} system, {_snitt_kup_top:,.2f} kr per kupong) &nbsp;|&nbsp; "
+            f"<b>Att dela ut:</b> 7 rätt: {_p7:,} kr &nbsp;•&nbsp; 6 rätt: {_p6:,} kr &nbsp;•&nbsp; 5 rätt: {_p5:,} kr</div>".replace(",", " "),
+            unsafe_allow_html=True
+        )
     flikar = st.tabs(["Avdelningar", "Översikt", "Enkelrader", "Rankreducering", "Intervallreducering", "Gruppintervall", "Multireducering", "Utgångar", "V6", "Kuponger/Rättning", "Mallverkstad", "Villkorsstatistik", "Databas", "Kategorivillkor"])
     tab_avd, tab_hpt_ov, tab_enkel, tab_rankred, tab_intervall, tab_grupp, tab_multi, tab_utg, tab_v6, tab_kuponger, tab_mallverk, tab_villkor, tab_databas = flikar[:13]
 
@@ -2410,10 +2474,7 @@ with flik_bygg:
                     fem_lista = h_detalj.get("results", {}).get("records", []) or h_detalj.get("lastFiveStarts", [])
                     if not fem_lista and hid:
                         try:
-                            r_res = requests.get(f"{API_BASE}/horses/{str(hid).split('/')[-1]}/results?limit=25", headers=HEADERS, timeout=6)
-                            if r_res.status_code == 200:
-                                r_j = r_res.json()
-                                fem_lista = r_j if isinstance(r_j, list) else r_j.get("records", [])
+                            fem_lista = _cacha_hast_resultat_api(str(hid).split('/')[-1])
                         except Exception: pass
                     if fem_lista:
                         f_tbl = ["| Bana | Datum | Spår | Distans | Start | Klass | Plac | Tid | Odds | Kusk | Intjänat |", "| :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: | :---: | :--- | :---: |"]
@@ -2706,7 +2767,7 @@ with flik_bygg:
 
     with tab_intervall:
         _kalib_f_iv = os.path.join(bas_mapp, "hpt_intervall_kalib.json")
-        _kalib_d_iv = json.load(open(_kalib_f_iv, "r", encoding="utf-8")) if os.path.exists(_kalib_f_iv) else {}
+        _kalib_d_iv = _cacha_json_fil(_kalib_f_iv, os.path.getmtime(_kalib_f_iv) if os.path.exists(_kalib_f_iv) else 0) if os.path.exists(_kalib_f_iv) else {}
         if st.button("⚡ Ladda 10-års-kalibrerade normalintervall (Intervallreducering)", type="primary", key=f"btn_ld_iv10_{gid}"):
             _iv_map_k = {
                 "StakeDistributionPercent": "Insatsfördelningssumma",
@@ -3844,10 +3905,48 @@ with flik_bygg:
 
                     _vin_txt = "  |  ".join(f"**Avd {a}:** {', '.join(str(x) for x in sorted(vs))}" for a, vs in sorted(_vin_map.items()))
                     st.info(f"🏁 **Avgjorda avdelningar ({_avgjorda}/{len(lopp_lista)}):** {_vin_txt}")
+                    _top_utd_kr = {}
+                    try:
+                        _g_top_po = requests.get(f"{API_BASE}/games/{gid}", headers=HEADERS, timeout=6).json()
+                        def _skanna_top_po(o_x):
+                            if isinstance(o_x, dict):
+                                if "payouts" in o_x and o_x["payouts"]:
+                                    po_x = o_x["payouts"]
+                                    if isinstance(po_x, dict):
+                                        for kp_x, vp_x in po_x.items():
+                                            if str(kp_x).strip().isdigit():
+                                                amt_x = vp_x.get("amount", 0) if isinstance(vp_x, dict) else vp_x
+                                                if amt_x: _top_utd_kr[int(str(kp_x).strip())] = int(round(float(amt_x) / 100.0))
+                                    elif isinstance(po_x, list):
+                                        for vp_x in po_x:
+                                            if isinstance(vp_x, dict):
+                                                kn_x = vp_x.get("numberOfCorrect") or vp_x.get("correct") or vp_x.get("winners")
+                                                amt_x = vp_x.get("amount") or vp_x.get("payout") or 0
+                                                if kn_x is not None and str(kn_x).strip().isdigit() and amt_x:
+                                                    _top_utd_kr[int(str(kn_x).strip())] = int(round(float(amt_x) / 100.0))
+                                for v_sub in o_x.values(): _skanna_top_po(v_sub)
+                            elif isinstance(o_x, list):
+                                for v_sub in o_x: _skanna_top_po(v_sub)
+                        _skanna_top_po(_g_top_po.get("pools", {}).get(speltyp, _g_top_po))
+                    except Exception:
+                        pass
+
+                    _u7, _u6, _u5 = _top_utd_kr.get(7, 0), _top_utd_kr.get(6, 0), _top_utd_kr.get(5, 0)
+                    _v7, _v6, _v5 = _levande_7 * _u7, _levande_6 * _u6, _levande_5 * _u5
+                    _v_tot = _v7 + _v6 + _v5
+
                     mc1, mc2, mc3 = st.columns(3)
-                    mc1.metric("🏆 Chans på 7 rätt", f"{_levande_7} rader")
-                    mc2.metric("🥈 Chans på 6 rätt", f"{_levande_6} rader")
-                    mc3.metric("🥉 Chans på 5 rätt", f"{_levande_5} rader")
+                    mc1.metric("🏆 Chans på 7 rätt", f"{_levande_7} rader", delta=(f"{_u7:,} kr/rad → {_v7:,} kr".replace(",", " ") if _u7 else None))
+                    mc2.metric("🥈 Chans på 6 rätt", f"{_levande_6} rader", delta=(f"{_u6:,} kr/rad → {_v6:,} kr".replace(",", " ") if _u6 else None))
+                    mc3.metric("🥉 Chans på 5 rätt", f"{_levande_5} rader", delta=(f"{_u5:,} kr/rad → {_v5:,} kr".replace(",", " ") if _u5 else None))
+                    if _top_utd_kr:
+                        st.success(
+                            f"💰 **Utdelning & vinst på inlämnat system:** "
+                            f"7 rätt: **{_levande_7} × {_u7:,} kr = {_v7:,} kr**  |  "
+                            f"6 rätt: **{_levande_6} × {_u6:,} kr = {_v6:,} kr**  |  "
+                            f"5 rätt: **{_levande_5} × {_u5:,} kr = {_v5:,} kr**  →  "
+                            f"**Total vinst: {_v_tot:,} kr**".replace(",", " ")
+                        )
                     if _exempel_7:
                         with st.expander(f"Visa levande 7-rättsrader (visar {len(_exempel_7)} av {_levande_7})", expanded=False):
                             for _r7 in _exempel_7:
@@ -3947,15 +4046,26 @@ with flik_bygg:
             st.markdown("\n".join(k_tbl))
         with c_kr2:
             n_avd_tot = len(lopp_lista)
-            r_tot_alla = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot)
-            r_tot_1fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 1)
-            r_tot_2fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 2)
+            if "_inlamnade_rader" in locals() and _inlamnade_rader and len(vinnare_map) > 0:
+                r_tot_alla = sum(1 for _rc in _inlamnade_rader if sum(1 for _ai, _vn in vinnare_map.items() if _rc[_ai - 1] != _vn) == 0)
+                r_tot_1fel = sum(1 for _rc in _inlamnade_rader if sum(1 for _ai, _vn in vinnare_map.items() if _rc[_ai - 1] != _vn) == 1)
+                r_tot_2fel = sum(1 for _rc in _inlamnade_rader if sum(1 for _ai, _vn in vinnare_map.items() if _rc[_ai - 1] != _vn) == 2)
+            else:
+                r_tot_alla = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot)
+                r_tot_1fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 1)
+                r_tot_2fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 2)
+            _st_u0 = _top_utd_kr.get(n_avd_tot, 0) if "_top_utd_kr" in locals() else 0
+            _st_u1 = _top_utd_kr.get(n_avd_tot - 1, 0) if "_top_utd_kr" in locals() else 0
+            _st_u2 = _top_utd_kr.get(n_avd_tot - 2, 0) if "_top_utd_kr" in locals() else 0
+            _st_v0, _st_v1, _st_v2 = r_tot_alla * _st_u0, r_tot_1fel * _st_u1, r_tot_2fel * _st_u2
+            _st_vtot = _st_v0 + _st_v1 + _st_v2
             st.markdown(
-                f"<div class='hpt-box'><div class='hpt-hdr'>Status</div>"
-                f"<div style='font-size:0.76rem; line-height:1.45;'>"
-                f"<b>{r_tot_alla:,}</b> rader med {n_avd_tot} rätt<br>"
-                f"<b>{r_tot_1fel:,}</b> rader med {n_avd_tot - 1} rätt<br>"
-                f"<b>{r_tot_2fel:,}</b> rader med {n_avd_tot - 2} rätt</div></div>".replace(",", " "),
+                f"<div class='hpt-box'><div class='hpt-hdr'>Status & Utdelning</div>"
+                f"<div style='font-size:0.76rem; line-height:1.50;'>"
+                f"<b>{r_tot_alla:,}</b> rader med {n_avd_tot} rätt ({_st_u0:,} kr) = <b>{_st_v0:,} kr</b><br>"
+                f"<b>{r_tot_1fel:,}</b> rader med {n_avd_tot - 1} rätt ({_st_u1:,} kr) = <b>{_st_v1:,} kr</b><br>"
+                f"<b>{r_tot_2fel:,}</b> rader med {n_avd_tot - 2} rätt ({_st_u2:,} kr) = <b>{_st_v2:,} kr</b>"
+                f"<hr style='margin:4px 0;'><b>Total vinst: {_st_vtot:,} kr</b></div></div>".replace(",", " "),
                 unsafe_allow_html=True
             )
 
@@ -3982,26 +4092,29 @@ with flik_bygg:
             utd_map_kr = {}
             utd_rader = []
             try:
-                _g_p_res = requests.get(f"{API_BASE}/games/{gid}", headers=HEADERS, timeout=6).json()
-                _p_obj_p = _g_p_res.get("pools", {}).get(speltyp, {})
-                _raw_po = (
-                    _p_obj_p.get("result", {}).get("payouts")
-                    or _p_obj_p.get("payouts")
-                    or _g_p_res.get("result", {}).get("pools", {}).get(speltyp, {}).get("payouts")
-                )
-                if isinstance(_raw_po, dict):
-                    for k_p, p_obj in _raw_po.items():
-                        if str(k_p).isdigit():
-                            amt = p_obj.get("amount", 0) if isinstance(p_obj, dict) else p_obj
-                            if amt:
-                                utd_map_kr[int(k_p)] = int(round(float(amt) / 100.0))
-                elif isinstance(_raw_po, list):
-                    for p_obj in _raw_po:
-                        if isinstance(p_obj, dict):
-                            k_num = p_obj.get("numberOfCorrect") or p_obj.get("correct") or p_obj.get("winners")
-                            amt = p_obj.get("amount") or p_obj.get("payout") or 0
-                            if k_num is not None and str(k_num).isdigit() and amt:
-                                utd_map_kr[int(k_num)] = int(round(float(amt) / 100.0))
+                _g_p_res = {"pools": {speltyp: {"result": {"payouts": {str(k): {"amount": v * 100} for k, v in _cacha_atg_utdelning(gid, speltyp).items()}}}}}
+                def _skanna_payouts(obj):
+                    if isinstance(obj, dict):
+                        if "payouts" in obj and obj["payouts"]:
+                            po = obj["payouts"]
+                            if isinstance(po, dict):
+                                for kp, vp in po.items():
+                                    if str(kp).strip().isdigit():
+                                        amt = vp.get("amount", 0) if isinstance(vp, dict) else vp
+                                        if amt: utd_map_kr[int(str(kp).strip())] = int(round(float(amt) / 100.0))
+                            elif isinstance(po, list):
+                                for vp in po:
+                                    if isinstance(vp, dict):
+                                        kn = vp.get("numberOfCorrect") or vp.get("correct") or vp.get("winners")
+                                        amt = vp.get("amount") or vp.get("payout") or 0
+                                        if kn is not None and str(kn).strip().isdigit() and amt:
+                                            utd_map_kr[int(str(kn).strip())] = int(round(float(amt) / 100.0))
+                        for v_sub in obj.values():
+                            _skanna_payouts(v_sub)
+                    elif isinstance(obj, list):
+                        for v_sub in obj:
+                            _skanna_payouts(v_sub)
+                _skanna_payouts(_g_p_res.get("pools", {}).get(speltyp, _g_p_res))
             except Exception:
                 pass
 
@@ -4045,34 +4158,63 @@ with flik_bygg:
                 unsafe_allow_html=True
             )
         ev_avd = nasta_avd or len(lopp_lista)
-        l_ev = lopp_lista[ev_avd - 1]
-        rc_ev = raw_races[ev_avd - 1] if ev_avd - 1 < len(raw_races) else {}
-        atg_ev_map = {s_ev.get("number"): s_ev.get("pools", {}).get(speltyp, {}).get("potentialPayouts", {}) for s_ev in rc_ev.get("starts", []) if s_ev.get("pools", {}).get(speltyp, {}).get("potentialPayouts")}
         with st.expander(f"💰 EVENTUELLA VÄRDEN INFÖR AVD {ev_avd} ({speltyp}-{ev_avd})", expanded=True):
+            ev_avd_sel = st.selectbox("Välj avdelning för eventuella värden", [l["avd"] for l in lopp_lista], index=ev_avd - 1, format_func=lambda a: f"{speltyp}-{a}", key=f"ev_sel_avd_{gid}")
+            l_ev = lopp_lista[ev_avd_sel - 1]
+            rc_ev = raw_races[ev_avd_sel - 1] if ev_avd_sel - 1 < len(raw_races) else {}
+            vinnare_ev_nr = vinnare_map.get(ev_avd_sel)
+
+            atg_ev_map = {}
+            for s_ev in rc_ev.get("starts", []):
+                nr_s_ev = s_ev.get("number")
+                pp_obj = s_ev.get("pools", {}).get(speltyp, {}).get("potentialPayouts") or s_ev.get("potentialPayouts")
+                if isinstance(pp_obj, dict) and pp_obj:
+                    atg_ev_map[nr_s_ev] = pp_obj
+
             st.caption("Tabellen visar vad utdelningen blir om hästen vinner (* = Över 1 000 000 kr / Jackpot).")
             ev_rows = [f"| Häst | {n_avd_tot} RÄTT | {n_avd_tot - 1} RÄTT | {n_avd_tot - 2} RÄTT |", "| :--- | :---: | :---: | :---: |"]
-            prob_hittills = 1.0
+
+            prob_ovriga = 1.0
+            sum_inv_p_ovr = 0.0
             for a_done, w_done in vinnare_map.items():
-                if a_done != ev_avd and w_done in lopp_lista[a_done - 1]["hastar"]:
-                    prob_hittills *= max(float(lopp_lista[a_done - 1]["hastar"][w_done].get("StakeDistributionPercent", 1.0) or 1.0) / 100.0, 0.002)
-            pott_topp = oms_est * (0.40 if speltyp == "V75" else 0.35) * aterbet / 0.26
-            pott_1fel, pott_2fel = oms_est * 0.20, oms_est * 0.40
+                if a_done != ev_avd_sel and w_done in lopp_lista[a_done - 1]["hastar"]:
+                    p_d = max(float(lopp_lista[a_done - 1]["hastar"][w_done].get("StakeDistributionPercent", 1.0) or 1.0) / 100.0, 0.002)
+                    prob_ovriga *= p_d
+                    sum_inv_p_ovr += (1.0 - p_d) / p_d
+
+            pott_topp = oms_est * (0.26 if speltyp in ("V75", "V85") else 0.24)
+            pott_1fel = oms_est * 0.14
+            pott_2fel = oms_est * 0.25
+            tot_inlamnade_sys = oms_est / max(radpris, 0.1)
+
             for nr_e, h_e in sorted(l_ev["hastar"].items()):
                 if h_e["Struken"]:
                     ev_rows.append(f"| {nr_e} {h_e['Namn']} | Struken | Struken | Struken |")
                     continue
-                if nr_e in atg_ev_map:
+
+                if vinnare_ev_nr == nr_e and "_top_utd_kr" in locals() and _top_utd_kr.get(n_avd_tot):
+                    v_top = float(_top_utd_kr.get(n_avd_tot, 0))
+                    v_1f = float(_top_utd_kr.get(n_avd_tot - 1, 0))
+                    v_2f = float(_top_utd_kr.get(n_avd_tot - 2, 0))
+                elif nr_e in atg_ev_map:
                     ep = atg_ev_map[nr_e]
-                    v_top = ep.get(str(n_avd_tot), {}).get("amount", 0) / 100.0
-                    v_1f = ep.get(str(n_avd_tot - 1), {}).get("amount", 0) / 100.0
-                    v_2f = ep.get(str(n_avd_tot - 2), {}).get("amount", 0) / 100.0
+                    v_top = (ep.get(str(n_avd_tot), {}).get("amount", 0) if isinstance(ep.get(str(n_avd_tot)), dict) else ep.get(str(n_avd_tot), 0)) / 100.0
+                    v_1f = (ep.get(str(n_avd_tot - 1), {}).get("amount", 0) if isinstance(ep.get(str(n_avd_tot - 1)), dict) else ep.get(str(n_avd_tot - 1), 0)) / 100.0
+                    v_2f = (ep.get(str(n_avd_tot - 2), {}).get("amount", 0) if isinstance(ep.get(str(n_avd_tot - 2)), dict) else ep.get(str(n_avd_tot - 2), 0)) / 100.0
                 else:
                     p_h = max(float(h_e.get("StakeDistributionPercent", 0.5) or 0.5) / 100.0, 0.001)
-                    sys_top = max((oms_est / max(radpris, 0.1)) * prob_hittills * p_h, 0.2)
-                    v_top, v_1f, v_2f = pott_topp / sys_top, pott_1fel / max(sys_top * 18.0, 1.0), pott_2fel / max(sys_top * 160.0, 1.0)
+                    sys_top = max(tot_inlamnade_sys * prob_ovriga * p_h, 0.1)
+                    inv_tot = sum_inv_p_ovr + ((1.0 - p_h) / p_h)
+                    sys_1fel = max(sys_top * max(inv_tot, 1.0), 1.0)
+                    sys_2fel = max(sys_top * max((inv_tot ** 2) * 0.42, 1.0), 1.0)
+                    v_top = pott_topp / sys_top
+                    v_1f = pott_1fel / sys_1fel
+                    v_2f = pott_2fel / sys_2fel
+
                 s_top = "*" if v_top > 1000000 else f"{int(round(v_top)):,} kr".replace(",", " ")
-                ev_rows.append(f"| **{nr_e}** {h_e['Namn']} | **{s_top}** | {int(round(v_1f)):,} kr | {int(round(v_2f)):,} kr |".replace(",", " "))
-            st.markdown("\n".join(ev_rows))
+                win_badge = " ✅" if vinnare_ev_nr == nr_e else ""
+                ev_rows.append(f"| **{nr_e}** {h_e['Namn']}{win_badge} | **{s_top}** | {int(round(v_1f)):,} kr | {int(round(v_2f)):,} kr |".replace(",", " "))
+            st.markdown(chr(10).join(ev_rows))
 
     with flikar[13]:
         st.markdown("### 🏷️ HPT7 Kategorivillkor & 10-års-kalibrerade Intervall")
