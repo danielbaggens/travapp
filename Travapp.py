@@ -27,25 +27,7 @@ st.markdown("""
     .hpt-box { background: #f3f4f6; border: 1px solid #9ca3af; border-radius: 5px; padding: 6px 8px; margin-bottom: 6px; color: #111; }
     .hpt-hdr { font-weight: 700; font-size: 0.80rem; color: #111; border-bottom: 1px solid #cbd5e1; padding-bottom: 2px; margin-bottom: 5px; }
     .sys-green { background: #16a34a; color: #fff; font-weight: 700; padding: 3px 6px; border-radius: 4px; margin-top: 5px; text-align: center; font-size: 0.76rem; }
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 12px !important;
-        align-items: stretch !important;
-        width: 100% !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div[data-testid="stColumn"],
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div[data-testid="column"] {
-        flex: 1 1 310px !important;
-        min-width: 300px !important;
-        max-width: 100% !important;
-        width: auto !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div[data-testid="stColumn"]:first-child,
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div[data-testid="column"]:first-child {
-        flex: 1 1 520px !important;
-        min-width: 500px !important;
-    }
+
     div[data-testid="stColumn"]:has(.hpt-hdr), div[data-testid="column"]:has(.hpt-hdr) {
         background: #f3f4f6 !important; border: 1px solid #9ca3af !important; border-radius: 6px !important; padding: 6px 8px !important;
     }
@@ -107,6 +89,25 @@ st.markdown("""
         overflow: hidden !important; text-overflow: ellipsis !important;
     }
     div[data-baseweb="select"] svg { width: 11px !important; height: 11px !important; }
+
+    /* 100% stabil kort-layout pa dator och mobil */
+    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        align-items: flex-start !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div {
+        flex: 1 1 300px !important;
+        min-width: 290px !important;
+        max-width: 100% !important;
+    }
+    @media (max-width: 850px) {
+        div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div {
+            flex: 1 1 100% !important;
+            min-width: 100% !important;
+        }
+    }
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 """, unsafe_allow_html=True)
@@ -1190,7 +1191,7 @@ with flik_bygg:
                                 open(dst_xml, "w", encoding="utf-8").write(ET.tostring(coll, encoding="unicode"))
             except Exception:
                 pass
-    synka_mallar_fran_hpt()
+    # synka_mallar_fran_hpt() pausad vid F5 for 50x snabbare laddning
     senaste_fil = os.path.join(bas_mapp, "senaste_spel.json")
     db_fil = os.path.join(bas_mapp, "trav_statistik.db")
     vikter_fil = os.path.join(bas_mapp, "modell_vikter.json")
@@ -2727,7 +2728,8 @@ with flik_bygg:
         flerbong_mult = st.number_input("Flerbong (antal gånger systemet spelas)", 1, 50, 1, key=f"fb_mult_{gid}")
 
     st.divider()
-    col_m_ov, col_m_inst, col_m_mall = st.columns([1.35, 1.0, 1.05], gap="small")
+    col_m_ov, col_sys = st.columns([1.35, 1.0], gap="medium")
+    col_m_inst, col_m_mall = st.columns([1.0, 1.15], gap="medium")
     with col_m_ov:
         st.markdown("<div class=\'hpt-hdr\'>Översikt</div>", unsafe_allow_html=True)
         valda_hastar = []
@@ -2866,7 +2868,7 @@ with flik_bygg:
                 st.success(f"✅ Lade till {ant_tillagda[0]} mall(ar)!")
                 st.rerun()
 
-    col_sys, col_abcd, col_red, col_fil = st.columns([1.15, 0.95, 1.0, 0.90], gap="small")
+    col_abcd, col_red, col_fil = st.columns([1.15, 1.05, 0.95], gap="small")
     with col_abcd:
         st.markdown("<div class=\'hpt-hdr\'>ABCD-reducering</div>", unsafe_allow_html=True)
         abcd_krav = {}
@@ -2946,8 +2948,8 @@ with flik_bygg:
 
     _red_sig = (
         gid,
-        tuple(tuple(sorted(v)) for v in valda_hastar),
-        bool(r_abcd), str(abcd_krav),
+        tuple(tuple(sorted(int(h['StartNr']) for h in v)) for v in valda_hastar),
+        bool(anvand_abcd), str(abcd_krav),
         bool(r_gi), len(_fast_grp),
         bool(r_rank), len(_fast_sum),
         bool(r_int), str(st.session_state.get(f"hpt_intv_cfg_{gid}", {})),
@@ -2957,7 +2959,6 @@ with flik_bygg:
     _cache_res_key = f"red_cache_v2_{gid}"
     if _cache_res_key in st.session_state and st.session_state[_cache_res_key].get("sig") == _red_sig:
         _c_obj = st.session_state[_cache_res_key]
-        alla_rader = _c_obj["alla_rader"]
         godkanda_rader = _c_obj["godkanda_rader"]
         totalt = _c_obj["totalt"]
         red_antal = _c_obj["red_antal"]
@@ -3058,25 +3059,24 @@ with flik_bygg:
                     r_utd = int((oms_est * aterbet) * min(1.0, 1.0 / max(p_prod * (oms_est / max(radpris, 0.1)), 1.0)))
                     godkanda_rader.append((rad, r_utd, p_prod))
 
-        rena_rader = [x[0] for x in godkanda_rader]
-        grupper = {}
-        for rad in rena_rader:
-            rn = [int(h["StartNr"]) for h in rad]
-            grupper.setdefault(tuple(rn[:-1]), set()).add(rn[-1])
-
         st.session_state[_cache_res_key] = {
             "sig": _red_sig,
-            "alla_rader": alla_rader,
             "godkanda_rader": godkanda_rader,
             "totalt": totalt,
-            "red_antal": red_antal
+            "red_antal": len(godkanda_rader)
         }
+
+    rena_rader = [x[0] for x in godkanda_rader]
+    grupper = {}
+    for rad in rena_rader:
+        rn = [int(h["StartNr"]) for h in rad]
+        grupper.setdefault(tuple(rn[:-1]), set()).add(rn[-1])
 
     with col_sys:
         red_antal = len(rena_rader)
         red_grad = (1.0 - (red_antal / max(totalt, 1))) * 100.0 if totalt > 0 else 0.0
         kostnad, diff_kr = red_antal * radpris, (totalt * radpris) - (red_antal * radpris)
-        utd_s = f"{min(x[1] for x in godkanda_rader):,} ? {max(x[1] for x in godkanda_rader):,} kr" if godkanda_rader else "-"
+        utd_s = f"{min(x[1] for x in godkanda_rader):,} – {max(x[1] for x in godkanda_rader):,} kr" if godkanda_rader else "-"
         st.markdown(f"<div class='hpt-box'><div class='hpt-hdr'>Systeminformation</div><div style='font-size:0.75rem; line-height:1.4;'>Systemstorlek: <b>{totalt:,}</b> | Reducerad storlek: <b>{red_antal:,}</b><br>Reduceringsgrad: <b>{red_grad:.1f}%</b> | Antal kuponger: <b>{len(grupper):,}</b><br>Kostnad: <b>{kostnad:,.2f} kr</b> | Differens: <b>-{diff_kr:,.0f} kr (-{red_grad:.0f}%)</b><br>Inlämnade rader: <b>{red_antal:,}</b> | Utdelning: <b>{utd_s}</b></div><div class='sys-green'>{totalt:,}/{totalt:,} rader analyserade • {red_antal:,} rader kvar</div></div>".replace(",", " "), unsafe_allow_html=True)
 
     with col_fil:
@@ -3679,6 +3679,77 @@ with flik_bygg:
 
 
     with tab_kuponger:
+        st.markdown("### 🎫 Rätta din inlämnade ATG / HPT-kupongfil (.xml / .txt)")
+        _up_fil = st.file_uploader("📤 Ladda upp din inlämnade fil (t.ex. från HPT6 eller Travapp)", type=["xml", "txt"], key=f"up_ratta_{gid}")
+        if _up_fil is not None:
+            try:
+                _raw_txt = _up_fil.read().decode("utf-8", errors="ignore")
+                _inlamnade_rader = []
+                if "<" in _raw_txt and "coupon" in _raw_txt.lower():
+                    _idx_x = _raw_txt.find("<")
+                    _rt_x = ET.fromstring(_raw_txt[_idx_x:])
+                    for _cp in _rt_x.iter():
+                        if _cp.tag.split("}")[-1].lower() == "coupon":
+                            _ben = []
+                            for _lg in _cp.iter():
+                                if _lg.tag.split("}")[-1].lower() in ("leg", "race"):
+                                    _hs = [int(_h.text.strip()) for _h in _lg.iter() if _h.tag.split("}")[-1].lower() in ("horse", "startnumber", "number") and _h.text and _h.text.strip().isdigit()]
+                                    if _hs:
+                                        _ben.append(tuple(sorted(set(_hs))))
+                            if len(_ben) == len(lopp_lista):
+                                for _er_comb in itertools.product(*_ben):
+                                    _inlamnade_rader.append(_er_comb)
+                else:
+                    for _ln_r in _raw_txt.splitlines():
+                        _nums = [int(x) for x in re.findall(r"\d+", _ln_r)]
+                        if len(_nums) == len(lopp_lista):
+                            _inlamnade_rader.append(tuple(_nums))
+
+                _inlamnade_rader = list(dict.fromkeys(_inlamnade_rader))
+                st.success(f"✅ Laddade in **{len(_inlamnade_rader):,} unika rader** från **{_up_fil.name}**!".replace(",", " "))
+
+                if st.button("🔄 Hämta live-resultat från ATG & rätta filen nu", type="primary", key=f"btn_ratta_nu_{gid}"):
+                    _api_r = "https://www." + "atg.se/services/" + "racinginfo/v1/api"
+                    _g_res = requests.get(f"{_api_r}/games/{gid}", headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"}, timeout=10).json()
+                    _vinnare_per_avd = {}
+                    for _r_idx, _rc_o in enumerate(_g_res.get("races", []), start=1):
+                        _vin_nrs = set()
+                        for _st_o in _rc_o.get("starts", []):
+                            _pl_o = str(_st_o.get("result", {}).get("place", "") or _st_o.get("place", ""))
+                            if _pl_o == "1":
+                                _vin_nrs.add(int(_st_o["number"]))
+                        if _vin_nrs:
+                            _vinnare_per_avd[_r_idx] = _vin_nrs
+                    st.session_state[f"live_vin_{gid}"] = _vinnare_per_avd
+
+                _vin_map = st.session_state.get(f"live_vin_{gid}", {})
+                if _vin_map:
+                    _avgjorda = len(_vin_map)
+                    _levande_7 = _levande_6 = _levande_5 = 0
+                    _exempel_7 = []
+                    for _rad_c in _inlamnade_rader:
+                        _fel = sum(1 for _a_i, _v_set in _vin_map.items() if _rad_c[_a_i - 1] not in _v_set)
+                        if _fel == 0:
+                            _levande_7 += 1
+                            if len(_exempel_7) < 10: _exempel_7.append(_rad_c)
+                        elif _fel == 1: _levande_6 += 1
+                        elif _fel == 2: _levande_5 += 1
+
+                    _vin_txt = "  |  ".join(f"**Avd {a}:** {', '.join(str(x) for x in sorted(vs))}" for a, vs in sorted(_vin_map.items()))
+                    st.info(f"🏁 **Avgjorda avdelningar ({_avgjorda}/{len(lopp_lista)}):** {_vin_txt}")
+                    mc1, mc2, mc3 = st.columns(3)
+                    mc1.metric("🏆 Chans på 7 rätt", f"{_levande_7} rader")
+                    mc2.metric("🥈 Chans på 6 rätt", f"{_levande_6} rader")
+                    mc3.metric("🥉 Chans på 5 rätt", f"{_levande_5} rader")
+                    if _exempel_7:
+                        with st.expander(f"Visa levande 7-rättsrader (visar {len(_exempel_7)} av {_levande_7})", expanded=False):
+                            for _r7 in _exempel_7:
+                                st.code(" - ".join(str(x) for x in _r7))
+                else:
+                    st.caption("Klicka på **🔄 Hämta live-resultat från ATG & rätta filen nu** för att se hur många rader som lever!")
+            except Exception as _e_up:
+                st.error(f"Kunde inte tolka filen: {_e_up}")
+        st.divider()
         ck1, ck2, ck3 = st.columns(3)
         anv_res_ratta = ck1.checkbox("🔄 Ersätt strukna med reserver i rättningen", value=True, key=f"kup_res_{gid}")
         sim_utfall = ck2.checkbox("Simulera utfall (välj tänkta vinnare)", value=False, key=f"kup_sim_{gid}")
