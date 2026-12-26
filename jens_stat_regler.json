@@ -1,492 +1,2721 @@
 {
-  "uppdaterad": "2026-12-24 15:32",
-  "antal_kronikor": 1595,
+  "uppdaterad": "2026-12-26 02:09",
+  "antal_kronikor_lasta": 2481,
   "ban_spar_plus": {
-    "Åby": [
-      1,
-      2,
-      3,
-      4,
-      5,
+    "Årjäng|Volt|Medel": [
       6,
+      1
+    ],
+    "Arvika|Volt|Kort": [
       7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13
-    ],
-    "Östersund": [
-      1,
-      2,
-      5,
-      7,
-      8,
-      10,
-      12
-    ],
-    "Solvalla": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13
-    ],
-    "Jägersro": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      13
-    ],
-    "Kalmar": [
-      1,
-      2,
-      5,
-      6,
-      8,
-      10,
-      11
-    ],
-    "Eskilstuna": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      7,
-      8,
-      11,
-      12
-    ],
-    "Bergsåker": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      7,
-      8,
-      10,
-      11,
-      12
-    ],
-    "Boden": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      8,
-      10,
-      11,
-      12
-    ],
-    "Umåker": [
-      2,
-      5,
-      6,
       8
     ],
-    "Årjäng": [
-      1,
-      4,
-      5,
-      8,
-      11
-    ],
-    "Gävle": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10
-    ],
-    "Färjestad": [
-      1,
-      2,
-      3,
-      5,
-      8,
-      11,
-      12
-    ],
-    "Axevalla": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12
-    ],
-    "Dannero": [
-      2,
+    "Visby|Auto|Lang": [
       5,
       8
     ],
-    "Vaggeryd": [
+    "Århus|Volt|Medel": [
+      7,
       1,
-      2,
-      3,
+      2
+    ],
+    "Romme|Auto|Kort": [
+      4,
       5,
-      6,
-      8,
+      1
+    ],
+    "Dannero|Volt|Medel": [
+      1,
+      2
+    ],
+    "Solänget|Volt|Kort": [
+      2,
+      5,
       9
     ],
-    "Örebro": [
+    "Östersund|Volt|Kort": [
       1,
-      2,
-      3,
       4,
-      5,
-      6,
-      7,
-      8,
-      10,
-      12
+      2,
+      6
     ],
-    "Lindesberg": [
-      2,
-      3,
+    "Åby|Auto|Kort": [
       4,
-      5,
-      8,
-      12
+      5
     ],
-    "Mantorp": [
-      1,
-      2,
-      4,
-      5,
-      6,
-      7,
-      8,
-      12
-    ],
-    "Bollnäs": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      7,
-      8,
+    "Vincennes|Volt|Lang": [
       9,
-      12
+      8,
+      14,
+      13
     ],
-    "Rättvik": [
+    "Lindesberg|Auto|Medel": [
+      6,
+      4,
+      7,
+      8
+    ],
+    "Boden|Volt|Medel": [
+      7,
+      3
+    ],
+    "Kalmar|Auto|Medel": [
+      5,
+      6
+    ],
+    "Umåker|Volt|Medel": [
+      2,
+      3
+    ],
+    "Örebro|Auto|Medel": [
+      4,
+      5
+    ],
+    "Rättvik|Auto|Lang": [
+      10,
+      6,
+      3,
+      4
+    ],
+    "Övrevoll|Volt|Medel": [
+      5,
+      3,
       1,
+      10
+    ],
+    "Mariehamn|Auto|Kort": [
+      3,
+      6
+    ],
+    "Mariehamn|Volt|Medel": [
+      1
+    ],
+    "Visby|Volt|Medel": [
+      1
+    ],
+    "Vaggeryd|Auto|Lang": [
+      5,
+      4,
+      6,
+      7
+    ],
+    "Eskilstuna|Auto|Lang": [
+      14,
       2,
       4,
-      5,
+      6
+    ],
+    "Halmstad|Volt|Lang": [
+      6,
+      1,
       8,
-      10,
+      2
+    ],
+    "Umåker|Auto|Kort": [
+      1,
+      5,
+      4
+    ],
+    "Vaggeryd|Volt|Medel": [
+      6,
+      1,
+      7
+    ],
+    "Charlottenlund|Auto|Medel": [
+      4,
+      5,
+      6
+    ],
+    "Mantorp|Volt|Lang": [
+      1,
+      7,
+      12,
+      9
+    ],
+    "Bollnäs|Auto|Medel": [
+      4
+    ],
+    "Åmål|Auto|Medel": [
+      5,
+      6,
+      4,
+      3
+    ],
+    "Solvalla|Auto|Medel": [
+      4,
+      5
+    ],
+    "Ålborg|Volt|Medel": [
+      1,
+      7,
+      8,
+      4
+    ],
+    "Bjerke|Auto|Medel": [
+      4,
+      5
+    ],
+    "Bergsåker|Volt|Lang": [
+      14,
+      3,
+      8
+    ],
+    "Jägersro|Auto|Lang": [
+      5,
+      2
+    ],
+    "Mantorp|Auto|Medel": [
+      4
+    ],
+    "Visby|Auto|Kort": [
+      5,
+      2,
+      4,
+      3
+    ],
+    "Bergsåker|Auto|Kort": [
+      5,
+      4
+    ],
+    "Hagmyren|Volt|Kort": [
+      6,
+      7,
+      3
+    ],
+    "Lindesberg|Volt|Kort": [
+      6,
+      5,
+      3,
+      1
+    ],
+    "Färjestad|Auto|Medel": [
+      4,
+      5,
+      14
+    ],
+    "Rättvik|Volt|Medel": [
+      1,
+      3,
+      5,
+      2
+    ],
+    "Arvika|Auto|Lang": [
+      4,
+      5
+    ],
+    "Gävle|Volt|Lang": [
+      2,
+      4,
       11,
       12
     ],
-    "Visby": [
-      1,
-      3,
-      5,
-      6,
-      8,
-      11
-    ],
-    "Halmstad": [
+    "Örebro|Volt|Kort": [
       1,
       2,
-      3,
+      7,
+      5
+    ],
+    "Momarken|Volt|Medel": [
+      1
+    ],
+    "Halmstad|Auto|Kort": [
+      5,
+      4
+    ],
+    "Solänget|Auto|Medel": [
+      14,
+      5,
+      4
+    ],
+    "Eskilstuna|Volt|Medel": [
+      1,
+      6,
+      2,
+      3
+    ],
+    "Axevalla|Auto|Lang": [
+      7,
+      5
+    ],
+    "Rättvik|Auto|Kort": [
       4,
       5,
-      6,
-      8,
-      9,
-      10,
+      1
+    ],
+    "Jägersro|Volt|Medel": [
+      1,
+      6
+    ],
+    "Momarken|Auto|Kort": [
+      1,
+      4,
       11
     ],
-    "Solänget": [
-      1,
-      4,
+    "Skive|Auto|Medel": [
+      10,
+      2,
+      6,
+      9
+    ],
+    "Åby|Volt|Lang": [
+      1
+    ],
+    "Östersund|Auto|Lang": [
+      10,
+      6,
+      11
+    ],
+    "Skellefteå|Volt|Lang": [
+      9,
       5,
-      8,
       12
     ],
-    "Tingsryd": [
+    "Solvalla|Volt|Kort": [
+      1,
+      2,
+      8,
+      5
+    ],
+    "Vaggeryd|Auto|Kort": [
+      4,
+      2,
+      3
+    ],
+    "Hoting|Volt|Medel": [
+      8,
+      1,
+      2
+    ],
+    "Eskilstuna|Auto|Kort": [
+      5,
+      4,
+      6
+    ],
+    "Mantorp|Volt|Kort": [
+      11,
+      1,
+      6,
+      2
+    ],
+    "Gävle|Auto|Kort": [
+      6,
+      5,
+      2
+    ],
+    "Axevalla|Volt|Lang": [
+      2,
+      14,
+      13,
+      6
+    ],
+    "Skellefteå|Auto|Kort": [
+      5,
+      6
+    ],
+    "Lycksele|Volt|Lang": [
+      7,
+      4,
+      6,
+      3
+    ],
+    "Romme|Volt|Lang": [
+      2,
+      14,
+      7,
+      11
+    ],
+    "Arvika|Volt|Medel": [
+      4,
+      1,
+      2,
+      3
+    ],
+    "Jägersro|Auto|Kort": [
+      5,
+      4
+    ],
+    "Årjäng|Volt|Lang": [
+      12,
+      6,
+      7
+    ],
+    "Vermo|Auto|Medel": [
+      4,
+      2,
+      6
+    ],
+    "Årjäng|Auto|Kort": [
+      4,
+      6,
+      7,
+      3
+    ],
+    "Dannero|Volt|Lang": [
+      1,
+      6,
+      14,
+      8
+    ],
+    "Nyköbing|Auto|Medel": [
+      4,
+      5
+    ],
+    "Axevalla|Auto|Kort": [
+      4,
+      2,
+      5
+    ],
+    "Oviken|Volt|Medel": [
       1,
       3,
-      5,
+      2
+    ],
+    "Lindesberg|Auto|Lang": [
       8,
+      4,
+      12,
+      11
+    ],
+    "Boden|Volt|Lang": [
+      1,
+      8,
+      9
+    ],
+    "Kalmar|Auto|Lang": [
+      6,
+      2,
+      5,
+      7
+    ],
+    "Umåker|Volt|Lang": [
+      9,
+      1,
+      8,
+      3
+    ],
+    "Örebro|Auto|Lang": [
+      6,
+      8,
+      2,
+      3
+    ],
+    "Åby|Volt|Kort": [
+      8,
+      4,
+      2,
+      7
+    ],
+    "Strömsholm|Volt|Lang": [
+      2
+    ],
+    "Kalmar|Volt|Medel": [
+      6,
+      1
+    ],
+    "Övrevoll|Volt|Lang": [
+      3,
+      6
+    ],
+    "Boden|Auto|Kort": [
+      5,
+      3
+    ],
+    "Umåker|Auto|Medel": [
+      7,
+      4,
+      5
+    ],
+    "Lycksele|Volt|Kort": [
+      8,
+      3,
+      1,
+      4
+    ],
+    "Hamburg-Bahrenfeld|Auto|Medel": [
+      5
+    ],
+    "Visby|Volt|Lang": [
+      4,
+      14,
+      8
+    ],
+    "Dannero|Auto|Kort": [
+      7,
+      4,
+      1,
+      3
+    ],
+    "Strömsholm|Volt|Medel": [
+      3,
+      1,
+      4
+    ],
+    "Vincennes|Auto|Medel": [
+      9,
+      4,
+      7,
+      6
+    ],
+    "Vaggeryd|Volt|Lang": [
+      6,
+      3,
+      10,
+      9
+    ],
+    "Bollnäs|Auto|Lang": [
+      4,
+      2,
+      5
+    ],
+    "Åmål|Auto|Lang": [
+      6,
+      5,
+      4,
+      1
+    ],
+    "Solvalla|Auto|Lang": [
+      5,
+      4,
+      3,
+      6
+    ],
+    "Bjerke|Auto|Lang": [
+      10,
+      1
+    ],
+    "Hagmyren|Volt|Medel": [
+      1
+    ],
+    "Charlottenlund|Volt|Medel": [
+      1,
+      4,
+      2,
+      8
+    ],
+    "Lindesberg|Volt|Medel": [
+      2,
+      6,
+      1
+    ],
+    "Mantorp|Auto|Lang": [
+      6,
+      7,
+      5,
+      12
+    ],
+    "Hagmyren|Auto|Medel": [
+      3,
+      8,
+      5,
+      6
+    ],
+    "Örebro|Volt|Medel": [
+      1,
+      6
+    ],
+    "Halmstad|Auto|Medel": [
+      4,
+      5,
+      6
+    ],
+    "Färjestad|Auto|Lang": [
+      5,
+      6,
+      10,
+      7
+    ],
+    "Rättvik|Volt|Lang": [
+      8,
+      1,
+      4,
+      2
+    ],
+    "Solänget|Auto|Lang": [
+      8,
+      10,
+      5,
+      4
+    ],
+    "Eskilstuna|Volt|Lang": [
+      2,
+      8
+    ],
+    "Kalmar|Auto|Kort": [
+      4,
+      5
+    ],
+    "Umåker|Volt|Kort": [
+      3,
+      7,
+      2
+    ],
+    "Bollnäs|Volt|Medel": [
+      6,
+      1
+    ],
+    "Åmål|Volt|Medel": [
+      1,
+      4,
+      6
+    ],
+    "Solvalla|Volt|Medel": [
+      1,
+      6,
+      2
+    ],
+    "Övrevoll|Volt|Kort": [
+      11,
+      1
+    ],
+    "Jägersro|Volt|Lang": [
+      6
+    ],
+    "Visby|Volt|Kort": [
+      4,
+      1,
+      3
+    ],
+    "Gävle|Auto|Medel": [
+      5,
+      6,
+      4
+    ],
+    "Skellefteå|Auto|Medel": [
+      5,
+      6,
+      4
+    ],
+    "Hoting|Volt|Lang": [
+      1,
+      2
+    ],
+    "Lycksele|Auto|Medel": [
+      7,
+      3,
+      6,
+      5
+    ],
+    "Bollnäs|Auto|Kort": [
+      3,
+      1
+    ],
+    "Åmål|Auto|Kort": [
+      4,
+      1,
+      2,
+      5
+    ],
+    "Färjestad|Volt|Medel": [
+      3,
+      1
+    ],
+    "Jarlsberg|Auto|Kort": [
+      5
+    ],
+    "Bjerke|Auto|Kort": [
+      9
+    ],
+    "Bjerke|Volt|Medel": [
+      8,
+      4,
+      5,
+      1
+    ],
+    "Ålborg|Auto|Kort": [
+      4,
+      5,
+      6
+    ],
+    "Halmstad|Volt|Kort": [
+      5,
+      7,
+      1,
+      4
+    ],
+    "Årjäng|Auto|Medel": [
+      5,
+      3
+    ],
+    "Bergsåker|Volt|Kort": [
+      1,
+      2,
+      3
+    ],
+    "Färjestad|Auto|Kort": [
+      5,
+      4,
+      2
+    ],
+    "Rättvik|Volt|Kort": [
+      1,
+      2,
       10
     ],
-    "Romme": [
+    "Solänget|Volt|Lang": [
+      7,
+      1,
+      11
+    ],
+    "Romme|Auto|Medel": [
+      5
+    ],
+    "Solänget|Auto|Kort": [
+      5,
+      3,
+      4
+    ],
+    "Solänget|Volt|Medel": [
+      8,
+      2
+    ],
+    "Arvika|Auto|Kort": [
+      4,
+      6,
+      9,
+      5
+    ],
+    "Odense|Auto|Kort": [
+      2
+    ],
+    "Gävle|Volt|Kort": [
+      3,
+      5,
+      13,
+      14
+    ],
+    "Östersund|Volt|Medel": [
+      1
+    ],
+    "Billund|Auto|Medel": [
+      5,
+      1
+    ],
+    "Boden|Auto|Medel": [
+      5,
+      6
+    ],
+    "Åby|Auto|Medel": [
+      5,
+      4
+    ],
+    "Århus|Auto|Medel": [
+      3,
+      8
+    ],
+    "Skive|Auto|Kort": [
+      5,
+      4
+    ],
+    "Dannero|Auto|Medel": [
+      2,
+      3,
+      5
+    ],
+    "Kalmar|Volt|Lang": [
+      10,
+      1,
+      4
+    ],
+    "Tingsryd|Auto|Lang": [
+      4,
+      11,
+      8,
+      7
+    ],
+    "Umåker|Auto|Lang": [
+      7,
+      6,
+      9,
+      2
+    ],
+    "Mariehamn|Auto|Medel": [
+      5,
+      3,
+      8
+    ],
+    "Östersund|Auto|Kort": [
+      8,
+      4,
+      3
+    ],
+    "Skellefteå|Volt|Kort": [
+      1,
+      4,
+      10,
+      6
+    ],
+    "Nyköbing|Volt|Medel": [
+      2,
+      1
+    ],
+    "Axevalla|Volt|Kort": [
+      1,
+      3,
+      6,
+      2
+    ],
+    "Bergsåker|Auto|Lang": [
+      2,
+      14
+    ],
+    "Romme|Volt|Kort": [
+      9,
+      13,
+      1,
+      3
+    ],
+    "Hagmyren|Volt|Lang": [
+      4,
+      5,
+      10
+    ],
+    "Charlottenlund|Volt|Lang": [
+      8
+    ],
+    "Lindesberg|Volt|Lang": [
+      11,
+      7
+    ],
+    "Hagmyren|Auto|Lang": [
+      2,
+      5,
+      3,
+      4
+    ],
+    "Bornholm|Auto|Medel": [
+      1,
+      8,
+      2
+    ],
+    "Visby|Auto|Medel": [
+      5,
+      3
+    ],
+    "Årjäng|Volt|Kort": [
+      1,
+      3,
+      9
+    ],
+    "Örebro|Volt|Lang": [
+      8,
+      11,
+      3,
+      2
+    ],
+    "Halmstad|Auto|Lang": [
+      6,
+      1,
+      5,
+      7
+    ],
+    "Nyköbing|Auto|Kort": [
+      1,
+      6
+    ],
+    "Dannero|Volt|Kort": [
+      1,
+      3,
+      2
+    ],
+    "Bollnäs|Volt|Lang": [
+      1,
+      13,
+      10,
+      8
+    ],
+    "Åmål|Volt|Lang": [
+      6,
+      13,
+      1,
+      4
+    ],
+    "Solvalla|Volt|Lang": [
+      14,
+      1
+    ],
+    "Tingsryd|Auto|Kort": [
+      6,
+      5
+    ],
+    "Rättvik|Auto|Medel": [
+      5,
+      6,
+      4,
+      2
+    ],
+    "Lindesberg|Auto|Kort": [
+      4,
+      6,
+      5
+    ],
+    "Boden|Volt|Kort": [
       1,
       2,
       3,
-      4,
+      5
+    ],
+    "Gävle|Auto|Lang": [
       5,
-      6,
-      7,
-      8,
+      4,
+      6
+    ],
+    "Skellefteå|Auto|Lang": [
       10,
+      5,
+      3,
       12
     ],
-    "Åmål": [
-      1,
-      2,
-      4,
+    "Örebro|Auto|Kort": [
+      5,
+      3
+    ],
+    "Jarlsberg|Auto|Medel": [
       5,
       7,
-      8,
-      9
-    ],
-    "Hagmyren": [
       1,
-      2,
-      3,
+      4
+    ],
+    "Momarken|Auto|Medel": [
       5,
-      8,
+      6,
+      3
+    ],
+    "Vaggeryd|Auto|Medel": [
+      6,
+      4
+    ],
+    "Eskilstuna|Auto|Medel": [
+      6,
+      4,
+      5
+    ],
+    "Ålborg|Auto|Medel": [
       9
     ],
-    "Skellefteå": [
+    "Halmstad|Volt|Medel": [
       1,
       6,
+      7
+    ],
+    "Färjestad|Volt|Lang": [
+      8,
+      5,
+      6
+    ],
+    "Enghien|Auto|Medel": [
+      4
+    ],
+    "Mantorp|Volt|Medel": [
+      2,
+      1,
+      6,
+      8
+    ],
+    "Bjerke|Volt|Lang": [
+      8
+    ],
+    "Bergsåker|Volt|Medel": [
+      1
+    ],
+    "Jägersro|Auto|Medel": [
+      5,
+      13,
+      4
+    ],
+    "Hagmyren|Auto|Kort": [
+      5,
+      4,
+      6
+    ],
+    "Charlottenlund|Auto|Kort": [
+      2,
+      6,
+      4
+    ],
+    "Årjäng|Auto|Lang": [
+      12,
+      2,
+      4,
+      6
+    ],
+    "Solvalla|Auto|Kort": [
+      5,
+      4
+    ],
+    "Mantorp|Auto|Kort": [
+      5,
+      3
+    ],
+    "Romme|Auto|Lang": [
+      11,
+      9,
+      2,
+      5
+    ],
+    "Arvika|Auto|Medel": [
+      4,
+      3,
+      11,
+      5
+    ],
+    "Odense|Auto|Medel": [
+      6,
+      7,
+      4,
+      3
+    ],
+    "Gävle|Volt|Medel": [
+      6,
+      1,
+      7
+    ],
+    "Karlshamn|Auto|Kort": [
+      3,
+      5,
+      1
+    ],
+    "Bollnäs|Volt|Kort": [
+      1,
+      6,
+      11,
+      3
+    ],
+    "Östersund|Volt|Lang": [
+      6,
+      7,
+      10,
+      5
+    ],
+    "Axevalla|Auto|Medel": [
+      4,
+      6
+    ],
+    "Boden|Auto|Lang": [
+      3,
+      14,
+      7,
+      13
+    ],
+    "Eskilstuna|Volt|Kort": [
+      1,
+      6
+    ],
+    "Åby|Auto|Lang": [
+      4,
+      5,
+      6
+    ],
+    "Åby|Volt|Medel": [
+      1,
+      6
+    ],
+    "Dannero|Auto|Lang": [
+      9,
+      5,
+      6,
+      7
+    ],
+    "Östersund|Auto|Medel": [
+      15
+    ],
+    "Skellefteå|Volt|Medel": [
+      2
+    ],
+    "Lycksele|Auto|Kort": [
+      1,
+      5
+    ],
+    "Färjestad|Volt|Kort": [
+      1,
+      2,
+      6
+    ],
+    "Axevalla|Volt|Medel": [
+      1,
+      2
+    ],
+    "Lycksele|Volt|Medel": [
+      1,
+      10,
+      13,
+      5
+    ],
+    "Hoting|Volt|Kort": [
+      1,
+      13,
+      5
+    ],
+    "Romme|Volt|Medel": [
+      1
+    ],
+    "Bollnäs|Auto": [
+      4,
+      5
+    ],
+    "Bollnäs|Volt": [
+      1,
+      6
+    ],
+    "Odense|Auto": [
+      7,
+      6,
+      4,
+      2
+    ],
+    "Vincennes|Volt": [
+      9,
+      8,
+      3,
+      14
+    ],
+    "Örebro|Auto": [
+      5,
+      4,
+      3
+    ],
+    "Örebro|Volt": [
+      1,
+      6,
+      2
+    ],
+    "Umåker|Auto": [
+      4,
+      5,
+      7
+    ],
+    "Umåker|Volt": [
+      3,
+      2
+    ],
+    "Vincennes|Auto": [
+      9,
+      4,
+      7,
+      6
+    ],
+    "Ålborg|Auto": [
+      4,
+      5,
       9
     ],
-    "Global": [
+    "Ålborg|Volt": [
+      4,
+      8
+    ],
+    "Solvalla|Auto": [
+      4,
+      5
+    ],
+    "Solvalla|Volt": [
+      1
+    ],
+    "Gävle|Auto": [
+      5,
+      6
+    ],
+    "Gävle|Volt": [
+      6,
+      7,
+      1
+    ],
+    "Jägersro|Auto": [
+      5,
+      4
+    ],
+    "Jägersro|Volt": [
+      6,
+      1
+    ],
+    "Momarken|Auto": [
+      5,
+      4
+    ],
+    "Skive|Auto": [
+      6,
+      5
+    ],
+    "Bergsåker|Volt": [
+      1
+    ],
+    "Bergsåker|Auto": [
+      5,
+      4
+    ],
+    "Bjerke|Auto": [
+      5,
+      4,
+      1
+    ],
+    "Halmstad|Volt": [
+      1,
+      6,
+      7
+    ],
+    "Halmstad|Auto": [
+      5,
+      4,
+      6
+    ],
+    "Århus|Auto": [
+      3,
+      8
+    ],
+    "Århus|Volt": [
+      2
+    ],
+    "Färjestad|Auto": [
+      5,
+      4,
+      14
+    ],
+    "Färjestad|Volt": [
+      1,
+      3
+    ],
+    "Åby|Auto": [
+      5,
+      4
+    ],
+    "Åby|Volt": [
+      1
+    ],
+    "Axevalla|Auto": [
+      4
+    ],
+    "Axevalla|Volt": [
+      1,
+      2,
+      6
+    ],
+    "Charlottenlund|Volt": [
+      8,
+      2,
+      1,
+      4
+    ],
+    "Romme|Volt": [
+      1
+    ],
+    "Romme|Auto": [
+      5,
+      4
+    ],
+    "Mantorp|Auto": [
+      4,
+      5
+    ],
+    "Mantorp|Volt": [
+      2,
+      1,
+      6
+    ],
+    "Eskilstuna|Auto": [
+      6,
+      4,
+      5
+    ],
+    "Eskilstuna|Volt": [
+      1,
+      6,
+      2
+    ],
+    "Kalmar|Auto": [
+      5,
+      6,
+      4
+    ],
+    "Kalmar|Volt": [
+      1,
+      6
+    ],
+    "Östersund|Auto": [
+      15,
+      8
+    ],
+    "Östersund|Volt": [
+      1
+    ],
+    "Boden|Volt": [
+      1,
+      3
+    ],
+    "Boden|Auto": [
+      5
+    ],
+    "Jarlsberg|Auto": [
+      5,
+      4
+    ],
+    "Bjerke|Volt": [
+      12,
+      8,
+      1
+    ],
+    "Skellefteå|Auto": [
+      5,
+      6
+    ],
+    "Hagmyren|Volt": [
+      1,
+      6
+    ],
+    "Dannero|Volt": [
+      1,
+      2
+    ],
+    "Dannero|Auto": [
+      2,
+      3
+    ],
+    "Rättvik|Auto": [
+      5,
+      4,
+      6,
+      2
+    ],
+    "Rättvik|Volt": [
+      1,
+      2
+    ],
+    "Årjäng|Auto": [
+      5,
+      3,
+      4
+    ],
+    "Årjäng|Volt": [
+      1,
+      6,
+      3
+    ],
+    "Övrevoll|Volt": [
+      3,
+      5,
+      1
+    ],
+    "Visby|Auto": [
+      5,
+      3
+    ],
+    "Visby|Volt": [
+      1
+    ],
+    "Vaggeryd|Auto": [
+      4,
+      6,
+      5
+    ],
+    "Vaggeryd|Volt": [
+      6,
+      1
+    ],
+    "Mariehamn|Auto": [
+      3,
+      5
+    ],
+    "Mariehamn|Volt": [
+      1
+    ],
+    "Nyköbing|Auto": [
+      5,
+      4
+    ],
+    "Lindesberg|Auto": [
+      4,
+      6,
+      8
+    ],
+    "Lindesberg|Volt": [
+      6,
+      1,
+      3,
+      2
+    ],
+    "Vermo|Auto": [
+      2,
+      4,
+      3
+    ],
+    "Solänget|Auto": [
+      14,
+      5,
+      4
+    ],
+    "Solänget|Volt": [
+      2,
+      1
+    ],
+    "Tingsryd|Auto": [
+      6,
+      8,
+      4
+    ],
+    "Åmål|Auto": [
+      4,
+      5,
+      6
+    ],
+    "Åmål|Volt": [
+      1,
+      6,
+      4,
+      7
+    ],
+    "Bornholm|Auto": [
+      2,
+      1,
+      8
+    ],
+    "Hagmyren|Auto": [
+      5,
+      3,
+      6,
+      8
+    ],
+    "Strömsholm|Volt": [
+      2,
+      1
+    ],
+    "Oviken|Volt": [
+      1,
+      3,
+      2
+    ],
+    "Arvika|Auto": [
       4,
       5,
       11
+    ],
+    "Arvika|Volt": [
+      1,
+      4,
+      3,
+      2
+    ],
+    "Lycksele|Volt": [
+      1,
+      3,
+      5,
+      4
+    ],
+    "Lycksele|Auto": [
+      1,
+      5,
+      6,
+      10
+    ],
+    "Hoting|Volt": [
+      1,
+      2,
+      8
+    ],
+    "Karlshamn|Auto": [
+      1,
+      3,
+      5
     ]
   },
   "ban_spar_minus": {
-    "Solvalla": [
-      1,
-      2,
-      3,
+    "Årjäng|Volt|Medel": [
+      15,
+      13,
+      14
+    ],
+    "Arvika|Volt|Kort": [
       4,
-      5,
-      6,
-      7,
-      8,
       9,
+      1
+    ],
+    "Visby|Auto|Lang": [
+      14,
+      1,
+      7
+    ],
+    "Århus|Volt|Medel": [
+      4
+    ],
+    "Romme|Auto|Kort": [
+      12,
       10,
-      12
+      11
     ],
-    "Jägersro": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12
+    "Dannero|Volt|Medel": [
+      15,
+      9
     ],
-    "Bollnäs": [
-      1,
-      2,
-      5,
-      12
+    "Solänget|Volt|Kort": [
+      13,
+      14,
+      15
     ],
-    "Halmstad": [
-      1,
-      2,
-      3,
-      5,
-      6,
-      12
-    ],
-    "Kalmar": [
-      1,
-      3,
-      5,
-      7,
-      8,
-      10,
-      12
-    ],
-    "Vaggeryd": [
-      1,
-      4,
-      5,
-      8,
-      10,
+    "Östersund|Volt|Kort": [
+      13,
       11,
-      12
+      15
     ],
-    "Axevalla": [
-      1,
-      2,
-      3,
-      5,
-      6,
-      8,
-      9,
+    "Åby|Auto|Kort": [
       10,
-      11,
-      12
+      12,
+      8
     ],
-    "Östersund": [
-      1,
-      5,
-      9,
-      10,
-      12
-    ],
-    "Åby": [
-      1,
-      2,
-      3,
-      4,
-      5,
+    "Vincennes|Volt|Lang": [
+      15,
       7,
+      1
+    ],
+    "Lindesberg|Auto|Medel": [
+      15,
+      13,
+      14
+    ],
+    "Boden|Volt|Medel": [
+      14
+    ],
+    "Kalmar|Auto|Medel": [
+      15,
+      12,
+      1
+    ],
+    "Örebro|Auto|Medel": [
+      15,
+      13,
+      9
+    ],
+    "Rättvik|Auto|Lang": [
+      11,
+      9,
+      1
+    ],
+    "Övrevoll|Volt|Medel": [
+      11,
+      9
+    ],
+    "Mariehamn|Auto|Kort": [
       8,
       9,
-      10,
-      11,
-      12
+      2
     ],
-    "Visby": [
+    "Mariehamn|Volt|Medel": [
+      4
+    ],
+    "Vaggeryd|Auto|Lang": [
+      9,
       1,
-      2,
-      8,
-      12
+      2
     ],
-    "Årjäng": [
-      2,
-      5,
+    "Eskilstuna|Auto|Lang": [
+      12,
       10
     ],
-    "Bergsåker": [
-      1,
-      2,
-      3,
-      4,
-      6,
+    "Halmstad|Volt|Lang": [
+      13,
+      11,
+      12
+    ],
+    "Umåker|Auto|Kort": [
+      10,
       8,
       9
     ],
-    "Örebro": [
-      1,
-      2,
-      3,
-      5,
+    "Vaggeryd|Volt|Medel": [
+      15,
+      11,
+      14
+    ],
+    "Charlottenlund|Auto|Medel": [
+      10
+    ],
+    "Mantorp|Volt|Lang": [
+      4,
       10,
+      13
+    ],
+    "Bollnäs|Auto|Medel": [
+      14,
+      13
+    ],
+    "Åmål|Auto|Medel": [
+      9,
+      12,
+      10
+    ],
+    "Solvalla|Auto|Medel": [
+      14,
+      12,
+      9
+    ],
+    "Ålborg|Volt|Medel": [
+      3
+    ],
+    "Bjerke|Auto|Medel": [
+      12,
+      11,
+      10
+    ],
+    "Bergsåker|Volt|Lang": [
+      15,
+      12
+    ],
+    "Jägersro|Auto|Lang": [
+      12,
+      10
+    ],
+    "Mantorp|Auto|Medel": [
+      15,
+      14,
+      12
+    ],
+    "Visby|Auto|Kort": [
+      12,
+      9,
+      11
+    ],
+    "Hagmyren|Volt|Kort": [
+      15,
+      11,
+      14
+    ],
+    "Lindesberg|Volt|Kort": [
+      12,
+      2,
+      7
+    ],
+    "Färjestad|Auto|Medel": [
+      12,
+      13
+    ],
+    "Rättvik|Volt|Medel": [
+      12,
+      14
+    ],
+    "Arvika|Auto|Lang": [
+      3,
+      8,
+      2
+    ],
+    "Gävle|Volt|Lang": [
+      5,
+      8
+    ],
+    "Örebro|Volt|Kort": [
+      8,
       11,
       12
     ],
-    "Gävle": [
-      1,
-      2,
-      4,
-      6,
-      8,
+    "Momarken|Volt|Medel": [
+      5,
       9,
+      10
+    ],
+    "Halmstad|Auto|Kort": [
+      12,
+      11,
+      10
+    ],
+    "Solänget|Auto|Medel": [
+      13,
+      15,
+      9
+    ],
+    "Eskilstuna|Volt|Medel": [
+      14,
+      15,
+      9
+    ],
+    "Axevalla|Auto|Lang": [
+      13,
+      11
+    ],
+    "Rättvik|Auto|Kort": [
       10,
+      9,
       12
     ],
-    "Åmål": [
-      5,
-      8,
-      10
+    "Jägersro|Volt|Medel": [
+      15,
+      13
     ],
-    "Eskilstuna": [
-      1,
-      2,
-      3,
-      4,
-      5,
+    "Momarken|Auto|Kort": [
+      9,
+      8,
       6
     ],
-    "Romme": [
-      1,
-      2,
+    "Skive|Auto|Medel": [
+      1
+    ],
+    "Åby|Volt|Lang": [
+      10,
+      15
+    ],
+    "Östersund|Auto|Lang": [
       4,
-      10
-    ],
-    "Boden": [
-      1,
       2,
-      5,
+      9
+    ],
+    "Skellefteå|Volt|Lang": [
+      4,
+      14
+    ],
+    "Solvalla|Volt|Kort": [
+      12,
+      9,
       10
     ],
-    "Umåker": [
+    "Vaggeryd|Auto|Kort": [
+      10
+    ],
+    "Hoting|Volt|Medel": [
+      14,
+      9,
+      10
+    ],
+    "Eskilstuna|Auto|Kort": [
+      12,
+      11,
+      9
+    ],
+    "Mantorp|Volt|Kort": [
+      3,
+      10,
+      4
+    ],
+    "Gävle|Auto|Kort": [
+      11,
+      1
+    ],
+    "Axevalla|Volt|Lang": [
+      5
+    ],
+    "Skellefteå|Auto|Kort": [
+      10,
+      11
+    ],
+    "Lycksele|Volt|Lang": [
+      2,
+      8,
+      1
+    ],
+    "Romme|Volt|Lang": [
+      15,
+      5,
+      13
+    ],
+    "Arvika|Volt|Medel": [
+      14,
+      5,
       8
     ],
-    "Hagmyren": [
-      2,
-      5
+    "Jägersro|Auto|Kort": [
+      12,
+      9,
+      11
     ],
-    "Tingsryd": [
-      2,
-      5
+    "Årjäng|Volt|Lang": [
+      13,
+      11,
+      2
     ],
-    "Färjestad": [
-      1,
-      2,
+    "Vermo|Auto|Medel": [
+      11,
+      7
+    ],
+    "Årjäng|Auto|Kort": [
+      10,
+      12,
+      8
+    ],
+    "Dannero|Volt|Lang": [
+      15,
+      12,
+      13
+    ],
+    "Nyköbing|Auto|Medel": [
+      8,
+      3
+    ],
+    "Axevalla|Auto|Kort": [
+      12
+    ],
+    "Oviken|Volt|Medel": [
+      4
+    ],
+    "Lindesberg|Auto|Lang": [
       3,
       7,
-      8,
-      10,
-      12
+      1
     ],
-    "Lindesberg": [
+    "Boden|Volt|Lang": [
+      15
+    ],
+    "Kalmar|Auto|Lang": [
+      12,
       1,
-      2,
-      5,
-      8,
-      10,
-      12
-    ],
-    "Solänget": [
-      2,
       10
     ],
-    "Mantorp": [
-      1,
+    "Umåker|Volt|Lang": [
+      12,
+      15,
+      13
+    ],
+    "Örebro|Auto|Lang": [
+      14,
+      10,
+      13
+    ],
+    "Åby|Volt|Kort": [
+      6,
+      9,
+      3
+    ],
+    "Strömsholm|Volt|Lang": [
+      3,
+      5
+    ],
+    "Kalmar|Volt|Medel": [
+      15,
+      12
+    ],
+    "Övrevoll|Volt|Lang": [
+      7,
+      9,
+      8
+    ],
+    "Boden|Auto|Kort": [
+      12,
+      9,
+      11
+    ],
+    "Umåker|Auto|Medel": [
+      14,
+      13,
+      15
+    ],
+    "Lycksele|Volt|Kort": [
+      11,
+      10,
+      2
+    ],
+    "Hamburg-Bahrenfeld|Auto|Medel": [
+      2
+    ],
+    "Visby|Volt|Lang": [
+      2
+    ],
+    "Dannero|Auto|Kort": [
+      9,
+      5,
+      11
+    ],
+    "Strömsholm|Volt|Medel": [
+      5
+    ],
+    "Vincennes|Auto|Medel": [
+      10,
       2,
+      14
+    ],
+    "Vaggeryd|Volt|Lang": [
+      7,
+      14,
+      4
+    ],
+    "Bollnäs|Auto|Lang": [
+      1,
+      12
+    ],
+    "Åmål|Auto|Lang": [
+      3,
+      2,
+      7
+    ],
+    "Solvalla|Auto|Lang": [
+      12,
+      8
+    ],
+    "Bjerke|Auto|Lang": [
+      12,
+      7
+    ],
+    "Bergsåker|Auto|Medel": [
+      12
+    ],
+    "Hagmyren|Volt|Medel": [
+      14,
+      11,
+      13
+    ],
+    "Charlottenlund|Volt|Medel": [
+      9,
       3,
       6
     ],
-    "Skellefteå": [
+    "Lindesberg|Volt|Medel": [
+      8,
+      14,
+      13
+    ],
+    "Mantorp|Auto|Lang": [
+      14,
+      15,
+      9
+    ],
+    "Hagmyren|Auto|Medel": [
+      15,
+      13,
+      12
+    ],
+    "Örebro|Volt|Medel": [
+      13
+    ],
+    "Halmstad|Auto|Medel": [
+      14,
+      13
+    ],
+    "Färjestad|Auto|Lang": [
+      12,
+      11,
+      1
+    ],
+    "Rättvik|Volt|Lang": [
+      9,
+      13,
+      11
+    ],
+    "Solänget|Auto|Lang": [
+      9,
+      1,
+      7
+    ],
+    "Eskilstuna|Volt|Lang": [
+      10,
+      3
+    ],
+    "Kalmar|Auto|Kort": [
+      12,
+      11,
+      9
+    ],
+    "Umåker|Volt|Kort": [
+      14,
+      4,
+      9
+    ],
+    "Bollnäs|Volt|Medel": [
+      14,
+      13
+    ],
+    "Åmål|Volt|Medel": [
+      13,
+      8,
+      14
+    ],
+    "Solvalla|Volt|Medel": [
+      14,
+      15,
+      13
+    ],
+    "Övrevoll|Volt|Kort": [
+      9,
+      8
+    ],
+    "Jägersro|Volt|Lang": [
+      14,
+      11
+    ],
+    "Visby|Volt|Kort": [
+      15,
+      12,
       10
     ],
-    "Rättvik": [
+    "Gävle|Auto|Medel": [
+      13,
+      14,
+      9
+    ],
+    "Skellefteå|Auto|Medel": [
+      15,
+      13,
+      12
+    ],
+    "Hoting|Volt|Lang": [
+      3
+    ],
+    "Lycksele|Auto|Medel": [
+      9
+    ],
+    "Bollnäs|Auto|Kort": [
+      12,
+      10
+    ],
+    "Åmål|Auto|Kort": [
+      12,
+      7,
+      8
+    ],
+    "Färjestad|Volt|Medel": [
+      14,
+      13,
+      15
+    ],
+    "Jarlsberg|Auto|Kort": [
+      6
+    ],
+    "Bjerke|Auto|Kort": [
+      12,
+      10
+    ],
+    "Enghien|Volt|Lang": [
+      2
+    ],
+    "Bjerke|Volt|Medel": [
+      9,
+      11,
+      6
+    ],
+    "Ålborg|Auto|Kort": [
+      8
+    ],
+    "Halmstad|Volt|Kort": [
+      3,
+      8
+    ],
+    "Årjäng|Auto|Medel": [
+      12
+    ],
+    "Bergsåker|Volt|Kort": [
+      13,
+      14,
+      11
+    ],
+    "Färjestad|Auto|Kort": [
+      9,
+      11,
+      8
+    ],
+    "Rättvik|Volt|Kort": [
+      15,
+      11,
+      4
+    ],
+    "Solänget|Volt|Lang": [
+      5,
+      13
+    ],
+    "Romme|Auto|Medel": [
+      13,
+      15
+    ],
+    "Skive|Volt|Medel": [
+      9,
+      6,
+      7
+    ],
+    "Solänget|Auto|Kort": [
+      12,
+      10,
+      6
+    ],
+    "Solänget|Volt|Medel": [
+      15,
+      13
+    ],
+    "Arvika|Auto|Kort": [
+      10,
+      12,
+      11
+    ],
+    "Gävle|Volt|Kort": [
+      15,
+      11,
+      12
+    ],
+    "Östersund|Volt|Medel": [
+      15
+    ],
+    "Billund|Auto|Medel": [
+      6
+    ],
+    "Åby|Auto|Medel": [
+      14,
+      13,
+      9
+    ],
+    "Århus|Auto|Medel": [
+      1
+    ],
+    "Skive|Auto|Kort": [
+      2
+    ],
+    "Dannero|Auto|Medel": [
+      12,
+      1,
+      9
+    ],
+    "Kalmar|Volt|Lang": [
+      12,
+      13,
+      5
+    ],
+    "Tingsryd|Auto|Lang": [
+      1,
       10,
       12
     ],
-    "Global": [
+    "Umåker|Auto|Lang": [
+      1,
+      3,
+      12
+    ],
+    "Mariehamn|Auto|Medel": [
+      1,
+      4
+    ],
+    "Östersund|Auto|Kort": [
+      10,
+      11,
       1
+    ],
+    "Skellefteå|Volt|Kort": [
+      13,
+      12
+    ],
+    "Axevalla|Volt|Kort": [
+      5,
+      14,
+      11
+    ],
+    "Bergsåker|Auto|Lang": [
+      12,
+      11
+    ],
+    "Romme|Volt|Kort": [
+      12,
+      8
+    ],
+    "Hagmyren|Volt|Lang": [
+      13,
+      14,
+      12
+    ],
+    "Charlottenlund|Volt|Lang": [
+      1,
+      9,
+      6
+    ],
+    "Lindesberg|Volt|Lang": [
+      13,
+      14,
+      10
+    ],
+    "Hagmyren|Auto|Lang": [
+      1,
+      9,
+      10
+    ],
+    "Bornholm|Auto|Medel": [
+      7,
+      6
+    ],
+    "Visby|Auto|Medel": [
+      11
+    ],
+    "Årjäng|Volt|Kort": [
+      12,
+      14,
+      4
+    ],
+    "Örebro|Volt|Lang": [
+      14,
+      13,
+      15
+    ],
+    "Halmstad|Auto|Lang": [
+      15,
+      13,
+      12
+    ],
+    "Nyköbing|Auto|Kort": [
+      7,
+      3,
+      2
+    ],
+    "Dannero|Volt|Kort": [
+      15,
+      12,
+      10
+    ],
+    "Vincennes|Volt|Medel": [
+      1
+    ],
+    "Bollnäs|Volt|Lang": [
+      6,
+      14,
+      9
+    ],
+    "Åmål|Volt|Lang": [
+      10,
+      14,
+      8
+    ],
+    "Solvalla|Volt|Lang": [
+      2,
+      12
+    ],
+    "Tingsryd|Auto|Kort": [
+      12
+    ],
+    "Rättvik|Auto|Medel": [
+      13,
+      12,
+      15
+    ],
+    "Lindesberg|Auto|Kort": [
+      12,
+      10,
+      9
+    ],
+    "Boden|Volt|Kort": [
+      15,
+      14,
+      12
+    ],
+    "Gävle|Auto|Lang": [
+      9,
+      11,
+      15
+    ],
+    "Skellefteå|Auto|Lang": [
+      11,
+      6,
+      9
+    ],
+    "Örebro|Auto|Kort": [
+      10
+    ],
+    "Jarlsberg|Auto|Medel": [
+      9,
+      10,
+      3
+    ],
+    "Momarken|Auto|Medel": [
+      11,
+      9,
+      10
+    ],
+    "Vaggeryd|Auto|Medel": [
+      9
+    ],
+    "Eskilstuna|Auto|Medel": [
+      13,
+      12
+    ],
+    "Ålborg|Auto|Medel": [
+      11,
+      10,
+      3
+    ],
+    "Halmstad|Volt|Medel": [
+      15,
+      13,
+      11
+    ],
+    "Färjestad|Volt|Lang": [
+      13,
+      15,
+      2
+    ],
+    "Enghien|Auto|Medel": [
+      13,
+      10,
+      11
+    ],
+    "Mantorp|Volt|Medel": [
+      12,
+      15,
+      5
+    ],
+    "Bergsåker|Volt|Medel": [
+      13,
+      14
+    ],
+    "Jägersro|Auto|Medel": [
+      9,
+      12,
+      11
+    ],
+    "Hagmyren|Auto|Kort": [
+      12,
+      10,
+      11
+    ],
+    "Charlottenlund|Auto|Kort": [
+      7,
+      9,
+      3
+    ],
+    "Årjäng|Auto|Lang": [
+      1,
+      7,
+      8
+    ],
+    "Solvalla|Auto|Kort": [
+      11,
+      9,
+      12
+    ],
+    "Mantorp|Auto|Kort": [
+      12
+    ],
+    "Romme|Auto|Lang": [
+      13,
+      10,
+      1
+    ],
+    "Arvika|Auto|Medel": [
+      8,
+      9,
+      6
+    ],
+    "Odense|Auto|Medel": [
+      9,
+      1,
+      8
+    ],
+    "Gävle|Volt|Medel": [
+      15
+    ],
+    "Karlshamn|Auto|Kort": [
+      12,
+      8,
+      11
+    ],
+    "Bollnäs|Volt|Kort": [
+      13,
+      15,
+      10
+    ],
+    "Östersund|Volt|Lang": [
+      15,
+      4,
+      8
+    ],
+    "Axevalla|Auto|Medel": [
+      14
+    ],
+    "Boden|Auto|Lang": [
+      15,
+      1,
+      9
+    ],
+    "Eskilstuna|Volt|Kort": [
+      12,
+      11
+    ],
+    "Åby|Auto|Lang": [
+      12,
+      10
+    ],
+    "Åby|Volt|Medel": [
+      13,
+      10
+    ],
+    "Dannero|Auto|Lang": [
+      12,
+      1,
+      4
+    ],
+    "Östersund|Auto|Medel": [
+      11,
+      12
+    ],
+    "Skellefteå|Volt|Medel": [
+      13,
+      15
+    ],
+    "Lycksele|Auto|Kort": [
+      3,
+      4,
+      7
+    ],
+    "Färjestad|Volt|Kort": [
+      10,
+      12,
+      8
+    ],
+    "Axevalla|Volt|Medel": [
+      15,
+      12,
+      14
+    ],
+    "Lycksele|Volt|Medel": [
+      8,
+      11,
+      12
+    ],
+    "Hoting|Volt|Kort": [
+      12,
+      7,
+      8
+    ],
+    "Romme|Volt|Medel": [
+      15,
+      14
+    ],
+    "Bollnäs|Auto": [
+      14
+    ],
+    "Bollnäs|Volt": [
+      14
+    ],
+    "Odense|Auto": [
+      9,
+      1
+    ],
+    "Vincennes|Volt": [
+      15,
+      1,
+      7
+    ],
+    "Örebro|Auto": [
+      13,
+      15,
+      10
+    ],
+    "Örebro|Volt": [
+      13,
+      15
+    ],
+    "Umåker|Auto": [
+      14,
+      15
+    ],
+    "Umåker|Volt": [
+      15,
+      13,
+      12
+    ],
+    "Vincennes|Auto": [
+      10,
+      2,
+      14
+    ],
+    "Ålborg|Auto": [
+      11,
+      10,
+      8
+    ],
+    "Solvalla|Auto": [
+      15,
+      12,
+      9
+    ],
+    "Solvalla|Volt": [
+      12,
+      13,
+      15
+    ],
+    "Gävle|Auto": [
+      14,
+      13,
+      11
+    ],
+    "Gävle|Volt": [
+      15
+    ],
+    "Jägersro|Auto": [
+      12,
+      9,
+      14
+    ],
+    "Jägersro|Volt": [
+      14,
+      15
+    ],
+    "Momarken|Auto": [
+      9
+    ],
+    "Momarken|Volt": [
+      9
+    ],
+    "Skive|Auto": [
+      1,
+      3
+    ],
+    "Bergsåker|Volt": [
+      13
+    ],
+    "Bergsåker|Auto": [
+      12
+    ],
+    "Bjerke|Auto": [
+      12,
+      11,
+      10
+    ],
+    "Halmstad|Volt": [
+      13,
+      15,
+      11
+    ],
+    "Halmstad|Auto": [
+      13,
+      15,
+      14
+    ],
+    "Århus|Auto": [
+      1,
+      7
+    ],
+    "Färjestad|Auto": [
+      12,
+      9,
+      13
+    ],
+    "Färjestad|Volt": [
+      13,
+      14,
+      15
+    ],
+    "Åby|Auto": [
+      14,
+      10,
+      12
+    ],
+    "Åby|Volt": [
+      13,
+      10
+    ],
+    "Axevalla|Auto": [
+      14,
+      12
+    ],
+    "Axevalla|Volt": [
+      15,
+      12,
+      5
+    ],
+    "Charlottenlund|Auto": [
+      10,
+      9
+    ],
+    "Charlottenlund|Volt": [
+      9,
+      3,
+      6
+    ],
+    "Romme|Volt": [
+      15
+    ],
+    "Romme|Auto": [
+      13
+    ],
+    "Mantorp|Auto": [
+      15,
+      14,
+      13
+    ],
+    "Mantorp|Volt": [
+      15,
+      12,
+      5
+    ],
+    "Eskilstuna|Auto": [
+      12,
+      13,
+      10
+    ],
+    "Eskilstuna|Volt": [
+      14,
+      9,
+      15
+    ],
+    "Kalmar|Auto": [
+      15,
+      12,
+      10
+    ],
+    "Kalmar|Volt": [
+      15,
+      12
+    ],
+    "Östersund|Auto": [
+      11
+    ],
+    "Östersund|Volt": [
+      15
+    ],
+    "Boden|Volt": [
+      14,
+      15
+    ],
+    "Boden|Auto": [
+      12,
+      9
+    ],
+    "Jarlsberg|Auto": [
+      9,
+      10
+    ],
+    "Bjerke|Volt": [
+      6,
+      3,
+      11
+    ],
+    "Skellefteå|Volt": [
+      13
+    ],
+    "Skellefteå|Auto": [
+      15,
+      13,
+      11
+    ],
+    "Hagmyren|Volt": [
+      14,
+      11,
+      13
+    ],
+    "Dannero|Volt": [
+      15,
+      9,
+      12
+    ],
+    "Dannero|Auto": [
+      12,
+      11,
+      8
+    ],
+    "Rättvik|Auto": [
+      13,
+      15,
+      12
+    ],
+    "Rättvik|Volt": [
+      15,
+      12,
+      14
+    ],
+    "Årjäng|Auto": [
+      12,
+      10
+    ],
+    "Årjäng|Volt": [
+      13
+    ],
+    "Övrevoll|Volt": [
+      9,
+      8
+    ],
+    "Enghien|Auto": [
+      11,
+      9
+    ],
+    "Visby|Auto": [
+      9,
+      11,
+      14
+    ],
+    "Visby|Volt": [
+      15
+    ],
+    "Vaggeryd|Auto": [
+      9
+    ],
+    "Vaggeryd|Volt": [
+      15,
+      11,
+      14
+    ],
+    "Mariehamn|Auto": [
+      1,
+      4,
+      2
+    ],
+    "Mariehamn|Volt": [
+      8,
+      4
+    ],
+    "Nyköbing|Auto": [
+      8,
+      3,
+      7
+    ],
+    "Lindesberg|Auto": [
+      15,
+      13,
+      14
+    ],
+    "Lindesberg|Volt": [
+      14,
+      13,
+      8
+    ],
+    "Vermo|Auto": [
+      11,
+      7
+    ],
+    "Solänget|Auto": [
+      13,
+      12,
+      9
+    ],
+    "Solänget|Volt": [
+      13,
+      15,
+      14
+    ],
+    "Tingsryd|Auto": [
+      12
+    ],
+    "Åmål|Auto": [
+      12,
+      9
+    ],
+    "Åmål|Volt": [
+      14,
+      15,
+      8
+    ],
+    "Bornholm|Auto": [
+      6,
+      7
+    ],
+    "Hagmyren|Auto": [
+      12,
+      10,
+      11
+    ],
+    "Strömsholm|Volt": [
+      5
+    ],
+    "Oviken|Volt": [
+      4
+    ],
+    "Arvika|Auto": [
+      8,
+      10,
+      9
+    ],
+    "Arvika|Volt": [
+      5,
+      9
+    ],
+    "Lycksele|Volt": [
+      11,
+      12,
+      2
+    ],
+    "Lycksele|Auto": [
+      9,
+      4
+    ],
+    "Hoting|Volt": [
+      14,
+      15,
+      12
+    ],
+    "Karlshamn|Auto": [
+      12,
+      8,
+      11
     ]
   }
 }

@@ -1,0 +1,77 @@
+{
+  "uppdaterad": "2026-12-26 02:46",
+  "antal_7lopps_omgangar": 7761,
+  "intervall": {
+    "Insatsfördelningssumma": [
+      54.5,
+      75.2
+    ],
+    "Spårsumma": [
+      28,
+      51
+    ],
+    "ATG-ranksumma": [
+      13,
+      29
+    ],
+    "Summa egen rank": [
+      13,
+      29
+    ],
+    "Oddssumma": [
+      0.1,
+      0.9
+    ],
+    "Radvärde": [
+      7770591,
+      112981914
+    ]
+  },
+  "kategorier": {
+    "Favoriter": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "Storfavoriter": [
+      0
+    ],
+    "Megafavoriter": [
+      0
+    ],
+    "Knappa favoriter": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "2- och 3-handare": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "Mellanspelade": [
+      0,
+      1
+    ],
+    "Överraskning": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "Skräll": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "Storskräll": [
+      0,
+      1
+    ]
+  }
+}
