@@ -3,28 +3,28 @@
   "antal_7lopps_omgangar": 7761,
   "intervall": {
     "Insatsfördelningssumma": [
-      54.5,
-      75.2
+      95.0,
+      235.0
     ],
     "Spårsumma": [
-      28,
-      51
+      26.0,
+      56.0
     ],
     "ATG-ranksumma": [
-      13,
-      29
+      12.0,
+      34.0
     ],
     "Summa egen rank": [
-      13,
-      29
+      12.0,
+      34.0
     ],
     "Oddssumma": [
-      0.1,
-      0.9
+      28.0,
+      135.0
     ],
     "Radvärde": [
-      7770591,
-      112981914
+      3500,
+      180000
     ]
   },
   "kategorier": {
