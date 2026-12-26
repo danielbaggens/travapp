@@ -183,9 +183,9 @@ def tolka_system_text(raw_text, lopp_lista):
             continue
 
         # Ta bort reserver t.ex. (res 4,7)
-        rest = re.sub(r'\(\s*res(:erv)\.[^)]*\)', '', rest, flags=re.IGNORECASE)
+        rest = re.sub(r'\(\s*res(?:erv)?\.?[^)]*\)', '', rest, flags=re.IGNORECASE)
         # Ta bort procentsatser t.ex. (18%) eller 18%
-        rest = re.sub(r'\(\s*\d+(:[.,]\d+)\s*%\s*\)', '', rest)
+        rest = re.sub(r'\(\s*\d+(?:[.,]\d+)?\s*%\s*\)', '', rest)
         # Ta bort A:, B:, C:, U: etiketter
         rest = re.sub(r'\b[ABCU]\s*:\s*', ' ', rest)
 
@@ -2066,20 +2066,29 @@ with flik_bygg:
         gr_out, sr_out = [], []
         falt_map = {
             "StakeDistributionShare": "StakeShareRank",
+            "StakeShare": "StakeShareRank",
             "StakeDistributionPercent": "StakeDistributionPercent",
             "StakeShareRank": "StakeShareRank",
             "VinnarOdds": "VinnarOdds",
+            "Odds": "VinnarOdds",
             "VinnarOddsRank": "VinnarOddsRank",
+            "OddsRank": "VinnarOddsRank",
             "RankATG": "RankATG",
+            "TrackRank": "RankATG",
             "RankMean": "RankMean",
+            "MeanRank": "RankMean",
             "RankOwn": "RankOwn",
+            "OwnRank": "RankOwn",
             "StartNr": "StartNr",
+            "StartNumber": "StartNr",
             "StartPoang": "StartPoang",
             "StartPoints": "StartPoang",
+            "Points": "StartPoang",
             "Streckbarhet": "Streckbarhet",
             "RecordTime": "RecordTime",
             "RecordWeighedTotal": "RecordWeighedTotal",
             "TotalEarnings": "TotalEarnings",
+            "Earnings": "TotalEarnings",
             "TotalEarningsMean": "TotalEarningsMean",
             "EarningsMeanThisYear": "EarningsMeanThisYear",
             "PercentFirstPlaceTotal": "PercentFirstPlaceTotal",
@@ -2113,6 +2122,19 @@ with flik_bygg:
                             v_set.add(int(str(num.text).strip()))
                 return v_set
 
+            def _las_lopp_set(el):
+                l_set = set()
+                for lg in el.iter():
+                    if lg.tag.split("}")[-1] in ("HPTLegSelection", "LegSelection", "int"):
+                        sel = _child(lg, "Selected")
+                        num = _child(lg, "LegNumber") or _child(lg, "Number")
+                        if sel is not None and num is not None and str(num.text).strip().isdigit():
+                            if str(sel.text).strip().lower() == "true":
+                                l_set.add(int(str(num.text).strip()))
+                        elif lg.tag.split("}")[-1] == "int" and lg.text and str(lg.text).strip().isdigit():
+                            l_set.add(int(str(lg.text).strip()))
+                return l_set if l_set else set(range(1, 15))
+
             # 1. HPTNumberOfWinnersReductionRule (Gruppintervall .hptgim)
             for elem in root.iter():
                 tag = elem.tag.split("}")[-1]
@@ -2131,27 +2153,27 @@ with flik_bygg:
                             gr_out.append({
                                 "aktiv": True, "falt": f_namn,
                                 "min": float(lo_el.text), "max": float(hi_el.text),
-                                "vinnare": v_set, "lopp": set(range(1, 15)),
+                                "vinnare": v_set, "lopp": _las_lopp_set(elem),
                                 "namn": f"{f_namn} [{lo_el.text}-{hi_el.text}] -> {sorted(list(v_set))}"
                             })
 
             # 2. HPTHorseRankSumReductionRule & HPTHorseRankReductionRule (Rankreducering .hptrsm / .hptrvm)
             for s_elem in root.iter():
                 if s_elem.tag.split("}")[-1] == "HPTHorseRankSumReductionRule":
-                    use_el = _child(s_elem, "Use")
-                    if use_el is not None and str(use_el.text).strip().lower() == "false":
-                        continue
                     prop_el = _child(s_elem, "PropertyName")
                     if prop_el is None or not prop_el.text:
                         continue
                     raw_f = prop_el.text.strip()
                     f_namn = falt_map.get(raw_f, raw_f)
+                    l_set_s = _las_lopp_set(s_elem)
+                    use_s = _child(s_elem, "Use")
+                    s_aktiv = (use_s is None or str(use_s.text).strip().lower() == "true")
                     mn_el = _child(s_elem, "MinSum")
                     mx_el = _child(s_elem, "MaxSum")
-                    if mn_el is not None and mx_el is not None:
+                    if s_aktiv and mn_el is not None and mx_el is not None:
                         mn_v, mx_v = float(mn_el.text or 0), float(mx_el.text or 0)
-                        if mx_v > 0:
-                            sr_out.append({"aktiv": True, "falt": f_namn, "min_sum": mn_v, "max_sum": mx_v, "lopp": set(range(1, 15))})
+                        if mx_v > 0 and not (mn_v <= 7 and mx_v >= 105):
+                            sr_out.append({"aktiv": True, "falt": f_namn, "min_sum": mn_v, "max_sum": mx_v, "lopp": l_set_s})
                     for r_elem in s_elem.iter():
                         if r_elem.tag.split("}")[-1] == "HPTHorseRankReductionRule":
                             ru_el = _child(r_elem, "Use")
@@ -2164,7 +2186,7 @@ with flik_bygg:
                                 gr_out.append({
                                     "aktiv": True, "falt": f_namn,
                                     "min": float(lo_el.text), "max": float(hi_el.text),
-                                    "vinnare": v_set, "lopp": set(range(1, 15)),
+                                    "vinnare": v_set, "lopp": l_set_s,
                                     "namn": f"{f_namn} [{lo_el.text}-{hi_el.text}] -> {sorted(list(v_set))}"
                                 })
         except Exception:
@@ -2733,6 +2755,8 @@ with flik_bygg:
 
     with col_m_mall:
         st.markdown("<div class=\'hpt-hdr\'>Mallar</div>", unsafe_allow_html=True)
+        if alla_grupp_regler or alla_rank_grupp_regler or alla_summa_regler:
+            st.caption(f"⚙️ Aktiva villkor: **{len(alla_grupp_regler)}** grupp • **{len(alla_rank_grupp_regler)}** rank • **{len(alla_summa_regler)}** summor")
         mall_filer_lista = [mp for mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if not os.path.basename(mp).endswith(".json")]
         valda_mallar_nu = []
         for mp in mall_filer_lista:
@@ -2835,7 +2859,7 @@ with flik_bygg:
         rc_b1, rc_b2 = st.columns(2, gap="small")
         anvand_abcd = rc_b1.checkbox("ABCD", value=any(len(v) > 0 for v in abcd_krav.values()), key=f"r_abcd_{gid}")
         r_gi = rc_b1.checkbox("Gruppintervall", value=True, key=f"r_gi_{gid}")
-        r_int = rc_b1.checkbox("Intervall", value=bool(int_krav or st.session_state.get(f"red_intv_{gid}", False)), key=f"r_int_{gid}")
+        r_int = rc_b1.checkbox("Intervall", value=bool(st.session_state.get(f"red_intv_{gid}", False) or any(st.session_state.get(f"int_on_{gid}_{f}", False) for f in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"])), key=f"r_int_{gid}")
         r_katv = rc_b1.checkbox("Kategorivillkor", value=bool(st.session_state.get(f"red_katv_{gid}", False)), key=f"r_katv_{gid}")
         r_rank = rc_b1.checkbox("Rankreducering", value=True, key=f"r_rk_{gid}")
         r_multi_chk = rc_b2.checkbox("Multi-ABCD", value=bool(anv_multi), key=f"r_mabcd_{gid}")
@@ -2921,8 +2945,13 @@ with flik_bygg:
                     ok = all(sum(1 for li, h in enumerate(rad) if (lopp_lista[li]["avd"] in r.get("lopp", set(range(1, 15)))) and r["min"] <= h.get(r["falt"], 0) <= r["max"]) in r["vinnare"] for r in alla_rank_grupp_regler)
                 if ok and alla_summa_regler:
                     ok = all(sr["min_sum"] <= sum(h.get(sr["falt"], 0) for h in rad) <= sr["max_sum"] for sr in alla_summa_regler)
-            if ok and r_int and int_krav:
-                ok = all(mn <= sum(float(h.get(fld, 0) or 0) for h in rad) <= mx for fld, (mn, mx) in int_krav.items())
+            _akt_int_ss = {
+                fld: (float(st.session_state.get(f"int_mn_{gid}_{fld}", 0.0)), float(st.session_state.get(f"int_mx_{gid}_{fld}", 999999.0)))
+                for fld in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"]
+                if st.session_state.get(f"int_on_{gid}_{fld}", False)
+            }
+            if ok and r_int and _akt_int_ss:
+                ok = all(mn <= sum(float(h.get(fld, 0) or 0) for h in rad) <= mx for fld, (mn, mx) in _akt_int_ss.items())
             if ok and anvand_abcd:
                 cnts = {"A": 0, "B": 0, "C": 0, "D": 0}
                 for li, h in enumerate(rad):
