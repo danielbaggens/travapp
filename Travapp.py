@@ -69,6 +69,9 @@ st.markdown("""
         div[data-testid="stColumn"]:has(.hpt-hdr), div[data-testid="column"]:has(.hpt-hdr) {
             min-width: 100% !important; width: 100% !important; flex: 1 1 100% !important;
         }
+        div[data-testid="stCheckbox"] label p {
+            font-size: 0.78rem !important; white-space: normal !important;
+        }
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:last-child {
             display: none !important;
         }
@@ -2065,34 +2068,35 @@ with flik_bygg:
     def las_alla_mallregler_komplett(mall_sokvag):
         gr_out, sr_out = [], []
         falt_map = {
-            "StakeDistributionShare": "StakeShareRank",
-            "StakeShare": "StakeShareRank",
-            "StakeDistributionPercent": "StakeDistributionPercent",
-            "StakeShareRank": "StakeShareRank",
-            "VinnarOdds": "VinnarOdds",
-            "Odds": "VinnarOdds",
-            "VinnarOddsRank": "VinnarOddsRank",
-            "OddsRank": "VinnarOddsRank",
-            "RankATG": "RankATG",
-            "TrackRank": "RankATG",
-            "RankMean": "RankMean",
-            "MeanRank": "RankMean",
-            "RankOwn": "RankOwn",
-            "OwnRank": "RankOwn",
-            "StartNr": "StartNr",
-            "StartNumber": "StartNr",
-            "StartPoang": "StartPoang",
-            "StartPoints": "StartPoang",
-            "Points": "StartPoang",
-            "Streckbarhet": "Streckbarhet",
-            "RecordTime": "RecordTime",
-            "RecordWeighedTotal": "RecordWeighedTotal",
-            "TotalEarnings": "TotalEarnings",
-            "Earnings": "TotalEarnings",
-            "TotalEarningsMean": "TotalEarningsMean",
-            "EarningsMeanThisYear": "EarningsMeanThisYear",
-            "PercentFirstPlaceTotal": "PercentFirstPlaceTotal",
-            "PercentTop3Total": "PercentTop3Total"
+            "stakedistributionshare": "StakeShareRank",
+            "stakeshare": "StakeShareRank",
+            "stakesharerank": "StakeShareRank",
+            "stakedistributionpercent": "StakeDistributionPercent",
+            "stakepercent": "StakeDistributionPercent",
+            "vinnarodds": "VinnarOdds",
+            "odds": "VinnarOdds",
+            "vinnaroddsrank": "VinnarOddsRank",
+            "oddsrank": "VinnarOddsRank",
+            "rankatg": "RankATG",
+            "trackrank": "RankATG",
+            "rankmean": "RankMean",
+            "meanrank": "RankMean",
+            "rankown": "RankOwn",
+            "ownrank": "RankOwn",
+            "startnr": "StartNr",
+            "startnumber": "StartNr",
+            "startpoang": "StartPoang",
+            "startpoints": "StartPoang",
+            "points": "StartPoang",
+            "streckbarhet": "Streckbarhet",
+            "recordtime": "RecordTime",
+            "recordweighedtotal": "RecordWeighedTotal",
+            "totalearnings": "TotalEarnings",
+            "earnings": "TotalEarnings",
+            "totalearningsmean": "TotalEarningsMean",
+            "earningsmeanthisyear": "EarningsMeanThisYear",
+            "percentfirstplacetotal": "PercentFirstPlaceTotal",
+            "percenttop3total": "PercentTop3Total"
         }
         try:
             raw_b = open(mall_sokvag, "rb").read()
@@ -2109,45 +2113,82 @@ with flik_bygg:
             if root is None:
                 return [], []
 
-            def _child(el, name_end):
-                return next((c for c in el if c.tag.split("}")[-1] == name_end), None)
+            def _tag(el):
+                return el.tag.split("}")[-1]
+
+            def _child(el, *names):
+                for c in el:
+                    if _tag(c) in names:
+                        return c
+                return None
 
             def _las_vinnare_set(el):
                 v_set = set()
                 for nw in el.iter():
-                    if nw.tag.split("}")[-1] == "HPTNumberOfWinners":
-                        sel = _child(nw, "Selected")
-                        num = _child(nw, "NumberOfWinners")
+                    t_nw = _tag(nw)
+                    if t_nw in ("HPTNumberOfWinners", "NumberOfWinnersItem"):
+                        sel = _child(nw, "Selected", "IsSelected")
+                        num = _child(nw, "NumberOfWinners", "Winners", "Value")
                         if sel is not None and str(sel.text).strip().lower() == "true" and num is not None and str(num.text).strip().isdigit():
                             v_set.add(int(str(num.text).strip()))
+                if not v_set:
+                    # Fallback f?r <SelectedNumberOfWinners><int>1</int><int>2</int></SelectedNumberOfWinners>
+                    for snw in el.iter():
+                        if "SelectedNumberOfWinners" in _tag(snw) or "NumberOfWinnersList" in _tag(snw):
+                            for ch in snw:
+                                if _tag(ch) == "int" and ch.text and str(ch.text).strip().isdigit():
+                                    v_set.add(int(str(ch.text).strip()))
                 return v_set
 
             def _las_lopp_set(el):
                 l_set = set()
                 for lg in el.iter():
-                    if lg.tag.split("}")[-1] in ("HPTLegSelection", "LegSelection", "int"):
-                        sel = _child(lg, "Selected")
-                        num = _child(lg, "LegNumber") or _child(lg, "Number")
+                    if _tag(lg) in ("HPTLegSelection", "LegSelection"):
+                        sel = _child(lg, "Selected", "IsSelected")
+                        num = _child(lg, "LegNumber", "Number", "Leg")
                         if sel is not None and num is not None and str(num.text).strip().isdigit():
                             if str(sel.text).strip().lower() == "true":
                                 l_set.add(int(str(num.text).strip()))
-                        elif lg.tag.split("}")[-1] == "int" and lg.text and str(lg.text).strip().isdigit():
-                            l_set.add(int(str(lg.text).strip()))
                 return l_set if l_set else set(range(1, 15))
 
-            # 1. HPTNumberOfWinnersReductionRule (Gruppintervall .hptgim)
+            def _map_falt(raw_str):
+                clean = str(raw_str or "").strip()
+                return falt_map.get(clean.lower(), clean)
+
+            # Universell genoms?kning av ALLA noder i hela XML-tr?det (f?ngar b?de HPT6 och HPT7)
             for elem in root.iter():
-                tag = elem.tag.split("}")[-1]
-                if tag in ("HPTNumberOfWinnersReductionRule", "GroupIntervalRule"):
-                    use_el = _child(elem, "Use")
-                    if use_el is not None and str(use_el.text).strip().lower() == "false":
+                t_name = _tag(elem)
+
+                # A. Summaregler (MinSum / MaxSum)
+                mn_el = _child(elem, "MinSum", "LowerSum")
+                mx_el = _child(elem, "MaxSum", "UpperSum")
+                if mn_el is not None and mx_el is not None:
+                    use_s = _child(elem, "Use", "IsUsed")
+                    if use_s is None or str(use_s.text).strip().lower() != "false":
+                        prop_s = _child(elem, "PropertyName", "Property", "VariableName")
+                        if prop_s is not None and prop_s.text:
+                            f_namn = _map_falt(prop_s.text)
+                            mn_v, mx_v = float(mn_el.text or 0), float(mx_el.text or 0)
+                            if mx_v > 0 and not (mn_v <= 7 and mx_v >= 105):
+                                sr_out.append({"aktiv": True, "falt": f_namn, "min_sum": mn_v, "max_sum": mx_v, "lopp": _las_lopp_set(elem)})
+
+                # B. Grupp- & Rankintervallregler (LowerBoundary / UpperBoundary)
+                lo_el = _child(elem, "LowerBoundary", "MinValue", "LowerLimit")
+                hi_el = _child(elem, "UpperBoundary", "MaxValue", "UpperLimit")
+                if lo_el is not None and hi_el is not None:
+                    use_r = _child(elem, "Use", "IsUsed")
+                    if use_r is not None and str(use_r.text).strip().lower() == "false":
                         continue
-                    prop_el = _child(elem, "PropertyName")
-                    lo_el = _child(elem, "LowerBoundary")
-                    hi_el = _child(elem, "UpperBoundary")
-                    if prop_el is not None and prop_el.text and lo_el is not None and hi_el is not None:
-                        raw_f = prop_el.text.strip()
-                        f_namn = falt_map.get(raw_f, raw_f)
+                    prop_r = _child(elem, "PropertyName", "Property", "VariableName")
+                    if prop_r is None or not prop_r.text:
+                        # Leta i f?r?ldern (vanligt i HPTHorseRankSumReductionRule -> HPTHorseRankReductionRule)
+                        for parent in root.iter():
+                            if elem in list(parent.iter()):
+                                p_cand = _child(parent, "PropertyName", "Property", "VariableName")
+                                if p_cand is not None and p_cand.text:
+                                    prop_r = p_cand
+                    if prop_r is not None and prop_r.text:
+                        f_namn = _map_falt(prop_r.text)
                         v_set = _las_vinnare_set(elem)
                         if v_set:
                             gr_out.append({
@@ -2156,39 +2197,6 @@ with flik_bygg:
                                 "vinnare": v_set, "lopp": _las_lopp_set(elem),
                                 "namn": f"{f_namn} [{lo_el.text}-{hi_el.text}] -> {sorted(list(v_set))}"
                             })
-
-            # 2. HPTHorseRankSumReductionRule & HPTHorseRankReductionRule (Rankreducering .hptrsm / .hptrvm)
-            for s_elem in root.iter():
-                if s_elem.tag.split("}")[-1] == "HPTHorseRankSumReductionRule":
-                    prop_el = _child(s_elem, "PropertyName")
-                    if prop_el is None or not prop_el.text:
-                        continue
-                    raw_f = prop_el.text.strip()
-                    f_namn = falt_map.get(raw_f, raw_f)
-                    l_set_s = _las_lopp_set(s_elem)
-                    use_s = _child(s_elem, "Use")
-                    s_aktiv = (use_s is None or str(use_s.text).strip().lower() == "true")
-                    mn_el = _child(s_elem, "MinSum")
-                    mx_el = _child(s_elem, "MaxSum")
-                    if s_aktiv and mn_el is not None and mx_el is not None:
-                        mn_v, mx_v = float(mn_el.text or 0), float(mx_el.text or 0)
-                        if mx_v > 0 and not (mn_v <= 7 and mx_v >= 105):
-                            sr_out.append({"aktiv": True, "falt": f_namn, "min_sum": mn_v, "max_sum": mx_v, "lopp": l_set_s})
-                    for r_elem in s_elem.iter():
-                        if r_elem.tag.split("}")[-1] == "HPTHorseRankReductionRule":
-                            ru_el = _child(r_elem, "Use")
-                            if ru_el is not None and str(ru_el.text).strip().lower() == "false":
-                                continue
-                            lo_el = _child(r_elem, "LowerBoundary")
-                            hi_el = _child(r_elem, "UpperBoundary")
-                            v_set = _las_vinnare_set(r_elem)
-                            if lo_el is not None and hi_el is not None and v_set:
-                                gr_out.append({
-                                    "aktiv": True, "falt": f_namn,
-                                    "min": float(lo_el.text), "max": float(hi_el.text),
-                                    "vinnare": v_set, "lopp": l_set_s,
-                                    "namn": f"{f_namn} [{lo_el.text}-{hi_el.text}] -> {sorted(list(v_set))}"
-                                })
         except Exception:
             pass
         return gr_out, sr_out
@@ -2755,6 +2763,13 @@ with flik_bygg:
 
     with col_m_mall:
         st.markdown("<div class=\'hpt-hdr\'>Mallar</div>", unsafe_allow_html=True)
+        if alla_grupp_regler or alla_rank_grupp_regler or alla_summa_regler:
+            st.caption(f"⚙️ Aktiva villkor: **{len(alla_grupp_regler)}** grupp • **{len(alla_rank_grupp_regler)}** rank • **{len(alla_summa_regler)}** summor")
+            with st.expander("Visa laddade mallvillkor", expanded=False):
+                for _g_v in (alla_grupp_regler + alla_rank_grupp_regler):
+                    st.caption(f"• {_g_v.get('namn', '')}")
+                for _s_v in alla_summa_regler:
+                    st.caption(f"• Summa {_s_v.get('falt')}: {_s_v.get('min_sum')} – {_s_v.get('max_sum')}")
         if alla_grupp_regler or alla_rank_grupp_regler or alla_summa_regler:
             st.caption(f"⚙️ Aktiva villkor: **{len(alla_grupp_regler)}** grupp • **{len(alla_rank_grupp_regler)}** rank • **{len(alla_summa_regler)}** summor")
         mall_filer_lista = [mp for mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if not os.path.basename(mp).endswith(".json")]
