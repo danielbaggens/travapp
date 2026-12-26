@@ -1697,7 +1697,7 @@ with flik_bygg:
                     taggar.append("Ny regi (+)")
 
                 if ar_svenskt_barfotaforbud(tavlings_datum, tavlings_bana):
-                    taggar.append("Barfotaförbud (1 dec-feb)")
+                    pass
                     c.execute("SELECT skor, placering FROM hast_starter WHERE horse_id = ? AND skor IS NOT NULL AND skor != '' ORDER BY datum DESC LIMIT 6", (hid,))
                     sk_hist = c.fetchall()
                     cc_starter = [x for x in sk_hist if "CC" in str(x[0])]
@@ -2259,8 +2259,19 @@ with flik_bygg:
     tvinga_db_nu = st.session_state.pop("tvinga_db_sync", False)
     db_antal_h, db_antal_st = (synka_omgong_till_db(lopp_lista, tvinga_alla=tvinga_db_nu) or (0, 0))
     dt_omg_nu = (raw_races[0].get("startTime", "")[:10] if raw_races else str(valt_spel.get("datum", ""))[:10])
-    analysera_omgong_trender(lopp_lista, valt_spel["bana"], dt_omg_nu)
-    berakna_varde_och_egen_rank(lopp_lista)
+    _cache_key_omg = f"analys_done_{gid}_{uppdaterad_tid}"
+    if _cache_key_omg not in st.session_state:
+        analysera_omgong_trender(lopp_lista, valt_spel["bana"], dt_omg_nu)
+        berakna_varde_och_egen_rank(lopp_lista)
+        st.session_state[_cache_key_omg] = {
+            l["avd"]: {nr: dict(h) for nr, h in l["hastar"].items()} for l in lopp_lista
+        }
+    else:
+        _c_map = st.session_state[_cache_key_omg]
+        for _lc in lopp_lista:
+            for _nrc, _hc in _lc["hastar"].items():
+                if _nrc in _c_map.get(_lc["avd"], {}):
+                    _hc.update(_c_map[_lc["avd"]][_nrc])
 
     sparade_for_gid = senaste_data.get("spel_val", {}).get(gid, {})
     for l_init in lopp_lista:
@@ -3237,10 +3248,11 @@ with flik_bygg:
                     _varde_diff = max(-4.0, min(6.0, (_atg_rk - _er_i) * 0.8))
                     _rad_t = {"avd": _avd_t, "nr": _nr_i, "namn": _h_t.get("Namn", ""), "er": _er_i, "atg_rk": _atg_rk, "poang": _po_f, "streck": _st_f, "ant_valda": len(_v_set_t), "osak_txt": _osak_txt}
                     if _nr_i not in _v_set_t:
+                        _topp2_boost = 15.0 if _er_i <= 2 else (4.0 if _er_i == 3 else 0.0)
                         _spik_skydd = 2.0 if len(_v_set_t) >= 2 else -3.5
-                        _add_score = _po_f + _varde_diff + _osak_b + _spik_skydd - (_er_i * 0.45)
+                        _add_score = _po_f + _varde_diff + _osak_b + _spik_skydd + _topp2_boost - (_er_i * 0.45)
                         k_add.append((_add_score, _rad_t))
-                    elif len(_v_set_t) >= 2:
+                    elif len(_v_set_t) >= 2 and _er_i >= 3:
                         _rem_score = _po_f + _varde_diff + (_osak_b * 0.7) - (_er_i * 0.55) - (len(_v_set_t) * 0.35)
                         k_rem.append((_rem_score, _rad_t))
             k_add.sort(key=lambda x: (-x[0], x[1]["er"]))
@@ -3895,6 +3907,9 @@ with flik_bygg:
 
 with flik_ratta:
     st.subheader("🔴 Live-rättning – Följ ditt system lopp för lopp")
+    if not st.checkbox("Aktivera Live-rättning (hämtar live-resultat från ATG)", value=False, key="aktivera_live_ratta"):
+        st.info("Kryssa i **Aktivera Live-rättning** när tävlingarna startat kl. 15:00 för att följa loppen live.")
+        st.stop()
     kal_r = hamta_kalender()
     if kal_r:
         r_spel_namn = st.selectbox("Välj omgång att rätta", list(kal_r.keys()), key="ratta_omg_sel")
