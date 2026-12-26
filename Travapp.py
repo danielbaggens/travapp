@@ -3854,6 +3854,11 @@ with flik_bygg:
                                 st.code(" - ".join(str(x) for x in _r7))
                 else:
                     st.caption("Klicka på **🔄 Hämta live-resultat från ATG & rätta filen nu** för att se hur många rader som lever!")
+                if _inlamnade_rader:
+                    _fil_grupper = {}
+                    for _fr in _inlamnade_rader:
+                        _fil_grupper.setdefault(tuple(_fr[:-1]), set()).add(_fr[-1])
+                    grupper = _fil_grupper
             except Exception as _e_up:
                 st.error(f"Kunde inte tolka filen: {_e_up}")
         st.divider()
@@ -3974,21 +3979,34 @@ with flik_bygg:
                 unsafe_allow_html=True
             )
 
-            payouts_raw = (
-                pool_info.get("result", {}).get("payouts", {})
-                or pool_info.get("payouts", {})
-                or spel_json.get("result", {}).get("pools", {}).get(speltyp, {}).get("payouts", {})
-                or {}
-            )
             utd_map_kr = {}
             utd_rader = []
-            for k_p in sorted(payouts_raw.keys(), key=lambda x: -int(x) if str(x).isdigit() else 0):
-                p_obj = payouts_raw[k_p]
-                amt = p_obj.get("amount", 0) if isinstance(p_obj, dict) else p_obj
-                if amt:
-                    kr_v = int(round(float(amt) / 100.0))
-                    if str(k_p).isdigit(): utd_map_kr[int(k_p)] = kr_v
-                    utd_rader.append(f"<b>{k_p} rätt:</b> {kr_v:,} kr".replace(",", " "))
+            try:
+                _g_p_res = requests.get(f"{API_BASE}/games/{gid}", headers=HEADERS, timeout=6).json()
+                _p_obj_p = _g_p_res.get("pools", {}).get(speltyp, {})
+                _raw_po = (
+                    _p_obj_p.get("result", {}).get("payouts")
+                    or _p_obj_p.get("payouts")
+                    or _g_p_res.get("result", {}).get("pools", {}).get(speltyp, {}).get("payouts")
+                )
+                if isinstance(_raw_po, dict):
+                    for k_p, p_obj in _raw_po.items():
+                        if str(k_p).isdigit():
+                            amt = p_obj.get("amount", 0) if isinstance(p_obj, dict) else p_obj
+                            if amt:
+                                utd_map_kr[int(k_p)] = int(round(float(amt) / 100.0))
+                elif isinstance(_raw_po, list):
+                    for p_obj in _raw_po:
+                        if isinstance(p_obj, dict):
+                            k_num = p_obj.get("numberOfCorrect") or p_obj.get("correct") or p_obj.get("winners")
+                            amt = p_obj.get("amount") or p_obj.get("payout") or 0
+                            if k_num is not None and str(k_num).isdigit() and amt:
+                                utd_map_kr[int(k_num)] = int(round(float(amt) / 100.0))
+            except Exception:
+                pass
+
+            for k_i in sorted(utd_map_kr.keys(), reverse=True):
+                utd_rader.append(f"<b>{k_i} rätt:</b> {utd_map_kr[k_i]:,} kr".replace(",", " "))
             if not utd_rader and r_tot_alla > 0 and godkanda_rader:
                 utd_rader.append(f"<b>{n_avd_tot} rätt (uppsk.):</b> {min(x[1] for x in godkanda_rader):,} kr".replace(",", " "))
             utd_html = "<br>".join(utd_rader) if utd_rader else "<i>Väntar på ATG-utdelning...</i>"
