@@ -2944,107 +2944,133 @@ with flik_bygg:
             _val_map.append({int(_ns): (float(_er_m.get(str(_ns), _ho.get("AutoEgenRank", 99))) if _fld == "RankOwn" else float(_ho.get(_fld, 0) or 0)) for _ns, _ho in _lp["hastar"].items() if not _ho.get("Struken")})
         _fast_sum.append((float(_sr.get("min_sum", 0)), float(_sr.get("max_sum", 999999)), tuple(_val_map)))
 
-    if auto_berakna and not any(len(v) == 0 for v in valda_hastar):
-        for rad in itertools.product(*valda_hastar):
-            totalt += 1
-            ok = True
-            if (r_gi or r_rank) and (_fast_grp or _fast_sum):
-                _rad_nrs = tuple(int(h["StartNr"]) for h in rad)
-                for _avd_sets, _vin_set in _fast_grp:
-                    if sum(1 for _li, _nr_x in enumerate(_rad_nrs) if _nr_x in _avd_sets[_li]) not in _vin_set:
-                        ok = False
-                        break
-                if ok and _fast_sum:
-                    for _mn_s, _mx_s, _v_maps in _fast_sum:
-                        if not (_mn_s <= sum(_v_maps[_li].get(_nr_x, 0.0) for _li, _nr_x in enumerate(_rad_nrs)) <= _mx_s):
+    _red_sig = (
+        gid,
+        tuple(tuple(sorted(v)) for v in valda_hastar),
+        bool(r_abcd), str(abcd_krav),
+        bool(r_gi), len(_fast_grp),
+        bool(r_rank), len(_fast_sum),
+        bool(r_int), str(st.session_state.get(f"hpt_intv_cfg_{gid}", {})),
+        bool(r_katv), str(st.session_state.get(f"hpt_kat_cfg_{gid}", {})),
+        str({f: (st.session_state.get(f"int_on_{gid}_{f}"), st.session_state.get(f"int_mn_{gid}_{f}"), st.session_state.get(f"int_mx_{gid}_{f}")) for f in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"]})
+    )
+    _cache_res_key = f"red_cache_v2_{gid}"
+    if _cache_res_key in st.session_state and st.session_state[_cache_res_key].get("sig") == _red_sig:
+        _c_obj = st.session_state[_cache_res_key]
+        alla_rader = _c_obj["alla_rader"]
+        godkanda_rader = _c_obj["godkanda_rader"]
+        totalt = _c_obj["totalt"]
+        red_antal = _c_obj["red_antal"]
+    else:
+        if auto_berakna and not any(len(v) == 0 for v in valda_hastar):
+            for rad in itertools.product(*valda_hastar):
+                totalt += 1
+                ok = True
+                if (r_gi or r_rank) and (_fast_grp or _fast_sum):
+                    _rad_nrs = tuple(int(h["StartNr"]) for h in rad)
+                    for _avd_sets, _vin_set in _fast_grp:
+                        if sum(1 for _li, _nr_x in enumerate(_rad_nrs) if _nr_x in _avd_sets[_li]) not in _vin_set:
                             ok = False
                             break
-            if ok and r_int:
-                _intv_cfg = st.session_state.get(f"hpt_intv_cfg_{gid}", {})
-                for _i_namn, _i_obj in _intv_cfg.items():
-                    if not _i_obj.get("aktiv", False): continue
-                    if _i_namn == "Insatsfördelningssumma":
-                        _val = sum(float(h.get("StakeDistributionPercent", 0.0) or 0.0) for h in rad)
-                    elif _i_namn == "Spårsumma":
-                        _val = sum(int(h.get("StartNr", 0) or 0) for h in rad)
-                    elif _i_namn == "ATG-ranksumma":
-                        _val = sum(int(h.get("RankATG", 1) or 1) for h in rad)
-                    elif _i_namn == "Summa egen rank":
-                        _val = sum(int(st.session_state.get(f"egen_rk_{gid}_{lopp_lista[li]['avd']}", {}).get(str(h["StartNr"]), h.get("AutoEgenRank", 1))) for li, h in enumerate(rad))
-                    elif _i_namn == "Oddssumma":
-                        _val = sum(float(h.get("VinnarOdds", 10.0) or 10.0) for h in rad)
-                    elif _i_namn == "Radvärde":
-                        _p_and = math.prod(max(float(h.get("StakeDistributionPercent", 1.0) or 1.0) / 100.0, 0.005) for h in rad)
-                        _val = 1.0 / _p_and
-                    else:
-                        continue
-                    if not (_i_obj.get("min", 0) <= _val <= _i_obj.get("max", 999999999)):
-                        ok = False
-                        break
+                    if ok and _fast_sum:
+                        for _mn_s, _mx_s, _v_maps in _fast_sum:
+                            if not (_mn_s <= sum(_v_maps[_li].get(_nr_x, 0.0) for _li, _nr_x in enumerate(_rad_nrs)) <= _mx_s):
+                                ok = False
+                                break
+                if ok and r_int:
+                    _intv_cfg = st.session_state.get(f"hpt_intv_cfg_{gid}", {})
+                    for _i_namn, _i_obj in _intv_cfg.items():
+                        if not _i_obj.get("aktiv", False): continue
+                        if _i_namn == "Insatsfördelningssumma":
+                            _val = sum(float(h.get("StakeDistributionPercent", 0.0) or 0.0) for h in rad)
+                        elif _i_namn == "Spårsumma":
+                            _val = sum(int(h.get("StartNr", 0) or 0) for h in rad)
+                        elif _i_namn == "ATG-ranksumma":
+                            _val = sum(int(h.get("RankATG", 1) or 1) for h in rad)
+                        elif _i_namn == "Summa egen rank":
+                            _val = sum(int(st.session_state.get(f"egen_rk_{gid}_{lopp_lista[li]['avd']}", {}).get(str(h["StartNr"]), h.get("AutoEgenRank", 1))) for li, h in enumerate(rad))
+                        elif _i_namn == "Oddssumma":
+                            _val = sum(float(h.get("VinnarOdds", 10.0) or 10.0) for h in rad)
+                        elif _i_namn == "Radvärde":
+                            _p_and = math.prod(max(float(h.get("StakeDistributionPercent", 1.0) or 1.0) / 100.0, 0.005) for h in rad)
+                            _val = 1.0 / _p_and
+                        else:
+                            continue
+                        if not (_i_obj.get("min", 0) <= _val <= _i_obj.get("max", 999999999)):
+                            ok = False
+                            break
 
-            if ok and r_katv:
-                _kat_cfg = st.session_state.get(f"hpt_kat_cfg_{gid}", {})
-                for _k_namn, _k_obj in _kat_cfg.items():
-                    if not _k_obj.get("aktiv", False): continue
-                    _tillatna_ant = _k_obj.get("antal", set())
-                    _valda_lopp = _k_obj.get("lopp", set(range(1, len(lopp_lista) + 1)))
-                    _traff_k = 0
+                if ok and r_katv:
+                    _kat_cfg = st.session_state.get(f"hpt_kat_cfg_{gid}", {})
+                    for _k_namn, _k_obj in _kat_cfg.items():
+                        if not _k_obj.get("aktiv", False): continue
+                        _tillatna_ant = _k_obj.get("antal", set())
+                        _valda_lopp = _k_obj.get("lopp", set(range(1, len(lopp_lista) + 1)))
+                        _traff_k = 0
+                        for li, h in enumerate(rad):
+                            if lopp_lista[li]["avd"] not in _valda_lopp: continue
+                            _st_p = float(h.get("StakeDistributionPercent", 0.0) or 0.0)
+                            _rk_a = int(h.get("RankATG", 99) or 99)
+                            _hb = str(h.get("HemmaBana", "")).strip().lower()
+                            _tb = str(valt_spel.get("bana", "")).strip().lower()
+                            _h_namn = str(h.get("Namn", ""))
+                            if _k_namn == "Favoriter" and _rk_a == 1: _traff_k += 1
+                            elif _k_namn == "Storfavoriter" and _st_p >= 50.0: _traff_k += 1
+                            elif _k_namn == "Ej storfavoriter" and _st_p < 50.0: _traff_k += 1
+                            elif _k_namn == "Megafavoriter" and _st_p >= 65.0: _traff_k += 1
+                            elif _k_namn == "Ej megafavoriter" and _st_p < 65.0: _traff_k += 1
+                            elif _k_namn == "Knappa favoriter" and (_rk_a == 1 and _st_p < 35.0): _traff_k += 1
+                            elif _k_namn == "Överraskning" and (8.0 <= _st_p < 15.0): _traff_k += 1
+                            elif _k_namn == "Skräll" and (3.0 < _st_p < 8.0): _traff_k += 1
+                            elif _k_namn == "Storskräll" and _st_p <= 3.0: _traff_k += 1
+                            elif _k_namn == "2- och 3-handare" and _rk_a in (2, 3): _traff_k += 1
+                            elif _k_namn == "Mellanspelade" and (15.0 <= _st_p < 35.0 and _rk_a > 1): _traff_k += 1
+                            elif _k_namn == "Hemmahästar" and (_hb and _tb and _tb in _hb): _traff_k += 1
+                            elif _k_namn == "Utländska hästar" and any(fl in _h_namn for fl in ["(NO)", "(DK)", "(FI)", "(US)", "(FR)", "(DE)"]): _traff_k += 1
+                        if _traff_k not in _tillatna_ant:
+                            ok = False
+                            break
+
+
+                _akt_int_ss = {
+                    fld: (float(st.session_state.get(f"int_mn_{gid}_{fld}", 0.0)), float(st.session_state.get(f"int_mx_{gid}_{fld}", 999999.0)))
+                    for fld in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"]
+                    if st.session_state.get(f"int_on_{gid}_{fld}", False)
+                }
+                if ok and r_int and _akt_int_ss:
+                    ok = all(mn <= sum(float(h.get(fld, 0) or 0) for h in rad) <= mx for fld, (mn, mx) in _akt_int_ss.items())
+                if ok and anvand_abcd:
+                    cnts = {"A": 0, "B": 0, "C": 0, "D": 0}
                     for li, h in enumerate(rad):
-                        if lopp_lista[li]["avd"] not in _valda_lopp: continue
-                        _st_p = float(h.get("StakeDistributionPercent", 0.0) or 0.0)
-                        _rk_a = int(h.get("RankATG", 99) or 99)
-                        _hb = str(h.get("HemmaBana", "")).strip().lower()
-                        _tb = str(valt_spel.get("bana", "")).strip().lower()
-                        _h_namn = str(h.get("Namn", ""))
-                        if _k_namn == "Favoriter" and _rk_a == 1: _traff_k += 1
-                        elif _k_namn == "Storfavoriter" and _st_p >= 50.0: _traff_k += 1
-                        elif _k_namn == "Ej storfavoriter" and _st_p < 50.0: _traff_k += 1
-                        elif _k_namn == "Megafavoriter" and _st_p >= 65.0: _traff_k += 1
-                        elif _k_namn == "Ej megafavoriter" and _st_p < 65.0: _traff_k += 1
-                        elif _k_namn == "Knappa favoriter" and (_rk_a == 1 and _st_p < 35.0): _traff_k += 1
-                        elif _k_namn == "Överraskning" and (8.0 <= _st_p < 15.0): _traff_k += 1
-                        elif _k_namn == "Skräll" and (3.0 < _st_p < 8.0): _traff_k += 1
-                        elif _k_namn == "Storskräll" and _st_p <= 3.0: _traff_k += 1
-                        elif _k_namn == "2- och 3-handare" and _rk_a in (2, 3): _traff_k += 1
-                        elif _k_namn == "Mellanspelade" and (15.0 <= _st_p < 35.0 and _rk_a > 1): _traff_k += 1
-                        elif _k_namn == "Hemmahästar" and (_hb and _tb and _tb in _hb): _traff_k += 1
-                        elif _k_namn == "Utländska hästar" and any(fl in _h_namn for fl in ["(NO)", "(DK)", "(FI)", "(US)", "(FR)", "(DE)"]): _traff_k += 1
-                    if _traff_k not in _tillatna_ant:
-                        ok = False
-                        break
+                        b = st.session_state.get(f"prio_{gid}_{lopp_lista[li]['avd']}", {}).get(str(h["StartNr"]), "")
+                        if b in cnts: cnts[b] += 1
+                    ok = all((len(abcd_krav[k]) == 0 or cnts[k] in abcd_krav[k]) for k in cnts)
+                if ok and r_utg_chk and utg_val:
+                    ok = (min_utg <= sum(1 for li, h in enumerate(rad) if h["StartNr"] in utg_val.get(lopp_lista[li]["avd"], set())) <= max_utg)
+                if ok and r_snitt_chk:
+                    sr_tot = sum(h.get("RankMean", 8) for h in rad)
+                    ok = (min_sr <= sr_tot <= max_sr)
+                if ok and r_poang:
+                    pg_tot = sum(int(st.session_state.get(f"poang_rk_{gid}_{lopp_lista[li]['avd']}", {}).get(str(h["StartNr"]), h.get("StakeShareRank", 8))) for li, h in enumerate(rad))
+                    ok = (min_pg_sum <= pg_tot <= max_pg_sum)
+                if ok:
+                    p_prod = math.prod(max(h.get("StakeDistributionPercent", 0.5) / 100.0, 0.001) for h in rad)
+                    r_utd = int((oms_est * aterbet) * min(1.0, 1.0 / max(p_prod * (oms_est / max(radpris, 0.1)), 1.0)))
+                    godkanda_rader.append((rad, r_utd, p_prod))
 
+        rena_rader = [x[0] for x in godkanda_rader]
+        grupper = {}
+        for rad in rena_rader:
+            rn = [int(h["StartNr"]) for h in rad]
+            grupper.setdefault(tuple(rn[:-1]), set()).add(rn[-1])
 
-            _akt_int_ss = {
-                fld: (float(st.session_state.get(f"int_mn_{gid}_{fld}", 0.0)), float(st.session_state.get(f"int_mx_{gid}_{fld}", 999999.0)))
-                for fld in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"]
-                if st.session_state.get(f"int_on_{gid}_{fld}", False)
-            }
-            if ok and r_int and _akt_int_ss:
-                ok = all(mn <= sum(float(h.get(fld, 0) or 0) for h in rad) <= mx for fld, (mn, mx) in _akt_int_ss.items())
-            if ok and anvand_abcd:
-                cnts = {"A": 0, "B": 0, "C": 0, "D": 0}
-                for li, h in enumerate(rad):
-                    b = st.session_state.get(f"prio_{gid}_{lopp_lista[li]['avd']}", {}).get(str(h["StartNr"]), "")
-                    if b in cnts: cnts[b] += 1
-                ok = all((len(abcd_krav[k]) == 0 or cnts[k] in abcd_krav[k]) for k in cnts)
-            if ok and r_utg_chk and utg_val:
-                ok = (min_utg <= sum(1 for li, h in enumerate(rad) if h["StartNr"] in utg_val.get(lopp_lista[li]["avd"], set())) <= max_utg)
-            if ok and r_snitt_chk:
-                sr_tot = sum(h.get("RankMean", 8) for h in rad)
-                ok = (min_sr <= sr_tot <= max_sr)
-            if ok and r_poang:
-                pg_tot = sum(int(st.session_state.get(f"poang_rk_{gid}_{lopp_lista[li]['avd']}", {}).get(str(h["StartNr"]), h.get("StakeShareRank", 8))) for li, h in enumerate(rad))
-                ok = (min_pg_sum <= pg_tot <= max_pg_sum)
-            if ok:
-                p_prod = math.prod(max(h.get("StakeDistributionPercent", 0.5) / 100.0, 0.001) for h in rad)
-                r_utd = int((oms_est * aterbet) * min(1.0, 1.0 / max(p_prod * (oms_est / max(radpris, 0.1)), 1.0)))
-                godkanda_rader.append((rad, r_utd, p_prod))
-
-    rena_rader = [x[0] for x in godkanda_rader]
-    grupper = {}
-    for rad in rena_rader:
-        rn = [int(h["StartNr"]) for h in rad]
-        grupper.setdefault(tuple(rn[:-1]), set()).add(rn[-1])
+        st.session_state[_cache_res_key] = {
+            "sig": _red_sig,
+            "alla_rader": alla_rader,
+            "godkanda_rader": godkanda_rader,
+            "totalt": totalt,
+            "red_antal": red_antal
+        }
 
     with col_sys:
         red_antal = len(rena_rader)
