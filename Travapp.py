@@ -14,6 +14,64 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import base64
+
+def _gh_token():
+    try:
+        if "GITHUB_TOKEN" in st.secrets:
+            return str(st.secrets["GITHUB_TOKEN"]).strip()
+    except Exception:
+        pass
+    tok_f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "github_token.txt")
+    if os.path.exists(tok_f):
+        return open(tok_f, "r", encoding="utf-8").read().strip()
+    return os.environ.get("GITHUB_TOKEN", "").strip()
+
+def _gh_spara_inlamnad(filnamn_in, raw_bytes):
+    tok = _gh_token()
+    if not tok:
+        return False, "Saknar GITHUB_TOKEN"
+    repo = "danielbaggens/travapp"
+    path_gh = f"inlamnade/{filnamn_in}"
+    url_gh = f"https://github.com{repo}/contents/{path_gh}"
+    hdr = {"Authorization": f"token {tok}", "Accept": "application/vnd.github.v3+json"}
+    sha_ex = None
+    try:
+        r_get = requests.get(url_gh, headers=hdr, timeout=8)
+        if r_get.status_code == 200:
+            sha_ex = r_get.json().get("sha")
+    except Exception:
+        pass
+    payload = {
+        "message": f"Synk inlamnad kupong: {filnamn_in}",
+        "content": base64.b64encode(raw_bytes).decode("ascii")
+    }
+    if sha_ex:
+        payload["sha"] = sha_ex
+    r_put = requests.put(url_gh, headers=hdr, json=payload, timeout=10)
+    return (r_put.status_code in (200, 201)), f"HTTP {r_put.status_code}"
+
+@st.cache_data(ttl=25, show_spinner=False)
+def _gh_lista_och_hamta_inlamnade():
+    repo = "danielbaggens/travapp"
+    url_dir = f"https://github.com{repo}/contents/inlamnade"
+    hdr = {"Accept": "application/vnd.github.v3+json"}
+    tok = _gh_token()
+    if tok:
+        hdr["Authorization"] = f"token {tok}"
+    out = {}
+    try:
+        r_d = requests.get(url_dir, headers=hdr, timeout=8)
+        if r_d.status_code == 200 and isinstance(r_d.json(), list):
+            for it in sorted(r_d.json(), key=lambda x: x.get("name", ""), reverse=True):
+                if it.get("type") == "file" and it.get("download_url"):
+                    r_f = requests.get(it["download_url"], headers=hdr, timeout=8)
+                    if r_f.status_code == 200:
+                        out[it["name"]] = r_f.text
+    except Exception:
+        pass
+    return out
+
 st.set_page_config(
     page_title="Travapp - HPT Mobil",
     page_icon="🐎",
@@ -3679,11 +3737,40 @@ with flik_bygg:
 
 
     with tab_kuponger:
-        st.markdown("### 🎫 Rätta din inlämnade ATG / HPT-kupongfil (.xml / .txt)")
-        _up_fil = st.file_uploader("📤 Ladda upp din inlämnade fil (t.ex. från HPT6 eller Travapp)", type=["xml", "txt"], key=f"up_ratta_{gid}")
-        if _up_fil is not None:
+        st.markdown("### 🎫 Rätta din inlämnade ATG / HPT-kupongfil (.xml / .txt) – Synkad mellan dator & mobil")
+        _moln_filer = _gh_lista_och_hamta_inlamnade()
+        _aktiv_kalla_namn = None
+        _raw_txt = None
+
+        cm1, cm2 = st.columns([1.4, 1.4])
+        with cm1:
+            _up_fil = st.file_uploader("📤 Ladda upp fil från dator/mobil (synkas automatiskt till molnet)", type=["xml", "txt"], key=f"up_ratta_{gid}")
+            if _up_fil is not None:
+                _raw_b = bytes(_up_fil.getbuffer())
+                _raw_txt = _raw_b.decode("utf-8", errors="ignore")
+                _aktiv_kalla_namn = _up_fil.name
+                _synk_key = f"gh_synced_{gid}_{_up_fil.name}_{len(_raw_b)}"
+                if _synk_key not in st.session_state:
+                    _ok_gh, _msg_gh = _gh_spara_inlamnad(_up_fil.name, _raw_b)
+                    st.session_state[_synk_key] = (_ok_gh, _msg_gh)
+                    if _ok_gh:
+                        _gh_lista_och_hamta_inlamnade.clear()
+                if st.session_state[_synk_key][0]:
+                    st.caption("☁️ Synkad till molnet – syns nu direkt i mobilen!")
+        with cm2:
+            if _moln_filer:
+                _val_moln = st.selectbox("☁️ Eller välj molnsynkad fil (uppladdad från datorn)", list(_moln_filer.keys()), key=f"sel_moln_fil_{gid}")
+                if st.button("🔄 Uppdatera molnlista", key=f"btn_upd_moln_{gid}"):
+                    _gh_lista_och_hamta_inlamnade.clear()
+                    st.rerun()
+                if _raw_txt is None and _val_moln:
+                    _raw_txt = _moln_filer[_val_moln]
+                    _aktiv_kalla_namn = _val_moln
+            else:
+                st.caption("☁️ Inga molnsynkade kuponger ännu. Ladda upp en fil på datorn så dyker den upp här i mobilen!")
+
+        if _raw_txt is not None:
             try:
-                _raw_txt = _up_fil.read().decode("utf-8", errors="ignore")
                 _inlamnade_rader = []
                 if "<" in _raw_txt and "coupon" in _raw_txt.lower():
                     _idx_x = _raw_txt.find("<")
@@ -3706,7 +3793,7 @@ with flik_bygg:
                             _inlamnade_rader.append(tuple(_nums))
 
                 _inlamnade_rader = list(dict.fromkeys(_inlamnade_rader))
-                st.success(f"✅ Laddade in **{len(_inlamnade_rader):,} unika rader** från **{_up_fil.name}**!".replace(",", " "))
+                st.success(f"✅ Laddade in **{len(_inlamnade_rader):,} unika rader** från **{_aktiv_kalla_namn}**!".replace(",", " "))
 
                 if st.button("🔄 Hämta live-resultat från ATG & rätta filen nu", type="primary", key=f"btn_ratta_nu_{gid}"):
                     _api_r = "https://www." + "atg.se/services/" + "racinginfo/v1/api"
