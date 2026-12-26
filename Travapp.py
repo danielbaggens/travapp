@@ -591,6 +591,118 @@ def berakna_lopp_data(races, speltyp):
     })
     return alla_lopp
 
+@st.cache_data(show_spinner=False)
+def _cacha_mall_xml(mall_sokvag, mtime_val):
+    gr_out, sr_out = [], []
+    falt_map = {
+        "stakedistributionshare": "StakeShareRank", "stakeshare": "StakeShareRank", "stakesharerank": "StakeShareRank",
+        "stakedistributionpercent": "StakeDistributionPercent", "stakepercent": "StakeDistributionPercent",
+        "vinnarodds": "VinnarOdds", "odds": "VinnarOdds", "vinnaroddsrank": "VinnarOddsRank", "oddsrank": "VinnarOddsRank",
+        "rankatg": "RankATG", "trackrank": "RankATG", "rankmean": "RankMean", "meanrank": "RankMean",
+        "rankown": "RankOwn", "ownrank": "RankOwn", "startnr": "StartNr", "startnumber": "StartNr",
+        "startpoang": "StartPoang", "startpoints": "StartPoang", "points": "StartPoang",
+        "streckbarhet": "Streckbarhet", "recordtime": "RecordTime", "recordweighedtotal": "RecordWeighedTotal",
+        "totalearnings": "TotalEarnings", "earnings": "TotalEarnings", "totalearningsmean": "TotalEarningsMean",
+        "earningsmeanthisyear": "EarningsMeanThisYear", "percentfirstplacetotal": "PercentFirstPlaceTotal",
+        "percenttop3total": "PercentTop3Total"
+    }
+    try:
+        import gzip
+        raw_b = open(mall_sokvag, "rb").read()
+        if raw_b[:2] == b"\x1f\x8b":
+            try: raw_b = gzip.decompress(raw_b)
+            except Exception: pass
+        root = None
+        for enc in ("utf-8-sig", "utf-8", "utf-16", "latin-1"):
+            try:
+                s_xml = raw_b.decode(enc)
+                s_xml = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", s_xml)
+                idx_lt = s_xml.find("<")
+                if idx_lt != -1:
+                    root = ET.fromstring(s_xml[idx_lt:])
+                    break
+            except Exception:
+                continue
+        if root is None:
+            return [], []
+
+        def _tag(el): return el.tag.split("}")[-1]
+        def _child(el, *names):
+            for c in el:
+                if _tag(c) in names: return c
+            return None
+
+        def _las_vinnare_set(el):
+            v_set = set()
+            for nw in el.iter():
+                if _tag(nw) in ("HPTNumberOfWinners", "NumberOfWinnersItem"):
+                    sel = _child(nw, "Selected", "IsSelected")
+                    num = _child(nw, "NumberOfWinners", "Winners", "Value")
+                    if sel is not None and str(sel.text).strip().lower() == "true" and num is not None and str(num.text).strip().isdigit():
+                        v_set.add(int(str(num.text).strip()))
+            if not v_set:
+                for snw in el.iter():
+                    if "SelectedNumberOfWinners" in _tag(snw) or "NumberOfWinnersList" in _tag(snw):
+                        for ch in snw:
+                            if _tag(ch) == "int" and ch.text and str(ch.text).strip().isdigit():
+                                v_set.add(int(str(ch.text).strip()))
+            return v_set
+
+        def _las_lopp_set(el):
+            l_set = set()
+            for lg in el.iter():
+                if _tag(lg) in ("HPTLegSelection", "LegSelection"):
+                    sel = _child(lg, "Selected", "IsSelected")
+                    num = _child(lg, "LegNumber", "Number", "Leg")
+                    if sel is not None and num is not None and str(num.text).strip().isdigit():
+                        if str(sel.text).strip().lower() == "true":
+                            l_set.add(int(str(num.text).strip()))
+            return l_set if l_set else set(range(1, 15))
+
+        def _map_falt(raw_str):
+            clean = str(raw_str or "").strip()
+            return falt_map.get(clean.lower(), clean)
+
+        for elem in root.iter():
+            mn_el = _child(elem, "MinSum", "LowerSum")
+            mx_el = _child(elem, "MaxSum", "UpperSum")
+            if mn_el is not None and mx_el is not None:
+                use_s = _child(elem, "Use", "IsUsed")
+                if use_s is None or str(use_s.text).strip().lower() != "false":
+                    prop_s = _child(elem, "PropertyName", "Property", "VariableName")
+                    if prop_s is not None and prop_s.text:
+                        f_namn = _map_falt(prop_s.text)
+                        mn_v, mx_v = float(mn_el.text or 0), float(mx_el.text or 0)
+                        if mx_v > 0 and not (mn_v <= 7 and mx_v >= 105):
+                            sr_out.append({"aktiv": True, "falt": f_namn, "min_sum": mn_v, "max_sum": mx_v, "lopp": _las_lopp_set(elem)})
+
+            lo_el = _child(elem, "LowerBoundary", "MinValue", "LowerLimit")
+            hi_el = _child(elem, "UpperBoundary", "MaxValue", "UpperLimit")
+            if lo_el is not None and hi_el is not None:
+                use_r = _child(elem, "Use", "IsUsed")
+                if use_r is not None and str(use_r.text).strip().lower() == "false":
+                    continue
+                prop_r = _child(elem, "PropertyName", "Property", "VariableName")
+                if prop_r is None or not prop_r.text:
+                    for parent in root.iter():
+                        if elem in list(parent.iter()):
+                            p_cand = _child(parent, "PropertyName", "Property", "VariableName")
+                            if p_cand is not None and p_cand.text:
+                                prop_r = p_cand
+                if prop_r is not None and prop_r.text:
+                    f_namn = _map_falt(prop_r.text)
+                    v_set = _las_vinnare_set(elem)
+                    if v_set:
+                        gr_out.append({
+                            "aktiv": True, "falt": f_namn,
+                            "min": float(lo_el.text), "max": float(hi_el.text),
+                            "vinnare": v_set, "lopp": _las_lopp_set(elem),
+                            "namn": f"{f_namn} [{lo_el.text}-{hi_el.text}] -> {sorted(list(v_set))}"
+                        })
+    except Exception:
+        pass
+    return gr_out, sr_out
+
 def tolka_hpt_mall(fil_kalla):
     try:
         tree = ET.parse(fil_kalla)
@@ -2066,140 +2178,11 @@ with flik_bygg:
         return stats, rader_out, kalib_vk
 
     def las_alla_mallregler_komplett(mall_sokvag):
-        gr_out, sr_out = [], []
-        falt_map = {
-            "stakedistributionshare": "StakeShareRank",
-            "stakeshare": "StakeShareRank",
-            "stakesharerank": "StakeShareRank",
-            "stakedistributionpercent": "StakeDistributionPercent",
-            "stakepercent": "StakeDistributionPercent",
-            "vinnarodds": "VinnarOdds",
-            "odds": "VinnarOdds",
-            "vinnaroddsrank": "VinnarOddsRank",
-            "oddsrank": "VinnarOddsRank",
-            "rankatg": "RankATG",
-            "trackrank": "RankATG",
-            "rankmean": "RankMean",
-            "meanrank": "RankMean",
-            "rankown": "RankOwn",
-            "ownrank": "RankOwn",
-            "startnr": "StartNr",
-            "startnumber": "StartNr",
-            "startpoang": "StartPoang",
-            "startpoints": "StartPoang",
-            "points": "StartPoang",
-            "streckbarhet": "Streckbarhet",
-            "recordtime": "RecordTime",
-            "recordweighedtotal": "RecordWeighedTotal",
-            "totalearnings": "TotalEarnings",
-            "earnings": "TotalEarnings",
-            "totalearningsmean": "TotalEarningsMean",
-            "earningsmeanthisyear": "EarningsMeanThisYear",
-            "percentfirstplacetotal": "PercentFirstPlaceTotal",
-            "percenttop3total": "PercentTop3Total"
-        }
         try:
-            raw_b = open(mall_sokvag, "rb").read()
-            root = None
-            for enc in ("utf-8-sig", "utf-8", "utf-16", "latin-1"):
-                try:
-                    s_xml = raw_b.decode(enc)
-                    idx_lt = s_xml.find("<")
-                    if idx_lt != -1:
-                        root = ET.fromstring(s_xml[idx_lt:])
-                        break
-                except Exception:
-                    continue
-            if root is None:
-                return [], []
-
-            def _tag(el):
-                return el.tag.split("}")[-1]
-
-            def _child(el, *names):
-                for c in el:
-                    if _tag(c) in names:
-                        return c
-                return None
-
-            def _las_vinnare_set(el):
-                v_set = set()
-                for nw in el.iter():
-                    t_nw = _tag(nw)
-                    if t_nw in ("HPTNumberOfWinners", "NumberOfWinnersItem"):
-                        sel = _child(nw, "Selected", "IsSelected")
-                        num = _child(nw, "NumberOfWinners", "Winners", "Value")
-                        if sel is not None and str(sel.text).strip().lower() == "true" and num is not None and str(num.text).strip().isdigit():
-                            v_set.add(int(str(num.text).strip()))
-                if not v_set:
-                    # Fallback f?r <SelectedNumberOfWinners><int>1</int><int>2</int></SelectedNumberOfWinners>
-                    for snw in el.iter():
-                        if "SelectedNumberOfWinners" in _tag(snw) or "NumberOfWinnersList" in _tag(snw):
-                            for ch in snw:
-                                if _tag(ch) == "int" and ch.text and str(ch.text).strip().isdigit():
-                                    v_set.add(int(str(ch.text).strip()))
-                return v_set
-
-            def _las_lopp_set(el):
-                l_set = set()
-                for lg in el.iter():
-                    if _tag(lg) in ("HPTLegSelection", "LegSelection"):
-                        sel = _child(lg, "Selected", "IsSelected")
-                        num = _child(lg, "LegNumber", "Number", "Leg")
-                        if sel is not None and num is not None and str(num.text).strip().isdigit():
-                            if str(sel.text).strip().lower() == "true":
-                                l_set.add(int(str(num.text).strip()))
-                return l_set if l_set else set(range(1, 15))
-
-            def _map_falt(raw_str):
-                clean = str(raw_str or "").strip()
-                return falt_map.get(clean.lower(), clean)
-
-            # Universell genoms?kning av ALLA noder i hela XML-tr?det (f?ngar b?de HPT6 och HPT7)
-            for elem in root.iter():
-                t_name = _tag(elem)
-
-                # A. Summaregler (MinSum / MaxSum)
-                mn_el = _child(elem, "MinSum", "LowerSum")
-                mx_el = _child(elem, "MaxSum", "UpperSum")
-                if mn_el is not None and mx_el is not None:
-                    use_s = _child(elem, "Use", "IsUsed")
-                    if use_s is None or str(use_s.text).strip().lower() != "false":
-                        prop_s = _child(elem, "PropertyName", "Property", "VariableName")
-                        if prop_s is not None and prop_s.text:
-                            f_namn = _map_falt(prop_s.text)
-                            mn_v, mx_v = float(mn_el.text or 0), float(mx_el.text or 0)
-                            if mx_v > 0 and not (mn_v <= 7 and mx_v >= 105):
-                                sr_out.append({"aktiv": True, "falt": f_namn, "min_sum": mn_v, "max_sum": mx_v, "lopp": _las_lopp_set(elem)})
-
-                # B. Grupp- & Rankintervallregler (LowerBoundary / UpperBoundary)
-                lo_el = _child(elem, "LowerBoundary", "MinValue", "LowerLimit")
-                hi_el = _child(elem, "UpperBoundary", "MaxValue", "UpperLimit")
-                if lo_el is not None and hi_el is not None:
-                    use_r = _child(elem, "Use", "IsUsed")
-                    if use_r is not None and str(use_r.text).strip().lower() == "false":
-                        continue
-                    prop_r = _child(elem, "PropertyName", "Property", "VariableName")
-                    if prop_r is None or not prop_r.text:
-                        # Leta i f?r?ldern (vanligt i HPTHorseRankSumReductionRule -> HPTHorseRankReductionRule)
-                        for parent in root.iter():
-                            if elem in list(parent.iter()):
-                                p_cand = _child(parent, "PropertyName", "Property", "VariableName")
-                                if p_cand is not None and p_cand.text:
-                                    prop_r = p_cand
-                    if prop_r is not None and prop_r.text:
-                        f_namn = _map_falt(prop_r.text)
-                        v_set = _las_vinnare_set(elem)
-                        if v_set:
-                            gr_out.append({
-                                "aktiv": True, "falt": f_namn,
-                                "min": float(lo_el.text), "max": float(hi_el.text),
-                                "vinnare": v_set, "lopp": _las_lopp_set(elem),
-                                "namn": f"{f_namn} [{lo_el.text}-{hi_el.text}] -> {sorted(list(v_set))}"
-                            })
+            mt = os.path.getmtime(mall_sokvag) if os.path.exists(mall_sokvag) else 0.0
+            return _cacha_mall_xml(mall_sokvag, mt)
         except Exception:
-            pass
-        return gr_out, sr_out
+            return [], []
 
     senaste_data = las_senaste_state()
     kalender = hamta_kalender()
@@ -2765,6 +2748,7 @@ with flik_bygg:
         st.markdown("<div class=\'hpt-hdr\'>Mallar</div>", unsafe_allow_html=True)
         if alla_grupp_regler or alla_rank_grupp_regler or alla_summa_regler:
             st.caption(f"⚙️ Aktiva villkor: **{len(alla_grupp_regler)}** grupp • **{len(alla_rank_grupp_regler)}** rank • **{len(alla_summa_regler)}** summor")
+        if alla_grupp_regler or alla_rank_grupp_regler or alla_summa_regler:
             with st.expander("Visa laddade mallvillkor", expanded=False):
                 for _g_v in (alla_grupp_regler + alla_rank_grupp_regler):
                     st.caption(f"• {_g_v.get('namn', '')}")
@@ -3158,6 +3142,59 @@ with flik_bygg:
             st.markdown("\n".join(v_rows))
 
     with tab_databas:
+        # --- Smart turordning & budgetjustering (Lagg till basta ovalda / Ta bort svagaste valda) ---
+        _kandidater_lagg_till = []
+        _kandidater_ta_bort = []
+        for _l_t in lopp_lista:
+            _avd_t = _l_t["avd"]
+            _v_set_t = set(st.session_state.get(f"valda_{gid}_{_avd_t}", set()))
+            _er_dict_t = st.session_state.get(f"egen_rk_{gid}_{_avd_t}", {})
+            for _nr_t, _h_t in _l_t["hastar"].items():
+                if _h_t.get("Struken"):
+                    continue
+                _nr_i = int(_nr_t)
+                _er_i = int(_er_dict_t.get(str(_nr_i), _h_t.get("AutoEgenRank", 99)))
+                _po_f = float(_h_t.get("VardePoang", 0.0) or 0.0)
+                _st_f = float(_h_t.get("StakeDistributionPercent", 0.0) or 0.0)
+                _rad_t = {
+                    "avd": _avd_t, "nr": _nr_i, "namn": _h_t.get("Namn", ""),
+                    "er": _er_i, "poang": _po_f, "streck": _st_f, "ant_valda": len(_v_set_t)
+                }
+                if _nr_i not in _v_set_t:
+                    _prio = _po_f + (1.5 if len(_v_set_t) >= 2 else -1.0)
+                    _kandidater_lagg_till.append((_prio, _rad_t))
+                elif len(_v_set_t) >= 2:
+                    _kandidater_ta_bort.append((_po_f, _rad_t))
+
+        _kandidater_lagg_till.sort(key=lambda x: (-x[0], x[1]["er"]))
+        _kandidater_ta_bort.sort(key=lambda x: (x[0], -x[1]["er"]))
+
+        cb_add, cb_rem = st.columns(2)
+        if cb_add.button("➕ Lägg till nästa bästa häst", key=f"btn_add_best_{gid}", use_container_width=True, disabled=not bool(_kandidater_lagg_till)):
+            _best = _kandidater_lagg_till[0][1]
+            _cur_v = set(st.session_state.get(f"valda_{gid}_{_best['avd']}", set()))
+            _cur_v.add(_best["nr"])
+            st.session_state[f"valda_{gid}_{_best['avd']}"] = _cur_v
+            st.rerun()
+
+        if cb_rem.button("➖ Ta bort svagaste häst", key=f"btn_rem_worst_{gid}", use_container_width=True, disabled=not bool(_kandidater_ta_bort)):
+            _worst = _kandidater_ta_bort[0][1]
+            _cur_v = set(st.session_state.get(f"valda_{gid}_{_worst['avd']}", set()))
+            _cur_v.discard(_worst["nr"])
+            st.session_state[f"valda_{gid}_{_worst['avd']}"] = _cur_v
+            st.rerun()
+
+        with st.expander("📋 Turordning: Vilka hästar ska läggas till eller tas bort?", expanded=True):
+            ct1, ct2 = st.columns(2)
+            with ct1:
+                st.markdown("**➕ Nästa hästar att lägga till (bäst Egen rank först):**")
+                for _idx_k, (_, _it) in enumerate(_kandidater_lagg_till[:8], start=1):
+                    st.caption(f"{_idx_k}. **Avd {_it['avd']} – nr {_it['nr']} {_it['namn']}** (ER #{_it['er']} | {_it['poang']:.1f} p | {_it['streck']:.1f}%)")
+            with ct2:
+                st.markdown("**➖ Nästa hästar att ta bort (svagast Egen rank först):**")
+                for _idx_k, (_, _it) in enumerate(_kandidater_ta_bort[:8], start=1):
+                    st.caption(f"{_idx_k}. **Avd {_it['avd']} – nr {_it['nr']} {_it['namn']}** (ER #{_it['er']} | {_it['poang']:.1f} p | {_it['streck']:.1f}%)")
+
         conn_st = sqlite3.connect(db_fil)
         c_st = conn_st.cursor()
         c_st.execute("SELECT COUNT(DISTINCT game_id), COUNT(*) FROM lopp_historik")
