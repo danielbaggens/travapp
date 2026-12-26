@@ -1862,7 +1862,10 @@ with flik_bygg:
                     ((n_akt - h.get("Rk_Streckb", n_akt)) / n_akt) * vk.get("w_streckb", 2.0) +
                     (vk.get("w_spar", 1.5) if h.get("EffektivtSpar", 9) <= 4 else 0)
                 )
-                total_score = (odds_pct * vk.get("w_odds", 1.0)) + (diff_pct * w_diff_eff) + bonus + hpt_pts
+                bonus_norm = max(-14.0, min(16.0, bonus * 0.14))
+                hpt_norm = max(-6.0, min(10.0, hpt_pts * 0.18))
+                marknad_bas = (odds_pct * 0.75) + (streck_pct * 0.35) + (diff_pct * 0.55)
+                total_score = marknad_bas + bonus_norm + hpt_norm
                 h["OddsPct"], h["VardeDiff"], h["VardeStatus"] = round(odds_pct, 1), diff_pct, status
                 scored.append((total_score, nr, h))
             scored.sort(key=lambda x: -x[0])
