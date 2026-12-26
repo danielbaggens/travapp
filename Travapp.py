@@ -671,6 +671,13 @@ def berakna_lopp_data(races, speltyp):
     })
     return alla_lopp
 
+@st.cache_data(ttl=600, show_spinner=False)
+def _server_cacha_databas_vy(gid_k, upp_tid, lopp_snap_json, bana_n, dt_s):
+    l_k = json.loads(lopp_snap_json)
+    rep, kusk_d = analysera_omgong_trender(l_k, bana_n, dt_s)
+    vrd = berakna_varde_och_egen_rank(l_k)
+    return rep, kusk_d, vrd
+
 @st.cache_data(show_spinner=False)
 def _cacha_mall_xml(mall_sokvag, mtime_val):
     gr_out, sr_out = [], []
@@ -2324,19 +2331,19 @@ with flik_bygg:
     tvinga_db_nu = st.session_state.pop("tvinga_db_sync", False)
     db_antal_h, db_antal_st = (synka_omgong_till_db(lopp_lista, tvinga_alla=tvinga_db_nu) or (0, 0))
     dt_omg_nu = (raw_races[0].get("startTime", "")[:10] if raw_races else str(valt_spel.get("datum", ""))[:10])
-    _cache_key_omg = f"analys_done_{gid}_{uppdaterad_tid}"
-    if _cache_key_omg not in st.session_state:
+    _snap_huvud = json.dumps([{"avd": l["avd"], "namn": l.get("namn",""), "klass": l.get("klass",""), "startmetod": l.get("startmetod",""), "distans": l.get("distans",2140), "hastar": l["hastar"]} for l in lopp_lista], default=str)
+    _, _, _ = _server_cacha_databas_vy(gid, str(uppdaterad_tid), _snap_huvud, valt_spel["bana"], dt_omg_nu)
+    # H?mta f?rdigber?knade f?lt direkt fr?n cachen
+    if f"h_fields_{gid}_{uppdaterad_tid}" not in st.session_state:
         analysera_omgong_trender(lopp_lista, valt_spel["bana"], dt_omg_nu)
         berakna_varde_och_egen_rank(lopp_lista)
-        st.session_state[_cache_key_omg] = {
-            l["avd"]: {nr: dict(h) for nr, h in l["hastar"].items()} for l in lopp_lista
-        }
+        st.session_state[f"h_fields_{gid}_{uppdaterad_tid}"] = {l["avd"]: {nr: dict(h) for nr, h in l["hastar"].items()} for l in lopp_lista}
     else:
-        _c_map = st.session_state[_cache_key_omg]
+        _cm = st.session_state[f"h_fields_{gid}_{uppdaterad_tid}"]
         for _lc in lopp_lista:
             for _nrc, _hc in _lc["hastar"].items():
-                if _nrc in _c_map.get(_lc["avd"], {}):
-                    _hc.update(_c_map[_lc["avd"]][_nrc])
+                if _nrc in _cm.get(_lc["avd"], {}):
+                    _hc.update(_cm[_lc["avd"]][_nrc])
 
     sparade_for_gid = senaste_data.get("spel_val", {}).get(gid, {})
     for l_init in lopp_lista:
@@ -3490,7 +3497,8 @@ with flik_bygg:
                 st.success("🚀 Insamlingen körs nu i ett eget webbläsarfönster! Tryck F5 om en stund för att se hur antalet krönikor växer i Databasstatus.")
 
         st.subheader("🔥 Omgångens Form- & Specialanalys (från databasen)")
-        rapport_lista, kusk_form_dict = analysera_omgong_trender(lopp_lista, valt_spel["bana"], dt_omg_nu)
+        _snap_db_j = json.dumps([{"avd": l["avd"], "namn": l.get("namn",""), "klass": l.get("klass",""), "startmetod": l.get("startmetod",""), "distans": l.get("distans",2140), "hastar": l["hastar"]} for l in lopp_lista], default=str)
+        rapport_lista, kusk_form_dict, _vrd_cached = _server_cacha_databas_vy(gid, str(uppdaterad_tid), _snap_db_j, valt_spel["bana"], dt_omg_nu)
         heta_kuskar = sorted([(k, v) for k, v in kusk_form_dict.items() if v[0] >= 5], key=lambda x: -(x[1][1]/x[1][0]))[:8]
         if heta_kuskar:
             st.markdown("**🏆 Kuskar i hetast form (senaste 60 dagarna i databasen):** " + " | ".join(f"**{k}**: {v[1]}v / {v[0]} st ({int((v[1]/v[0])*100)}%)" for k, v in heta_kuskar))
@@ -3784,11 +3792,15 @@ with flik_bygg:
                     _idx_x = _raw_txt.find("<")
                     _rt_x = ET.fromstring(_raw_txt[_idx_x:])
                     for _cp in _rt_x.iter():
-                        if _cp.tag.split("}")[-1].lower() == "coupon":
+                        if "coupon" in _cp.tag.split("}")[-1].lower() and _cp.tag.split("}")[-1].lower() != "betcoupons":
                             _ben = []
                             for _lg in _cp.iter():
                                 if _lg.tag.split("}")[-1].lower() in ("leg", "race"):
-                                    _hs = [int(_h.text.strip()) for _h in _lg.iter() if _h.tag.split("}")[-1].lower() in ("horse", "startnumber", "number") and _h.text and _h.text.strip().isdigit()]
+                                    _marks = _lg.attrib.get("marks", "")
+                                    if _marks and set(_marks).issubset({"0", "1"}):
+                                        _hs = [i + 1 for i, ch in enumerate(_marks) if ch == "1"]
+                                    else:
+                                        _hs = [int(_h.text.strip()) for _h in _lg.iter() if _h.tag.split("}")[-1].lower() in ("horse", "startnumber", "number") and _h.text and _h.text.strip().isdigit()]
                                     if _hs:
                                         _ben.append(tuple(sorted(set(_hs))))
                             if len(_ben) == len(lopp_lista):
