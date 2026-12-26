@@ -156,7 +156,7 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
     "Accept": "application/json"
 }
-RADPRIS = {"V85": 0.50, "V75": 0.60, "V86": 0.25, "GS75": 1.00, "V64": 1.00, "V65": 1.00, "V4": 2.00, "V5": 1.00}
+RADPRIS = {"V75": 0.60, "V85": 0.50, "V86": 0.25, "GS75": 1.00, "V64": 1.00, "V65": 1.00, "V5": 1.00, "V4": 2.00}
 
 # --- Läs av valda (röda) hästar från HPT-skärmdump ---
 def tolka_system_text(raw_text, lopp_lista):
