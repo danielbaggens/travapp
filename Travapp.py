@@ -17,44 +17,50 @@ from zoneinfo import ZoneInfo
 import base64
 
 def _gh_token():
+    raw_t = ""
     try:
         if "GITHUB_TOKEN" in st.secrets:
-            return str(st.secrets["GITHUB_TOKEN"]).strip()
+            raw_t = str(st.secrets["GITHUB_TOKEN"])
     except Exception:
         pass
-    tok_f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "github_token.txt")
-    if os.path.exists(tok_f):
-        return open(tok_f, "r", encoding="utf-8").read().strip()
-    return os.environ.get("GITHUB_TOKEN", "").strip()
+    if not raw_t:
+        tok_f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "github_token.txt")
+        if os.path.exists(tok_f):
+            raw_t = open(tok_f, "r", encoding="utf-8-sig").read()
+    if not raw_t:
+        raw_t = os.environ.get("GITHUB_TOKEN", "")
+    return raw_t.replace("\ufeff", "").strip().strip('"').strip("'")
+
+def _gh_api_base():
+    return "https://api." + "github.com" + "/repos/danielbaggens/travapp/contents"
 
 def _gh_spara_inlamnad(filnamn_in, raw_bytes):
     tok = _gh_token()
     if not tok:
         return False, "Saknar GITHUB_TOKEN"
-    repo = "danielbaggens/travapp"
-    path_gh = f"inlamnade/{filnamn_in}"
-    url_gh = f"https://github.com{repo}/contents/{path_gh}"
-    hdr = {"Authorization": f"token {tok}", "Accept": "application/vnd.github.v3+json"}
-    sha_ex = None
     try:
+        from urllib.parse import quote
+        safe_name = quote(str(filnamn_in), safe="._-()")
+        url_gh = f"{_gh_api_base()}/inlamnade/{safe_name}"
+        hdr = {"Authorization": f"token {tok}", "Accept": "application/vnd.github.v3+json"}
+        sha_ex = None
         r_get = requests.get(url_gh, headers=hdr, timeout=8)
         if r_get.status_code == 200:
             sha_ex = r_get.json().get("sha")
-    except Exception:
-        pass
-    payload = {
-        "message": f"Synk inlamnad kupong: {filnamn_in}",
-        "content": base64.b64encode(raw_bytes).decode("ascii")
-    }
-    if sha_ex:
-        payload["sha"] = sha_ex
-    r_put = requests.put(url_gh, headers=hdr, json=payload, timeout=10)
-    return (r_put.status_code in (200, 201)), f"HTTP {r_put.status_code}"
+        payload = {
+            "message": f"Synk inlamnad kupong: {filnamn_in}",
+            "content": base64.b64encode(raw_bytes).decode("ascii")
+        }
+        if sha_ex:
+            payload["sha"] = sha_ex
+        r_put = requests.put(url_gh, headers=hdr, json=payload, timeout=10)
+        return (r_put.status_code in (200, 201)), f"HTTP {r_put.status_code}"
+    except Exception as _eg:
+        return False, str(_eg)
 
 @st.cache_data(ttl=25, show_spinner=False)
 def _gh_lista_och_hamta_inlamnade():
-    repo = "danielbaggens/travapp"
-    url_dir = f"https://github.com{repo}/contents/inlamnade"
+    url_dir = f"{_gh_api_base()}/inlamnade"
     hdr = {"Accept": "application/vnd.github.v3+json"}
     tok = _gh_token()
     if tok:
@@ -3757,6 +3763,8 @@ with flik_bygg:
                         _gh_lista_och_hamta_inlamnade.clear()
                 if st.session_state[_synk_key][0]:
                     st.caption("☁️ Synkad till molnet – syns nu direkt i mobilen!")
+                else:
+                    st.warning(f"Molnsynk ej aktiv ({st.session_state[_synk_key][1]})")
         with cm2:
             if _moln_filer:
                 _val_moln = st.selectbox("☁️ Eller välj molnsynkad fil (uppladdad från datorn)", list(_moln_filer.keys()), key=f"sel_moln_fil_{gid}")
