@@ -3094,13 +3094,16 @@ with flik_bygg:
             abcd_krav[bl] = sel_counts
 
     with col_red:
-        st.markdown("<div class=\'hpt-hdr\'>Reducering</div>", unsafe_allow_html=True)
+        st.markdown("<div class='hpt-hdr'>Reducering</div>", unsafe_allow_html=True)
+        _alla_m_filer = [os.path.basename(mp) for mp in glob.glob(os.path.join(mall_mapp, "*.*")) if not os.path.basename(mp).endswith(".json")]
+        _har_gim = any(st.session_state.get(f"chk_m_{mn}", False) and mn.lower().endswith(".hptgim") for mn in _alla_m_filer)
+        _har_rsm = any(st.session_state.get(f"chk_m_{mn}", False) and mn.lower().endswith((".hptrsm", ".hptrvm")) for mn in _alla_m_filer)
         rc_b1, rc_b2 = st.columns(2, gap="small")
         anvand_abcd = rc_b1.checkbox("ABCD", value=any(len(v) > 0 for v in abcd_krav.values()), key=f"r_abcd_{gid}")
-        r_gi = rc_b1.checkbox("Gruppintervall", value=True, key=f"r_gi_{gid}")
+        r_gi = rc_b1.checkbox("Gruppintervall", value=bool(_har_gim), key=f"r_gi_{gid}")
         r_int = rc_b1.checkbox("Intervall", value=bool(st.session_state.get(f"red_intv_{gid}", False) or any(st.session_state.get(f"int_on_{gid}_{f}", False) for f in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"])), key=f"r_int_{gid}")
         r_katv = rc_b1.checkbox("Kategorivillkor", value=bool(st.session_state.get(f"red_katv_{gid}", False)), key=f"r_katv_{gid}")
-        r_rank = rc_b1.checkbox("Rankreducering", value=True, key=f"r_rk_{gid}")
+        r_rank = rc_b1.checkbox("Rankreducering", value=bool(_har_rsm), key=f"r_rk_{gid}")
         r_multi_chk = rc_b2.checkbox("Multi-ABCD", value=bool(anv_multi), key=f"r_mabcd_{gid}")
         r_utg_chk = rc_b2.checkbox("Utgångar", value=bool(anvand_utg and utg_val), key=f"r_utg_{gid}")
         r_snitt_chk = rc_b2.checkbox("Snittrank", value=False, key=f"r_srk_{gid}")
@@ -3440,7 +3443,7 @@ with flik_bygg:
 
             for gr in alla_grupp_regler:
                 _utvardera_villkor("GRUPPINTERVALL", f"{gr.get('namn', gr['falt'])}", lambda r, reg=gr: sum(1 for li, h in enumerate(r) if (lopp_lista[li]["avd"] in reg.get("lopp", set(range(1, 15)))) and reg["min"] <= h.get(reg["falt"], 0) <= reg["max"]) in reg["vinnare"])
-            if anvand_abcd:
+            if anvand_abcd and any(len(v) > 0 for v in abcd_krav.values()):
                 _utvardera_villkor("ABCD-REDUCERING", "Valda ABCD-krav", lambda r: all((len(abcd_krav[k]) == 0 or sum(1 for li, h in enumerate(r) if st.session_state.get(f"prio_{gid}_{lopp_lista[li]['avd']}", {}).get(str(h["StartNr"])) == k) in abcd_krav[k]) for k in abcd_krav))
             if anvand_utg and utg_val:
                 _utvardera_villkor("UTGÅNGAR", f"{min_utg}–{max_utg} vinnare", lambda r: min_utg <= sum(1 for li, h in enumerate(r) if h["StartNr"] in utg_val.get(lopp_lista[li]["avd"], set())) <= max_utg)
@@ -3695,19 +3698,45 @@ with flik_bygg:
         heta_kuskar = sorted([(k, v) for k, v in kusk_form_dict.items() if v[0] >= 5], key=lambda x: -(x[1][1]/x[1][0]))[:8]
         if heta_kuskar:
             st.markdown("**🏆 Kuskar i hetast form (senaste 60 dagarna):** " + " | ".join(f"**{k}**: {v[1]}v/{v[0]}st ({int((v[1]/v[0])*100)}%)" for k, v in heta_kuskar))
-        if rapport_lista:
+        cf_s1, cf_s2 = st.columns([1.4, 1.4])
+        f_sort_ord = cf_s1.selectbox("Sortera Formanalys efter", ["Nr (Startnummer)", "ER (Egen rank)", "SpelRk (Streckrank)", "Str% (Streckprocent)", "Kusk"], key=f"f_srt_{gid}")
+        f_visa_alla = cf_s2.checkbox("Visa samtliga startande hästar (även utan taggar)", value=True, key=f"f_all_{gid}")
+        if lopp_lista:
             for _idx_pair in range(0, len(lopp_lista), 2):
                 _par_lopp = lopp_lista[_idx_pair:_idx_pair + 2]
                 _f_cols = st.columns(len(_par_lopp), gap="medium")
                 for _ci_f, _l_f in enumerate(_par_lopp):
-                    _avd_rader = sorted([r for r in rapport_lista if r["avd"] == _l_f["avd"]], key=lambda x: int(x["nr"]))
-                    if _avd_rader:
+                    _akt_f_list = [ho for ho in _l_f["hastar"].values() if not ho.get("Struken")]
+                    _srk_f_map = {int(ho["StartNr"]): idx_s for idx_s, ho in enumerate(sorted(_akt_f_list, key=lambda x: (-float(x.get("StakeDistributionPercent", 0) or 0), int(x["StartNr"]))), start=1)}
+                    _er_f_sess = st.session_state.get(f"egen_rk_{gid}_{_l_f['avd']}", {})
+                    _tagg_by_nr = {int(r["nr"]): r["taggar"] for r in rapport_lista if r["avd"] == _l_f["avd"]}
+                    _rader_to_show = []
+                    for _ho_item in _akt_f_list:
+                        _nr_i = int(_ho_item["StartNr"])
+                        _tg_raw = _tagg_by_nr.get(_nr_i, "")
+                        if not f_visa_alla and not _tg_raw:
+                            continue
+                        _rader_to_show.append({
+                            "nr": _nr_i,
+                            "namn": _ho_item.get("Namn", ""),
+                            "kusk": str(_ho_item.get("Kusk", "-")),
+                            "streck": float(_ho_item.get("StakeDistributionPercent", 0) or 0),
+                            "spel_rk": int(_srk_f_map.get(_nr_i, 99)),
+                            "er": int(_er_f_sess.get(str(_nr_i), _ho_item.get("AutoEgenRank", 99))),
+                            "taggar": _tg_raw or "-"
+                        })
+                    if f_sort_ord.startswith("ER"): _rader_to_show.sort(key=lambda x: (x["er"], x["nr"]))
+                    elif f_sort_ord.startswith("SpelRk"): _rader_to_show.sort(key=lambda x: (x["spel_rk"], x["nr"]))
+                    elif f_sort_ord.startswith("Str%"): _rader_to_show.sort(key=lambda x: (-x["streck"], x["nr"]))
+                    elif f_sort_ord == "Kusk": _rader_to_show.sort(key=lambda x: (x["kusk"], x["nr"]))
+                    else: _rader_to_show.sort(key=lambda x: x["nr"])
+                    if _rader_to_show:
                         with _f_cols[_ci_f]:
                             st.markdown(f"**{speltyp}-{_l_f['avd']} ({_l_f.get('klass','')}, {_l_f.get('distans','')}m {_l_f.get('startmetod','')})**")
-                            _ftbl = ["| Nr | Häst | Mönster i databasen |", "| :---: | :--- | :--- |"]
-                            for rp in _avd_rader:
-                                _rena_t = " • ".join(dict.fromkeys([t.strip() for t in rp["taggar"].split("•") if t.strip()]))
-                                _ftbl.append(f"| **{rp['nr']}** | **{rp['namn']}** | {_rena_t} |")
+                            _ftbl = ["| Nr | Häst | Kusk | Str% | SpelRk | ER | Mönster i databasen |", "| :---: | :--- | :--- | :---: | :---: | :---: | :--- |"]
+                            for rp in _rader_to_show:
+                                _rena_t = " • ".join(dict.fromkeys([t.strip() for t in rp["taggar"].split("•") if t.strip()])) if rp["taggar"] != "-" else "-"
+                                _ftbl.append(f"| **{rp['nr']}** | **{rp['namn']}** | {rp['kusk']} | {rp['streck']:.1f} | {rp['spel_rk']} | **{rp['er']}** | {_rena_t} |")
                             st.markdown(chr(10).join(_ftbl))
                             st.divider()
         st.subheader("⚖️ Värdeanalys & Egen rank (2 kolumner per avdelning)")
@@ -3749,7 +3778,7 @@ with flik_bygg:
             tot_r = math.prod(antal_per_avd.values())
             st.session_state[f"express_msg_{gid}"] = f"✅ Lade in ram utifrån **Egen rank** ({ant_spikar} spikar, **{tot_r:,} rader oreducerat → ~{int(tot_r * r_pris_nu * _red_f):,} kr** med aktiva mallar).".replace(",", " ")
 
-        cb1, cb2, cb3, cb4 = st.columns(4)
+        cb1, cb2, cb3, cb4, cb4u, cb5 = st.columns([0.95, 0.95, 0.95, 1.15, 1.15, 1.15])
         if cb1.button("🔄 Uppdatera ATG-data & räkna om", key=f"btn_upd_all_{gid}", use_container_width=True):
             st.cache_data.clear(); st.rerun()
         if cb2.button("⚡ Kalibrera omgångens klasser", key=f"btn_kal_omg_kl_{gid}", use_container_width=True):
@@ -3760,8 +3789,17 @@ with flik_bygg:
         if cb3.button("🌐 Kalibrera totalmodell", key=f"btn_kal_tot_{gid}", use_container_width=True):
             torrkor_modell_mot_historik(antal_omgangar=400, kalibrera_forst=True, flt_klass="Alla", flt_sm="Alla", spara_nyckel="")
             st.success("Totalmodell uppdaterad!"); st.rerun()
-        if cb4.button("🎯 Applicera Egen rank & Ram (750 kr inkl. mallar)", type="primary", key=f"btn_apply_er_{gid}", use_container_width=True):
-            _bygg_oreducerad_ram_for_budget(750.0, med_mallar=True)
+        _vald_b_kr = float(st.session_state.get(f"mal_budget_{gid}", 290))
+        if cb4.button(f"🎯 Egen rank & Ram ({int(_vald_b_kr)} kr inkl. mallar)", type="primary", key=f"btn_apply_er_{gid}", use_container_width=True):
+            _bygg_oreducerad_ram_for_budget(_vald_b_kr, med_mallar=True)
+            st.rerun()
+        if cb4u.button(f"📋 Egen rank & Ram ({int(_vald_b_kr)} kr utan mallar)", key=f"btn_apply_er_nomall_{gid}", use_container_width=True):
+            _bygg_oreducerad_ram_for_budget(_vald_b_kr, med_mallar=False)
+            st.rerun()
+        if cb5.button("🔢 Enbart Egen rank (utan ram)", key=f"btn_only_er_{gid}", use_container_width=True):
+            for vr in varde_lista:
+                st.session_state.setdefault(f"egen_rk_{gid}_{vr['avd']}", {})[str(vr["nr"])] = vr["auto_rank"]
+            st.session_state[f"express_msg_{gid}"] = "✅ Lade in **Egen rank (ER)** i samtliga avdelningar utan att ändra dina valda hästar/ram."
             st.rerun()
 
         if st.session_state.get(f"express_msg_{gid}"):
