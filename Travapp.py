@@ -500,6 +500,17 @@ def las_hpt_oversikt_bild(bild_fil, lopp_lista):
         resultat[avd] = valda_nr
     return resultat
 
+@st.cache_data(ttl=180, show_spinner=False)
+def _hamta_moln_cache():
+    try:
+        u = "https://raw." + "https://githubusercontent.com"
+        r = requests.get(u, timeout=4)
+        if r.status_code == 200:
+            return r.json()
+    except Exception:
+        pass
+    return {}
+
 @st.cache_data(ttl=1800, show_spinner=False)
 def hamta_kalender():
     spel_alternativ = {}
@@ -3510,9 +3521,11 @@ with flik_bygg:
                         st.session_state[f"sel_v3_{gid}_{a}"] = {nr}
                     st.rerun()
 
-            cb_b0, cb_b1, cb_b2, cb_b3 = st.columns([0.9, 1.4, 1.1, 1.1])
+            cb_b0, cb_b1, cb_b1u, cb_b2, cb_b3 = st.columns([0.85, 1.25, 1.25, 1.0, 1.0])
             _mal_kr = cb_b0.number_input("Målbudget (kr)", min_value=1, max_value=100000, value=750, step=25, key=f"mal_budget_{gid}")
-            if cb_b1.button("🎯 Bygg ram mot målbudget (inkl. mallar)", type="primary", key=f"btn_build_budget_{gid}", use_container_width=True):
+            _klick_inkl_mall = cb_b1.button("🎯 Bygg ram mot målbudget (inkl. mallar)", type="primary", key=f"btn_build_budget_{gid}", use_container_width=True)
+            _klick_utan_mall = cb_b1u.button("📋 Bygg ram mot målbudget (utan mallar)", key=f"btn_build_budget_nomall_{gid}", use_container_width=True)
+            if _klick_inkl_mall or _klick_utan_mall:
                 _lopp_for_bas = []
                 for _lb in lopp_lista:
                     _avd_b = _lb["avd"]
@@ -3525,7 +3538,7 @@ with flik_bygg:
                     st.session_state[f"sel_v3_{gid}_{_avd_b}"] = {_akt_b[0][1]} if _avd_b in _spik_avd else {x[1] for x in _akt_b[:3]}
                 _oref = max(1, math.prod(max(1, len(st.session_state.get(f"sel_v3_{gid}_{l['avd']}", set()))) for l in lopp_lista))
                 _radpris_nu = RADPRIS.get(speltyp, 0.60) * flerbong_mult
-                _red_faktor = (red_antal / max(totalt, 1)) if totalt > 0 and red_antal > 0 else 0.72
+                _red_faktor = ((red_antal / max(totalt, 1)) if totalt > 0 and red_antal > 0 else 0.72) if _klick_inkl_mall else 1.0
                 if _oref * _radpris_nu * _red_faktor > float(_mal_kr):
                     for _ in range(25):
                         _, _k_rem_nu = _berakna_kandidater()
@@ -3754,21 +3767,31 @@ with flik_bygg:
         if st.session_state.get(f"express_msg_{gid}"):
             st.info(st.session_state[f"express_msg_{gid}"])
 
-        v_filter = st.selectbox("Visa", ["Alla hästar", "Endast Spelvärda / Lyft", "Endast Överstreckade"], key=f"v_flt_{gid}")
+        cv_f1, cv_f2 = st.columns([1.4, 1.4])
+        v_filter = cv_f1.selectbox("Visa", ["Alla hästar", "Endast Spelvärda / Lyft", "Endast Överstreckade"], key=f"v_flt_{gid}")
+        v_sort_ord = cv_f2.selectbox("Sortera tabell efter", ["ER (Egen rank)", "SpelRk (Streckrank)", "Nr (Startnummer)", "Diff (Spelvärde)"], key=f"v_srt_{gid}")
         if varde_lista:
             for _idx_vp in range(0, len(lopp_lista), 2):
                 _par_vl = lopp_lista[_idx_vp:_idx_vp + 2]
                 _v_cols = st.columns(len(_par_vl), gap="medium")
                 for _ci_v, _l_vl in enumerate(_par_vl):
-                    _avd_vr = [vr for vr in varde_lista if vr["avd"] == _l_vl["avd"]]
+                    _avd_all_vr = [vr for vr in varde_lista if vr["avd"] == _l_vl["avd"]]
+                    _streck_ord = sorted(_avd_all_vr, key=lambda x: (-float(x.get("streck", 0)), int(x["nr"])))
+                    _spel_rk_map = {int(x["nr"]): idx_s for idx_s, x in enumerate(_streck_ord, start=1)}
+                    _avd_vr = list(_avd_all_vr)
                     if v_filter.startswith("Endast Spelv"): _avd_vr = [vr for vr in _avd_vr if vr["status"].startswith("Spelv")]
                     elif v_filter.startswith("Endast Över"): _avd_vr = [vr for vr in _avd_vr if vr["status"].startswith("Över")]
+                    if v_sort_ord.startswith("SpelRk"): _avd_vr.sort(key=lambda x: (_spel_rk_map.get(int(x["nr"]), 99), int(x["nr"])))
+                    elif v_sort_ord.startswith("Nr"): _avd_vr.sort(key=lambda x: int(x["nr"]))
+                    elif v_sort_ord.startswith("Diff"): _avd_vr.sort(key=lambda x: (-float(x.get("diff", 0)), int(x["auto_rank"])))
+                    else: _avd_vr.sort(key=lambda x: (int(x["auto_rank"]), int(x["nr"])))
                     if _avd_vr:
                         with _v_cols[_ci_v]:
                             st.markdown(f"**{speltyp}-{_l_vl['avd']} ({_l_vl.get('klass','')})**")
-                            v_tbl = ["| Nr | Häst | Str% | Odd% | Diff | ER |", "| :---: | :--- | :---: | :---: | :---: | :---: |"]
+                            v_tbl = ["| Nr | Häst | Str% | Odd% | Diff | SpelRk | ER |", "| :---: | :--- | :---: | :---: | :---: | :---: | :---: |"]
                             for vr in _avd_vr:
-                                v_tbl.append(f"| **{vr['nr']}** | {'★ ***' + vr['namn'] + '***' if vr.get('spik') else '**' + vr['namn'] + '**'} | {vr['streck']:.1f} | {vr['odds_pct']:.1f} | **{vr['diff']:+.1f}** | **{vr['auto_rank']}** |")
+                                _srk_v = _spel_rk_map.get(int(vr["nr"]), "-")
+                                v_tbl.append(f"| **{vr['nr']}** | {'★ ***' + vr['namn'] + '***' if vr.get('spik') else '**' + vr['namn'] + '**'} | {vr['streck']:.1f} | {vr['odds_pct']:.1f} | **{vr['diff']:+.1f}** | {_srk_v} | **{vr['auto_rank']}** |")
                             st.markdown(chr(10).join(v_tbl))
                             st.divider()
         with st.expander("🗄️ Sök & filtrera i historiska starter (hopfälld för snabb laddning)", expanded=False):
