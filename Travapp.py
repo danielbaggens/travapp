@@ -153,13 +153,35 @@ st.markdown("""
         div[data-testid="stCheckbox"] label p {
             font-size: 0.78rem !important; white-space: normal !important;
         }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) {
+            display: flex !important; flex-direction: row !important; flex-wrap: wrap !important;
+            gap: 2px !important; align-items: center !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:first-child {
+            flex: 0 0 46px !important; width: 46px !important; min-width: 46px !important; max-width: 46px !important;
+        }
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:last-child {
             display: none !important;
         }
         div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) {
             display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
-            overflow-x: auto !important; min-width: 960px !important; -webkit-overflow-scrolling: touch !important;
+            overflow-x: auto !important; width: 100% !important; max-width: 100% !important;
+            gap: 3px !important; align-items: center !important; -webkit-overflow-scrolling: touch !important;
         }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div {
+            flex: 0 0 auto !important; width: auto !important; min-width: 34px !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(2) {
+            min-width: 92px !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(3) {
+            min-width: 132px !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(14) {
+            min-width: 185px !important;
+        }
+        table { font-size: 0.72rem !important; width: 100% !important; table-layout: auto !important; }
+        th, td { padding: 3px 4px !important; word-break: break-word !important; }
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_ov_btn_"]) {
             display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
             overflow-x: auto !important; min-width: 880px !important; -webkit-overflow-scrolling: touch !important;
@@ -3621,9 +3643,9 @@ with flik_bygg:
             conn_ja = sqlite3.connect(db_fil); c_ja = conn_ja.cursor()
             if _jens_sok_ord.strip():
                 _like_p = f"%{_jens_sok_ord.strip()}%"
-                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor WHERE LENGTH(brodtext) > 150 AND (datum LIKE ? OR titel LIKE ? OR brodtext LIKE ?) ORDER BY datum DESC, rowid DESC", (_like_p, _like_p, _like_p))
+                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor WHERE LENGTH(TRIM(brodtext)) > 300 AND (datum LIKE ? OR titel LIKE ? OR brodtext LIKE ?) ORDER BY datum DESC, rowid DESC", (_like_p, _like_p, _like_p))
             else:
-                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor WHERE LENGTH(brodtext) > 150 ORDER BY datum DESC, rowid DESC")
+                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor WHERE LENGTH(TRIM(brodtext)) > 300 ORDER BY datum DESC, rowid DESC")
             _alla_j_lista = c_ja.fetchall()
             conn_ja.close()
 
@@ -3637,15 +3659,20 @@ with flik_bygg:
                     conn_jr.close()
                     if _jr_row:
                         st.markdown(f"### {_jr_row[1]} (`{_jr_row[0]}`)")
-                        if _jr_row[2] and _jr_row[2].strip():
+                        if _jr_row[2] and str(_jr_row[2]).strip():
                             st.markdown(_jr_row[2])
-                        if _jr_row[3] and _jr_row[3].strip():
-                            with st.expander("📖 Läs hela krönikan i originalutförande", expanded=True):
-                                st.markdown(
-                                    "<style>div[data-testid='stExpander'] pre { background:#f8fafc !important; border:1px solid #cbd5e1 !important; padding:10px !important; font-size:0.78rem !important; line-height:1.35 !important; overflow-x:auto !important; }</style>",
-                                    unsafe_allow_html=True
-                                )
-                                st.markdown(_jr_row[3])
+                        _br_v = str(_jr_row[3] or "").strip()
+                        if _br_v:
+                            import re as _re_k
+                            for _blk in _br_v.split(chr(10) + chr(10)):
+                                _blk_s = _blk.strip()
+                                _m_img = _re_k.match(r"^!\[[^\]]*\]\((data:image/[^)]+|https?://[^)]+)\)$", _blk_s)
+                                if _m_img:
+                                    st.image(_m_img.group(1), use_container_width=True)
+                                elif _blk_s:
+                                    st.markdown(_blk_s)
+                        else:
+                            st.info("Denna post väntar på ny originalhämtning.")
             else:
                 st.caption("Inga krönikor matchade sökordet.")
 
@@ -3656,20 +3683,20 @@ with flik_bygg:
         if heta_kuskar:
             st.markdown("**🏆 Kuskar i hetast form (senaste 60 dagarna):** " + " | ".join(f"**{k}**: {v[1]}v/{v[0]}st ({int((v[1]/v[0])*100)}%)" for k, v in heta_kuskar))
         if rapport_lista:
-            _col_f1, _col_f2 = st.columns(2, gap="medium")
-            for _idx_l, _l_f in enumerate(lopp_lista):
-                _target_fc = _col_f1 if _idx_l % 2 == 0 else _col_f2
-                _avd_rader = [r for r in rapport_lista if r["avd"] == _l_f["avd"]]
-                if _avd_rader:
-                    with _target_fc:
-                        st.markdown(f"**{speltyp}-{_l_f['avd']} ({_l_f.get('klass','')}, {_l_f.get('distans','')}m {_l_f.get('startmetod','')})**")
-                        _ftbl = ["| Nr | Häst | Upptäckta mönster i databasen |", "| :---: | :--- | :--- |"]
-                        for rp in _avd_rader:
-                            _rena_t = " • ".join(dict.fromkeys([t.strip() for t in rp["taggar"].split("•") if t.strip()]))
-                            _ftbl.append(f"| **{rp['nr']}** | **{rp['namn']}** | {_rena_t} |")
-                        st.markdown(chr(10).join(_ftbl))
-                        st.divider()
-
+            for _idx_pair in range(0, len(lopp_lista), 2):
+                _par_lopp = lopp_lista[_idx_pair:_idx_pair + 2]
+                _f_cols = st.columns(len(_par_lopp), gap="medium")
+                for _ci_f, _l_f in enumerate(_par_lopp):
+                    _avd_rader = sorted([r for r in rapport_lista if r["avd"] == _l_f["avd"]], key=lambda x: int(x["nr"]))
+                    if _avd_rader:
+                        with _f_cols[_ci_f]:
+                            st.markdown(f"**{speltyp}-{_l_f['avd']} ({_l_f.get('klass','')}, {_l_f.get('distans','')}m {_l_f.get('startmetod','')})**")
+                            _ftbl = ["| Nr | Häst | Mönster i databasen |", "| :---: | :--- | :--- |"]
+                            for rp in _avd_rader:
+                                _rena_t = " • ".join(dict.fromkeys([t.strip() for t in rp["taggar"].split("•") if t.strip()]))
+                                _ftbl.append(f"| **{rp['nr']}** | **{rp['namn']}** | {_rena_t} |")
+                            st.markdown(chr(10).join(_ftbl))
+                            st.divider()
         st.subheader("⚖️ Värdeanalys & Egen rank (2 kolumner per avdelning)")
         vk_mode = st.radio("Viktprofil", ["Klass- & Startmetodsviktad (rekommenderas)", "Totalviktad modell"], horizontal=True, key=f"vk_mode_{gid}")
         varde_lista = berakna_varde_och_egen_rank(lopp_lista, anvand_total_modell=(vk_mode == "Totalviktad modell"))
@@ -3729,21 +3756,21 @@ with flik_bygg:
 
         v_filter = st.selectbox("Visa", ["Alla hästar", "Endast Spelvärda / Lyft", "Endast Överstreckade"], key=f"v_flt_{gid}")
         if varde_lista:
-            _col_v1, _col_v2 = st.columns(2, gap="medium")
-            for _idx_vl, _l_vl in enumerate(lopp_lista):
-                _t_vc = _col_v1 if _idx_vl % 2 == 0 else _col_v2
-                _avd_vr = [vr for vr in varde_lista if vr["avd"] == _l_vl["avd"]]
-                if v_filter == "Endast Spelvärda / Lyft": _avd_vr = [vr for vr in _avd_vr if vr["status"].startswith("Spelv")]
-                elif v_filter == "Endast Överstreckade": _avd_vr = [vr for vr in _avd_vr if vr["status"].startswith("Över")]
-                if _avd_vr:
-                    with _t_vc:
-                        st.markdown(f"**{speltyp}-{_l_vl['avd']} ({_l_vl.get('klass','')})**")
-                        v_tbl = ["| Nr | Häst | Streck% | Odds% | Diff | Auto ER |", "| :---: | :--- | :---: | :---: | :---: | :---: |"]
-                        for vr in _avd_vr:
-                            v_tbl.append(f"| **{vr['nr']}** | {'[SPIK] ***' + vr['namn'] + '***' if vr.get('spik') else '**' + vr['namn'] + '**'} | {vr['streck']:.1f}% | {vr['odds_pct']:.1f}% | **{vr['diff']:+.1f}%** | **{vr['auto_rank']}** |")
-                        st.markdown(chr(10).join(v_tbl))
-                        st.divider()
-
+            for _idx_vp in range(0, len(lopp_lista), 2):
+                _par_vl = lopp_lista[_idx_vp:_idx_vp + 2]
+                _v_cols = st.columns(len(_par_vl), gap="medium")
+                for _ci_v, _l_vl in enumerate(_par_vl):
+                    _avd_vr = [vr for vr in varde_lista if vr["avd"] == _l_vl["avd"]]
+                    if v_filter.startswith("Endast Spelv"): _avd_vr = [vr for vr in _avd_vr if vr["status"].startswith("Spelv")]
+                    elif v_filter.startswith("Endast Över"): _avd_vr = [vr for vr in _avd_vr if vr["status"].startswith("Över")]
+                    if _avd_vr:
+                        with _v_cols[_ci_v]:
+                            st.markdown(f"**{speltyp}-{_l_vl['avd']} ({_l_vl.get('klass','')})**")
+                            v_tbl = ["| Nr | Häst | Str% | Odd% | Diff | ER |", "| :---: | :--- | :---: | :---: | :---: | :---: |"]
+                            for vr in _avd_vr:
+                                v_tbl.append(f"| **{vr['nr']}** | {'★ ***' + vr['namn'] + '***' if vr.get('spik') else '**' + vr['namn'] + '**'} | {vr['streck']:.1f} | {vr['odds_pct']:.1f} | **{vr['diff']:+.1f}** | **{vr['auto_rank']}** |")
+                            st.markdown(chr(10).join(v_tbl))
+                            st.divider()
         with st.expander("🗄️ Sök & filtrera i historiska starter (hopfälld för snabb laddning)", expanded=False):
             conn_v = sqlite3.connect(db_fil); c_v = conn_v.cursor()
             c_v.execute("SELECT DISTINCT bana FROM hast_starter WHERE bana IS NOT NULL AND bana != '' ORDER BY bana")
