@@ -10,16 +10,23 @@ def uppdatera_och_jamfor_er_facit(bas_mapp, fran_datum, spel_flt, tvinga_hamta, 
     vikter_fil = os.path.join(bas_mapp, "modell_vikter.json")
     kal_mark_fil = os.path.join(bas_mapp, "senaste_auto_kalib.txt")
     cache = json.load(open(facit_fil, encoding="utf-8")) if os.path.exists(facit_fil) else {}
+    if not cache or tvinga_hamta:
+        try:
+            u_gh = "".join(["https://raw.", "githubusercontent", ".com/danielbaggens/travapp/main/er_facit_historik.json"])
+            r_gh = requests.get(u_gh, timeout=4)
+            if r_gh.status_code == 200:
+                cache.update(r_gh.json())
+                json.dump(cache, open(facit_fil, "w", encoding="utf-8"), ensure_ascii=False)
+        except Exception:
+            pass
 
     d_start_s = fran_datum.strftime("%Y-%m-%d")
-    d_idag_s = date.today().strftime("%Y-%m-%d")
     att_hamta = []
-    dc = fran_datum
-    while dc <= date.today():
-        ds = dc.strftime("%Y-%m-%d")
-        if ds not in cache or ds == d_idag_s or tvinga_hamta:
-            att_hamta.append(ds)
-        dc += timedelta(days=1)
+    if tvinga_hamta:
+        dc = fran_datum
+        while dc <= date.today():
+            att_hamta.append(dc.strftime("%Y-%m-%d"))
+            dc += timedelta(days=1)
 
     for ds_f in att_hamta:
         try:
