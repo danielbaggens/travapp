@@ -70,7 +70,7 @@ def _gh_lista_och_hamta_inlamnade():
         r_d = requests.get(url_dir, headers=hdr, timeout=8)
         if r_d.status_code == 200 and isinstance(r_d.json(), list):
             for it in sorted(r_d.json(), key=lambda x: x.get("name", ""), reverse=True):
-                if it.get("type") == "file" and it.get("download_url"):
+                if it.get("type") == "file" and it.get("download_url") and not it.get("name", "").lower().endswith((".jpg", ".jpeg", ".png")):
                     r_f = requests.get(it["download_url"], headers=hdr, timeout=8)
                     if r_f.status_code == 200:
                         out[it["name"]] = r_f.text
@@ -753,6 +753,48 @@ def _cacha_hast_resultat_api(hid_clean):
     return []
 
 @st.cache_data(ttl=120, show_spinner=False)
+def _hamta_atg_officiella_varden(spel_json_obj, speltyp_str):
+    def _till_kr(v_raw):
+        if isinstance(v_raw, dict):
+            for k_c in ("amount", "value", "7", "8", "6", "5"):
+                if k_c in v_raw and v_raw[k_c]:
+                    v_raw = v_raw[k_c]
+                    break
+            else:
+                v_raw = next((v for v in v_raw.values() if isinstance(v, (int, float)) and v > 0), 0)
+        try:
+            return int(round(float(v_raw) / 100.0)) if v_raw else 0
+        except Exception:
+            return 0
+    out_v = {}
+    try:
+        p_obj = (spel_json_obj.get("pools", {}) or {}).get(speltyp_str, {}) or {}
+        res_obj = p_obj.get("result", {}) or {}
+        def _skanna_node(node, avd_hint=0):
+            if isinstance(node, dict):
+                lno = int(node.get("legNumber") or node.get("raceNumber") or node.get("leg") or avd_hint or 0)
+                if lno > 0 and ("value" in node or "systemsLeft" in node):
+                    kv = _till_kr(node.get("value", 0))
+                    sl = int(node.get("systemsLeft") or 0)
+                    if kv > 0 or sl > 0:
+                        cur = out_v.setdefault(lno, {"varde": 0, "kvar": 0})
+                        if kv > 0: cur["varde"] = kv
+                        if sl > 0: cur["kvar"] = sl
+                for k_sub, v_sub in node.items():
+                    _skanna_node(v_sub, lno)
+            elif isinstance(node, list):
+                for idx_i, it_sub in enumerate(node, start=1):
+                    _skanna_node(it_sub, avd_hint if avd_hint > 0 else idx_i)
+        _skanna_node(res_obj, 0)
+        for idx_r, rc in enumerate(spel_json_obj.get("races", []) or [], start=1):
+            _skanna_node((rc.get("pools", {}) or {}).get(speltyp_str, {}), idx_r)
+            for st_o in rc.get("starts", []) or []:
+                if str((st_o.get("result", {}) or {}).get("place", "")) == "1":
+                    _skanna_node((st_o.get("pools", {}) or {}).get(speltyp_str, {}), idx_r)
+    except Exception:
+        pass
+    return out_v
+
 def _cacha_atg_utdelning(gid_u, speltyp_u):
     utd_m = {}
     try:
@@ -1693,6 +1735,7 @@ with flik_bygg:
         prog_h.empty()
         return nya_omg
 
+    @st.cache_data(ttl=600, show_spinner=False)
     def hamta_jens_insikter_for_lopp(tavlings_bana, speltyp_in, klass_in, startmetod_in, distans_in):
         insikter = {"basta_spar": set(), "varning_spar": set(), "sammanfattning": []}
         try:
@@ -1730,6 +1773,7 @@ with flik_bygg:
             pass
         return insikter
 
+    @st.cache_data(ttl=600, show_spinner=False)
     def analysera_omgong_trender(lopp_lista_in, tavlings_bana, tavlings_datum):
         init_hast_db()
         conn = sqlite3.connect(db_fil)
@@ -1984,6 +2028,7 @@ with flik_bygg:
         with open(klass_vikter_fil, "w", encoding="utf-8") as fk:
             json.dump(alla_kv, fk, ensure_ascii=False, indent=2)
 
+    @st.cache_data(ttl=600, show_spinner=False)
     def berakna_varde_och_egen_rank(lopp_lista_in, custom_vikter=None, anvand_total_modell=False):
         berakna_alla_hpt_variabler(lopp_lista_in)
         varde_rader = []
@@ -3864,6 +3909,46 @@ with flik_bygg:
                 st.markdown(chr(10).join(db_tbl))
 
     with tab_kuponger:
+        with st.expander("➕ Lägg till extra kupong i rättningen (utöver uppladdad fil)", expanded=True):
+            _ek_namn = st.text_input("Kupongnamn", value="", key=f"ek_namn_{gid}")
+            _ek_txt = st.text_input("Hästnummer per avdelning (skilj avdelningar med | )", value="10 | 1,5,11 | 4,14 | 5,10 | 1 | 1,3,5,7 | 1", key=f"ek_txt_{gid}")
+            ce_b1, ce_b2 = st.columns([1.5, 1.0])
+            _ek_disk_fil = os.path.join(bas_mapp, f"sparade_extra_kuponger_{gid}.json")
+            if f"extra_kup_rader_{gid}" not in st.session_state and os.path.exists(_ek_disk_fil):
+                try:
+                    _ld_ek = json.load(open(_ek_disk_fil, encoding="utf-8"))
+                    st.session_state[f"extra_kup_rader_{gid}"] = [{"namn": x["namn"], "rader": [tuple(r) for r in x["rader"]]} for x in _ld_ek]
+                except Exception:
+                    pass
+            if ce_b1.button("✅ Lägg till kupong i rättningen", key=f"btn_add_ek_{gid}", use_container_width=True):
+                _delar_ek = [d.strip() for d in _ek_txt.split("|") if d.strip()]
+                _avd_l = [[int(n) for n in re.findall(r"\d+", d)] for d in _delar_ek]
+                if len(_avd_l) == len(lopp_lista) and all(len(a) > 0 for a in _avd_l):
+                    _ek_rader = [tuple(c) for c in itertools.product(*_avd_l)]
+                    _nr_k_auto = len(st.session_state.get(f"extra_kup_rader_{gid}", [])) + 1
+                    _kost_k_auto = f"{len(_ek_rader) * 0.60:.2f}".replace(".", ",")
+                    _slut_k_namn = _ek_namn.strip() if _ek_namn.strip() else f"Kupong {_nr_k_auto} ({_kost_k_auto} kr)"
+                    st.session_state.setdefault(f"extra_kup_rader_{gid}", []).append({"namn": _slut_k_namn, "rader": _ek_rader})
+                    try:
+                        json.dump([{"namn": x["namn"], "rader": [list(r) for r in x["rader"]]} for x in st.session_state[f"extra_kup_rader_{gid}"]], open(_ek_disk_fil, "w", encoding="utf-8"), ensure_ascii=False)
+                    except Exception:
+                        pass
+                    st.success(f"Lade till '{_ek_namn}' ({len(_ek_rader)} rader)!")
+                    st.rerun()
+                else:
+                    st.warning(f"Ange exakt {len(lopp_lista)} avdelningar åtskilda med | .")
+            if st.session_state.get(f"extra_kup_rader_{gid}") and ce_b2.button("🗑️ Rensa extra kuponger", key=f"btn_clr_ek_{gid}", use_container_width=True):
+                st.session_state[f"extra_kup_rader_{gid}"] = []
+                if os.path.exists(_ek_disk_fil):
+                    os.remove(_ek_disk_fil)
+                st.rerun()
+            if st.session_state.get(f"extra_kup_rader_{gid}"):
+                st.markdown("**🎫 Inlagda kuponger i rättningen:**")
+                for _i_ek, _obj_ek in enumerate(st.session_state[f"extra_kup_rader_{gid}"], start=1):
+                    _r_ek = _obj_ek.get("rader", [])
+                    _per_a = [sorted(list({r[ai] for r in _r_ek})) for ai in range(len(lopp_lista))] if _r_ek else []
+                    _str_a = " | ".join(",".join(str(x) for x in s_a) for s_a in _per_a)
+                    st.caption(f"**{_i_ek}. {_obj_ek.get('namn','Kupong')}** ({len(_r_ek)} rader): `{_str_a}`")
         st.markdown("### 🎫 Rätta din inlämnade ATG / HPT-kupongfil (.xml / .txt) – Synkad mellan dator & mobil")
         _moln_filer = _gh_lista_och_hamta_inlamnade()
         _aktiv_kalla_namn = None
@@ -3871,37 +3956,54 @@ with flik_bygg:
 
         cm1, cm2 = st.columns([1.4, 1.4])
         with cm1:
-            _up_fil = st.file_uploader("📤 Ladda upp fil från dator/mobil (synkas automatiskt till molnet)", type=["xml", "txt", "hpt", "csv", "png", "jpg", "jpeg"], key=f"up_ratta_{gid}")
-            if _up_fil is not None:
-                _raw_b = bytes(_up_fil.getbuffer())
-                _raw_txt = _raw_b.decode("utf-8", errors="ignore")
-                _aktiv_kalla_namn = _up_fil.name
-                _synk_key = f"gh_synced_{gid}_{_up_fil.name}_{len(_raw_b)}"
-                if _synk_key not in st.session_state:
-                    _ok_gh, _msg_gh = _gh_spara_inlamnad(_up_fil.name, _raw_b)
-                    st.session_state[_synk_key] = (_ok_gh, _msg_gh)
-                    if _ok_gh:
-                        _gh_lista_och_hamta_inlamnade.clear()
-                if st.session_state[_synk_key][0]:
-                    st.caption("☁️ Synkad till molnet – syns nu direkt i mobilen!")
-                else:
-                    st.warning(f"Molnsynk ej aktiv ({st.session_state[_synk_key][1]})")
+            _up_filer = st.file_uploader("📤 Ladda upp en eller flera kuponger (XML, TXT eller bild PNG/JPG)", type=["xml", "txt", "hpt", "csv", "png", "jpg", "jpeg"], accept_multiple_files=True, key=f"up_ratta_{gid}")
+            if _up_filer:
+                _raw_txt = ""
+                _aktiv_kalla_namn = ", ".join(f.name for f in _up_filer)
+                for _uf_one in _up_filer:
+                    _raw_b = bytes(_uf_one.getbuffer())
+                    _synk_key = f"gh_synced_{gid}_{_uf_one.name}_{len(_raw_b)}"
+                    if _synk_key not in st.session_state:
+                        _ok_gh, _msg_gh = _gh_spara_inlamnad(_uf_one.name, _raw_b)
+                        st.session_state[_synk_key] = (_ok_gh, _msg_gh)
+                        if _ok_gh:
+                            _gh_lista_och_hamta_inlamnade.clear()
+                    if _uf_one.name.lower().endswith((".png", ".jpg", ".jpeg")):
+                        _tolk_b, _ = las_valfri_bild_och_text(_uf_one, lopp_lista)
+                        if len(_tolk_b) == len(lopp_lista):
+                            for _comb_b in itertools.product(*[sorted(list(_tolk_b[a])) for a in range(1, len(lopp_lista) + 1)]):
+                                _raw_txt += ";".join(str(x) for x in _comb_b) + "\n"
+                    else:
+                        _raw_txt += _raw_b.decode("utf-8", errors="ignore") + "\n"
         with cm2:
             if _moln_filer:
-                _val_moln = st.selectbox("☁️ Eller välj molnsynkad fil (uppladdad från datorn)", list(_moln_filer.keys()), key=f"sel_moln_fil_{gid}")
-                if st.button("🔄 Uppdatera molnlista", key=f"btn_upd_moln_{gid}"):
+                _moln_opts = ["-- Ingen molnfil --"] + list(_moln_filer.keys())
+                _val_moln = st.selectbox("☁️ Eller välj molnsynkad fil", _moln_opts, key=f"sel_moln_fil_{gid}")
+                cm_b1, cm_b2 = st.columns(2)
+                if cm_b1.button("🔄 Uppdatera molnlista", key=f"btn_upd_moln_{gid}", use_container_width=True):
                     _gh_lista_och_hamta_inlamnade.clear()
                     st.rerun()
-                if _raw_txt is None and _val_moln:
+                if cm_b2.button("🗑️ Ta bort vald molnfil", key=f"btn_del_moln_{gid}", disabled=(_val_moln == "-- Ingen molnfil --"), use_container_width=True):
+                    try:
+                        _tok_d = _gh_token()
+                        _hdr_d = {"Authorization": f"token {_tok_d}", "Accept": "application/vnd.github.v3+json"}
+                        _u_f = f"{_gh_api_base()}/inlamnade/{_val_moln}"
+                        _rf_d = requests.get(_u_f, headers=_hdr_d, timeout=8)
+                        if _rf_d.status_code == 200:
+                            requests.delete(_u_f, headers=_hdr_d, json={"message": f"Ta bort {_val_moln}", "sha": _rf_d.json()["sha"]}, timeout=8)
+                        _gh_lista_och_hamta_inlamnade.clear()
+                        st.rerun()
+                    except Exception as _ed:
+                        st.error(f"Kunde inte ta bort filen: {_ed}")
+                if _raw_txt is None and _val_moln and _val_moln != "-- Ingen molnfil --":
                     _raw_txt = _moln_filer[_val_moln]
                     _aktiv_kalla_namn = _val_moln
             else:
-                st.caption("☁️ Inga molnsynkade kuponger ännu. Ladda upp en fil på datorn så dyker den upp här i mobilen!")
-
-        if _raw_txt is not None:
+                st.caption("☁️ Inga molnsynkade kuponger i molnet.")
+        if _raw_txt is not None or st.session_state.get(f"extra_kup_rader_{gid}"):
             try:
                 _inlamnade_rader = []
-                if "<" in _raw_txt and "coupon" in _raw_txt.lower():
+                if _raw_txt and "<" in _raw_txt and "coupon" in _raw_txt.lower():
                     _idx_x = _raw_txt.find("<")
                     _rt_x = ET.fromstring(_raw_txt[_idx_x:])
                     for _cp in _rt_x.iter():
@@ -3920,13 +4022,18 @@ with flik_bygg:
                                 for _er_comb in itertools.product(*_ben):
                                     _inlamnade_rader.append(_er_comb)
                 else:
-                    for _ln_r in _raw_txt.splitlines():
+                    for _ln_r in (_raw_txt or "").splitlines():
                         _nums = [int(x) for x in re.findall(r"\d+", _ln_r)]
                         if len(_nums) == len(lopp_lista):
                             _inlamnade_rader.append(tuple(_nums))
 
-                _inlamnade_rader = list(dict.fromkeys(_inlamnade_rader))
-                st.success(f"✅ Laddade in **{len(_inlamnade_rader):,} unika rader** från **{_aktiv_kalla_namn}**!".replace(",", " "))
+                _kupong_buntar = []
+                if _inlamnade_rader:
+                    _kupong_buntar.append((_aktiv_kalla_namn or "Uppladdad fil", list(dict.fromkeys(_inlamnade_rader))))
+                for _ek_p in st.session_state.get(f"extra_kup_rader_{gid}", []):
+                    _kupong_buntar.append((_ek_p.get("namn", "Extra kupong"), list(dict.fromkeys(_ek_p.get("rader", [])))))
+                _inlamnade_rader = [r for _, rl in _kupong_buntar for r in rl]
+                st.success(f"✅ Laddade in **{len(_inlamnade_rader):,} unika rader** från **{_aktiv_kalla_namn or "Manuellt inlagda kuponger"}**!".replace(",", " "))
 
                 if st.button("🔄 Hämta live-resultat från ATG & rätta filen nu", type="primary", key=f"btn_ratta_nu_{gid}"):
                     _api_r = "https://www." + "atg.se/services/" + "racinginfo/v1/api"
@@ -3941,8 +4048,15 @@ with flik_bygg:
                         if _vin_nrs:
                             _vinnare_per_avd[_r_idx] = _vin_nrs
                     st.session_state[f"live_vin_{gid}"] = _vinnare_per_avd
+                    hamta_spel_data.clear()
+                    st.rerun()
 
-                _vin_map = st.session_state.get(f"live_vin_{gid}", {})
+                _vin_map = dict(st.session_state.get(f"live_vin_{gid}", {}))
+                if not _vin_map:
+                    for _ri_a, _rc_a in enumerate(raw_races, start=1):
+                        _vs_a = {int(_so["number"]) for _so in _rc_a.get("starts", []) if str(_so.get("result", {}).get("place", "") or _so.get("place", "")) == "1"}
+                        if _vs_a:
+                            _vin_map[_ri_a] = _vs_a
                 if _vin_map:
                     _avgjorda = len(_vin_map)
                     _levande_7 = _levande_6 = _levande_5 = 0
@@ -3983,7 +4097,7 @@ with flik_bygg:
                     except Exception:
                         pass
 
-                    _u7, _u6, _u5 = _top_utd_kr.get(7, 0), _top_utd_kr.get(6, 0), _top_utd_kr.get(5, 0)
+                    _u7, _u6, _u5 = (_top_utd_kr.get(7, 0), _top_utd_kr.get(6, 0), _top_utd_kr.get(5, 0)) if _avgjorda >= len(lopp_lista) else (0, 0, 0)
                     _v7, _v6, _v5 = _levande_7 * _u7, _levande_6 * _u6, _levande_5 * _u5
                     _v_tot = _v7 + _v6 + _v5
 
@@ -3991,7 +4105,7 @@ with flik_bygg:
                     mc1.metric("🏆 Chans på 7 rätt", f"{_levande_7} rader", delta=(f"{_u7:,} kr/rad → {_v7:,} kr".replace(",", " ") if _u7 else None))
                     mc2.metric("🥈 Chans på 6 rätt", f"{_levande_6} rader", delta=(f"{_u6:,} kr/rad → {_v6:,} kr".replace(",", " ") if _u6 else None))
                     mc3.metric("🥉 Chans på 5 rätt", f"{_levande_5} rader", delta=(f"{_u5:,} kr/rad → {_v5:,} kr".replace(",", " ") if _u5 else None))
-                    if _top_utd_kr:
+                    if _top_utd_kr and _avgjorda >= len(lopp_lista):
                         st.success(
                             f"💰 **Utdelning & vinst på inlämnat system:** "
                             f"7 rätt: **{_levande_7} × {_u7:,} kr = {_v7:,} kr**  |  "
@@ -4005,11 +4119,26 @@ with flik_bygg:
                                 st.code(" - ".join(str(x) for x in _r7))
                 else:
                     st.caption("Klicka på **🔄 Hämta live-resultat från ATG & rätta filen nu** för att se hur många rader som lever!")
-                if _inlamnade_rader:
+                if "_kupong_buntar" in locals() and _kupong_buntar:
+                    st.markdown("#### 🧾 Rättning per kupong (separata utan att blanda hästar)")
+                    for _kb_i, (_kb_namn, _kb_rader) in enumerate(_kupong_buntar, start=1):
+                        _kb_7 = sum(1 for _rc in _kb_rader if all(_rc[_ai - 1] in _vin_map[_ai] for _ai in _vin_map)) if "_vin_map" in locals() and _vin_map else len(_kb_rader)
+                        _kb_6 = sum(1 for _rc in _kb_rader if sum(1 for _ai in _vin_map if _rc[_ai - 1] not in _vin_map[_ai]) == 1) if "_vin_map" in locals() and _vin_map else 0
+                        _kb_5 = sum(1 for _rc in _kb_rader if sum(1 for _ai in _vin_map if _rc[_ai - 1] not in _vin_map[_ai]) == 2) if "_vin_map" in locals() and _vin_map else 0
+                        _kb_kost = len(_kb_rader) * 0.60
+                        _per_avd_sets = [sorted(list({r[ai] for r in _kb_rader})) for ai in range(len(lopp_lista))] if _kb_rader else []
+                        _avd_vis = "  |  ".join(f"**Avd {ai+1}:** {','.join(str(x) for x in s_a)}" for ai, s_a in enumerate(_per_avd_sets))
+                        with st.container(border=True):
+                            st.markdown(f"**Kupong {_kb_i}: {_kb_namn}** • **{len(_kb_rader):,} rader** (**{_kb_kost:,.2f} kr**)".replace(",", " "))
+                            st.caption(_avd_vis)
+                            st.write(f"**{len(lopp_lista)} rätt:** {_kb_7} rader  |  **{len(lopp_lista)-1} rätt:** {_kb_6} rader  |  **{len(lopp_lista)-2} rätt:** {_kb_5} rader")
                     _fil_grupper = {}
-                    for _fr in _inlamnade_rader:
-                        _fil_grupper.setdefault(tuple(_fr[:-1]), set()).add(_fr[-1])
-                    grupper = _fil_grupper
+                    for _kb_idx, (_kb_namn, _kb_rader) in enumerate(_kupong_buntar):
+                        _sub_g = {}
+                        for _fr in _kb_rader:
+                            _sub_g.setdefault(tuple(_fr[:-1]), set()).add(_fr[-1])
+                        for _pref_k, _sset_k in _sub_g.items():
+                            _fil_grupper[(_kb_idx, _pref_k)] = _sset_k
             except Exception as _e_up:
                 st.error(f"Kunde inte tolka filen: {_e_up}")
         st.divider()
@@ -4046,9 +4175,13 @@ with flik_bygg:
             atg_ord = [nr for nr, h in sorted(l_r["hastar"].items(), key=lambda x: -x[1]["StakeDistributionPercent"]) if not h["Struken"]]
             res_ordning[avd_r] = [x for x in ([r1, r2] + atg_ord) if x is not None and not l_r["hastar"][x]["Struken"]]
 
+        if not grupper and not any(len(v) == 0 for v in valda_hastar):
+            _ram_nrs = [[int(h["StartNr"]) for h in v] for v in valda_hastar]
+            grupper = {comb: set(_ram_nrs[-1]) for comb in itertools.product(*_ram_nrs[:-1])}
         kupong_resultat = []
         for k_idx, (pref, sset) in enumerate(grupper.items(), start=1):
-            avd_val_lista = list(pref) + [sset]
+            _real_pref = pref[1] if (isinstance(pref, tuple) and len(pref) == 2 and isinstance(pref[1], tuple)) else pref
+            avd_val_lista = list(_real_pref) + [sset]
             effektiva_avd = []
             for avd_i, val in enumerate(avd_val_lista, start=1):
                 orig_set = set(val) if isinstance(val, set) else {val}
@@ -4071,6 +4204,7 @@ with flik_bygg:
             "| Avd | System kvar | Värde | Nr | Prio | Namn | Bana | Kusk | Tränare | Insats% | Täckning |",
             "| :---: | :---: | :---: | :---: | :---: | :--- | :---: | :--- | :--- | :---: | :---: |"
         ]
+        _atg_off_v = _hamta_atg_officiella_varden(spel_json, speltyp)
         kvar_system = oms_est / max(radpris, 0.1)
         for l_dv in lopp_lista:
             avd_d = l_dv["avd"]
@@ -4078,8 +4212,9 @@ with flik_bygg:
             if v_nr_d and v_nr_d in l_dv["hastar"]:
                 hd_v = l_dv["hastar"][v_nr_d]
                 ins_pct = float(hd_v.get("StakeDistributionPercent", 0) or 0)
-                kvar_system = max(1, int(round(kvar_system * max(ins_pct / 100.0, 0.005))))
-                varde_kr = int(round((oms_est * aterbet) / max(kvar_system, 1)))
+                _off_row = _atg_off_v.get(avd_d, {})
+                kvar_system = _off_row["kvar"] if _off_row.get("kvar", 0) > 0 else max(1, int(round(kvar_system * max(ins_pct / 100.0, 0.005))))
+                varde_kr = _off_row["varde"] if _off_row.get("varde", 0) > 0 else 0
                 prio_d = st.session_state.get(f"prio_{gid}_{avd_d}", {}).get(str(v_nr_d), "-") or "-"
                 bana_d = berakna_bana_avstand(hd_v.get("HemmaBana", ""), valt_spel["bana"]).split()[0]
                 tack_rader = sum(kr["rader"] for kr in kupong_resultat if v_nr_d in kr["avd_sets"][avd_d - 1])
@@ -4114,9 +4249,9 @@ with flik_bygg:
                 r_tot_alla = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot)
                 r_tot_1fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 1)
                 r_tot_2fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 2)
-            _st_u0 = _top_utd_kr.get(n_avd_tot, 0) if "_top_utd_kr" in locals() else 0
-            _st_u1 = _top_utd_kr.get(n_avd_tot - 1, 0) if "_top_utd_kr" in locals() else 0
-            _st_u2 = _top_utd_kr.get(n_avd_tot - 2, 0) if "_top_utd_kr" in locals() else 0
+            _st_u0 = _top_utd_kr.get(n_avd_tot, 0) if ("_top_utd_kr" in locals() and len(vinnare_map) >= n_avd_tot) else 0
+            _st_u1 = _top_utd_kr.get(n_avd_tot - 1, 0) if ("_top_utd_kr" in locals() and len(vinnare_map) >= n_avd_tot) else 0
+            _st_u2 = _top_utd_kr.get(n_avd_tot - 2, 0) if ("_top_utd_kr" in locals() and len(vinnare_map) >= n_avd_tot) else 0
             _st_v0, _st_v1, _st_v2 = r_tot_alla * _st_u0, r_tot_1fel * _st_u1, r_tot_2fel * _st_u2
             _st_vtot = _st_v0 + _st_v1 + _st_v2
             st.markdown(
@@ -4276,7 +4411,7 @@ with flik_bygg:
                     prob_ovriga *= p_d
                     sum_inv_p_ovr += (1.0 - p_d) / p_d
 
-            pott_topp = oms_est * (0.26 if speltyp in ("V75", "V85") else 0.24)
+            pott_topp = oms_est * 0.65
             pott_1fel = oms_est * 0.14
             pott_2fel = oms_est * 0.25
             tot_inlamnade_sys = oms_est / max(radpris, 0.1)
@@ -4301,7 +4436,7 @@ with flik_bygg:
                     inv_tot = sum_inv_p_ovr + ((1.0 - p_h) / p_h)
                     sys_1fel = max(sys_top * max(inv_tot, 1.0), 1.0)
                     sys_2fel = max(sys_top * max((inv_tot ** 2) * 0.42, 1.0), 1.0)
-                    v_top = pott_topp / sys_top
+                    v_top = (oms_est * 0.26) / max(sys_top * 0.0245, 1.0)
                     v_1f = pott_1fel / sys_1fel
                     v_2f = pott_2fel / sys_2fel
 
