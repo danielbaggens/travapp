@@ -170,23 +170,32 @@ st.markdown("""
             max-width: 100% !important;
             padding-bottom: 6px !important;
         }
+        .trav-avd-scroll-wrap {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding-bottom: 6px !important;
+        }
         div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) {
             display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
-            overflow: visible !important; width: 820px !important; min-width: 820px !important; max-width: none !important;
+            overflow: visible !important; width: 1010px !important; min-width: 1010px !important; max-width: none !important;
             gap: 3px !important; align-items: center !important;
         }
-        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div {
-            flex: 0 0 auto !important; width: auto !important; min-width: 34px !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(2) {
-            min-width: 92px !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(3) {
-            min-width: 132px !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(14) {
-            min-width: 185px !important;
-        }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(1)  { flex: 0 0 36px !important;  width: 36px !important;  min-width: 36px !important;  max-width: 36px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(2)  { flex: 0 0 92px !important;  width: 92px !important;  min-width: 92px !important;  max-width: 92px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(3)  { flex: 0 0 135px !important; width: 135px !important; min-width: 135px !important; max-width: 135px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(4)  { flex: 0 0 54px !important;  width: 54px !important;  min-width: 54px !important;  max-width: 54px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(5)  { flex: 0 0 46px !important;  width: 46px !important;  min-width: 46px !important;  max-width: 46px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(6)  { flex: 0 0 82px !important;  width: 82px !important;  min-width: 82px !important;  max-width: 82px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(7)  { flex: 0 0 46px !important;  width: 46px !important;  min-width: 46px !important;  max-width: 46px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(8)  { flex: 0 0 48px !important;  width: 48px !important;  min-width: 48px !important;  max-width: 48px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(9)  { flex: 0 0 50px !important;  width: 50px !important;  min-width: 50px !important;  max-width: 50px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(10) { flex: 0 0 44px !important;  width: 44px !important;  min-width: 44px !important;  max-width: 44px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(11) { flex: 0 0 88px !important;  width: 88px !important;  min-width: 88px !important;  max-width: 88px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(12) { flex: 0 0 88px !important;  width: 88px !important;  min-width: 88px !important;  max-width: 88px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(13) { flex: 0 0 64px !important;  width: 64px !important;  min-width: 64px !important;  max-width: 64px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(14) { flex: 0 0 185px !important; width: 185px !important; min-width: 185px !important; max-width: 185px !important; }
         table { font-size: 0.72rem !important; width: 100% !important; table-layout: auto !important; }
         th, td { padding: 3px 4px !important; word-break: break-word !important; }
         .trav-ov-scroll-wrap {
@@ -3625,6 +3634,12 @@ with flik_bygg:
                         st.session_state[f"sel_v3_{gid}_{a}"] = {nr}
                     st.rerun()
 
+            _snabb_vals = list(range(50, 550, 50))
+            _sn_cols = st.columns(len(_snabb_vals), gap="small")
+            for _si_b, _sv_kr in enumerate(_snabb_vals):
+                if _sn_cols[_si_b].button(f"{_sv_kr} kr", key=f"snabb_b_{gid}_{_sv_kr}", use_container_width=True):
+                    st.session_state[f"mal_budget_{gid}"] = _sv_kr
+                    st.rerun()
             _snabb_vals = list(range(50, 550, 50))
             _sn_cols = st.columns(len(_snabb_vals), gap="small")
             for _si_b, _sv_kr in enumerate(_snabb_vals):
