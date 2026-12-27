@@ -2010,6 +2010,11 @@ with flik_bygg:
         try:
             if os.path.exists(klass_vikter_fil):
                 alla_kv = _cacha_json_fil(klass_vikter_fil, os.path.getmtime(klass_vikter_fil) if os.path.exists(klass_vikter_fil) else 0)
+                _ar_utl = any(u in str(valt_spel.get("bana", "")).lower() for u in ["jarlsberg", "bjerke", "momarken", "forus", "leangen", "bergen", "klosterskogen", "ålborg", "aalborg", "charlottenlund", "odense", "skive", "billund", "vermo", "vincennes", "paris"])
+                _reg_pref = "NORDEN" if _ar_utl else "SE"
+                _reg_nyck = f"{_reg_pref}|{startmetod}"
+                if _reg_nyck in alla_kv:
+                    bas_vk = dict(bas_vk); bas_vk.update(alla_kv[_reg_nyck])
                 for nyck in bygg_lopp_kontext_nycklar(klass_namn, startmetod, distans, aktiva_cnt, datum_str):
                     if nyck in alla_kv:
                         merged = dict(bas_vk); merged.update(alla_kv[nyck]); return merged
