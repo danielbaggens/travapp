@@ -163,10 +163,17 @@ st.markdown("""
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:last-child {
             display: none !important;
         }
+        .trav-avd-scroll-wrap {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding-bottom: 6px !important;
+        }
         div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) {
             display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
-            overflow-x: auto !important; width: 100% !important; max-width: 100% !important;
-            gap: 3px !important; align-items: center !important; -webkit-overflow-scrolling: touch !important;
+            overflow: visible !important; width: 820px !important; min-width: 820px !important; max-width: none !important;
+            gap: 3px !important; align-items: center !important;
         }
         div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div {
             flex: 0 0 auto !important; width: auto !important; min-width: 34px !important;
@@ -2743,18 +2750,16 @@ with flik_bygg:
                 });
             }
             function groupAvdRows() {
-                doc.querySelectorAll('div[data-testid="stVerticalBlock"]').forEach(vb => {
-                    const pRows = Array.from(vb.querySelectorAll(':scope > div > div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_prio_"])'));
-                    if (pRows.length < 2) return;
-                    const firstW = pRows[0].closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || pRows[0];
-                    if (firstW.parentElement && firstW.parentElement.classList.contains('trav-avd-scroll-wrap')) return;
-                    const box = doc.createElement('div');
-                    box.className = 'trav-avd-scroll-wrap';
-                    firstW.parentElement.insertBefore(box, firstW);
-                    pRows.forEach(r => {
-                        const w = r.closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || r;
-                        box.appendChild(w);
-                    });
+                const all14 = Array.from(doc.querySelectorAll('div[data-testid="stHorizontalBlock"]')).filter(b => b.children.length === 14);
+                if (all14.length < 2) return;
+                const firstW = all14[0].closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || all14[0];
+                if (firstW.parentElement && firstW.parentElement.classList.contains('trav-avd-scroll-wrap')) return;
+                const box = doc.createElement('div');
+                box.className = 'trav-avd-scroll-wrap';
+                firstW.parentElement.insertBefore(box, firstW);
+                all14.forEach(r => {
+                    const w = r.closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || r;
+                    box.appendChild(w);
                 });
             }
             setTimeout(groupAvdRows, 300);
@@ -3620,6 +3625,12 @@ with flik_bygg:
                         st.session_state[f"sel_v3_{gid}_{a}"] = {nr}
                     st.rerun()
 
+            _snabb_vals = list(range(50, 550, 50))
+            _sn_cols = st.columns(len(_snabb_vals), gap="small")
+            for _si_b, _sv_kr in enumerate(_snabb_vals):
+                if _sn_cols[_si_b].button(f"{_sv_kr} kr", key=f"snabb_b_{gid}_{_sv_kr}", use_container_width=True):
+                    st.session_state[f"mal_budget_{gid}"] = _sv_kr
+                    st.rerun()
             cb_b0, cb_b1, cb_b1u, cb_b2, cb_b3 = st.columns([0.85, 1.25, 1.25, 1.0, 1.0])
             _mal_kr = cb_b0.number_input("Målbudget (kr)", min_value=1, max_value=100000, value=750, step=25, key=f"mal_budget_{gid}")
             _klick_inkl_mall = cb_b1.button("🎯 Bygg ram mot målbudget (inkl. mallar)", type="primary", key=f"btn_build_budget_{gid}", use_container_width=True)
