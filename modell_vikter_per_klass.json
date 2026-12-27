@@ -2955,5 +2955,125 @@
     "w_kuskplus": 4.76,
     "w_intj3": 3.02,
     "version": "NORDEN Volt Finslipad"
+  },
+  "SE|Auto|Kort": {
+    "w_odds": 0.841,
+    "w_streck": 0.814,
+    "w_varde": 0.585,
+    "w_diff": 0.585,
+    "w_spar": 5.45,
+    "w_kuskplus": 1.75,
+    "w_intj3": 2.01,
+    "version": "SE Auto Kort (<=1700m) Optimerad"
+  },
+  "SE|Auto|Medel": {
+    "w_odds": 0.841,
+    "w_streck": 0.814,
+    "w_varde": 0.585,
+    "w_diff": 0.585,
+    "w_spar": 4.04,
+    "w_kuskplus": 1.75,
+    "w_intj3": 2.68,
+    "version": "SE Auto Medel (2140m) Optimerad"
+  },
+  "SE|Auto|Lang": {
+    "w_odds": 0.841,
+    "w_streck": 0.814,
+    "w_varde": 0.585,
+    "w_diff": 0.585,
+    "w_spar": 2.63,
+    "w_kuskplus": 2.19,
+    "w_intj3": 3.75,
+    "version": "SE Auto Lang (>=2600m) Optimerad"
+  },
+  "SE|Volt|Kort": {
+    "w_odds": 0.14,
+    "w_streck": 0.113,
+    "w_varde": 0.197,
+    "w_diff": 0.197,
+    "w_spar": 6.09,
+    "w_kuskplus": 8.34,
+    "w_intj3": -1.9,
+    "version": "SE Volt Kort (<=1700m) Optimerad"
+  },
+  "SE|Volt|Medel": {
+    "w_odds": 0.14,
+    "w_streck": 0.113,
+    "w_varde": 0.197,
+    "w_diff": 0.197,
+    "w_spar": 4.51,
+    "w_kuskplus": 8.34,
+    "w_intj3": -2.53,
+    "version": "SE Volt Medel (2140m) Optimerad"
+  },
+  "SE|Volt|Lang": {
+    "w_odds": 0.14,
+    "w_streck": 0.113,
+    "w_varde": 0.197,
+    "w_diff": 0.197,
+    "w_spar": 2.93,
+    "w_kuskplus": 10.43,
+    "w_intj3": -3.54,
+    "version": "SE Volt Lang (>=2600m) Optimerad"
+  },
+  "NORDEN|Auto|Kort": {
+    "w_odds": 1.057,
+    "w_streck": 0.727,
+    "w_varde": 0.156,
+    "w_diff": 0.156,
+    "w_spar": -1.53,
+    "w_kuskplus": -0.67,
+    "w_intj3": 3.29,
+    "version": "NORDEN Auto Kort (<=1700m) Optimerad"
+  },
+  "NORDEN|Auto|Medel": {
+    "w_odds": 1.057,
+    "w_streck": 0.727,
+    "w_varde": 0.156,
+    "w_diff": 0.156,
+    "w_spar": -1.13,
+    "w_kuskplus": -0.67,
+    "w_intj3": 4.39,
+    "version": "NORDEN Auto Medel (2140m) Optimerad"
+  },
+  "NORDEN|Auto|Lang": {
+    "w_odds": 1.057,
+    "w_streck": 0.727,
+    "w_varde": 0.156,
+    "w_diff": 0.156,
+    "w_spar": -0.73,
+    "w_kuskplus": -0.84,
+    "w_intj3": 6.15,
+    "version": "NORDEN Auto Lang (>=2600m) Optimerad"
+  },
+  "NORDEN|Volt|Kort": {
+    "w_odds": 0.619,
+    "w_streck": 0.353,
+    "w_varde": 0.631,
+    "w_diff": 0.631,
+    "w_spar": 8.18,
+    "w_kuskplus": 4.76,
+    "w_intj3": 2.27,
+    "version": "NORDEN Volt Kort (<=1700m) Optimerad"
+  },
+  "NORDEN|Volt|Medel": {
+    "w_odds": 0.619,
+    "w_streck": 0.353,
+    "w_varde": 0.631,
+    "w_diff": 0.631,
+    "w_spar": 6.06,
+    "w_kuskplus": 4.76,
+    "w_intj3": 3.02,
+    "version": "NORDEN Volt Medel (2140m) Optimerad"
+  },
+  "NORDEN|Volt|Lang": {
+    "w_odds": 0.619,
+    "w_streck": 0.353,
+    "w_varde": 0.631,
+    "w_diff": 0.631,
+    "w_spar": 3.94,
+    "w_kuskplus": 5.95,
+    "w_intj3": 4.23,
+    "version": "NORDEN Volt Lang (>=2600m) Optimerad"
   }
 }
