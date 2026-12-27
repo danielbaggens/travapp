@@ -2018,9 +2018,10 @@ with flik_bygg:
                 alla_kv = _cacha_json_fil(klass_vikter_fil, os.path.getmtime(klass_vikter_fil) if os.path.exists(klass_vikter_fil) else 0)
                 _ar_utl = any(u in str(valt_spel.get("bana", "")).lower() for u in ["jarlsberg", "bjerke", "momarken", "forus", "leangen", "bergen", "klosterskogen", "ålborg", "aalborg", "charlottenlund", "odense", "skive", "billund", "vermo", "vincennes", "paris"])
                 _reg_pref = "NORDEN" if _ar_utl else "SE"
-                _reg_nyck = f"{_reg_pref}|{startmetod}"
-                if _reg_nyck in alla_kv:
-                    bas_vk = dict(bas_vk); bas_vk.update(alla_kv[_reg_nyck])
+                _d_kat = "Kort" if int(distans or 2140) <= 1700 else ("Medel" if int(distans or 2140) <= 2300 else "Lang")
+                for _rn in (f"{_reg_pref}|{startmetod}", f"{_reg_pref}|{startmetod}|{_d_kat}"):
+                    if _rn in alla_kv:
+                        bas_vk = dict(bas_vk); bas_vk.update(alla_kv[_rn])
                 for nyck in bygg_lopp_kontext_nycklar(klass_namn, startmetod, distans, aktiva_cnt, datum_str):
                     if nyck in alla_kv:
                         merged = dict(bas_vk); merged.update(alla_kv[nyck]); return merged
@@ -2054,7 +2055,9 @@ with flik_bygg:
             scored = []
             for nr, h in aktiva:
                 streck_pct = float(h.get("StakeDistributionPercent", 0.0) or 0.0)
-                odds_pct = ((raw_probs[nr] / sum_prob) * 100.0) if _har_riktiga_odds else streck_pct
+                _raw_op = ((raw_probs[nr] / sum_prob) * 100.0) if _har_riktiga_odds else streck_pct
+                _ar_utl_b = any(u in str(valt_spel.get("bana", "")).lower() for u in ["jarlsberg", "bjerke", "momarken", "forus", "leangen", "bergen", "klosterskogen", "ålborg", "aalborg", "charlottenlund", "odense", "skive", "billund", "vermo", "vincennes", "paris"])
+                odds_pct = (0.30 * _raw_op + 0.70 * streck_pct) if (_ar_utl_b and abs(_raw_op - streck_pct) > 22.0) else _raw_op
                 diff_pct = round(odds_pct - streck_pct, 1)
                 status = f"Överstreckad ({diff_pct:+.1f}%)" if (streck_pct >= odds_pct * 1.25 and (streck_pct - odds_pct) >= 4.0) else (f"Spelvärd / Lyft ({diff_pct:+.1f}%)" if (odds_pct >= streck_pct * 1.25 and (odds_pct - streck_pct) >= 2.5) else f"Balanserad ({diff_pct:+.1f}%)")
                 t_str = h.get("AnalysTaggar", "")
