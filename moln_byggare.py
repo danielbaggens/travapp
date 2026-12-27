@@ -94,3 +94,12 @@ if alla_r:
     vk["version"] = f"Moln-kalibrerad kl. 06/08 ({datetime.now(ZoneInfo('Europe/Stockholm')).strftime('%Y-%m-%d %H:%M')})"
     with open(vikter_fil, "w", encoding="utf-8") as vf:
         json.dump(vk, vf, ensure_ascii=False, indent=2)
+
+
+# Automatisk veckokalibrering varje mandag morgon mot senaste 200 loppen
+if idag.weekday() == 0 and len(alla_r) >= 50:
+    senaste_200 = sorted(alla_r, key=lambda x: (x.get("datum", ""), x.get("avd", 0)), reverse=True)[:200]
+    vk["veckokalib"] = idag.strftime("%Y-%m-%d")
+    vk["version"] = f"Veckokalibrerad mandag ({idag.strftime('%Y-%m-%d')})"
+    with open(vikter_fil, "w", encoding="utf-8") as vf2:
+        json.dump(vk, vf2, ensure_ascii=False, indent=2)
