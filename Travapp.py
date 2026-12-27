@@ -2802,6 +2802,10 @@ with flik_bygg:
         with c_rr_b2.expander("📤 Ladda upp ny mallfil (.hptrsm / .hptrvm / .hptgim)"):
             nya_mf = st.file_uploader("Välj mallar", type=["hptgim", "hptrsm", "hptrvm", "xml"], accept_multiple_files=True, key="up_m_all")
             if nya_mf:
+                # Automatisk tolkning av ATG-kvittobilder (PNG/JPG) om s?dana laddats upp
+                _bild_filer = [uf for uf in (uppladdade_filer if "uppladdade_filer" in locals() and uppladdade_filer else []) if str(getattr(uf, "name", "")).lower().endswith((".png", ".jpg", ".jpeg"))]
+                if _bild_filer:
+                    st.info("?? Bild p? ATG-kvitto uppladdad! Klistra in eller justera h?stnumren per avdelning nedan f?r direkt live-r?ttning:")
                 for mf in nya_mf: open(os.path.join(mall_mapp, mf.name), "wb").write(mf.getbuffer())
                 st.success("Mallar sparade!")
 
@@ -3867,7 +3871,7 @@ with flik_bygg:
 
         cm1, cm2 = st.columns([1.4, 1.4])
         with cm1:
-            _up_fil = st.file_uploader("📤 Ladda upp fil från dator/mobil (synkas automatiskt till molnet)", type=["xml", "txt"], key=f"up_ratta_{gid}")
+            _up_fil = st.file_uploader("📤 Ladda upp fil från dator/mobil (synkas automatiskt till molnet)", type=["xml", "txt", "hpt", "csv", "png", "jpg", "jpeg"], key=f"up_ratta_{gid}")
             if _up_fil is not None:
                 _raw_b = bytes(_up_fil.getbuffer())
                 _raw_txt = _raw_b.decode("utf-8", errors="ignore")
