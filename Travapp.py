@@ -2739,6 +2739,23 @@ with flik_bygg:
                     box.appendChild(w);
                 });
             }
+            function groupAvdRows() {
+                doc.querySelectorAll('div[data-testid="stVerticalBlock"]').forEach(vb => {
+                    const pRows = Array.from(vb.querySelectorAll(':scope > div > div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_prio_"])'));
+                    if (pRows.length < 2) return;
+                    const firstW = pRows[0].closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || pRows[0];
+                    if (firstW.parentElement && firstW.parentElement.classList.contains('trav-avd-scroll-wrap')) return;
+                    const box = doc.createElement('div');
+                    box.className = 'trav-avd-scroll-wrap';
+                    firstW.parentElement.insertBefore(box, firstW);
+                    pRows.forEach(r => {
+                        const w = r.closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || r;
+                        box.appendChild(w);
+                    });
+                });
+            }
+            setTimeout(groupAvdRows, 300);
+            setTimeout(groupAvdRows, 950);
             setTimeout(groupOvRows, 250);
             setTimeout(groupOvRows, 900);
             window.parent.addEventListener('resize', fixCardsDom);
