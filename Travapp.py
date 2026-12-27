@@ -3726,7 +3726,8 @@ with flik_bygg:
                         st.markdown(f"### {_jr_row[1]} (`{_jr_row[0]}`)")
                         if _jr_row[2] and str(_jr_row[2]).strip():
                             st.markdown(_jr_row[2])
-                        _br_v = str(_jr_row[3] or "").strip()
+                        _br_v = re.sub(r'(Mitt spel\s*\n+)###\s*((?:V75|V85|V86|GS75|V64)-1\s*:)', r'\1\2', str(_jr_row[3] or "").strip())
+                        _br_v = re.sub(r'\s+((?:V75|V85|V86|GS75|V64)-[2-8]\s*:)', r'\n\n\1', _br_v)
                         if _br_v:
                             import re as _re_k
                             for _blk in _br_v.split(chr(10) + chr(10)):
@@ -3881,6 +3882,43 @@ with flik_bygg:
                                 v_tbl.append(f"| **{vr['nr']}** | {'★ ***' + vr['namn'] + '***' if vr.get('spik') else '**' + vr['namn'] + '**'} | {vr['streck']:.1f} | {vr['odds_pct']:.1f} | **{vr['diff']:+.1f}** | {_srk_v} | **{vr['auto_rank']}** |")
                             st.markdown(chr(10).join(v_tbl))
                             st.divider()
+        with st.expander("📈 Egen rank (ER) vs. Resultat & Automatisk viktkalibrering", expanded=True):
+            from er_facit_auto import uppdatera_och_jamfor_er_facit
+            cef1, cef2, cef3, cef4 = st.columns([1.0, 1.0, 1.2, 1.2])
+            _er_fran_dt = cef1.date_input("Jämför från datum", value=date(2026, 12, 19), key=f"er_facit_dt_{gid}")
+            _er_spel_flt = cef2.selectbox("Spelform", ["Alla (V75/V85/V86/GS75)", "V75", "V85", "V86", "GS75"], key=f"er_facit_st_{gid}")
+            _klick_hamta_facit = cef3.button("🔄 Hämta facit & jämför nu", type="primary", key=f"btn_er_facit_{gid}", use_container_width=True)
+            _klick_auto_kalib = cef4.button("⚡ Auto-kalibrera på senaste loppen", key=f"btn_er_autokal_{gid}", use_container_width=True)
+
+            _alla_f_rader, _kal_ok = uppdatera_och_jamfor_er_facit(
+                bas_mapp, _er_fran_dt, _er_spel_flt, _klick_hamta_facit, _klick_auto_kalib,
+                berakna_lopp_data, berakna_varde_och_egen_rank, tolka_lopp_klass, las_modell_vikter, iterativ_kalibrera_klass
+            )
+            if _klick_auto_kalib and _kal_ok:
+                berakna_varde_och_egen_rank.clear()
+                st.success(f"Auto-kalibrerade vikterna mot senaste {len(_alla_f_rader)} loppen!")
+
+            if _alla_f_rader:
+                _tot_fl = len(_alla_f_rader)
+                _er1 = sum(1 for x in _alla_f_rader if x["er_rk"] == 1)
+                _sp1 = sum(1 for x in _alla_f_rader if x["sp_rk"] == 1)
+                _er3 = sum(1 for x in _alla_f_rader if x["er_rk"] <= 3)
+                _sp3 = sum(1 for x in _alla_f_rader if x["sp_rk"] <= 3)
+                _er5 = sum(1 for x in _alla_f_rader if x["er_rk"] <= 5)
+                _sp5 = sum(1 for x in _alla_f_rader if x["sp_rk"] <= 5)
+                fm1, fm2, fm3 = st.columns(3)
+                fm1.metric("🥇 Rank #1 träff (ER vs Streck)", f"{_er1}/{_tot_fl} ({_er1/_tot_fl*100:.1f}%)", delta=f"{_er1 - _sp1:+d} mot Streck ({_sp1}/{_tot_fl})")
+                fm2.metric("🥉 Topp 3 träff (ER vs Streck)", f"{_er3}/{_tot_fl} ({_er3/_tot_fl*100:.1f}%)", delta=f"{_er3 - _sp3:+d} mot Streck ({_sp3}/{_tot_fl})")
+                fm3.metric("🎯 Topp 5 träff (ER vs Streck)", f"{_er5}/{_tot_fl} ({_er5/_tot_fl*100:.1f}%)", delta=f"{_er5 - _sp5:+d} mot Streck ({_sp5}/{_tot_fl})")
+
+                _f_tbl = ["| Datum | Omgång | Avd | Vinnare (Insats%) | Egen rank (ER) | Streckrank |", "| :---: | :--- | :---: | :--- | :---: | :---: |"]
+                for _fr in _alla_f_rader:
+                    _er_b = f"✅ **#{_fr['er_rk']}**" if _fr["er_rk"] == 1 else (f"🥈 **#{_fr['er_rk']}**" if _fr["er_rk"] <= 3 else f"#{_fr['er_rk']}")
+                    _f_tbl.append(f"| {_fr['datum']} | **{_fr['speltyp']}** {_fr['bana']} | {_fr['avd']} | {_fr['vinnare']} ({_fr['streck_pct']}%) | {_er_b} | #{_fr['sp_rk']} |")
+                st.markdown(chr(10).join(_f_tbl))
+            else:
+                st.caption("Inga avgjorda omgångar hittades i valt datumintervall.")
+
         with st.expander("🗄️ Sök & filtrera i historiska starter (hopfälld för snabb laddning)", expanded=False):
             conn_v = sqlite3.connect(db_fil); c_v = conn_v.cursor()
             c_v.execute("SELECT DISTINCT bana FROM hast_starter WHERE bana IS NOT NULL AND bana != '' ORDER BY bana")
