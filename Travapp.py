@@ -182,14 +182,15 @@ st.markdown("""
         }
         table { font-size: 0.72rem !important; width: 100% !important; table-layout: auto !important; }
         th, td { padding: 3px 4px !important; word-break: break-word !important; }
-        div[data-testid="stVerticalBlock"]:has(div[class*="st-key-hpt_ov_btn_"]) {
+        .trav-ov-scroll-wrap {
             overflow-x: auto !important;
             -webkit-overflow-scrolling: touch !important;
             width: 100% !important;
+            padding-bottom: 6px !important;
         }
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_ov_btn_"]) {
+        .trav-ov-scroll-wrap div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_ov_btn_"]) {
             display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
-            overflow: visible !important; min-width: 960px !important; width: 960px !important;
+            overflow: visible !important; min-width: 980px !important; width: 980px !important;
         }
     }
 
@@ -2725,6 +2726,21 @@ with flik_bygg:
             }
             setTimeout(fixCardsDom, 200);
             setTimeout(fixCardsDom, 800);
+            function groupOvRows() {
+                const rows = Array.from(doc.querySelectorAll('div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_ov_btn_"])'));
+                if (!rows.length) return;
+                const firstWrp = rows[0].closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || rows[0];
+                if (firstWrp.parentElement && firstWrp.parentElement.classList.contains('trav-ov-scroll-wrap')) return;
+                const box = doc.createElement('div');
+                box.className = 'trav-ov-scroll-wrap';
+                firstWrp.parentElement.insertBefore(box, firstWrp);
+                rows.forEach(r => {
+                    const w = r.closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || r;
+                    box.appendChild(w);
+                });
+            }
+            setTimeout(groupOvRows, 250);
+            setTimeout(groupOvRows, 900);
             window.parent.addEventListener('resize', fixCardsDom);
         })();
         </script>""", height=0)
