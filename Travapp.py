@@ -3621,9 +3621,9 @@ with flik_bygg:
             conn_ja = sqlite3.connect(db_fil); c_ja = conn_ja.cursor()
             if _jens_sok_ord.strip():
                 _like_p = f"%{_jens_sok_ord.strip()}%"
-                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor WHERE datum LIKE ? OR titel LIKE ? OR brodtext LIKE ? ORDER BY datum DESC, rowid DESC", (_like_p, _like_p, _like_p))
+                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor WHERE LENGTH(brodtext) > 150 AND (datum LIKE ? OR titel LIKE ? OR brodtext LIKE ?) ORDER BY datum DESC, rowid DESC", (_like_p, _like_p, _like_p))
             else:
-                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor ORDER BY datum DESC, rowid DESC")
+                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor WHERE LENGTH(brodtext) > 150 ORDER BY datum DESC, rowid DESC")
             _alla_j_lista = c_ja.fetchall()
             conn_ja.close()
 
@@ -3641,6 +3641,10 @@ with flik_bygg:
                             st.markdown(_jr_row[2])
                         if _jr_row[3] and _jr_row[3].strip():
                             with st.expander("📖 Läs hela krönikan i originalutförande", expanded=True):
+                                st.markdown(
+                                    "<style>div[data-testid='stExpander'] pre { background:#f8fafc !important; border:1px solid #cbd5e1 !important; padding:10px !important; font-size:0.78rem !important; line-height:1.35 !important; overflow-x:auto !important; }</style>",
+                                    unsafe_allow_html=True
+                                )
                                 st.markdown(_jr_row[3])
             else:
                 st.caption("Inga krönikor matchade sökordet.")
