@@ -78,6 +78,26 @@ def _gh_lista_och_hamta_inlamnade():
         pass
     return out
 
+def _tvatta_kronika_original(raw_b_txt, titel_str=""):
+    s = str(raw_b_txt or "")
+    for markor in ["KRONIKA", "KRÖNIKA", "Jens Sjödén", "Annandagsfinalerna", "I tio år har vi", "Uppesittarkvällen"]:
+        idx_m = s.find(markor)
+        if 0 < idx_m < 8000:
+            s = s[idx_m:]
+            break
+    s = re.sub(r'window\.[A-Za-z0-9_.\[\]]+\s*=.*?(?=[A-ZÅÄÖ][a-zåäö]{3,})', ' ', s)
+    s = re.sub(r'\{"@context".*?\}\s*', ' ', s)
+    s = re.sub(r'ÖVERSIKT STARTLISTOR & TIPS INTERVJUER 86 VÅRA SPEL 4 LIVE STATISTIK NYHETER KRÖNIKOR\s*', '', s)
+    s = re.sub(r'HEM OMGÅNGAR KRÖNIKOR NYHETER TV ANDELAR RESULTAT TILL START\s*', '', s)
+    s = re.sub(r'You need to enable JavaScript to run this app\.\s*', '', s)
+    for slut_m in ["Relaterade artiklar", "Fler krönikor", "Om Travronden Spel", "Ansvarig utgivare"]:
+        idx_s = s.find(slut_m)
+        if idx_s > 400:
+            s = s[:idx_s]
+    s = re.sub(r'\s+((?:V75|V85|V86|GS75|V64)-\d+\s*:)', r'\n\n### \1', s)
+    s = re.sub(r'\s+(Favoritandel:|Spetsvinnare:|Skrällandel:|Medianutdelning:|Summering:|Spikarna:|Låsen:|Skrällarna:)', r'\n\n**\1**', s)
+    return s.strip()
+
 st.set_page_config(
     page_title="Travapp - HPT Mobil",
     page_icon="🐎",
@@ -3583,13 +3603,47 @@ with flik_bygg:
                 import subprocess, sys
                 pw_prof_w = os.path.join(bas_mapp, "playwright_profil")
                 os.makedirs(pw_prof_w, exist_ok=True)
+                _ex_urls = [u.strip() for u in (extra_lankar or "").splitlines() if u.strip().startswith("http")]
+                if _ex_urls:
+                    _u_fil = os.path.join(bas_mapp, "extra_jens_urls.txt")
+                    open(_u_fil, "w", encoding="utf-8").write(chr(10).join(_ex_urls))
                 subprocess.Popen([sys.executable, os.path.join(bas_mapp, "pw_jens_worker.py"), pw_prof_w, db_fil, _jens_fran_dt], creationflags=0x00000010)
-                st.success(f"🚀 Hämtar endast nya krönikor från {_jens_fran_dt}!")
-            if cj3.button("🔑 Logga in på Travronden Spel", key=f"btn_login_jens_{gid}", use_container_width=True):
-                import subprocess, sys
-                pw_prof_login = os.path.join(bas_mapp, "playwright_profil")
-                os.makedirs(pw_prof_login, exist_ok=True)
-                subprocess.Popen([sys.executable, os.path.join(bas_mapp, "pw_login.py"), pw_prof_login], creationflags=0x00000010)
+                st.success(f"🚀 Hämtar {len(_ex_urls) if _ex_urls else 'nya'} krönikor från {_jens_fran_dt}!")
+            conn_jl = sqlite3.connect(db_fil); c_jl = conn_jl.cursor()
+            c_jl.execute("SELECT datum, titel FROM statistik_jens_kronikor ORDER BY datum DESC, rowid DESC LIMIT 5")
+            _sen5_j = c_jl.fetchall()
+            conn_jl.close()
+            if _sen5_j:
+                st.caption("**Senast sparade i DB:** " + "  |  ".join(f"`{d}` {t}" for d, t in _sen5_j))
+
+            st.divider()
+            _jens_sok_ord = st.text_input("🔍 Sök i alla sparade krönikor (t.ex. Momarken, Örebro, Solvalla, december, V85, V75):", "", key=f"jens_sok_all_{gid}")
+            conn_ja = sqlite3.connect(db_fil); c_ja = conn_ja.cursor()
+            if _jens_sok_ord.strip():
+                _like_p = f"%{_jens_sok_ord.strip()}%"
+                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor WHERE datum LIKE ? OR titel LIKE ? OR brodtext LIKE ? ORDER BY datum DESC, rowid DESC", (_like_p, _like_p, _like_p))
+            else:
+                c_ja.execute("SELECT url, datum, titel, division FROM statistik_jens_kronikor ORDER BY datum DESC, rowid DESC")
+            _alla_j_lista = c_ja.fetchall()
+            conn_ja.close()
+
+            if _alla_j_lista:
+                _j_val_map = {f"{r[1]} | {r[2]} ({r[3]})": r[0] for r in _alla_j_lista}
+                _vald_j_lbl = st.selectbox(f"📖 Välj krönika att läsa ({len(_alla_j_lista)} sparade krönikor):", list(_j_val_map.keys()), key=f"sel_jens_read_{gid}")
+                if _vald_j_lbl:
+                    conn_jr = sqlite3.connect(db_fil); c_jr = conn_jr.cursor()
+                    c_jr.execute("SELECT datum, titel, tabeller_md, brodtext, url FROM statistik_jens_kronikor WHERE url = ?", (_j_val_map[_vald_j_lbl],))
+                    _jr_row = c_jr.fetchone()
+                    conn_jr.close()
+                    if _jr_row:
+                        st.markdown(f"### {_jr_row[1]} (`{_jr_row[0]}`)")
+                        if _jr_row[2] and _jr_row[2].strip():
+                            st.markdown(_jr_row[2])
+                        if _jr_row[3] and _jr_row[3].strip():
+                            with st.expander("📖 Läs hela krönikan i originalutförande", expanded=True):
+                                st.markdown(_jr_row[3])
+            else:
+                st.caption("Inga krönikor matchade sökordet.")
 
         st.subheader("🔥 Omgångens Form- & Specialanalys (2 kolumner per avdelning)")
         _snap_db_j = json.dumps([{"avd": l["avd"], "namn": l.get("namn",""), "klass": l.get("klass",""), "startmetod": l.get("startmetod",""), "distans": l.get("distans",2140), "hastar": l["hastar"]} for l in lopp_lista], default=str)
