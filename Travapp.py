@@ -182,9 +182,14 @@ st.markdown("""
         }
         table { font-size: 0.72rem !important; width: 100% !important; table-layout: auto !important; }
         th, td { padding: 3px 4px !important; word-break: break-word !important; }
+        div[data-testid="stVerticalBlock"]:has(div[class*="st-key-hpt_ov_btn_"]) {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            width: 100% !important;
+        }
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-hpt_ov_btn_"]) {
             display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
-            overflow-x: auto !important; min-width: 880px !important; -webkit-overflow-scrolling: touch !important;
+            overflow: visible !important; min-width: 960px !important; width: 960px !important;
         }
     }
 
@@ -2042,12 +2047,13 @@ with flik_bygg:
             vk = custom_vikter or (las_modell_vikter() if anvand_total_modell else las_klass_vikter(l_v.get("klass", ""), l_v.get("startmetod", ""), l_v.get("distans", 2140), len(aktiva), dt_omg_nu))
             if not aktiva: continue
             n_akt = max(len(aktiva), 1)
+            _har_riktiga_odds = sum(1 for _, _ho in aktiva if 1.01 < float(_ho.get("VinnarOdds", 999.0) or 999.0) < 400.0) >= 3
             raw_probs = {nr: (1.0 / max(float(h.get("VinnarOdds", 50.0) or 50.0), 1.01)) for nr, h in aktiva}
             sum_prob = sum(raw_probs.values()) or 1.0
             scored = []
             for nr, h in aktiva:
-                odds_pct = (raw_probs[nr] / sum_prob) * 100.0
                 streck_pct = float(h.get("StakeDistributionPercent", 0.0) or 0.0)
+                odds_pct = ((raw_probs[nr] / sum_prob) * 100.0) if _har_riktiga_odds else streck_pct
                 diff_pct = round(odds_pct - streck_pct, 1)
                 status = f"Överstreckad ({diff_pct:+.1f}%)" if (streck_pct >= odds_pct * 1.25 and (streck_pct - odds_pct) >= 4.0) else (f"Spelvärd / Lyft ({diff_pct:+.1f}%)" if (odds_pct >= streck_pct * 1.25 and (odds_pct - streck_pct) >= 2.5) else f"Balanserad ({diff_pct:+.1f}%)")
                 t_str = h.get("AnalysTaggar", "")
