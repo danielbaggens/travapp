@@ -3704,17 +3704,20 @@ with flik_bygg:
                     _spik_sc_map[_ag] = _sc_g
 
                 _ord_g = sorted(_avd_lista_g, key=lambda a: -_spik_sc_map[a])
-                _antal_mall = [1, 2, 3, 3, 4, 5, 6, 6][:_n_avd_tot]
-                for _pi_g, _ag in enumerate(_ord_g):
+                _spik_avd_s3 = _ord_g[0] if _ord_g else None
+                for _ag in _avd_lista_g:
                     _hl_g = _hl_map[_ag]
-                    _k_g = _antal_mall[_pi_g]
-                    if _k_g == 1 and _hl_g:
+                    if _ag == _spik_avd_s3 and _hl_g:
                         st.session_state[f"sel_v3_{gid}_{_ag}"] = {int(_hl_g[0]["StartNr"])}
                     else:
                         _inom9 = [h for h in _hl_g if int(h.get("StreckRank", 99) or 99) <= 9]
-                        _val_g = _inom9[:_k_g]
-                        if len(_val_g) < _k_g:
-                            _val_g += [h for h in _hl_g if int(h["StartNr"]) not in {int(z["StartNr"]) for z in _val_g}][:_k_g - len(_val_g)]
+                        _pool_s3 = _inom9 + [h for h in _hl_g if h not in _inom9]
+                        _val_g, _ack_p = [], 0.0
+                        for _hs in _pool_s3:
+                            _val_g.append(_hs)
+                            _ack_p += float(_hs.get("OddsPct", _hs.get("StakeDistributionPercent", 0)) or 0)
+                            if (_ack_p >= 74.0 and len(_val_g) >= 2) or len(_val_g) >= 6:
+                                break
                         st.session_state[f"sel_v3_{gid}_{_ag}"] = {int(x["StartNr"]) for x in _val_g}
 
                 st.session_state[f"r_gar1_{gid}"] = True
