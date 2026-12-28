@@ -3683,7 +3683,7 @@ with flik_bygg:
                     _spik_sc_map[_ag] = _sc_g
 
                 _ord_g = sorted(_avd_lista_g, key=lambda a: -_spik_sc_map[a])
-                _antal_mall = [1, 1, 3, 3, 3, 4, 6, 6][:_n_avd_tot]
+                _antal_mall = [1, 2, 2, 3, 3, 4, 5, 5][:_n_avd_tot]
                 for _pi_g, _ag in enumerate(_ord_g):
                     _hl_g = _hl_map[_ag]
                     _k_g = _antal_mall[_pi_g]
@@ -3698,7 +3698,7 @@ with flik_bygg:
 
                 st.session_state[f"r_gar1_{gid}"] = True
                 st.session_state[f"r_int_{gid}"] = True
-                st.session_state[f"u_min_{gid}"] = 30000
+                st.session_state[f"u_min_{gid}"] = 10000
                 st.session_state[f"auto_b_{gid}"] = True
                 st.rerun()
 
