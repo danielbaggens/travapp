@@ -3219,6 +3219,8 @@ with flik_bygg:
         r_snitt_chk = rc_b2.checkbox("Snittrank", value=False, key=f"r_srk_{gid}")
         r_poang = rc_b2.checkbox("Poäng", value=False, key=f"r_pg_{gid}")
         r_garanti1 = rc_b1.checkbox("🛡️ Garanti (max 1 fel)", value=False, key=f"r_gar1_{gid}")
+        r_facit_500k = rc_b1.checkbox("💎 Facit 500K+ (Spår 32-55 • Rank 24-37 • ≤167%)", value=False, key=f"r_f500_{gid}")
+        r_facit_30k = rc_b2.checkbox("🎯 Facit 30K+ (Spår 30-54 • Rank 20-33 • ≤193%)", value=False, key=f"r_f30_{gid}")
         if r_snitt_chk:
             csr1, csr2 = st.columns(2, gap="small")
             min_sr = csr1.number_input("Min snitt", 1, 150, 7, key=f"min_sr_{gid}")
@@ -3277,7 +3279,7 @@ with flik_bygg:
         bool(r_rank), len(_fast_sum),
         bool(r_int), str(st.session_state.get(f"hpt_intv_cfg_{gid}", {})),
         bool(r_katv), str(st.session_state.get(f"hpt_kat_cfg_{gid}", {})),
-        bool(r_garanti1),
+        bool(r_garanti1), bool(r_facit_500k), bool(r_facit_30k),
         str({f: (st.session_state.get(f"int_on_{gid}_{f}"), st.session_state.get(f"int_mn_{gid}_{f}"), st.session_state.get(f"int_mx_{gid}_{f}")) for f in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"]})
     )
     _cache_res_key = f"red_cache_v2_{gid}"
@@ -3382,6 +3384,25 @@ with flik_bygg:
                     p_prod = math.prod(max(h.get("StakeDistributionPercent", 0.5) / 100.0, 0.001) for h in rad)
                     r_utd = int((oms_est * aterbet) * min(1.0, 1.0 / max(p_prod * (oms_est / max(radpris, 0.1)), 1.0)))
                     godkanda_rader.append((rad, r_utd, p_prod))
+
+        if (r_facit_500k or r_facit_30k) and godkanda_rader:
+            _sp_min, _sp_max = (32, 55) if r_facit_500k else (30, 54)
+            _rk_min, _rk_max = (24, 37) if r_facit_500k else (20, 33)
+            _pct_max = 167.0 if r_facit_500k else 193.0
+            _sk_min = 2 if r_facit_500k else 1
+            _vp_min = 3 if r_facit_500k else 2
+            _filtr_f = []
+            for _it_f in godkanda_rader:
+                _rad_f = _it_f[0]
+                if len(_rad_f) == 7:
+                    if not (_sp_min <= sum(int(h["StartNr"]) for h in _rad_f) <= _sp_max): continue
+                    if not (_rk_min <= sum(int(h.get("StreckRank", 5) or 5) for h in _rad_f) <= _rk_max): continue
+                    if sum(float(h.get("StakeDistributionPercent", 0) or 0) for h in _rad_f) > _pct_max: continue
+                if sum(1 for h in _rad_f if int(h.get("StreckRank", 99) or 99) == 1) > 3: continue
+                if sum(1 for h in _rad_f if float(h.get("StakeDistributionPercent", 0) or 0) < 10.0) < _sk_min: continue
+                if sum(1 for h in _rad_f if float(h.get("DiffPct", 0) or 0) > 0) < _vp_min: continue
+                _filtr_f.append(_it_f)
+            godkanda_rader = _filtr_f
 
         if r_garanti1 and len(godkanda_rader) > 1:
             kand_g = sorted(godkanda_rader, key=lambda x: -x[2])
@@ -3683,7 +3704,7 @@ with flik_bygg:
                     _spik_sc_map[_ag] = _sc_g
 
                 _ord_g = sorted(_avd_lista_g, key=lambda a: -_spik_sc_map[a])
-                _antal_mall = [1, 2, 2, 3, 3, 4, 5, 5][:_n_avd_tot]
+                _antal_mall = [1, 2, 3, 3, 4, 5, 6, 6][:_n_avd_tot]
                 for _pi_g, _ag in enumerate(_ord_g):
                     _hl_g = _hl_map[_ag]
                     _k_g = _antal_mall[_pi_g]
@@ -3697,8 +3718,7 @@ with flik_bygg:
                         st.session_state[f"sel_v3_{gid}_{_ag}"] = {int(x["StartNr"]) for x in _val_g}
 
                 st.session_state[f"r_gar1_{gid}"] = True
-                st.session_state[f"r_int_{gid}"] = True
-                st.session_state[f"u_min_{gid}"] = 10000
+                st.session_state[f"r_f30_{gid}"] = True
                 st.session_state[f"auto_b_{gid}"] = True
                 st.rerun()
 
