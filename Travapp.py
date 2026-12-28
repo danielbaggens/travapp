@@ -3218,6 +3218,7 @@ with flik_bygg:
         r_utg_chk = rc_b2.checkbox("Utgångar", value=bool(anvand_utg and utg_val), key=f"r_utg_{gid}")
         r_snitt_chk = rc_b2.checkbox("Snittrank", value=False, key=f"r_srk_{gid}")
         r_poang = rc_b2.checkbox("Poäng", value=False, key=f"r_pg_{gid}")
+        r_garanti1 = rc_b1.checkbox("🛡️ Garanti (max 1 fel)", value=False, key=f"r_gar1_{gid}")
         if r_snitt_chk:
             csr1, csr2 = st.columns(2, gap="small")
             min_sr = csr1.number_input("Min snitt", 1, 150, 7, key=f"min_sr_{gid}")
@@ -3276,6 +3277,7 @@ with flik_bygg:
         bool(r_rank), len(_fast_sum),
         bool(r_int), str(st.session_state.get(f"hpt_intv_cfg_{gid}", {})),
         bool(r_katv), str(st.session_state.get(f"hpt_kat_cfg_{gid}", {})),
+        bool(r_garanti1),
         str({f: (st.session_state.get(f"int_on_{gid}_{f}"), st.session_state.get(f"int_mn_{gid}_{f}"), st.session_state.get(f"int_mx_{gid}_{f}")) for f in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"]})
     )
     _cache_res_key = f"red_cache_v2_{gid}"
@@ -3380,6 +3382,27 @@ with flik_bygg:
                     p_prod = math.prod(max(h.get("StakeDistributionPercent", 0.5) / 100.0, 0.001) for h in rad)
                     r_utd = int((oms_est * aterbet) * min(1.0, 1.0 / max(p_prod * (oms_est / max(radpris, 0.1)), 1.0)))
                     godkanda_rader.append((rad, r_utd, p_prod))
+
+        if r_garanti1 and len(godkanda_rader) > 1:
+            kand_g = sorted(godkanda_rader, key=lambda x: -x[2])
+            n_avd_g = len(kand_g[0][0])
+            valda_g, tackta_nrs = [], set()
+            alla_nrs = [tuple(int(h["StartNr"]) for h in item[0]) for item in kand_g]
+            alla_set = set(alla_nrs)
+            for idx_g, item_g in enumerate(kand_g):
+                rn_g = alla_nrs[idx_g]
+                if rn_g in tackta_nrs:
+                    continue
+                valda_g.append(item_g)
+                tackta_nrs.add(rn_g)
+                for avd_i in range(n_avd_g):
+                    for h_alt in valda_hastar[avd_i]:
+                        nr_alt = int(h_alt["StartNr"])
+                        if nr_alt != rn_g[avd_i]:
+                            granne = rn_g[:avd_i] + (nr_alt,) + rn_g[avd_i + 1:]
+                            if granne in alla_set:
+                                tackta_nrs.add(granne)
+            godkanda_rader = valda_g
 
         st.session_state[_cache_res_key] = {
             "sig": _red_sig,
@@ -3633,6 +3656,51 @@ with flik_bygg:
                     for a, nr, _, _ in _enkelrad_lista:
                         st.session_state[f"sel_v3_{gid}_{a}"] = {nr}
                     st.rerun()
+
+            if st.button("🛡️ Bygg Garanti-ram (~100 kr, max 1 fel • 0 spikar i Volt)", key=f"btn_gar_100_{gid}", use_container_width=True):
+                _avd_lista_g = sorted(lopp_info.keys())
+                _n_avd_tot = len(_avd_lista_g)
+                _spik_sc_map = {}
+                _hl_map = {}
+                for _ag in _avd_lista_g:
+                    _hl_g = [dict(h) for h in lopp_info[_ag]["hastar"].values() if not h.get("Struken")]
+                    _hl_g.sort(key=lambda x: int(x.get("AutoRank", 99)))
+                    _hl_map[_ag] = _hl_g
+                    if not _hl_g:
+                        _spik_sc_map[_ag] = -999.0
+                        continue
+                    _er1 = _hl_g[0]
+                    _fav = max(_hl_g, key=lambda x: float(x.get("StakeDistributionPercent", 0) or 0))
+                    _sc_g = float(_er1.get("EgenPoang", 0) or 0)
+                    if lopp_info[_ag].get("startmetod", "Auto") == "Volt":
+                        _sc_g -= 45.0
+                    if len(_hl_g) <= 9: _sc_g += 10.0
+                    elif len(_hl_g) == 10: _sc_g += 5.0
+                    elif len(_hl_g) >= 12: _sc_g -= 10.0
+                    _sc_g += float(_er1.get("DiffPct", 0) or 0) * 1.1
+                    if int(_fav.get("StartNr", 1)) >= 8 or int(_er1.get("StartNr", 1)) >= 8:
+                        _sc_g -= 15.0
+                    _spik_sc_map[_ag] = _sc_g
+
+                _ord_g = sorted(_avd_lista_g, key=lambda a: -_spik_sc_map[a])
+                _antal_mall = [1, 1, 3, 3, 3, 4, 6, 6][:_n_avd_tot]
+                for _pi_g, _ag in enumerate(_ord_g):
+                    _hl_g = _hl_map[_ag]
+                    _k_g = _antal_mall[_pi_g]
+                    if _k_g == 1 and _hl_g:
+                        st.session_state[f"sel_v3_{gid}_{_ag}"] = {int(_hl_g[0]["StartNr"])}
+                    else:
+                        _inom9 = [h for h in _hl_g if int(h.get("StreckRank", 99) or 99) <= 9]
+                        _val_g = _inom9[:_k_g]
+                        if len(_val_g) < _k_g:
+                            _val_g += [h for h in _hl_g if int(h["StartNr"]) not in {int(z["StartNr"]) for z in _val_g}][:_k_g - len(_val_g)]
+                        st.session_state[f"sel_v3_{gid}_{_ag}"] = {int(x["StartNr"]) for x in _val_g}
+
+                st.session_state[f"r_gar1_{gid}"] = True
+                st.session_state[f"r_int_{gid}"] = True
+                st.session_state[f"u_min_{gid}"] = 30000
+                st.session_state[f"auto_b_{gid}"] = True
+                st.rerun()
 
             _snabb_vals = list(range(50, 550, 50))
             _sn_cols = st.columns(len(_snabb_vals), gap="small")
