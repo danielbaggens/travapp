@@ -947,11 +947,22 @@ def _cacha_mall_xml(mall_sokvag, mtime_val):
                     f_namn = _map_falt(prop_r.text)
                     v_set = _las_vinnare_set(elem)
                     if v_set:
+                        _sv_m = {
+                            "StakeShareRank": "Spelarnas rank: Insatsf\u00f6rdelning", "VinnarOddsRank": "Spelarnas rank: Vinnarodds",
+                            "RankATG": "\u00d6vrigt: ATG-rank", "RankOwn": "\u00d6vrigt: Egen rank", "StartNr": "Startnummer",
+                            "StartPoang": "\u00d6vrigt: Po\u00e4ng", "StakeDistributionPercent": "Insatsf\u00f6rdelning (%)",
+                            "VinnarOdds": "Vinnarodds", "TotalEarnings": "Intj\u00e4nat: Totalt", "TotalEarningsMean": "Intj\u00e4nat: Snitt totalt",
+                            "EarningsMeanLast5": "Intj\u00e4nat: Snitt senaste 5", "EarningsMeanLast3": "Intj\u00e4nat: Snitt senaste 3",
+                            "PercentFirstPlaceTotal": "Placering: Andel totalt", "PercentTop3Total": "Plats: Andel totalt",
+                            "MeanPlaceLast5": "Placering: Snitt senaste 5", "MeanPlaceLast3": "Placering: Snitt senaste 3",
+                            "RecordTime": "Rekord: Aktuell distans", "RecordWeighedTotal": "Rekord: V\u00e4gt totalt",
+                            "RecordWeighedLast5": "Rekord: V\u00e4gt senaste 5", "RecordWeighedLast3": "Rekord: V\u00e4gt senaste 3"
+                        }
                         gr_out.append({
                             "aktiv": True, "falt": f_namn,
                             "min": float(lo_el.text), "max": float(hi_el.text),
                             "vinnare": v_set, "lopp": _las_lopp_set(elem),
-                            "namn": f"{f_namn} [{lo_el.text}-{hi_el.text}] -> {sorted(list(v_set))}"
+                            "namn": f"{_sv_m.get(f_namn, f_namn)} [{lo_el.text}-{hi_el.text}] -> {sorted(list(v_set))}"
                         })
     except Exception:
         pass
@@ -1893,8 +1904,14 @@ with flik_bygg:
                 b_low = tavlings_bana.lower()
                 if any(b in b_low for b in ["gävle", "eskilstuna", "bollnäs", "hagmyren", "romme"]) and "Spetsbud" in taggar:
                     taggar.append("Kort upplopp (+)")
-                elif any(b in b_low for b in ["åby", "skellefteå"]) and "auto" in sm_lopp and int(nr_a) in (1, 8, 9):
-                    taggar.append("Open Stretch (+)")
+                elif "åby" in b_low and "auto" in sm_lopp and int(nr_a) in (2, 8, 9):
+                    taggar.append("Åby Open Stretch (+)")
+                elif "skellefteå" in b_low and "auto" in sm_lopp and int(nr_a) == 1:
+                    taggar.append("Skellefteå Spår 1 Spets (+)")
+                if "volt" in sm_lopp and "¢¢" in str(h_a.get("Skor", "")):
+                    taggar.append("Barfota Volt (31% galopprisk -)")
+                if "auto" in sm_lopp and h_a.get("Vagn") == "Vanlig" and starter and "am" in str(starter[0][5] if len(starter[0]) > 5 else "").lower():
+                    taggar.append("Vagnbyte Bike -> Vanlig (7.6% -)")
                 elif any(b in b_low for b in ["axevalla", "halmstad", "solvalla"]) and dist_lopp >= 2140 and int(nr_a) >= 6 and h_a.get("PercentTop3Total", 0) >= 35:
                     taggar.append("Långt upplopp (+)")
 
@@ -2898,6 +2915,18 @@ with flik_bygg:
                 for mf in nya_mf: open(os.path.join(mall_mapp, mf.name), "wb").write(mf.getbuffer())
                 st.success("Mallar sparade!")
 
+        HPT_SV_NAMN = {
+            "StakeShareRank": "Spelarnas rank: Insatsf\u00f6rdelning", "StakeDistributionShare": "Spelarnas rank: Insatsf\u00f6rdelning",
+            "VinnarOddsRank": "Spelarnas rank: Vinnarodds", "RankATG": "\u00d6vrigt: ATG-rank", "RankMean": "\u00d6vrigt: Snittrank",
+            "RankOwn": "\u00d6vrigt: Egen rank", "StartNr": "\u00d6vrigt: Sp\u00e5rrank", "StartPoang": "\u00d6vrigt: Po\u00e4ng",
+            "Streckbarhet": "Spelarnas rank: Streckbarhet", "RecordTime": "Rekord: Aktuell distans", "RecordWeighedTotal": "Rekord: V\u00e4gt totalt",
+            "RecordWeighedLast5": "Rekord: V\u00e4gt senaste 5", "RecordWeighedLast3": "Rekord: V\u00e4gt senaste 3",
+            "TotalEarnings": "Intj\u00e4nat: Totalt", "TotalEarningsMean": "Intj\u00e4nat: Snitt totalt", "EarningsMeanThisYear": "Intj\u00e4nat: Snitt i \u00e5r",
+            "EarningsMeanLast5": "Intj\u00e4nat: Snitt senaste 5", "EarningsMeanLast3": "Intj\u00e4nat: Snitt senaste 3",
+            "MeanPlaceLast5": "Placering: Snitt senaste 5", "MeanPlaceLast3": "Placering: Snitt senaste 3",
+            "PercentFirstPlaceTotal": "Placering: Andel totalt", "PercentTop3Total": "Plats: Andel totalt",
+            "StakeDistributionPercent": "Insatsf\u00f6rdelning (%)", "VinnarOdds": "Vinnarodds", "IntjanatKr": "Intj\u00e4nat (kr)"
+        }
         RR_FALT = ["StakeShareRank", "VinnarOddsRank", "RankATG", "RankOwn", "StartNr", "StartPoang", "Streckbarhet", "RecordTime", "RecordWeighedTotal", "TotalEarningsMean", "PercentFirstPlaceTotal", "PercentTop3Total"]
         for irr, rreg in enumerate(list(rr_lista)):
             rc_r = st.columns([0.35, 1.4, 2.2, 0.7, 0.7, 1.8, 0.75, 0.55], gap="small")
@@ -2974,6 +3003,12 @@ with flik_bygg:
                 gr_in, _ = las_alla_mallregler_komplett(os.path.join(mall_mapp, val_gim))
                 egna_gi.extend(gr_in); st.rerun()
 
+        HPT_SV_GRP = {
+            "StartNr": "Startnummer", "RankATG": "ATG-rank", "StakeDistributionPercent": "Insatsf\u00f6rdelning (%)",
+            "VinnarOdds": "Vinnarodds", "StartPoang": "Po\u00e4ng", "RankOwn": "Egen rank",
+            "Streckbarhet": "Streckbarhet", "PercentFirstPlaceTotal": "Placering: Andel totalt",
+            "PercentTop3Total": "Plats: Andel totalt", "RecordTime": "Rekord: Aktuell distans", "IntjanatKr": "Intj\u00e4nat: Totalt"
+        }
         FALT_VAL = ["StartNr", "RankATG", "StakeDistributionPercent", "VinnarOdds", "StartPoang", "RankOwn", "Streckbarhet", "PercentFirstPlaceTotal", "PercentTop3Total", "RecordTime", "IntjanatKr"]
         for ig, rg in enumerate(list(egna_gi)):
             rc_g = st.columns([0.35, 1.4, 2.2, 0.7, 0.7, 1.8, 0.75, 0.55], gap="small")
@@ -3204,17 +3239,17 @@ with flik_bygg:
         r_garanti1 = rc_b1.checkbox("🛡️ Garanti (max 1 fel)", value=False, key=f"r_gar1_{gid}")
         r_facit_500k = rc_b1.checkbox("💎 Facit 500K+ (Spår 32-55 • Rank 24-37 • ≤167%)", value=False, key=f"r_f500_{gid}")
         r_facit_30k = rc_b2.checkbox("🎯 Facit 30K+ (Spår 30-54 • Rank 20-33 • ≤193%)", value=False, key=f"r_f30_{gid}")
-        with st.expander("?? M?linsats, Flerbong & Chansv?rdeskvot (HPT)", expanded=False):
+        with st.expander("💰 Målinsats, Flerbong & Chansvärdeskvot (HPT)", expanded=False):
             _c_cv1, _c_cv2 = st.columns([3, 2])
-            r_use_cv = _c_cv1.checkbox("Ta bort rader med chansv?rdeskvot under (%)", value=False, key=f"r_cv_{gid}")
+            r_use_cv = _c_cv1.checkbox("Ta bort rader med chansvärdeskvot under (%)", value=False, key=f"r_cv_{gid}")
             r_min_cv = _c_cv2.number_input("Min kvot %", 0.0, 500.0, 80.0, 5.0, key=f"min_cv_{gid}", label_visibility="collapsed")
             _c_mv1, _c_mv2 = st.columns([3, 2])
-            r_use_mv = _c_mv1.checkbox("Spela flerbong f?r att n? m?lvinst (kr)", value=False, key=f"r_mv_{gid}")
-            r_mal_vinst = _c_mv2.number_input("M?lvinst kr", 0, 5000000, 10000, 1000, key=f"mal_v_{gid}", label_visibility="collapsed")
+            r_use_mv = _c_mv1.checkbox("Spela flerbong för att nå målvinst (kr)", value=False, key=f"r_mv_{gid}")
+            r_mal_vinst = _c_mv2.number_input("Målvinst kr", 0, 5000000, 10000, 1000, key=f"mal_v_{gid}", label_visibility="collapsed")
             _c_mi1, _c_mi2 = st.columns([3, 2])
-            r_use_mi = _c_mi1.checkbox("Anpassa till M?linsats med flerbong / kapning (kr)", value=False, key=f"r_mi_{gid}")
-            r_mal_ins = _c_mi2.number_input("M?linsats kr", 0.0, 50000.0, 190.0, 10.0, key=f"mal_i_{gid}", label_visibility="collapsed")
-            st.caption("Om systemet blir billigare ?n m?linsatsen (t.ex. 146,40 kr av 190 kr) l?ggs 2x flerbong p? de mest spelv?rda raderna i st?llet f?r Harry Boy.")
+            r_use_mi = _c_mi1.checkbox("Anpassa till Målinsats med flerbong / kapning (kr)", value=False, key=f"r_mi_{gid}")
+            r_mal_ins = _c_mi2.number_input("Målinsats kr", 0.0, 50000.0, 190.0, 10.0, key=f"mal_i_{gid}", label_visibility="collapsed")
+            st.caption("Om systemet blir billigare än målinsatsen (t.ex. 146,40 kr av 190 kr) läggs 2x flerbong på de mest spelvärda raderna i stället för Harry Boy.")
         if r_snitt_chk:
             csr1, csr2 = st.columns(2, gap="small")
             min_sr = csr1.number_input("Min snitt", 1, 150, 7, key=f"min_sr_{gid}")
