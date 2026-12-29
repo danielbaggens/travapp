@@ -1507,6 +1507,26 @@ with flik_bygg:
                 except Exception: pass
         conn = sqlite3.connect(db_fil)
         c = conn.cursor()
+        ny_db_fil = os.path.join(bas_mapp, "atg_alla_lopp_2013_2026.db")
+        ny_stall_30d, ny_hast_sen = {}, {}
+        if os.path.exists(ny_db_fil):
+            try:
+                _cn2 = sqlite3.connect(ny_db_fil)
+                _gr30 = (dt_tavling - timedelta(days=30)).strftime("%Y-%m-%d")
+                for _tr_n, _pl_n in _cn2.execute("SELECT tranare, placering FROM alla_starter WHERE datum >= ? AND datum < ? AND tranare != ''", (_gr30, str(tavlings_datum)[:10])).fetchall():
+                    _st_t = ny_stall_30d.setdefault(_tr_n.strip().lower(), [0, 0])
+                    _st_t[0] += 1
+                    if _pl_n == 1: _st_t[1] += 1
+                _hids = [str(h_x.get("HorseId") or "").split("/")[-1] for l_x in lopp_lista_in for h_x in l_x["hastar"].values() if h_x.get("HorseId")]
+                if _hids:
+                    _q_marks = ",".join("?" for _ in _hids)
+                    for _hid_r, _ds_r, _sm_r, _sk_r, _vg_r, _gl_r in _cn2.execute(f"SELECT hast_id, datum, startmetod, skor, vagn, galopp FROM alla_starter WHERE hast_id IN ({_q_marks}) AND datum < ? ORDER BY datum DESC", _hids + [str(tavlings_datum)[:10]]).fetchall():
+                        _hk_c = str(_hid_r).split("/")[-1]
+                        if _hk_c not in ny_hast_sen:
+                            ny_hast_sen[_hk_c] = (_ds_r, _sm_r, _sk_r, _vg_r, _gl_r)
+                _cn2.close()
+            except Exception:
+                pass
         c.execute("CREATE TABLE IF NOT EXISTS hast_statistik (horse_id TEXT PRIMARY KEY, namn TEXT, uppdaterad TEXT, raw_json TEXT)")
         c.execute("CREATE TABLE IF NOT EXISTS hast_starter (id INTEGER PRIMARY KEY AUTOINCREMENT, horse_id TEXT, datum TEXT, bana TEXT, spar TEXT, distans TEXT, startmetod TEXT, klass TEXT, lopp_namn TEXT, skor TEXT, placering TEXT, tid TEXT, odds TEXT, kusk TEXT, intjanat INTEGER, forstapris INTEGER, UNIQUE(horse_id, datum, bana))")
         c.execute("CREATE TABLE IF NOT EXISTS lopp_historik (game_id TEXT, avd INTEGER, datum TEXT, bana TEXT, speltyp TEXT, lopp_namn TEXT, klass TEXT, distans INTEGER, startmetod TEXT, prop_text TEXT, PRIMARY KEY (game_id, avd))")
@@ -3901,7 +3921,16 @@ with flik_bygg:
         c_st.execute("SELECT COUNT(*) FROM statistik_jens_kronikor")
         cnt_jens_db = c_st.fetchone()[0]
         conn_st.close()
-        st.info(f"📊 **Databasstatus:** **{cnt_omg_db}** historiska omgångar | **{cnt_lopp_db}** lopp | **{cnt_start_db}** häststarter | **{cnt_jens_db}** Statistik-Jens-krönikor sparade i `trav_statistik.db`.")
+        _ny_st_cnt = 0
+        _ny_db_p = os.path.join(bas_mapp, "atg_alla_lopp_2013_2026.db")
+        if os.path.exists(_ny_db_p):
+            try:
+                _c_tmp = sqlite3.connect(_ny_db_p)
+                _ny_st_cnt = _c_tmp.execute("SELECT COUNT(*) FROM alla_starter").fetchone()[0]
+                _c_tmp.close()
+            except Exception:
+                pass
+        st.info(f"📊 **Databasstatus:** **{cnt_omg_db:,}** historiska omgångar | **{cnt_start_db:,}** häststarter i `trav_statistik.db` + **{_ny_st_cnt:,}** nya vagn/sko/stallform-starter i `atg_alla_lopp_2013_2026.db` | **{cnt_jens_db}** Statistik-Jens-krönikor.".replace(",", " "))
 
         
 
