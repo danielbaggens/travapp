@@ -1930,6 +1930,11 @@ with flik_bygg:
                     taggar.append("Kort upplopp (+)")
                 elif "åby" in b_low and "auto" in sm_lopp and int(nr_a) in (2, 8, 9):
                     taggar.append("Åby Open Stretch (+)")
+                elif "jägersro" in b_low and "auto" in sm_lopp:
+                    if int(nr_a) in (1, 2, 3, 4):
+                        taggar.append("Jägersro framspår (+)")
+                    elif int(nr_a) in (7, 8):
+                        taggar.append("Jägersro ytterspår (-)")
                 elif "skellefteå" in b_low and "auto" in sm_lopp and int(nr_a) == 1:
                     taggar.append("Skellefteå Spår 1 Spets (+)")
                 if "volt" in sm_lopp and "¢¢" in str(h_a.get("Skor", "")):
