@@ -3,6 +3,34 @@ import sqlite3
 import re
 import io
 import streamlit as st
+_HPT_ALLA_SV = {
+    "StakeShareRank": "Spelarnas rank: Insatsf\u00f6rdelning",
+    "StakeDistributionShare": "Spelarnas rank: Insatsf\u00f6rdelning",
+    "VinnarOddsRank": "Spelarnas rank: Vinnarodds",
+    "RankATG": "\u00d6vrigt: ATG-rank",
+    "RankMean": "\u00d6vrigt: Snittrank",
+    "RankOwn": "\u00d6vrigt: Egen rank",
+    "StartNr": "Startnummer",
+    "StartPoang": "\u00d6vrigt: Po\u00e4ng",
+    "Streckbarhet": "Spelarnas rank: Streckbarhet",
+    "RecordTime": "Rekord: Aktuell distans",
+    "RecordWeighedTotal": "Rekord: V\u00e4gt totalt",
+    "RecordWeighedLast5": "Rekord: V\u00e4gt senaste 5",
+    "RecordWeighedLast3": "Rekord: V\u00e4gt senaste 3",
+    "TotalEarnings": "Intj\u00e4nat: Totalt",
+    "TotalEarningsMean": "Intj\u00e4nat: Snitt totalt",
+    "EarningsMeanThisYear": "Intj\u00e4nat: Snitt i \u00e5r",
+    "EarningsMeanLast5": "Intj\u00e4nat: Snitt senaste 5",
+    "EarningsMeanLast3": "Intj\u00e4nat: Snitt senaste 3",
+    "MeanPlaceLast5": "Placering: Snitt senaste 5",
+    "MeanPlaceLast3": "Placering: Snitt senaste 3",
+    "PercentFirstPlaceTotal": "Placering: Andel totalt",
+    "PercentTop3Total": "Plats: Andel totalt",
+    "StakeDistributionPercent": "Insatsf\u00f6rdelning (%)",
+    "VinnarOdds": "Vinnarodds",
+    "IntjanatKr": "Intj\u00e4nat (kr)"
+}
+
 import requests
 import itertools
 import json
@@ -2961,7 +2989,7 @@ with flik_bygg:
             rc_r = st.columns([0.35, 1.4, 2.2, 0.7, 0.7, 1.8, 0.75, 0.55], gap="small")
             rreg["aktiv"] = rc_r[0].checkbox("A", value=rreg.get("aktiv", True), key=f"rrr_akt_{gid}_{irr}", label_visibility="collapsed")
             cur_rf = rreg["falt"] if rreg["falt"] in RR_FALT else RR_FALT[0]
-            rreg["falt"] = rc_r[1].selectbox("Fält", RR_FALT, index=RR_FALT.index(cur_rf), key=f"rrr_fl_{gid}_{irr}", label_visibility="collapsed")
+            rreg["falt"] = rc_r[1].selectbox("Fält", RR_FALT, index=RR_FALT.index(cur_rf, format_func=lambda x: _HPT_ALLA_SV.get(x, x)), key=f"rrr_fl_{gid}_{irr}", label_visibility="collapsed")
             vw_c = rc_r[2].columns(len(lopp_lista) + 1, gap="small")
             for wi in range(len(lopp_lista) + 1):
                 ar_w = wi in rreg["vinnare"]
@@ -3048,7 +3076,7 @@ with flik_bygg:
             rc_g = st.columns([0.35, 1.4, 2.2, 0.7, 0.7, 1.8, 0.75, 0.55], gap="small")
             rg["aktiv"] = rc_g[0].checkbox("A", value=rg.get("aktiv", True), key=f"gi_akt_{gid}_{ig}", label_visibility="collapsed")
             cur_f = rg["falt"] if rg["falt"] in FALT_VAL else FALT_VAL[0]
-            rg["falt"] = rc_g[1].selectbox("Fält", FALT_VAL, index=FALT_VAL.index(cur_f), key=f"gi_fl_{gid}_{ig}", label_visibility="collapsed")
+            rg["falt"] = rc_g[1].selectbox("Fält", FALT_VAL, index=FALT_VAL.index(cur_f, format_func=lambda x: _HPT_ALLA_SV.get(x, x)), key=f"gi_fl_{gid}_{ig}", label_visibility="collapsed")
             vw_cols = rc_g[2].columns(len(lopp_lista) + 1, gap="small")
             for w_i in range(len(lopp_lista) + 1):
                 ar_w = w_i in rg["vinnare"]
