@@ -3024,12 +3024,17 @@ with flik_bygg:
                 egna_gi.extend(gr_in); st.rerun()
 
         HPT_SV_GRP = {
+            "StakeShareRank": "Spelarnas rank: Insatsf\u00f6rdelning",
+            "StakeDistributionShare": "Spelarnas rank: Insatsf\u00f6rdelning",
+            "VinnarOddsRank": "Spelarnas rank: Vinnarodds",
             "StartNr": "Startnummer", "RankATG": "ATG-rank", "StakeDistributionPercent": "Insatsf\u00f6rdelning (%)",
             "VinnarOdds": "Vinnarodds", "StartPoang": "Po\u00e4ng", "RankOwn": "Egen rank",
             "Streckbarhet": "Streckbarhet", "PercentFirstPlaceTotal": "Placering: Andel totalt",
-            "PercentTop3Total": "Plats: Andel totalt", "RecordTime": "Rekord: Aktuell distans", "IntjanatKr": "Intj\u00e4nat: Totalt"
+            "PercentTop3Total": "Plats: Andel totalt", "RecordTime": "Rekord: Aktuell distans",
+            "RecordWeighedTotal": "Rekord: V\u00e4gt totalt", "TotalEarningsMean": "Intj\u00e4nat: Snitt totalt",
+            "TotalEarnings": "Intj\u00e4nat: Totalt", "IntjanatKr": "Intj\u00e4nat: Totalt"
         }
-        FALT_VAL = ["StartNr", "RankATG", "StakeDistributionPercent", "VinnarOdds", "StartPoang", "RankOwn", "Streckbarhet", "PercentFirstPlaceTotal", "PercentTop3Total", "RecordTime", "IntjanatKr"]
+        FALT_VAL = ["StakeShareRank", "VinnarOddsRank", "StartNr", "RankATG", "StakeDistributionPercent", "VinnarOdds", "StartPoang", "RankOwn", "Streckbarhet", "PercentFirstPlaceTotal", "PercentTop3Total", "RecordTime", "IntjanatKr"]
         for ig, rg in enumerate(list(egna_gi)):
             rc_g = st.columns([0.35, 1.4, 2.2, 0.7, 0.7, 1.8, 0.75, 0.55], gap="small")
             rg["aktiv"] = rc_g[0].checkbox("A", value=rg.get("aktiv", True), key=f"gi_akt_{gid}_{ig}", label_visibility="collapsed")
