@@ -2758,23 +2758,6 @@ with flik_bygg:
                     box.appendChild(w);
                 });
             }
-            function groupAvdRows() {
-                const all14 = Array.from(doc.querySelectorAll('div[data-testid="stHorizontalBlock"]')).filter(b => b.children.length === 14);
-                if (all14.length < 2) return;
-                const firstW = all14[0].closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || all14[0];
-                if (firstW.parentElement && firstW.parentElement.classList.contains('trav-avd-scroll-wrap')) return;
-                const box = doc.createElement('div');
-                box.className = 'trav-avd-scroll-wrap';
-                firstW.parentElement.insertBefore(box, firstW);
-                all14.forEach(r => {
-                    const w = r.closest('div[data-testid="stLayoutWrapper"], div[data-testid="element-container"]') || r;
-                    box.appendChild(w);
-                });
-            }
-            setTimeout(groupAvdRows, 300);
-            setTimeout(groupAvdRows, 950);
-            setTimeout(groupOvRows, 250);
-            setTimeout(groupOvRows, 900);
             window.parent.addEventListener('resize', fixCardsDom);
         })();
         </script>""", height=0)
