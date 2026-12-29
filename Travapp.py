@@ -3204,6 +3204,17 @@ with flik_bygg:
         r_garanti1 = rc_b1.checkbox("🛡️ Garanti (max 1 fel)", value=False, key=f"r_gar1_{gid}")
         r_facit_500k = rc_b1.checkbox("💎 Facit 500K+ (Spår 32-55 • Rank 24-37 • ≤167%)", value=False, key=f"r_f500_{gid}")
         r_facit_30k = rc_b2.checkbox("🎯 Facit 30K+ (Spår 30-54 • Rank 20-33 • ≤193%)", value=False, key=f"r_f30_{gid}")
+        with st.expander("?? M?linsats, Flerbong & Chansv?rdeskvot (HPT)", expanded=False):
+            _c_cv1, _c_cv2 = st.columns([3, 2])
+            r_use_cv = _c_cv1.checkbox("Ta bort rader med chansv?rdeskvot under (%)", value=False, key=f"r_cv_{gid}")
+            r_min_cv = _c_cv2.number_input("Min kvot %", 0.0, 500.0, 80.0, 5.0, key=f"min_cv_{gid}", label_visibility="collapsed")
+            _c_mv1, _c_mv2 = st.columns([3, 2])
+            r_use_mv = _c_mv1.checkbox("Spela flerbong f?r att n? m?lvinst (kr)", value=False, key=f"r_mv_{gid}")
+            r_mal_vinst = _c_mv2.number_input("M?lvinst kr", 0, 5000000, 10000, 1000, key=f"mal_v_{gid}", label_visibility="collapsed")
+            _c_mi1, _c_mi2 = st.columns([3, 2])
+            r_use_mi = _c_mi1.checkbox("Anpassa till M?linsats med flerbong / kapning (kr)", value=False, key=f"r_mi_{gid}")
+            r_mal_ins = _c_mi2.number_input("M?linsats kr", 0.0, 50000.0, 190.0, 10.0, key=f"mal_i_{gid}", label_visibility="collapsed")
+            st.caption("Om systemet blir billigare ?n m?linsatsen (t.ex. 146,40 kr av 190 kr) l?ggs 2x flerbong p? de mest spelv?rda raderna i st?llet f?r Harry Boy.")
         if r_snitt_chk:
             csr1, csr2 = st.columns(2, gap="small")
             min_sr = csr1.number_input("Min snitt", 1, 150, 7, key=f"min_sr_{gid}")
@@ -3263,6 +3274,7 @@ with flik_bygg:
         bool(r_int), str(st.session_state.get(f"hpt_intv_cfg_{gid}", {})),
         bool(r_katv), str(st.session_state.get(f"hpt_kat_cfg_{gid}", {})),
         bool(r_garanti1), bool(r_facit_500k), bool(r_facit_30k),
+                    bool(r_use_cv), float(r_min_cv), bool(r_use_mv), int(r_mal_vinst), bool(r_use_mi), float(r_mal_ins),
         str({f: (st.session_state.get(f"int_on_{gid}_{f}"), st.session_state.get(f"int_mn_{gid}_{f}"), st.session_state.get(f"int_mx_{gid}_{f}")) for f in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"]})
     )
     _cache_res_key = f"red_cache_v2_{gid}"
@@ -3408,6 +3420,49 @@ with flik_bygg:
                                 tackta_nrs.add(granne)
             godkanda_rader = valda_g
 
+        # --- HPT: CHANSKVOT, MALVINST-FLERBONG & MALINSATS-UTJAMNING ---
+        if r_use_cv and godkanda_rader:
+            _cv_lim = float(r_min_cv) / 100.0
+            _ny_cv = []
+            for _it in godkanda_rader:
+                _po = 1.0
+                for _ho in _it[0]:
+                    _po *= max(float(_ho.get("OddsPct", _ho.get("StakeDistributionPercent", 1.0)) or 1.0) / 100.0, 0.001)
+                _ps = max(float(_it[2]), 1e-12)
+                if (_po / _ps) >= _cv_lim:
+                    _ny_cv.append(_it)
+            godkanda_rader = _ny_cv
+
+        if r_use_mv and godkanda_rader:
+            _mv_kr = float(r_mal_vinst)
+            _exp_mv = []
+            for _it in godkanda_rader:
+                _u_kr = max(float(_it[1]), 1.0)
+                _mult = min(10, max(1, int((_mv_kr + _u_kr - 1) // _u_kr))) if _u_kr < _mv_kr else 1
+                for _ in range(_mult):
+                    _exp_mv.append(_it)
+            godkanda_rader = _exp_mv
+
+        if r_use_mi and godkanda_rader and radpris > 0:
+            _max_enkel = int(float(r_mal_ins) // float(radpris))
+            if _max_enkel >= 1:
+                def _it_score(_it):
+                    _po = 1.0
+                    for _ho in _it[0]:
+                        _po *= max(float(_ho.get("OddsPct", _ho.get("StakeDistributionPercent", 1.0)) or 1.0) / 100.0, 0.001)
+                    return (_po ** 1.3) / max(float(_it[2]) ** 0.3, 1e-12)
+                godkanda_rader.sort(key=_it_score, reverse=True)
+                if len(godkanda_rader) > _max_enkel:
+                    godkanda_rader = godkanda_rader[:_max_enkel]
+                elif len(godkanda_rader) < _max_enkel:
+                    _bas_unika = list(godkanda_rader)
+                    _kvar = _max_enkel - len(godkanda_rader)
+                    _ix = 0
+                    while _kvar > 0 and _bas_unika:
+                        godkanda_rader.append(_bas_unika[_ix % len(_bas_unika)])
+                        _kvar -= 1
+                        _ix += 1
+
         st.session_state[_cache_res_key] = {
             "sig": _red_sig,
             "godkanda_rader": godkanda_rader,
@@ -3415,11 +3470,13 @@ with flik_bygg:
             "red_antal": len(godkanda_rader)
         }
 
+    from collections import Counter as _RadCounter
     rena_rader = [x[0] for x in godkanda_rader]
-    grupper = {}
-    for rad in rena_rader:
-        rn = [int(h["StartNr"]) for h in rad]
-        grupper.setdefault(tuple(rn[:-1]), set()).add(rn[-1])
+    _rad_counts = _RadCounter(tuple(int(h['StartNr']) for h in rad) for rad in rena_rader)
+    grupper_mult = {}
+    for _rn_t, _cnt_m in _rad_counts.items():
+        grupper_mult.setdefault((_cnt_m, _rn_t[:-1]), set()).add(_rn_t[-1])
+    grupper = {k[1]: v for k, v in grupper_mult.items()}
 
     with col_sys:
         red_antal = len(rena_rader)
@@ -3462,8 +3519,8 @@ with flik_bygg:
             nu = datetime.now(ZoneInfo("Europe/Stockholm"))
             ctag = {"V85": "v85Coupon", "V75": "v75Coupon", "V86": "v86Coupon", "GS75": "gs75Coupon", "V64": "v64Coupon", "V65": "v65Coupon", "V5": "v5Coupon", "V4": "v4Coupon"}.get(speltyp, f"{speltyp.lower()}Coupon")
             xml_d = ['<?xml version="1.0" encoding="utf-8"?>', f'<issuer xmlns:xsi="http://w3.org" xmlns:xsd="http://w3.org" company="Travapp" product="Travapp" version="1.0" createddate="{nu.strftime("%Y-%m-%d")}" createdtime="{nu.strftime("%H:%M:%S")}" schemaversion="ATG File Betting XSD ver 1.8"><betcoupons>']
-            for idx, (pref, sset) in enumerate(grupper.items(), start=1):
-                xml_d.append(f'<{ctag} couponid="{idx}" date="{_d_xml}" betmultiplier="{flerbong_mult}">')
+            for idx, ((_m_c, pref), sset) in enumerate(grupper_mult.items(), start=1):
+                xml_d.append(f'<{ctag} couponid="{idx}" date="{_d_xml}" betmultiplier="{max(int(flerbong_mult), int(_m_c))}">')
                 for li, val in enumerate(list(pref) + [sset], start=1):
                     vset = val if isinstance(val, set) else {val}
                     xml_d.append(f'<leg legno="{li}" marks="{"".join("1" if (i + 1) in vset else "0" for i in range(15))}" />')
