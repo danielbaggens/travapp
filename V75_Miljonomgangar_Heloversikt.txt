@@ -1,0 +1,246 @@
+SAMMANSTALLNING AV SAMTLIGA 26 RENA V75-MILJONOMGANGAR (> 1 000 000 KR, 0 V85)
+==========================================================================================================
+Startmetod: Auto = 128 lopp | Volt = 54 lopp
+Distans:    Kort = 0 | Medel = 182 | Lang = 0
+
+KLASSFORDELNING I MILJONOMGANGAR (ANTAL LOPP & ANDEL SKRALLAR < 10 %):
+  - Ovrig V75-klass     : 182 lopp (varav 91 skrallar < 10 % = 50.0 %)
+
+Flest segrar i miljonomgangar (Kusk):    magnus a djuse (14), carl johan jepson (13), ulf ohlsson (10), rikard n skoglund (8), stefan persson (7), örjan kihlström (6), marcus lilius (5), johan untersteiner (5)
+
+==========================================================================================================
+
+OMGANG: 2024-02-10 | Åby | Beraknad 7-utd: ~53 998 135 kr | Strecksumma: 37 | ER-summa: 36 | Sparsumma: 37
+  Avd 1: Ovrig V75-klass   2140m Volt (13 st) -> Nr  6 | Streck #7  | ER #6  |   6.7% | Kusk: ulf ohlsson | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  5 | Streck #1  | ER #1  |  29.7% | Kusk: stefan persson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (11 st) -> Nr  6 | Streck #2  | ER #2  |  11.2% | Kusk: jevgeni ivanov | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (12 st) -> Nr  3 | Streck #2  | ER #3  |  27.1% | Kusk: dante kolgjini | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (10 st) -> Nr  3 | Streck #10 | ER #10 |   0.4% | Kusk: svend dyhrberg | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (15 st) -> Nr  3 | Streck #5  | ER #4  |  10.2% | Kusk: erik adielsson | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (11 st) -> Nr 11 | Streck #10 | ER #10 |   1.2% | Kusk: sofie ericsson | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-02-25 | V75 | Beraknad 7-utd: ~1 378 418 kr | Strecksumma: 25 | ER-summa: 26 | Sparsumma: 41
+  Avd 1: Ovrig V75-klass   2140m Auto ( 7 st) -> Nr  4 | Streck #2  | ER #2  |  23.0% | Kusk: andreas peterson | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (11 st) -> Nr  7 | Streck #2  | ER #1  |  22.4% | Kusk: tomas pettersson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (12 st) -> Nr  7 | Streck #2  | ER #2  |  26.7% | Kusk: marcus lilius | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (11 st) -> Nr  3 | Streck #8  | ER #9  |   0.4% | Kusk: valentin prevost | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto ( 9 st) -> Nr  6 | Streck #2  | ER #3  |  14.4% | Kusk: jenny a björk | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (14 st) -> Nr  5 | Streck #8  | ER #7  |   4.6% | Kusk: marcus lilius | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  9 | Streck #1  | ER #2  |  34.9% | Kusk: magnus a djuse | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-03-03 | V75 | Beraknad 7-utd: ~1 208 359 kr | Strecksumma: 26 | ER-summa: 23 | Sparsumma: 31
+  Avd 1: Ovrig V75-klass   2140m Volt ( 9 st) -> Nr  6 | Streck #4  | ER #3  |  13.3% | Kusk: jorma kontio | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  1 | Streck #9  | ER #8  |   1.5% | Kusk: petter karlsson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto ( 9 st) -> Nr  6 | Streck #3  | ER #3  |  10.2% | Kusk: iina aho | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (10 st) -> Nr  7 | Streck #4  | ER #2  |   6.7% | Kusk: jonas bergdahl | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Volt (11 st) -> Nr  2 | Streck #2  | ER #1  |  12.1% | Kusk: magnus jakobsson | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (11 st) -> Nr  5 | Streck #1  | ER #1  |  52.2% | Kusk: kim eriksson | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (11 st) -> Nr  4 | Streck #3  | ER #5  |  15.0% | Kusk: jorma kontio | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-03-29 | Färjestad | Beraknad 7-utd: ~13 722 452 kr | Strecksumma: 40 | ER-summa: 33 | Sparsumma: 49
+  Avd 1: Ovrig V75-klass   2140m Volt (13 st) -> Nr 11 | Streck #8  | ER #8  |   2.1% | Kusk: jan silvén | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (14 st) -> Nr 13 | Streck #6  | ER #1  |   6.4% | Kusk: peter strömberg | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto ( 8 st) -> Nr  4 | Streck #2  | ER #2  |  37.1% | Kusk: carl johan jepson | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (13 st) -> Nr  1 | Streck #6  | ER #4  |   4.7% | Kusk: ole johan östre | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (11 st) -> Nr 10 | Streck #2  | ER #1  |  22.2% | Kusk: alex persson | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto ( 7 st) -> Nr  5 | Streck #1  | ER #2  |  47.1% | Kusk: oscar ginman | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Volt (15 st) -> Nr  5 | Streck #15 | ER #15 |   0.5% | Kusk: ulf ohlsson | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-04-28 | V75 | Beraknad 7-utd: ~5 150 971 kr | Strecksumma: 30 | ER-summa: 31 | Sparsumma: 54
+  Avd 1: Ovrig V75-klass   2140m Auto ( 8 st) -> Nr  5 | Streck #1  | ER #1  |  40.8% | Kusk: robert bergh | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Volt (14 st) -> Nr 11 | Streck #4  | ER #7  |  11.3% | Kusk: stefan persson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (11 st) -> Nr  9 | Streck #7  | ER #7  |   3.0% | Kusk: kevin oscarsson | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (12 st) -> Nr  1 | Streck #3  | ER #3  |  14.4% | Kusk: andré eklundh | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr 11 | Streck #6  | ER #4  |   2.6% | Kusk: ken ecce | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (11 st) -> Nr  7 | Streck #2  | ER #3  |  29.5% | Kusk: peter untersteiner | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr 10 | Streck #7  | ER #6  |   2.0% | Kusk: kevin oscarsson | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-06-29 | Färjestad | Beraknad 7-utd: ~1 127 591 kr | Strecksumma: 27 | ER-summa: 26 | Sparsumma: 43
+  Avd 1: Ovrig V75-klass   2140m Auto (12 st) -> Nr  5 | Streck #1  | ER #1  |  50.2% | Kusk: alessandro gocciadoro | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  8 | Streck #1  | ER #1  |  30.4% | Kusk: örjan kihlström | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (12 st) -> Nr  4 | Streck #4  | ER #5  |   6.8% | Kusk: jörgen westholm | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (14 st) -> Nr 15 | Streck #3  | ER #1  |  14.5% | Kusk: magnus a djuse | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr  3 | Streck #6  | ER #3  |   8.7% | Kusk: erik adielsson | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (12 st) -> Nr  3 | Streck #5  | ER #8  |   4.2% | Kusk: ulf ohlsson | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  5 | Streck #7  | ER #7  |   2.5% | Kusk: per linderoth | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-07-06 | Halmstad | Beraknad 7-utd: ~3 023 681 kr | Strecksumma: 28 | ER-summa: 24 | Sparsumma: 30
+  Avd 1: Ovrig V75-klass   2140m Volt (12 st) -> Nr  7 | Streck #2  | ER #4  |  15.8% | Kusk: stefan persson | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  4 | Streck #5  | ER #6  |   3.5% | Kusk: johan untersteiner | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto ( 8 st) -> Nr  1 | Streck #3  | ER #4  |  14.6% | Kusk: johan untersteiner | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (14 st) -> Nr  4 | Streck #7  | ER #2  |   5.9% | Kusk: simon helm | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr  4 | Streck #2  | ER #1  |  12.9% | Kusk: per nordström | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (12 st) -> Nr  9 | Streck #7  | ER #5  |   5.6% | Kusk: per lennartsson | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (11 st) -> Nr  1 | Streck #2  | ER #2  |  15.0% | Kusk: carl johan jepson | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-10-13 | V75 | Beraknad 7-utd: ~4 308 369 kr | Strecksumma: 29 | ER-summa: 24 | Sparsumma: 47
+  Avd 1: Ovrig V75-klass   2140m Auto (10 st) -> Nr  5 | Streck #2  | ER #2  |  20.3% | Kusk: stefan persson | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  2 | Streck #7  | ER #7  |   0.9% | Kusk: viktor brodin | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (12 st) -> Nr 11 | Streck #6  | ER #3  |   6.7% | Kusk: henrik johansson | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (15 st) -> Nr  5 | Streck #5  | ER #4  |   8.9% | Kusk: olof thorson | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Volt (10 st) -> Nr  7 | Streck #1  | ER #1  |  60.1% | Kusk: christoffer eriksson | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (12 st) -> Nr 12 | Streck #4  | ER #3  |   7.3% | Kusk: isabella jansson wiklund | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Volt (10 st) -> Nr  5 | Streck #4  | ER #4  |   7.8% | Kusk: joakim lövgren | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-10-19 | Örebro | Beraknad 7-utd: ~6 559 168 kr | Strecksumma: 31 | ER-summa: 33 | Sparsumma: 50
+  Avd 1: Ovrig V75-klass   2140m Volt (12 st) -> Nr  4 | Streck #5  | ER #5  |   5.1% | Kusk: claes sjöström | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (15 st) -> Nr 12 | Streck #7  | ER #7  |   5.4% | Kusk: andreas lövdal | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto ( 9 st) -> Nr  2 | Streck #3  | ER #3  |  14.8% | Kusk: magnus a djuse | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (11 st) -> Nr  1 | Streck #4  | ER #4  |   3.9% | Kusk: björn goop | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (11 st) -> Nr  6 | Streck #5  | ER #5  |   5.5% | Kusk: björn goop | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (15 st) -> Nr 15 | Streck #1  | ER #1  |  50.6% | Kusk: magnus a djuse | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr 10 | Streck #6  | ER #8  |   5.4% | Kusk: örjan kihlström | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-11-09 | Bergsåker | Beraknad 7-utd: ~27 372 700 kr | Strecksumma: 37 | ER-summa: 30 | Sparsumma: 54
+  Avd 1: Ovrig V75-klass   2140m Volt (12 st) -> Nr  1 | Streck #1  | ER #1  |  61.2% | Kusk: magnus a djuse | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Volt (14 st) -> Nr  7 | Streck #8  | ER #9  |   2.2% | Kusk: mats e djuse | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (12 st) -> Nr  3 | Streck #2  | ER #2  |   8.2% | Kusk: ulf ohlsson | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (13 st) -> Nr 12 | Streck #9  | ER #6  |   2.8% | Kusk: marcus lilius | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr 12 | Streck #6  | ER #4  |   7.3% | Kusk: örjan kihlström | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (12 st) -> Nr 11 | Streck #8  | ER #4  |   1.5% | Kusk: kristian lindberg | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  8 | Streck #3  | ER #4  |  17.4% | Kusk: daniel wäjersten | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-11-30 | Solvalla | Beraknad 7-utd: ~3 440 419 kr | Strecksumma: 28 | ER-summa: 28 | Sparsumma: 34
+  Avd 1: Ovrig V75-klass   2140m Volt (12 st) -> Nr  9 | Streck #8  | ER #7  |   1.0% | Kusk: carl johan jepson | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  3 | Streck #1  | ER #1  |  34.5% | Kusk: magnus a djuse | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto ( 9 st) -> Nr  9 | Streck #2  | ER #1  |  27.2% | Kusk: magnus a djuse | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (12 st) -> Nr  2 | Streck #3  | ER #4  |  17.6% | Kusk: petter lundberg | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (11 st) -> Nr  2 | Streck #1  | ER #1  |  24.0% | Kusk: ulf ohlsson | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (14 st) -> Nr  3 | Streck #12 | ER #13 |   0.4% | Kusk: andreas lövdal | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Volt (11 st) -> Nr  6 | Streck #1  | ER #1  |  30.8% | Kusk: ulf ohlsson | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-12-28 | Halmstad | Beraknad 7-utd: ~10 928 421 kr | Strecksumma: 30 | ER-summa: 22 | Sparsumma: 32
+  Avd 1: Ovrig V75-klass   2140m Auto (12 st) -> Nr  7 | Streck #7  | ER #5  |   6.3% | Kusk: dwight pieters | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (11 st) -> Nr  2 | Streck #1  | ER #1  |  22.6% | Kusk: christoffer eriksson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (10 st) -> Nr  5 | Streck #7  | ER #4  |   0.9% | Kusk: johan untersteiner | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (11 st) -> Nr  3 | Streck #3  | ER #1  |  14.3% | Kusk: stefan persson | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr  1 | Streck #8  | ER #8  |   2.0% | Kusk: andré eklundh | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (13 st) -> Nr 12 | Streck #3  | ER #1  |  11.1% | Kusk: thomas uhrberg | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  2 | Streck #1  | ER #2  |  33.9% | Kusk: hanna lähdekorpi | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2024-12-31 | Axevalla | Beraknad 7-utd: ~72 803 349 kr | Strecksumma: 36 | ER-summa: 35 | Sparsumma: 53
+  Avd 1: Ovrig V75-klass   2140m Volt (13 st) -> Nr 13 | Streck #2  | ER #2  |  20.3% | Kusk: tommy karlstedt | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  6 | Streck #2  | ER #3  |  17.1% | Kusk: carl johan jepson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Volt (15 st) -> Nr  8 | Streck #7  | ER #6  |   2.2% | Kusk: anders svanstedt | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (13 st) -> Nr 11 | Streck #3  | ER #3  |  11.8% | Kusk: jorma kontio | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr 10 | Streck #4  | ER #4  |   8.8% | Kusk: christoffer eriksson | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (15 st) -> Nr  4 | Streck #10 | ER #10 |   1.0% | Kusk: per lennartsson | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Volt (15 st) -> Nr  1 | Streck #8  | ER #7  |   2.6% | Kusk: erlend rennesvik | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2025-01-04 | Färjestad | Beraknad 7-utd: ~25 173 051 kr | Strecksumma: 35 | ER-summa: 44 | Sparsumma: 42
+  Avd 1: Ovrig V75-klass   2140m Volt (13 st) -> Nr 10 | Streck #1  | ER #1  |  53.5% | Kusk: mats e djuse | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (11 st) -> Nr  5 | Streck #11 | ER #10 |   0.3% | Kusk: adam ivarsson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (11 st) -> Nr  3 | Streck #2  | ER #3  |  19.5% | Kusk: johan untersteiner | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (14 st) -> Nr 11 | Streck #2  | ER #2  |  15.4% | Kusk: cato antonsen | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr  1 | Streck #2  | ER #8  |  18.4% | Kusk: mats e djuse | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (11 st) -> Nr  5 | Streck #9  | ER #11 |   3.1% | Kusk: carl johan jepson | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  7 | Streck #8  | ER #9  |   2.6% | Kusk: ulf ohlsson | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2025-02-15 | Åby | Beraknad 7-utd: ~2 064 069 kr | Strecksumma: 25 | ER-summa: 27 | Sparsumma: 26
+  Avd 1: Ovrig V75-klass   2140m Volt (11 st) -> Nr  2 | Streck #1  | ER #1  |  29.4% | Kusk: per oleg midtfjeld | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  3 | Streck #2  | ER #2  |  20.1% | Kusk: markus waldmüller | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto ( 9 st) -> Nr  6 | Streck #2  | ER #4  |  11.0% | Kusk: carl johan jepson | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (14 st) -> Nr  2 | Streck #1  | ER #1  |  24.1% | Kusk: wilma karlsson | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr  4 | Streck #4  | ER #4  |   7.2% | Kusk: stefan persson | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (14 st) -> Nr  4 | Streck #11 | ER #10 |   1.0% | Kusk: carl johan jepson | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (10 st) -> Nr  5 | Streck #4  | ER #5  |   6.9% | Kusk: victor rosleff | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2025-02-19 | V75 | Beraknad 7-utd: ~1 440 049 kr | Strecksumma: 28 | ER-summa: 24 | Sparsumma: 49
+  Avd 1: Ovrig V75-klass   2140m Auto (10 st) -> Nr  1 | Streck #1  | ER #1  |  71.0% | Kusk: åsbjørn tengsareid | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (11 st) -> Nr 11 | Streck #2  | ER #1  |  23.9% | Kusk: rikard n skoglund | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (11 st) -> Nr  1 | Streck #1  | ER #1  |  51.8% | Kusk: vidar hop | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (12 st) -> Nr  5 | Streck #2  | ER #1  |  23.3% | Kusk: vidar tjomsland | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr  9 | Streck #9  | ER #8  |   0.8% | Kusk: åke lindblom | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (12 st) -> Nr 12 | Streck #12 | ER #11 |   0.1% | Kusk: patrick larsen | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (11 st) -> Nr 10 | Streck #1  | ER #1  |  31.2% | Kusk: magnus a djuse | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2025-03-22 | Åby | Beraknad 7-utd: ~19 613 234 kr | Strecksumma: 33 | ER-summa: 29 | Sparsumma: 53
+  Avd 1: Ovrig V75-klass   2140m Volt (14 st) -> Nr 13 | Streck #3  | ER #6  |  11.6% | Kusk: victor rosleff | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr 11 | Streck #5  | ER #3  |   7.5% | Kusk: carl johan jepson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Volt (11 st) -> Nr  4 | Streck #3  | ER #1  |  15.1% | Kusk: magnus a djuse | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (11 st) -> Nr  9 | Streck #8  | ER #5  |   2.2% | Kusk: carl johan jepson | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr 11 | Streck #7  | ER #8  |   1.3% | Kusk: hanna lähdekorpi | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto ( 9 st) -> Nr  3 | Streck #3  | ER #1  |  14.1% | Kusk: björn goop | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  2 | Streck #4  | ER #5  |  15.1% | Kusk: carl johan jepson | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2025-05-09 | V75 | Beraknad 7-utd: ~5 969 037 kr | Strecksumma: 33 | ER-summa: 27 | Sparsumma: 33
+  Avd 1: Ovrig V75-klass   2140m Auto (12 st) -> Nr  5 | Streck #5  | ER #2  |   6.5% | Kusk: jorma kontio | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  4 | Streck #9  | ER #7  |   1.2% | Kusk: claes sjöström | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (12 st) -> Nr  4 | Streck #2  | ER #2  |  20.7% | Kusk: ulf ohlsson | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (11 st) -> Nr  3 | Streck #1  | ER #1  |  53.4% | Kusk: magnus a djuse | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (11 st) -> Nr  2 | Streck #1  | ER #1  |  46.5% | Kusk: örjan kihlström | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (12 st) -> Nr 11 | Streck #7  | ER #6  |   2.9% | Kusk: magnus a djuse | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  4 | Streck #8  | ER #8  |   2.4% | Kusk: rick ebbinge | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2025-10-04 | Boden | Beraknad 7-utd: ~63 847 972 kr | Strecksumma: 39 | ER-summa: 35 | Sparsumma: 42
+  Avd 1: Ovrig V75-klass   2140m Volt (14 st) -> Nr  6 | Streck #4  | ER #3  |  11.9% | Kusk: rikard n skoglund | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr  8 | Streck #6  | ER #5  |   2.7% | Kusk: daniel wäjersten | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (12 st) -> Nr  7 | Streck #4  | ER #2  |  15.0% | Kusk: sandra eriksson | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (12 st) -> Nr  4 | Streck #1  | ER #2  |  48.5% | Kusk: daniel wäjersten | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr 11 | Streck #11 | ER #10 |   0.7% | Kusk: rikard n skoglund | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (14 st) -> Nr  4 | Streck #11 | ER #11 |   0.5% | Kusk: jaakko alamäki | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (10 st) -> Nr  2 | Streck #2  | ER #2  |  31.2% | Kusk: markus b svedberg | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2026-04-26 | V75 | Beraknad 7-utd: ~156 000 000 kr | Strecksumma: 37 | ER-summa: 36 | Sparsumma: 55
+  Avd 1: Ovrig V75-klass   2140m Volt (12 st) -> Nr  6 | Streck #2  | ER #4  |  20.1% | Kusk: stefan persson | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (11 st) -> Nr  7 | Streck #3  | ER #3  |  17.2% | Kusk: sofia adolfsson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (12 st) -> Nr 12 | Streck #4  | ER #3  |   6.3% | Kusk: hans crebas | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (14 st) -> Nr  4 | Streck #4  | ER #4  |   5.7% | Kusk: adrian kolgjini | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr  6 | Streck #5  | ER #4  |   4.3% | Kusk: peter untersteiner | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (14 st) -> Nr  8 | Streck #12 | ER #11 |   0.6% | Kusk: andré eklundh | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr 12 | Streck #7  | ER #7  |   1.8% | Kusk: henriette larsen | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2026-05-24 | V75 | Beraknad 7-utd: ~6 550 943 kr | Strecksumma: 31 | ER-summa: 28 | Sparsumma: 65
+  Avd 1: Ovrig V75-klass   2140m Auto (10 st) -> Nr  5 | Streck #3  | ER #3  |  14.6% | Kusk: åke lindblom | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (12 st) -> Nr 10 | Streck #3  | ER #3  |   6.3% | Kusk: carl johan jepson | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (11 st) -> Nr  6 | Streck #5  | ER #4  |   5.0% | Kusk: petter karlsson | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (13 st) -> Nr 12 | Streck #2  | ER #2  |  19.1% | Kusk: rikard n skoglund | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (13 st) -> Nr 14 | Streck #2  | ER #2  |  26.6% | Kusk: ulf ohlsson | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (14 st) -> Nr 13 | Streck #7  | ER #6  |   5.7% | Kusk: micael stjernström | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (11 st) -> Nr  5 | Streck #9  | ER #8  |   1.8% | Kusk: emilia leo | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2026-06-28 | V75 | Beraknad 7-utd: ~156 000 000 kr | Strecksumma: 35 | ER-summa: 38 | Sparsumma: 38
+  Avd 1: Ovrig V75-klass   2140m Auto ( 9 st) -> Nr  6 | Streck #7  | ER #7  |   1.0% | Kusk: hans crebas | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (10 st) -> Nr  5 | Streck #4  | ER #3  |   7.0% | Kusk: björn goop | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (12 st) -> Nr  6 | Streck #8  | ER #6  |   2.5% | Kusk: magnus a djuse | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Auto (12 st) -> Nr  2 | Streck #2  | ER #4  |  19.3% | Kusk: alessandro gocciadoro | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (10 st) -> Nr  7 | Streck #7  | ER #8  |   1.9% | Kusk: rikard n skoglund | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (11 st) -> Nr  9 | Streck #5  | ER #6  |   6.2% | Kusk: claes sjöström | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  3 | Streck #2  | ER #4  |  14.9% | Kusk: gustav johansson | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2026-07-26 | V75 | Beraknad 7-utd: ~1 411 635 kr | Strecksumma: 25 | ER-summa: 30 | Sparsumma: 44
+  Avd 1: Ovrig V75-klass   2140m Auto (12 st) -> Nr 11 | Streck #7  | ER #7  |   1.8% | Kusk: tom johansson | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto ( 7 st) -> Nr  5 | Streck #4  | ER #3  |   7.3% | Kusk: rikard n skoglund | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto ( 6 st) -> Nr  4 | Streck #2  | ER #3  |  20.9% | Kusk: robert bergh | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (12 st) -> Nr  3 | Streck #1  | ER #2  |  23.7% | Kusk: anders svanstedt | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (11 st) -> Nr  8 | Streck #5  | ER #8  |   9.3% | Kusk: tom johansson | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (10 st) -> Nr  8 | Streck #4  | ER #5  |   9.2% | Kusk: nellie norsell | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  5 | Streck #2  | ER #2  |  19.7% | Kusk: kristian lindberg | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2026-08-28 | V75 | Beraknad 7-utd: ~3 915 080 kr | Strecksumma: 32 | ER-summa: 29 | Sparsumma: 38
+  Avd 1: Ovrig V75-klass   2140m Volt ( 7 st) -> Nr  5 | Streck #2  | ER #2  |  27.8% | Kusk: örjan kihlström | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Auto (10 st) -> Nr  5 | Streck #7  | ER #6  |   1.5% | Kusk: tilda wahlberg | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Volt (11 st) -> Nr  9 | Streck #4  | ER #4  |  14.4% | Kusk: daniel wäjersten | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (12 st) -> Nr  3 | Streck #10 | ER #8  |   1.6% | Kusk: marcus lilius | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (11 st) -> Nr  1 | Streck #4  | ER #5  |  11.2% | Kusk: magnus a djuse | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (10 st) -> Nr 10 | Streck #2  | ER #2  |  22.4% | Kusk: carl johan jepson | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto ( 9 st) -> Nr  5 | Streck #3  | ER #2  |  15.7% | Kusk: örjan kihlström | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2026-09-25 | V75 | Beraknad 7-utd: ~2 096 201 kr | Strecksumma: 27 | ER-summa: 27 | Sparsumma: 41
+  Avd 1: Ovrig V75-klass   2140m Volt ( 7 st) -> Nr  4 | Streck #3  | ER #3  |  16.5% | Kusk: tomas pettersson | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Volt ( 7 st) -> Nr  6 | Streck #2  | ER #2  |   7.7% | Kusk: magnus a djuse | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Volt (12 st) -> Nr  8 | Streck #6  | ER #6  |   6.6% | Kusk: rikard n skoglund | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt ( 9 st) -> Nr  3 | Streck #7  | ER #7  |   2.4% | Kusk: wiktor kylin-blom | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto ( 9 st) -> Nr  2 | Streck #6  | ER #6  |   3.2% | Kusk: jevgeni ivanov | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Volt (13 st) -> Nr 13 | Streck #2  | ER #2  |  25.7% | Kusk: ulf ohlsson | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Auto (12 st) -> Nr  5 | Streck #1  | ER #1  |  46.6% | Kusk: marcus lilius | Tranare: -
+----------------------------------------------------------------------------------------------------------
+OMGANG: 2026-12-19 | Halmstad | Beraknad 7-utd: ~3 072 399 kr | Strecksumma: 33 | ER-summa: 27 | Sparsumma: 37
+  Avd 1: Ovrig V75-klass   2140m Auto (11 st) -> Nr  2 | Streck #7  | ER #5  |   4.2% | Kusk: patrick larsen | Tranare: -
+  Avd 2: Ovrig V75-klass   2140m Volt (14 st) -> Nr  3 | Streck #11 | ER #9  |   1.3% | Kusk: thomas uhrberg | Tranare: -
+  Avd 3: Ovrig V75-klass   2140m Auto (11 st) -> Nr 10 | Streck #7  | ER #6  |   1.5% | Kusk: rikard n skoglund | Tranare: -
+  Avd 4: Ovrig V75-klass   2140m Volt (14 st) -> Nr  3 | Streck #1  | ER #1  |  42.6% | Kusk: björn goop | Tranare: -
+  Avd 5: Ovrig V75-klass   2140m Auto (12 st) -> Nr  6 | Streck #1  | ER #2  |  43.5% | Kusk: johan untersteiner | Tranare: -
+  Avd 6: Ovrig V75-klass   2140m Auto (12 st) -> Nr 12 | Streck #5  | ER #1  |   7.3% | Kusk: erlend rennesvik | Tranare: -
+  Avd 7: Ovrig V75-klass   2140m Volt (14 st) -> Nr  1 | Streck #1  | ER #3  |  45.3% | Kusk: carl johan jepson | Tranare: -
+----------------------------------------------------------------------------------------------------------
