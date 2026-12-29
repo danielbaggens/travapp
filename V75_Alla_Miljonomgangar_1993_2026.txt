@@ -1,0 +1,439 @@
+KOMPLETT ATG.SE-OVERSIKT (1993-2026): 46 RENA V75-MILJONOMGANGAR (AV 275 V75-OMGANGAR, 0 V85)
+======================================================================================================================
+Startmetod: Auto = 322 lopp | Volt = 0 lopp
+Distans:    Kort = 73 | Medel = 195 | Lang = 54
+
+KLASSFORDELNING I MILJONOMGANGAR (ANTAL LOPP & ANDEL SKRALLAR < 10 %):
+  - Ovrig V75-klass         :   74 lopp (skrallar <10%:  44 = 59.5%)
+  - Silverdivisionen        :   35 lopp (skrallar <10%:  17 = 48.6%)
+  - Klass II                :   34 lopp (skrallar <10%:  18 = 52.9%)
+  - Bronsdivisionen         :   34 lopp (skrallar <10%:  22 = 64.7%)
+  - Diamantstoet            :   34 lopp (skrallar <10%:  19 = 55.9%)
+  - Klass I                 :   33 lopp (skrallar <10%:  19 = 57.6%)
+  - Gulddivisionen          :   31 lopp (skrallar <10%:  10 = 32.3%)
+  - Stolopp                 :   25 lopp (skrallar <10%:  16 = 64.0%)
+  - Kallblod                :    7 lopp (skrallar <10%:   6 = 85.7%)
+  - Klass III               :    6 lopp (skrallar <10%:   1 = 16.7%)
+  - Stoeliten               :    5 lopp (skrallar <10%:   2 = 40.0%)
+  - Elitloppet/Storlopp     :    3 lopp (skrallar <10%:   3 = 100.0%)
+  - Ungdomslopp             :    1 lopp (skrallar <10%:   1 = 100.0%)
+
+Flest segrar i miljonomgangar (Kusk):    Örjan Kihlström (22), Björn Goop (19), Magnus A Djuse (17), Carl Johan Jepson (14), Ulf Ohlsson (12), Erik Adielsson (11), Stefan Persson (11), Johan Untersteiner (10), Jorma Kontio (8), Peter Ingves (6), Thomas Uhrberg (6), Per Lennartsson (5)
+Flest segrar i miljonomgangar (Tranare): Johan Untersteiner (14), Alessandro Gocciadoro (10), Daniel Redén (9), Daniel Wäjersten (9), Christoffer Eriksson (8), Timo Nurmos (7), Stefan Melander (7), Jörgen Westholm (7), Björn Goop (6), Åke Svanstedt (6), Flemming Jensen (6), Adrian Kolgjini (6)
+
+======================================================================================================================
+
+OMGANG: 2011-05-07 | Örebro | 7-ratt: 156 000 000 kr | 6-ratt: 0 kr | Strecksumma: 39 | ER-summa: 24 | Sparsumma: 41
+  Avd 1: Silverdivisionen     2100m Auto (11 st) -> Nr  3 Steel Pepper | Streck #3  | ER #3  |   0.0% | Kusk: Erik Adielsson | Tranare: Stig H Johansson
+  Avd 2: Klass I              2140m Auto (12 st) -> Nr  3 Lord Mirabelle | Streck #3  | ER #1  |   0.0% | Kusk: Björn Goop | Tranare: Björn Goop
+  Avd 3: Gulddivisionen       1609m Auto (11 st) -> Nr  1 Rakas | Streck #1  | ER #1  |   0.0% | Kusk: Per Lennartsson | Tranare: Per Lennartsson
+  Avd 4: Klass II             2100m Auto (11 st) -> Nr  8 Sven Olof | Streck #7  | ER #2  |   0.0% | Kusk: Åke Svanstedt | Tranare: Åke Svanstedt
+  Avd 5: Stoeliten            2100m Auto (12 st) -> Nr  6 Cleo Nalan | Streck #6  | ER #8  |   0.0% | Kusk: Peter Ingves | Tranare: Åke Svanstedt
+  Avd 6: Bronsdivisionen      1609m Auto (12 st) -> Nr  5 Dreamalittledream | Streck #5  | ER #2  |   0.0% | Kusk: Åke Svanstedt | Tranare: Åke Svanstedt
+  Avd 7: Ovrig V75-klass      3140m Auto (14 st) -> Nr 15 Juggle Face | Streck #14 | ER #7  |   0.0% | Kusk: Lutfi Kolgjini | Tranare: Lutfi Kolgjini
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2011-05-12 | Åby | 7-ratt: 156 000 000 kr | 6-ratt: 0 kr | Strecksumma: 27 | ER-summa: 18 | Sparsumma: 29
+  Avd 1: Ovrig V75-klass      2140m Auto (12 st) -> Nr  2 Tamla Celeber | Streck #2  | ER #1  |   0.0% | Kusk: Örjan Kihlström | Tranare: Roger Walmann
+  Avd 2: Bronsdivisionen      2140m Auto (12 st) -> Nr  4 Orali | Streck #4  | ER #1  |   0.0% | Kusk: Jeppe Juel | Tranare: Jeppe Juel
+  Avd 3: Stolopp              2140m Auto ( 8 st) -> Nr  7 Jullan | Streck #6  | ER #6  |   0.0% | Kusk: Erik Adielsson | Tranare: Stig H Johansson
+  Avd 4: Klass I              1640m Auto (12 st) -> Nr  6 Jackal Face | Streck #6  | ER #3  |   0.0% | Kusk: Johnny Takter | Tranare: Helena Burman
+  Avd 5: Klass II             2640m Auto (11 st) -> Nr  3 Freeman T.Porter | Streck #2  | ER #3  |   0.0% | Kusk: Conrad Lugauer | Tranare: Conrad Lugauer
+  Avd 6: Silverdivisionen     1640m Auto (12 st) -> Nr  5 Totti T.Dream | Streck #5  | ER #2  |   0.0% | Kusk: Flemming Jensen | Tranare: Flemming Jensen
+  Avd 7: Ovrig V75-klass      2140m Auto (12 st) -> Nr  2 Wishing Stone | Streck #2  | ER #2  |   0.0% | Kusk: Jean Michel Bazire | Tranare: Fabrice Souloy
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2011-05-14 | Solänget | 7-ratt: 156 000 000 kr | 6-ratt: 0 kr | Strecksumma: 40 | ER-summa: 26 | Sparsumma: 45
+  Avd 1: Bronsdivisionen      1640m Auto (12 st) -> Nr  2 Staro Dixieland | Streck #2  | ER #1  |   0.0% | Kusk: Erik Adielsson | Tranare: Stig H Johansson
+  Avd 2: Stolopp              2140m Auto (13 st) -> Nr 15 Yucca Boko | Streck #13 | ER #1  |   0.0% | Kusk: Ulf Ohlsson | Tranare: Timo Nurmos
+  Avd 3: Gulddivisionen       2140m Auto ( 8 st) -> Nr  5 Real de Rabut | Streck #5  | ER #4  |   0.0% | Kusk: Robert Bergh | Tranare: Robert Bergh
+  Avd 4: Klass II             2140m Auto (12 st) -> Nr  4 Northern Spy | Streck #4  | ER #6  |   0.0% | Kusk: Micael Melander | Tranare: Mats Bucht
+  Avd 5: Ovrig V75-klass      2140m Auto (15 st) -> Nr  9 Tähti Optio | Streck #9  | ER #5  |   0.0% | Kusk: Akseli Lahtinen | Tranare: Teemu Okkolin
+  Avd 6: Klass I              2140m Auto (12 st) -> Nr  5 Sten Li | Streck #5  | ER #8  |   0.0% | Kusk: Troels Andersen | Tranare: Troels Andersen
+  Avd 7: Silverdivisionen     2640m Auto ( 9 st) -> Nr  5 Bachelores Dream | Streck #2  | ER #1  |   0.0% | Kusk: Sören Eriksson | Tranare: Thomas Lönn
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2011-05-21 | Gävle | 7-ratt: 156 000 000 kr | 6-ratt: 0 kr | Strecksumma: 52 | ER-summa: 18 | Sparsumma: 53
+  Avd 1: Silverdivisionen     2140m Auto (11 st) -> Nr  9 Mr New Dawn | Streck #9  | ER #4  |   0.0% | Kusk: Hans-Owe Sundberg | Tranare: Clas Wachsner
+  Avd 2: Klass II             1609m Auto (12 st) -> Nr  9 Muscles Spirit | Streck #9  | ER #3  |   0.0% | Kusk: Håkan Eriksson | Tranare: Håkan Eriksson
+  Avd 3: Gulddivisionen       1609m Auto (10 st) -> Nr  1 Viola Silas | Streck #1  | ER #5  |   0.0% | Kusk: Fredrik Persson | Tranare: Fredrik Persson
+  Avd 4: Stolopp              2140m Auto (13 st) -> Nr 13 Ester Zonett | Streck #13 | ER #1  |   0.0% | Kusk: Per Lennartsson | Tranare: Åke Svanstedt
+  Avd 5: Ovrig V75-klass      2140m Auto (13 st) -> Nr 10 Stamping | Streck #10 | ER #1  |   0.0% | Kusk: Peter Eriksson | Tranare: Arne Andersson
+  Avd 6: Klass I              2640m Auto (11 st) -> Nr  6 Atlas Boko | Streck #5  | ER #1  |   0.0% | Kusk: Jorma Kontio | Tranare: Timo Nurmos
+  Avd 7: Bronsdivisionen      2140m Auto (12 st) -> Nr  5 Royal Neo | Streck #5  | ER #3  |   0.0% | Kusk: Daniel Olsson | Tranare: Jonny Lehrberg
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2011-05-28 | Solvalla | 7-ratt: 156 000 000 kr | 6-ratt: 0 kr | Strecksumma: 55 | ER-summa: 20 | Sparsumma: 57
+  Avd 1: Stoeliten            1609m Auto (12 st) -> Nr  6 Mathilde Tröjborg | Streck #6  | ER #1  |   0.0% | Kusk: Flemming Jensen | Tranare: Flemming Jensen
+  Avd 2: Klass I              2140m Auto (12 st) -> Nr  5 Gossip's Winner | Streck #5  | ER #2  |   0.0% | Kusk: Åke Svanstedt | Tranare: Åke Svanstedt
+  Avd 3: Bronsdivisionen      2140m Auto (11 st) -> Nr 11 Niller | Streck #10 | ER #9  |   0.0% | Kusk: Jorma Kontio | Tranare: Åke Svanstedt
+  Avd 4: Klass II             2140m Auto (11 st) -> Nr  4 Inhibited | Streck #4  | ER #1  |   0.0% | Kusk: Örjan Kihlström | Tranare: Stefan Melander
+  Avd 5: Diamantstoet         2140m Auto (15 st) -> Nr 10 Staro Divine | Streck #10 | ER #2  |   0.0% | Kusk: Riccardo Bianchi | Tranare: Petri Puro
+  Avd 6: Silverdivisionen     2140m Auto (12 st) -> Nr 11 Chimall T.T. | Streck #11 | ER #2  |   0.0% | Kusk: Fredrik Persson | Tranare: Fredrik Persson
+  Avd 7: Ovrig V75-klass      3140m Auto (14 st) -> Nr 10 Yellow Eden | Streck #9  | ER #3  |   0.0% | Kusk: Örjan Kihlström | Tranare: Stefan Hultman
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2011-05-29 | Solvalla | 7-ratt: 156 000 000 kr | 6-ratt: 0 kr | Strecksumma: 27 | ER-summa: 11 | Sparsumma: 28
+  Avd 1: Elitloppet/Storlopp  1609m Auto ( 8 st) -> Nr  1 Rapide Lebel | Streck #1  | ER #1  |   0.0% | Kusk: Eric Raffin | Tranare: Sébastien Guarato
+  Avd 2: Elitloppet/Storlopp  1609m Auto ( 7 st) -> Nr  2 Arch Madness | Streck #2  | ER #1  |   0.0% | Kusk: Björn Goop | Tranare: Trond Smedshammer
+  Avd 3: Ovrig V75-klass      1609m Auto (11 st) -> Nr  5 Feseth Lynet | Streck #5  | ER #3  |   0.0% | Kusk: Jan Ove Olsen | Tranare: Ola Engevold
+  Avd 4: Stolopp              1609m Auto ( 9 st) -> Nr  4 Trinite des Vals | Streck #4  | ER #2  |   0.0% | Kusk: Eric Raffin | Tranare: Yves Jean Le Bezvoet
+  Avd 5: Stolopp              1609m Auto ( 9 st) -> Nr  3 Go Green Pellini | Streck #3  | ER #1  |   0.0% | Kusk: Ulf Ohlsson | Tranare: Svante Båth
+  Avd 6: Ovrig V75-klass      1609m Auto ( 9 st) -> Nr  3 Orecchietti | Streck #3  | ER #1  |   0.0% | Kusk: Örjan Kihlström | Tranare: Stefan Hultman
+  Avd 7: Ovrig V75-klass      1609m Auto (11 st) -> Nr 10 Sanity | Streck #9  | ER #2  |   0.0% | Kusk: Johnny Takter | Tranare: Malin Löfgren
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2012-11-03 | Eskilstuna | 7-ratt: 3 783 288 kr | 6-ratt: 0 kr | Strecksumma: 29 | ER-summa: 31 | Sparsumma: 34
+  Avd 1: Ovrig V75-klass      2140m Auto (11 st) -> Nr  6 Barracuda River | Streck #6  | ER #4  |   1.7% | Kusk: Björn Goop | Tranare: Lutfi Kolgjini
+  Avd 2: Stolopp              2140m Auto (12 st) -> Nr  3 Fascination | Streck #1  | ER #1  |  66.5% | Kusk: Johnny Takter | Tranare: Lars I Nilsson
+  Avd 3: Gulddivisionen       1640m Auto (12 st) -> Nr  2 Friction | Streck #1  | ER #1  |  28.0% | Kusk: Örjan Kihlström | Tranare: Stefan Melander
+  Avd 4: Stolopp              2140m Auto (12 st) -> Nr  4 Miss Beniss | Streck #7  | ER #6  |   3.2% | Kusk: Björn Goop | Tranare: Timo Nurmos
+  Avd 5: Ovrig V75-klass      2140m Auto (14 st) -> Nr 10 Udo's Oiler | Streck #3  | ER #1  |  16.1% | Kusk: Martin P Djuse | Tranare: Robert Bergh
+  Avd 6: Ovrig V75-klass      2140m Auto (12 st) -> Nr  8 Manalapan | Streck #7  | ER #9  |   1.8% | Kusk: Åke Svanstedt | Tranare: Raoul Engblom
+  Avd 7: Silverdivisionen     1640m Auto (12 st) -> Nr  1 Beatasine | Streck #4  | ER #9  |  13.7% | Kusk: Björn Goop | Tranare: Risto Airaksinen
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2013-03-31 | Romme | 7-ratt: 57 823 006 kr | 6-ratt: 0 kr | Strecksumma: 36 | ER-summa: 42 | Sparsumma: 64
+  Avd 1: Klass I              2140m Auto (12 st) -> Nr 11 Porthos Amok | Streck #2  | ER #2  |  10.4% | Kusk: Björn Goop | Tranare: Stefan Melander
+  Avd 2: Diamantstoet         2140m Auto (12 st) -> Nr 11 Out of Question | Streck #7  | ER #10 |   4.8% | Kusk: Leif Witasp | Tranare: Leif Witasp
+  Avd 3: Ovrig V75-klass      2140m Auto (10 st) -> Nr  3 Bagley | Streck #10 | ER #10 |   1.0% | Kusk: Conrad Lugauer | Tranare: Conrad Lugauer
+  Avd 4: Klass II             1640m Auto (11 st) -> Nr 12 Poisson | Streck #10 | ER #9  |   1.7% | Kusk: Jorma Kontio | Tranare: Jörgen Westholm
+  Avd 5: Ovrig V75-klass      2140m Auto (15 st) -> Nr 10 Friskus N.O. | Streck #2  | ER #2  |  16.4% | Kusk: Örjan Kihlström | Tranare: Tor Martin Moe
+  Avd 6: Silverdivisionen     2640m Auto (11 st) -> Nr  6 Macho Gossip | Streck #1  | ER #7  |  23.4% | Kusk: Åke Lindblom | Tranare: Åke Lindblom
+  Avd 7: Bronsdivisionen      2140m Auto (10 st) -> Nr 11 Indescribable | Streck #4  | ER #2  |   8.2% | Kusk: Björn Goop | Tranare: Stefan Melander
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2015-07-28 | Jägersro | 7-ratt: 1 331 702 kr | 6-ratt: 0 kr | Strecksumma: 28 | ER-summa: 30 | Sparsumma: 52
+  Avd 1: Stolopp              1609m Auto (10 st) -> Nr  3 Your Highness | Streck #1  | ER #1  |  42.1% | Kusk: Björn Goop | Tranare: Ulf Stenströmer
+  Avd 2: Ovrig V75-klass      1609m Auto (11 st) -> Nr  7 Tango Negro | Streck #3  | ER #4  |  15.8% | Kusk: Peter Ingves | Tranare: Jerry Riordan
+  Avd 3: Ovrig V75-klass      2140m Auto (11 st) -> Nr 11 Habito | Streck #4  | ER #2  |  10.7% | Kusk: Joakim Lövgren | Tranare: Joakim Lövgren
+  Avd 4: Ovrig V75-klass      2140m Auto (10 st) -> Nr  6 Robert Bi | Streck #1  | ER #1  |  36.6% | Kusk: Robin Bakker | Tranare: Paul J P Hagoort
+  Avd 5: Ovrig V75-klass      1609m Auto (10 st) -> Nr  5 Stand and Deliver | Streck #10 | ER #9  |   0.6% | Kusk: Birger Jörgensen | Tranare: Peter Rudbeck
+  Avd 6: Ovrig V75-klass      1609m Auto (10 st) -> Nr  6 Creatine | Streck #3  | ER #5  |  14.1% | Kusk: Johnny Takter | Tranare: Johnny Takter
+  Avd 7: Ovrig V75-klass      3140m Auto (14 st) -> Nr 14 Alfas da Vinci | Streck #6  | ER #8  |   5.6% | Kusk: Joakim Lövgren | Tranare: Joakim Lövgren
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2017-12-26 | Solvalla | 7-ratt: 2 528 397 kr | 6-ratt: 0 kr | Strecksumma: 30 | ER-summa: 29 | Sparsumma: 53
+  Avd 1: Stoeliten            2140m Auto (11 st) -> Nr 11 Double Exposure | Streck #4  | ER #2  |  10.9% | Kusk: Örjan Kihlström | Tranare: Daniel Redén
+  Avd 2: Klass II             2140m Auto (11 st) -> Nr 12 Olle Rols | Streck #3  | ER #3  |   8.0% | Kusk: Peter Ingves | Tranare: Mats Rånlund
+  Avd 3: Elitloppet/Storlopp  3140m Auto (15 st) -> Nr 12 Nakoda Goj | Streck #4  | ER #4  |   5.4% | Kusk: Nicklas Westerholm | Tranare: Nicklas Westerholm
+  Avd 4: Bronsdivisionen      2140m Auto (11 st) -> Nr 10 Trinity Lux | Streck #10 | ER #5  |   2.8% | Kusk: Wilhelm Paal | Tranare: Wilhelm Paal
+  Avd 5: Silverdivisionen     2140m Auto (11 st) -> Nr  1 Jairo | Streck #3  | ER #8  |   9.3% | Kusk: Peter Ingves | Tranare: Joakim Lövgren
+  Avd 6: Gulddivisionen       2140m Auto ( 9 st) -> Nr  1 Zenit Brick | Streck #1  | ER #1  |  44.0% | Kusk: Björn Goop | Tranare: Timo Nurmos
+  Avd 7: Klass I              2140m Auto (12 st) -> Nr  6 Rawindski | Streck #5  | ER #6  |  11.4% | Kusk: Veijo Heiskanen | Tranare: Veijo Heiskanen
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2018-12-25 | Umåker | 7-ratt: 142 704 701 kr | 6-ratt: 0 kr | Strecksumma: 36 | ER-summa: 28 | Sparsumma: 59
+  Avd 1: Stolopp              2140m Auto (15 st) -> Nr  5 Shiver W.F. | Streck #4  | ER #2  |  10.7% | Kusk: Hanna Olofsson | Tranare: Madelene Wikstén
+  Avd 2: Stolopp              2140m Auto (12 st) -> Nr 12 Special Major | Streck #6  | ER #3  |   4.8% | Kusk: Magnus A Djuse | Tranare: Mika Haapakangas
+  Avd 3: Ovrig V75-klass      2640m Auto (12 st) -> Nr 12 Sweet Eddie | Streck #6  | ER #4  |   3.6% | Kusk: Ove A Lindqvist | Tranare: Thomas Claesson
+  Avd 4: Ovrig V75-klass      1640m Auto (11 st) -> Nr 11 Åstas Marcus | Streck #7  | ER #6  |   1.2% | Kusk: Susanne H Osterling | Tranare: Björn Karlsson
+  Avd 5: Ovrig V75-klass      2640m Auto (12 st) -> Nr  5 New Joker | Streck #4  | ER #6  |  12.5% | Kusk: Ove A Lindqvist | Tranare: Åsa Näsman
+  Avd 6: Ovrig V75-klass      2140m Auto (14 st) -> Nr  9 Hallsta Vinnex | Streck #8  | ER #3  |   1.6% | Kusk: Magnus O Jonsson | Tranare: Magnus O Jonsson
+  Avd 7: Ovrig V75-klass      1640m Auto (12 st) -> Nr  5 Zorro Swing | Streck #1  | ER #4  |  24.7% | Kusk: Jens Eriksson | Tranare: Jens Eriksson
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2020-01-25 | Eskilstuna | 7-ratt: 1 615 602 kr | 6-ratt: 0 kr | Strecksumma: 32 | ER-summa: 24 | Sparsumma: 43
+  Avd 1: Silverdivisionen     2140m Auto (11 st) -> Nr  9 Flash Håleryd | Streck #8  | ER #5  |   1.7% | Kusk: Carl Johan Jepson | Tranare: Ulf Stenströmer
+  Avd 2: Diamantstoet         2140m Auto (15 st) -> Nr 12 I'm a Believer | Streck #6  | ER #5  |   6.2% | Kusk: Kenneth Haugstad | Tranare: Stefan P Pettersson
+  Avd 3: Gulddivisionen       1640m Auto (10 st) -> Nr 10 Disco Volante | Streck #1  | ER #1  |  59.3% | Kusk: Ulf Ohlsson | Tranare: Stefan Melander
+  Avd 4: Ungdomslopp          2140m Auto (12 st) -> Nr  2 Imakeyouproud | Streck #8  | ER #8  |   1.9% | Kusk: Kim Moberg | Tranare: Anneli Ekman
+  Avd 5: Klass II             2140m Auto (11 st) -> Nr  4 Indy D. | Streck #2  | ER #2  |  25.5% | Kusk: Örjan Kihlström | Tranare: Roger Walmann
+  Avd 6: Klass I              2140m Auto (12 st) -> Nr  2 Ingo | Streck #2  | ER #1  |  24.6% | Kusk: Erik Adielsson | Tranare: Christoffer Eriksson
+  Avd 7: Bronsdivisionen      2640m Auto (11 st) -> Nr  4 Religious | Streck #5  | ER #2  |  13.2% | Kusk: Jorma Kontio | Tranare: Nina Pettersson-Perklén
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2021-04-24 | Halmstad | 7-ratt: 11 518 075 kr | 6-ratt: 0 kr | Strecksumma: 30 | ER-summa: 25 | Sparsumma: 61
+  Avd 1: Silverdivisionen     2140m Auto (11 st) -> Nr 11 Vikens High Yield | Streck #1  | ER #1  |  35.4% | Kusk: Robert Bergh | Tranare: Robert Bergh
+  Avd 2: Klass II             2140m Auto (11 st) -> Nr  5 Digital Process | Streck #8  | ER #9  |   0.8% | Kusk: Sören Boel | Tranare: Stanley Ekberg
+  Avd 3: Diamantstoet         2140m Auto (15 st) -> Nr 12 Ultra Bright | Streck #1  | ER #1  |  23.1% | Kusk: Örjan Kihlström | Tranare: Fredrik Persson
+  Avd 4: Diamantstoet         2140m Auto (12 st) -> Nr  9 Ottilia Fri | Streck #7  | ER #6  |   2.5% | Kusk: Marc Elias | Tranare: Ann-Britt Hansson
+  Avd 5: Klass I              3140m Auto (12 st) -> Nr 11 Digital Dominance | Streck #4  | ER #2  |  14.0% | Kusk: Örjan Kihlström | Tranare: Jörgen Westholm
+  Avd 6: Bronsdivisionen      1640m Auto (11 st) -> Nr  1 Upstate Face | Streck #6  | ER #3  |   5.2% | Kusk: Carl Johan Jepson | Tranare: Adrian Kolgjini
+  Avd 7: Ovrig V75-klass      2140m Auto (12 st) -> Nr 12 Aetos Kronos | Streck #3  | ER #3  |  11.9% | Kusk: Magnus A Djuse | Tranare: Jerry Riordan
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2022-11-05 | Bjerke | 7-ratt: 156 000 000 kr | 6-ratt: 0 kr | Strecksumma: 39 | ER-summa: 39 | Sparsumma: 45
+  Avd 1: Stolopp              2100m Auto (11 st) -> Nr 11 Thai Brooklyn | Streck #4  | ER #2  |   7.3% | Kusk: Nicklas Korfitsen | Tranare: Bo Westergaard
+  Avd 2: Ovrig V75-klass      2600m Auto (12 st) -> Nr  7 Trefilov | Streck #8  | ER #9  |   2.0% | Kusk: Kai Johansen | Tranare: Lars Erik Aas
+  Avd 3: Ovrig V75-klass      1609m Auto ( 9 st) -> Nr  4 Zorro Wind | Streck #4  | ER #7  |   8.8% | Kusk: Alessandro Gocciadoro | Tranare: Alessandro Gocciadoro
+  Avd 4: Ovrig V75-klass      2100m Auto (11 st) -> Nr  8 Imperatur Am | Streck #2  | ER #2  |  23.3% | Kusk: Magnus Teien Gundersen | Tranare: Geir Vegard Gundersen
+  Avd 5: Ovrig V75-klass      1609m Auto (11 st) -> Nr  3 Souvenir d'Inverne | Streck #5  | ER #4  |   7.8% | Kusk: Björn Goop | Tranare: Janne Svart
+  Avd 6: Ovrig V75-klass      1609m Auto (10 st) -> Nr  8 Type A. | Streck #9  | ER #9  |   0.7% | Kusk: Magnus Teien Gundersen | Tranare: Frode Hamre
+  Avd 7: Ovrig V75-klass      2100m Auto (11 st) -> Nr  4 Mia Vince | Streck #7  | ER #6  |   5.0% | Kusk: Björn Goop | Tranare: Björn Goop
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2022-12-10 | Åby | 7-ratt: 9 481 342 kr | 6-ratt: 0 kr | Strecksumma: 33 | ER-summa: 35 | Sparsumma: 35
+  Avd 1: Silverdivisionen     2640m Auto (11 st) -> Nr  5 Behind Bars | Streck #2  | ER #2  |  15.2% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+  Avd 2: Klass II             2140m Auto (12 st) -> Nr  4 Blue Boy Face | Streck #2  | ER #2  |  16.0% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+  Avd 3: Gulddivisionen       2140m Auto (10 st) -> Nr  3 Mister F.Daag | Streck #1  | ER #4  |  36.5% | Kusk: Robin Bakker | Tranare: Paul J P Hagoort
+  Avd 4: Diamantstoet         2140m Auto (14 st) -> Nr 10 Heroine Darling | Streck #12 | ER #12 |   0.8% | Kusk: Stefan Persson | Tranare: Ola Samuelsson
+  Avd 5: Bronsdivisionen      1640m Auto (12 st) -> Nr  8 Enjoy Banker | Streck #9  | ER #6  |   1.8% | Kusk: Nicklas Korfitsen | Tranare: Bo Westergaard
+  Avd 6: Klass I              2140m Auto (11 st) -> Nr  4 Pastors Girl | Streck #4  | ER #7  |  10.2% | Kusk: Robin Bakker | Tranare: Wolfgang Nimczyk
+  Avd 7: Diamantstoet         1640m Auto (12 st) -> Nr  1 Thai Sansa | Streck #3  | ER #2  |  11.8% | Kusk: Nicklas Korfitsen | Tranare: Bo Westergaard
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2022-12-23 | Halmstad | 7-ratt: 1 051 479 kr | 6-ratt: 0 kr | Strecksumma: 29 | ER-summa: 31 | Sparsumma: 43
+  Avd 1: Silverdivisionen     2140m Auto (12 st) -> Nr  5 Donizetti | Streck #3  | ER #2  |  14.4% | Kusk: Kevin Oscarsson | Tranare: Jerry Riordan
+  Avd 2: Klass I              2140m Auto (10 st) -> Nr  1 Jello W. | Streck #5  | ER #6  |   6.2% | Kusk: Thomas Uhrberg | Tranare: Per Henriksen
+  Avd 3: Gulddivisionen       1640m Auto ( 9 st) -> Nr  5 Dear Friend | Streck #3  | ER #4  |  21.2% | Kusk: Peter Ingves | Tranare: Marcus Lindgren
+  Avd 4: Klass II             2640m Auto (12 st) -> Nr  5 Run for Sebastian | Streck #5  | ER #6  |   6.9% | Kusk: André Eklundh | Tranare: Håkan K Persson
+  Avd 5: Bronsdivisionen      2140m Auto (12 st) -> Nr  9 Lucifer Sam | Streck #2  | ER #3  |  18.5% | Kusk: Stefan Persson | Tranare: Ola Samuelsson
+  Avd 6: Diamantstoet         2140m Auto (15 st) -> Nr  7 Sanibel | Streck #3  | ER #3  |  15.6% | Kusk: Victor Rosleff | Tranare: Jerry Riordan
+  Avd 7: Diamantstoet         2140m Auto (12 st) -> Nr 11 Affinity Face | Streck #8  | ER #7  |   4.0% | Kusk: Adrian Kolgjini | Tranare: Adrian Kolgjini
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2022-12-29 | Ålborg | 7-ratt: 3 804 617 kr | 6-ratt: 0 kr | Strecksumma: 34 | ER-summa: 35 | Sparsumma: 41
+  Avd 1: Ovrig V75-klass      2140m Auto (12 st) -> Nr  4 Golden Star K J | Streck #12 | ER #9  |   0.4% | Kusk: Christian Lindhardt | Tranare: Christian Lindhardt
+  Avd 2: Ovrig V75-klass      2140m Auto ( 9 st) -> Nr  8 Eros Zola | Streck #1  | ER #2  |  60.5% | Kusk: Flemming Jensen | Tranare: Flemming Jensen
+  Avd 3: Ovrig V75-klass      1640m Auto ( 7 st) -> Nr  7 Emoji | Streck #2  | ER #2  |  28.0% | Kusk: Birger Jørgensen | Tranare: Flemming Jensen
+  Avd 4: Ovrig V75-klass      2140m Auto (12 st) -> Nr  9 Futteflagfis | Streck #6  | ER #5  |   7.0% | Kusk: Gordon Dahl | Tranare: Kathrine Olesen
+  Avd 5: Ovrig V75-klass      2140m Auto (11 st) -> Nr  2 Girl Happy E P | Streck #2  | ER #1  |  27.7% | Kusk: Mads Henriksen | Tranare: Ole Henriksen
+  Avd 6: Ovrig V75-klass      3140m Auto (14 st) -> Nr  8 Chablis | Streck #8  | ER #7  |   1.8% | Kusk: Steen Juul | Tranare: Steen Juul
+  Avd 7: Ovrig V75-klass      1640m Auto (12 st) -> Nr  3 Bette Nock | Streck #3  | ER #9  |  16.5% | Kusk: Jeppe Rask | Tranare: Jeppe Rask
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-01-14 | Kalmar | 7-ratt: 7 908 522 kr | 6-ratt: 0 kr | Strecksumma: 32 | ER-summa: 31 | Sparsumma: 52
+  Avd 1: Bronsdivisionen      2640m Auto (11 st) -> Nr  9 Lucifer Sam | Streck #2  | ER #5  |  17.2% | Kusk: Stefan Persson | Tranare: Ola Samuelsson
+  Avd 2: Klass II             2140m Auto (12 st) -> Nr  8 Marabou Brodda | Streck #3  | ER #2  |  17.7% | Kusk: Thomas Uhrberg | Tranare: Thomas Uhrberg
+  Avd 3: Gulddivisionen       2140m Auto (12 st) -> Nr 12 Ultion Face | Streck #3  | ER #3  |  17.5% | Kusk: Adrian Kolgjini | Tranare: Adrian Kolgjini
+  Avd 4: Diamantstoet         2140m Auto (13 st) -> Nr 13 Precious Lane | Streck #8  | ER #8  |   2.8% | Kusk: Peter Untersteiner | Tranare: Johan Untersteiner
+  Avd 5: Klass I              2140m Auto (11 st) -> Nr  5 Bottnas Idol | Streck #8  | ER #4  |   3.5% | Kusk: Preben Sövik | Tranare: Preben Sövik
+  Avd 6: Silverdivisionen     1640m Auto (11 st) -> Nr  1 Call Me Brodda | Streck #5  | ER #5  |   3.3% | Kusk: Örjan Kihlström | Tranare: Thomas Madsen
+  Avd 7: Diamantstoet         2140m Auto (12 st) -> Nr  4 Heroine Darling | Streck #3  | ER #4  |  11.8% | Kusk: Stefan Persson | Tranare: Ola Samuelsson
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-02-18 | Bergsåker | 7-ratt: 4 914 308 kr | 6-ratt: 0 kr | Strecksumma: 34 | ER-summa: 30 | Sparsumma: 52
+  Avd 1: Silverdivisionen     1640m Auto (12 st) -> Nr  6 Fabulous Pellini | Streck #3  | ER #3  |  12.0% | Kusk: Daniel Wäjersten | Tranare: Daniel Wäjersten
+  Avd 2: Klass II             2140m Auto (12 st) -> Nr 12 Magic Nightrider | Streck #8  | ER #8  |   2.1% | Kusk: Magnus A Djuse | Tranare: Peter O Larsson
+  Avd 3: Kallblod             2140m Auto (12 st) -> Nr  2 Järvsöodin | Streck #5  | ER #4  |   8.6% | Kusk: Marcus Lilius | Tranare: Jan-Olov Persson
+  Avd 4: Diamantstoet         2140m Auto (15 st) -> Nr 15 Breeze | Streck #8  | ER #6  |   4.4% | Kusk: Claes Sjöström | Tranare: Claes Sjöström
+  Avd 5: Klass I              2140m Auto (12 st) -> Nr  9 Dream Sensation | Streck #3  | ER #3  |  12.2% | Kusk: Magnus A Djuse | Tranare: Robert Bergh
+  Avd 6: Bronsdivisionen      2640m Auto (10 st) -> Nr  4 High on Pepper | Streck #1  | ER #1  |  41.3% | Kusk: Jorma Kontio | Tranare: Katja Melkko
+  Avd 7: Gulddivisionen       2640m Auto (12 st) -> Nr  4 Hierro Boko | Streck #6  | ER #5  |   6.6% | Kusk: Mika Forss | Tranare: Hannu Korpi
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-04-01 | Åby | 7-ratt: 3 281 946 kr | 6-ratt: 0 kr | Strecksumma: 30 | ER-summa: 28 | Sparsumma: 58
+  Avd 1: Bronsdivisionen      2140m Auto (10 st) -> Nr 11 Yuvaraj | Streck #8  | ER #6  |   2.1% | Kusk: Gustav Johansson | Tranare: Håkan B Johansson
+  Avd 2: Klass II             2640m Auto (12 st) -> Nr 11 Smile Silvio | Streck #2  | ER #1  |  20.1% | Kusk: Peter Untersteiner | Tranare: Johan Untersteiner
+  Avd 3: Gulddivisionen       2140m Auto ( 8 st) -> Nr  5 Rackham | Streck #3  | ER #5  |  20.4% | Kusk: Christoffer Eriksson | Tranare: Christoffer Eriksson
+  Avd 4: Diamantstoet         1640m Auto (11 st) -> Nr  4 Tour Eiffel | Streck #4  | ER #3  |  11.9% | Kusk: Peter Ingves | Tranare: Morten Melin
+  Avd 5: Silverdivisionen     2140m Auto (10 st) -> Nr 11 Behind Bars | Streck #3  | ER #3  |  11.7% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+  Avd 6: Diamantstoet         2140m Auto (14 st) -> Nr 12 Special Chance | Streck #7  | ER #7  |   2.8% | Kusk: Hannu Torvinen | Tranare: Mika Haapakangas
+  Avd 7: Klass I              1640m Auto (10 st) -> Nr  4 Friend of Elves | Streck #3  | ER #3  |  14.5% | Kusk: Magnus A Djuse | Tranare: Stefan P Pettersson
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-04-09 | Solvalla | 7-ratt: 10 842 194 kr | 6-ratt: 0 kr | Strecksumma: 31 | ER-summa: 31 | Sparsumma: 39
+  Avd 1: Klass II             2140m Auto (12 st) -> Nr  8 Mellby Imperial | Streck #1  | ER #1  |  25.1% | Kusk: Magnus A Djuse | Tranare: Timo Nurmos
+  Avd 2: Klass I              2640m Auto (12 st) -> Nr  5 Lincoln Abe Boko | Streck #12 | ER #11 |   0.6% | Kusk: Hans Crebas | Tranare: Hans Crebas
+  Avd 3: Bronsdivisionen      1640m Auto (11 st) -> Nr  6 So Far Away Ås | Streck #7  | ER #8  |   2.2% | Kusk: Kenneth Haugstad | Tranare: Kenneth Haugstad
+  Avd 4: Kallblod             2140m Auto (12 st) -> Nr  4 Guli Frodo | Streck #3  | ER #3  |   4.9% | Kusk: Nathalie Blom | Tranare: Carina Myrlund
+  Avd 5: Silverdivisionen     2140m Auto ( 9 st) -> Nr  4 Readly Lavec | Streck #1  | ER #1  |  53.4% | Kusk: Oskar J Andersson | Tranare: Oskar J Andersson
+  Avd 6: Gulddivisionen       2140m Auto (11 st) -> Nr  7 Invidia | Streck #1  | ER #1  |  24.1% | Kusk: Olle Wäjersten | Tranare: Daniel Wäjersten
+  Avd 7: Gulddivisionen       2140m Auto (10 st) -> Nr  5 Milliondollarrhyme | Streck #6  | ER #6  |   6.9% | Kusk: Fredrik B Larsson | Tranare: Fredrik B Larsson
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-04-22 | Jägersro | 7-ratt: 14 690 564 kr | 6-ratt: 0 kr | Strecksumma: 37 | ER-summa: 31 | Sparsumma: 46
+  Avd 1: Bronsdivisionen      2640m Auto (12 st) -> Nr  9 Bottnas Idol | Streck #6  | ER #5  |   8.5% | Kusk: Preben Sövik | Tranare: Preben Sövik
+  Avd 2: Klass I              2140m Auto (12 st) -> Nr  5 Demon | Streck #4  | ER #3  |  10.5% | Kusk: Carl Johan Jepson | Tranare: Gennaro Casillo
+  Avd 3: Klass II             2140m Auto (12 st) -> Nr  5 Pure Attack | Streck #4  | ER #3  |  12.1% | Kusk: Flemming Jensen | Tranare: Flemming Jensen
+  Avd 4: Diamantstoet         2640m Auto (14 st) -> Nr  5 Ultra Violet | Streck #9  | ER #5  |   3.8% | Kusk: André Eklundh | Tranare: André Eklundh
+  Avd 5: Diamantstoet         1640m Auto ( 9 st) -> Nr  7 Nova Mahiron | Streck #3  | ER #3  |  15.7% | Kusk: Thomas Uhrberg | Tranare: Thomas Uhrberg
+  Avd 6: Gulddivisionen       2140m Auto (11 st) -> Nr  4 Emoji | Streck #3  | ER #4  |  12.8% | Kusk: Flemming Jensen | Tranare: Flemming Jensen
+  Avd 7: Silverdivisionen     2140m Auto (12 st) -> Nr 11 King Schermer | Streck #8  | ER #8  |   1.3% | Kusk: Michel F Rothengatter | Tranare: Michel F Rothengatter
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-06-10 | Östersund | 7-ratt: 3 000 635 kr | 6-ratt: 0 kr | Strecksumma: 27 | ER-summa: 28 | Sparsumma: 42
+  Avd 1: Klass I              2140m Auto (12 st) -> Nr 10 Lindysmusclemania | Streck #1  | ER #1  |  29.6% | Kusk: Daniel Wäjersten | Tranare: Daniel Wäjersten
+  Avd 2: Kallblod             1640m Auto (15 st) -> Nr  8 Ros Borken | Streck #5  | ER #5  |   1.9% | Kusk: Ulf Ohlsson | Tranare: Öystein Tjomsland
+  Avd 3: Bronsdivisionen      2140m Auto (12 st) -> Nr  7 Felicia Zet | Streck #1  | ER #2  |  30.7% | Kusk: Örjan Kihlström | Tranare: Daniel Redén
+  Avd 4: Diamantstoet         2140m Auto (15 st) -> Nr  1 Young Mistress | Streck #9  | ER #10 |   1.8% | Kusk: Niclas Hammarström | Tranare: Per Linderoth
+  Avd 5: Klass II             2640m Auto (11 st) -> Nr 11 Portofino | Streck #5  | ER #4  |   4.8% | Kusk: Fredrik B Larsson | Tranare: Fredrik B Larsson
+  Avd 6: Gulddivisionen       2140m Auto ( 9 st) -> Nr  3 Hail Mary | Streck #1  | ER #1  |  46.7% | Kusk: Örjan Kihlström | Tranare: Daniel Redén
+  Avd 7: Silverdivisionen     1640m Auto (11 st) -> Nr  2 L.L.Royal | Streck #5  | ER #5  |   7.4% | Kusk: Rikard N Skoglund | Tranare: Robert Bergh
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-07-23 | Axevalla | 7-ratt: 20 599 229 kr | 6-ratt: 0 kr | Strecksumma: 34 | ER-summa: 38 | Sparsumma: 32
+  Avd 1: Stoeliten            2140m Auto ( 8 st) -> Nr  6 Blackflash Bar | Streck #1  | ER #1  |  53.6% | Kusk: Alessandro Gocciadoro | Tranare: Alessandro Gocciadoro
+  Avd 2: Ovrig V75-klass      2140m Auto (15 st) -> Nr  1 Holger Danske | Streck #2  | ER #2  |  19.5% | Kusk: Michael Lönborg | Tranare: Michael Lönborg
+  Avd 3: Ovrig V75-klass      2140m Auto (12 st) -> Nr  1 Yohan Hills | Streck #8  | ER #9  |   3.9% | Kusk: Björn Goop | Tranare: Björn Goop
+  Avd 4: Ovrig V75-klass      2140m Auto ( 8 st) -> Nr  8 Eclipse As | Streck #2  | ER #2  |  14.3% | Kusk: Ulf Ohlsson | Tranare: Reijo Liljendahl
+  Avd 5: Stolopp              2140m Auto (11 st) -> Nr 11 Månskenstösen | Streck #8  | ER #8  |   1.5% | Kusk: Björn Goop | Tranare: Björn Goop
+  Avd 6: Stolopp              2640m Auto (12 st) -> Nr  3 Joy Sisu | Streck #4  | ER #6  |   2.0% | Kusk: Mika Forss | Tranare: Petri Salmela
+  Avd 7: Diamantstoet         2640m Auto (14 st) -> Nr  2 Jannah | Streck #9  | ER #10 |   4.1% | Kusk: Oskar Svanberg | Tranare: Oskar Svanberg
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-08-12 | Åby | 7-ratt: 5 040 305 kr | 6-ratt: 0 kr | Strecksumma: 28 | ER-summa: 31 | Sparsumma: 39
+  Avd 1: Klass I              2140m Auto (12 st) -> Nr  3 Working Class Hero | Streck #2  | ER #2  |  21.1% | Kusk: Björn Goop | Tranare: Jörgen Westholm
+  Avd 2: Silverdivisionen     2140m Auto (12 st) -> Nr  7 Mellby Joker | Streck #5  | ER #7  |  11.0% | Kusk: Örjan Kihlström | Tranare: Daniel Wäjersten
+  Avd 3: Ovrig V75-klass      2140m Auto (11 st) -> Nr  7 Monastery Boko | Streck #5  | ER #5  |   2.1% | Kusk: Björn Goop | Tranare: Paul J P Hagoort
+  Avd 4: Klass II             2140m Auto (12 st) -> Nr  4 Keep Gamble | Streck #2  | ER #2  |  19.3% | Kusk: Magnus A Djuse | Tranare: Timo Nurmos
+  Avd 5: Bronsdivisionen      2140m Auto (12 st) -> Nr  3 Dominic Wibb | Streck #10 | ER #11 |   0.6% | Kusk: Dante Kolgjini | Tranare: Adrian Kolgjini
+  Avd 6: Diamantstoet         2140m Auto (14 st) -> Nr  7 Celiaz | Streck #1  | ER #1  |  34.3% | Kusk: Mika Forss | Tranare: Alessandro Gocciadoro
+  Avd 7: Gulddivisionen       3140m Auto (12 st) -> Nr  8 Admiral As | Streck #3  | ER #3  |  16.3% | Kusk: Örjan Kihlström | Tranare: Daniel Redén
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-08-19 | Romme | 7-ratt: 1 709 676 kr | 6-ratt: 0 kr | Strecksumma: 27 | ER-summa: 32 | Sparsumma: 36
+  Avd 1: Klass I              2140m Auto (12 st) -> Nr  3 Matiere | Streck #2  | ER #4  |  19.2% | Kusk: Fredrik B Larsson | Tranare: Fredrik B Larsson
+  Avd 2: Klass II             2640m Auto (12 st) -> Nr  9 Jobspost | Streck #3  | ER #2  |  19.5% | Kusk: Mats E Djuse | Tranare: Jörgen Westholm
+  Avd 3: Ovrig V75-klass      1640m Auto (10 st) -> Nr  9 Fiftyfour | Streck #4  | ER #4  |   8.7% | Kusk: Ken Ecce | Tranare: Tomas Malmqvist
+  Avd 4: Gulddivisionen       2640m Auto (10 st) -> Nr  7 Charmant de Zack | Streck #4  | ER #8  |   9.9% | Kusk: Alessandro Gocciadoro | Tranare: Alessandro Gocciadoro
+  Avd 5: Bronsdivisionen      1640m Auto (11 st) -> Nr  4 Corazon de B. | Streck #5  | ER #5  |   3.6% | Kusk: Per Lennartsson | Tranare: Per Lennartsson
+  Avd 6: Stolopp              1640m Auto (10 st) -> Nr  1 A Teaser | Streck #8  | ER #8  |   2.1% | Kusk: Erik Adielsson | Tranare: Mattias Djuse
+  Avd 7: Silverdivisionen     2140m Auto (12 st) -> Nr  3 Don't Say Gar | Streck #1  | ER #1  |  37.5% | Kusk: Alessandro Gocciadoro | Tranare: Alessandro Gocciadoro
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-09-23 | Färjestad | 7-ratt: 1 829 089 kr | 6-ratt: 0 kr | Strecksumma: 26 | ER-summa: 29 | Sparsumma: 49
+  Avd 1: Klass I              2140m Auto (11 st) -> Nr 12 Rendez Vous | Streck #5  | ER #8  |   4.3% | Kusk: Erik Adielsson | Tranare: Peter Johansson
+  Avd 2: Klass II             2640m Auto (11 st) -> Nr 10 Lipton Scott | Streck #3  | ER #2  |  12.6% | Kusk: Thomas Uhrberg | Tranare: Angelica Jonsson
+  Avd 3: Gulddivisionen       2140m Auto ( 8 st) -> Nr  3 Missle Hill | Streck #1  | ER #1  |  41.4% | Kusk: Örjan Kihlström | Tranare: Daniel Redén
+  Avd 4: Diamantstoet         2140m Auto (14 st) -> Nr  7 Loaded Leila | Streck #3  | ER #5  |  12.3% | Kusk: Markus B Svedberg | Tranare: Markus B Svedberg
+  Avd 5: Silverdivisionen     2140m Auto (11 st) -> Nr  5 Ture L.A. | Streck #3  | ER #2  |  16.5% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+  Avd 6: Kallblod             2140m Auto (10 st) -> Nr 10 Stumne Fyr | Streck #10 | ER #10 |   0.4% | Kusk: Ole Johan Östre | Tranare: Merete Viksås
+  Avd 7: Bronsdivisionen      2140m Auto (11 st) -> Nr  2 Lozano di Quattro | Streck #1  | ER #1  |  47.1% | Kusk: Tobias J Gustafsson | Tranare: Per K Eriksson
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-10-21 | Örebro | 7-ratt: 2 726 407 kr | 6-ratt: 0 kr | Strecksumma: 29 | ER-summa: 28 | Sparsumma: 27
+  Avd 1: Bronsdivisionen      2640m Auto (11 st) -> Nr  5 Kinky Boots | Streck #3  | ER #2  |  16.7% | Kusk: Troels Andersen | Tranare: Troels Andersen
+  Avd 2: Klass II             2100m Auto (12 st) -> Nr  5 Funcio | Streck #5  | ER #3  |  11.8% | Kusk: Magnus A Djuse | Tranare: Fredrik Wallin
+  Avd 3: Klass I              2100m Auto (11 st) -> Nr  4 O.M.Hazebrouck | Streck #10 | ER #10 |   0.9% | Kusk: Andreas Lövdal | Tranare: Ywonne Berg
+  Avd 4: Ovrig V75-klass      2140m Auto (13 st) -> Nr  1 Wilson Laylock | Streck #6  | ER #6  |   2.5% | Kusk: Stefan Persson | Tranare: Josefine Ivehag
+  Avd 5: Silverdivisionen     2609m Auto (12 st) -> Nr  3 Ready Tonight | Streck #1  | ER #2  |  33.9% | Kusk: Örjan Kihlström | Tranare: Daniel Redén
+  Avd 6: Diamantstoet         2140m Auto (15 st) -> Nr  2 Ninepoints Birdie | Streck #2  | ER #3  |  20.4% | Kusk: Magnus A Djuse | Tranare: Jasmine Ising
+  Avd 7: Gulddivisionen       2100m Auto (11 st) -> Nr  7 Indy Rock | Streck #2  | ER #2  |  19.0% | Kusk: Örjan Kihlström | Tranare: Daniel Redén
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-11-18 | Eskilstuna | 7-ratt: 1 058 550 kr | 6-ratt: 0 kr | Strecksumma: 31 | ER-summa: 34 | Sparsumma: 36
+  Avd 1: Gulddivisionen       1640m Auto ( 9 st) -> Nr  2 Dark Roadster | Streck #4  | ER #8  |  13.9% | Kusk: Ida Riesterer | Tranare: Emma-Sara Sjöberg
+  Avd 2: Ovrig V75-klass      2140m Auto (12 st) -> Nr  6 Stens Rubin | Streck #6  | ER #7  |   2.7% | Kusk: Erik Adielsson | Tranare: Johan Untersteiner
+  Avd 3: Ovrig V75-klass      3140m Auto (14 st) -> Nr 15 Ferrari Sisu | Streck #3  | ER #4  |  15.7% | Kusk: Conrad Lugauer | Tranare: Conrad Lugauer
+  Avd 4: Stolopp              2140m Auto (12 st) -> Nr  4 Queen Belina | Streck #7  | ER #5  |   8.1% | Kusk: Jörgen Westholm | Tranare: Jörgen Westholm
+  Avd 5: Bronsdivisionen      2640m Auto (12 st) -> Nr  5 Declan | Streck #8  | ER #6  |   2.7% | Kusk: Conrad Lugauer | Tranare: Conrad Lugauer
+  Avd 6: Stolopp              2140m Auto (12 st) -> Nr  1 Ester Degli Dei | Streck #1  | ER #2  |  52.7% | Kusk: Robin Bakker | Tranare: Paul J P Hagoort
+  Avd 7: Ovrig V75-klass      2140m Auto (12 st) -> Nr  3 A Fair Day | Streck #2  | ER #2  |  21.8% | Kusk: Oscar Ginman | Tranare: Elisabeth Almheden
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2023-12-02 | Solvalla | 7-ratt: 25 301 509 kr | 6-ratt: 0 kr | Strecksumma: 37 | ER-summa: 30 | Sparsumma: 47
+  Avd 1: Klass I              2640m Auto (12 st) -> Nr  1 Miramax B.R. | Streck #3  | ER #4  |  11.3% | Kusk: Jorma Kontio | Tranare: Sybille Tinter
+  Avd 2: Klass II             1640m Auto (12 st) -> Nr  6 Jollywood | Streck #5  | ER #4  |   9.3% | Kusk: Adrian Kolgjini | Tranare: Adrian Kolgjini
+  Avd 3: Gulddivisionen       2140m Auto (10 st) -> Nr  2 Milliondollarrhyme | Streck #4  | ER #3  |   9.7% | Kusk: Fredrik B Larsson | Tranare: Fredrik B Larsson
+  Avd 4: Ovrig V75-klass      3140m Auto (15 st) -> Nr 14 High on Pepper | Streck #1  | ER #3  |  28.6% | Kusk: Jorma Kontio | Tranare: Katja Melkko
+  Avd 5: Gulddivisionen       1640m Auto (11 st) -> Nr  8 Marvellous Steel | Streck #9  | ER #6  |   1.8% | Kusk: Malte Handfast | Tranare: Rick Ebbinge
+  Avd 6: Silverdivisionen     2140m Auto ( 9 st) -> Nr  5 Garth Vader | Streck #6  | ER #6  |   5.2% | Kusk: Jörgen Westholm | Tranare: Jörgen Westholm
+  Avd 7: Bronsdivisionen      2140m Auto (11 st) -> Nr 11 S.G.Mistral | Streck #9  | ER #4  |   2.3% | Kusk: Örjan Kihlström | Tranare: Roger Walmann
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-01-06 | Romme | 7-ratt: 9 896 614 kr | 6-ratt: 0 kr | Strecksumma: 31 | ER-summa: 32 | Sparsumma: 40
+  Avd 1: Bronsdivisionen      2140m Auto (12 st) -> Nr  5 Xanthis Hilton | Streck #1  | ER #1  |  66.7% | Kusk: Mats E Djuse | Tranare: Stefan Melander
+  Avd 2: Ovrig V75-klass      1640m Auto (11 st) -> Nr  6 Solöns Skrammel | Streck #1  | ER #1  |  20.0% | Kusk: Olle Wäjersten | Tranare: Henning Rustad
+  Avd 3: Klass II             2140m Auto (12 st) -> Nr  3 Janks Morton | Streck #1  | ER #1  |  44.5% | Kusk: Erik Adielsson | Tranare: Marcus Schön
+  Avd 4: Kallblod             2140m Auto (14 st) -> Nr  5 Bäcklös Faron | Streck #8  | ER #8  |   1.4% | Kusk: Oskar Kylin Blom | Tranare: Oskar Kylin Blom
+  Avd 5: Klass I              2640m Auto (12 st) -> Nr  5 Current Leader | Streck #10 | ER #10 |   0.8% | Kusk: Emilia Leo | Tranare: Emilia Leo
+  Avd 6: Diamantstoet         2140m Auto (15 st) -> Nr  8 Dino Cream | Streck #6  | ER #8  |   3.5% | Kusk: Oskar Kylin Blom | Tranare: Oskar Kylin Blom
+  Avd 7: Silverdivisionen     1640m Auto (12 st) -> Nr  8 Combat Fighter | Streck #4  | ER #3  |   7.1% | Kusk: Erik Adielsson | Tranare: Anders Svanstedt
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-01-27 | Axevalla | 7-ratt: 3 665 743 kr | 6-ratt: 0 kr | Strecksumma: 25 | ER-summa: 28 | Sparsumma: 45
+  Avd 1: Gulddivisionen       1640m Auto (10 st) -> Nr  9 Edibear | Streck #1  | ER #1  |  26.9% | Kusk: Stefan Persson | Tranare: Linda Persson
+  Avd 2: Diamantstoet         1640m Auto (12 st) -> Nr 10 Dancing Days | Streck #7  | ER #7  |   3.6% | Kusk: Ken Ecce | Tranare: Stephanie J Werder
+  Avd 3: Diamantstoet         2140m Auto (10 st) -> Nr  2 J.J.Another Vinn | Streck #5  | ER #6  |   4.3% | Kusk: Jevgeni Ivanov | Tranare: Jevgeni Ivanov
+  Avd 4: Klass II             2640m Auto (11 st) -> Nr  4 Sabani | Streck #2  | ER #5  |  17.6% | Kusk: Stefan Persson | Tranare: Magnus Dahlén
+  Avd 5: Klass I              2140m Auto (11 st) -> Nr 11 Utah Southwind | Streck #5  | ER #3  |   4.9% | Kusk: Magnus A Djuse | Tranare: Ulf Stenströmer
+  Avd 6: Bronsdivisionen      1640m Auto (11 st) -> Nr  7 Mulberry | Streck #3  | ER #3  |   7.6% | Kusk: Christoffer Eriksson | Tranare: Christoffer Eriksson
+  Avd 7: Silverdivisionen     2640m Auto (12 st) -> Nr  2 Game Brodde | Streck #2  | ER #3  |  15.4% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-02-10 | Åby | 7-ratt: 53 998 135 kr | 6-ratt: 0 kr | Strecksumma: 37 | ER-summa: 36 | Sparsumma: 37
+  Avd 1: Diamantstoet         2140m Auto (13 st) -> Nr  6 M.T.Tomorrows Hope | Streck #7  | ER #6  |   6.7% | Kusk: Ulf Ohlsson | Tranare: Anders Svanstedt
+  Avd 2: Klass I              2640m Auto (12 st) -> Nr  5 Cassius Clay D.E. | Streck #1  | ER #1  |  29.7% | Kusk: Stefan Persson | Tranare: Linda Persson
+  Avd 3: Diamantstoet         2140m Auto (11 st) -> Nr  6 J.J.Another Vinn | Streck #2  | ER #2  |  11.2% | Kusk: Jevgeni Ivanov | Tranare: Jevgeni Ivanov
+  Avd 4: Ovrig V75-klass      1640m Auto (12 st) -> Nr  3 Warrior's Tale | Streck #2  | ER #3  |  27.1% | Kusk: Dante Kolgjini | Tranare: Adrian Kolgjini
+  Avd 5: Klass II             1640m Auto (10 st) -> Nr  3 Knock Boots Mearas | Streck #10 | ER #10 |   0.4% | Kusk: Svend Dyhrberg | Tranare: Tony Jönsson
+  Avd 6: Ovrig V75-klass      2140m Auto (15 st) -> Nr  3 Real Scotch | Streck #5  | ER #4  |  10.2% | Kusk: Erik Adielsson | Tranare: Johan Untersteiner
+  Avd 7: Silverdivisionen     1640m Auto (11 st) -> Nr 11 Randemar R.D. | Streck #10 | ER #10 |   1.2% | Kusk: Sofie Ericsson | Tranare: Madeleine Nordström
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-03-29 | Färjestad | 7-ratt: 13 722 452 kr | 6-ratt: 0 kr | Strecksumma: 40 | ER-summa: 33 | Sparsumma: 49
+  Avd 1: Ovrig V75-klass      3140m Auto (13 st) -> Nr 11 Ready to Roll | Streck #8  | ER #8  |   2.1% | Kusk: Jan Silvén | Tranare: Peter Erlandsson
+  Avd 2: Ovrig V75-klass      2140m Auto (14 st) -> Nr 13 Shiraz de Zeun | Streck #6  | ER #1  |   6.4% | Kusk: Peter Strömberg | Tranare: Juha Koskela
+  Avd 3: Ovrig V75-klass      2140m Auto ( 8 st) -> Nr  4 Decision Maker | Streck #2  | ER #2  |  37.1% | Kusk: Carl Johan Jepson | Tranare: Stefan Melander
+  Avd 4: Ovrig V75-klass      1640m Auto (13 st) -> Nr  1 Faks Odin N.O. | Streck #6  | ER #4  |   4.7% | Kusk: Ole Johan Östre | Tranare: Erik Killingmo
+  Avd 5: Ovrig V75-klass      2140m Auto (11 st) -> Nr 10 Mega Occagnes | Streck #2  | ER #1  |  22.2% | Kusk: Alex Persson | Tranare: Håkan K Persson
+  Avd 6: Ovrig V75-klass      1640m Auto ( 7 st) -> Nr  5 A Fair Day | Streck #1  | ER #2  |  47.1% | Kusk: Oscar Ginman | Tranare: Elisabeth Almheden
+  Avd 7: Silverdivisionen     2140m Auto (15 st) -> Nr  5 Quintus Tooma | Streck #15 | ER #15 |   0.5% | Kusk: Ulf Ohlsson | Tranare: Svante Ericsson
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-06-29 | Färjestad | 7-ratt: 1 127 591 kr | 6-ratt: 0 kr | Strecksumma: 27 | ER-summa: 26 | Sparsumma: 43
+  Avd 1: Bronsdivisionen      2140m Auto (12 st) -> Nr  5 Dea Sprint Bar | Streck #1  | ER #1  |  50.2% | Kusk: Alessandro Gocciadoro | Tranare: Alessandro Gocciadoro
+  Avd 2: Klass II             2140m Auto (12 st) -> Nr  8 Heavenly Zet | Streck #1  | ER #1  |  30.4% | Kusk: Örjan Kihlström | Tranare: Daniel Redén
+  Avd 3: Ovrig V75-klass      2140m Auto (12 st) -> Nr  4 Dream Mine | Streck #4  | ER #5  |   6.8% | Kusk: Jörgen Westholm | Tranare: Jörgen Westholm
+  Avd 4: Diamantstoet         2140m Auto (14 st) -> Nr 15 Celiaz | Streck #3  | ER #1  |  14.5% | Kusk: Magnus A Djuse | Tranare: Alessandro Gocciadoro
+  Avd 5: Klass I              2140m Auto (12 st) -> Nr  3 Zaxton | Streck #6  | ER #3  |   8.7% | Kusk: Erik Adielsson | Tranare: Daniel Wäjersten
+  Avd 6: Stolopp              2140m Auto (12 st) -> Nr  3 Screen Time Limit | Streck #5  | ER #8  |   4.2% | Kusk: Ulf Ohlsson | Tranare: Reijo Liljendahl
+  Avd 7: Silverdivisionen     2140m Auto (12 st) -> Nr  5 H.C.'s Crazy Horse | Streck #7  | ER #7  |   2.5% | Kusk: Per Linderoth | Tranare: Daniel Wäjersten
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-07-06 | Halmstad | 7-ratt: 3 023 681 kr | 6-ratt: 0 kr | Strecksumma: 28 | ER-summa: 24 | Sparsumma: 30
+  Avd 1: Klass II             2140m Auto (12 st) -> Nr  7 Celerity Broline | Streck #2  | ER #4  |  15.8% | Kusk: Stefan Persson | Tranare: Magnus R Johansson
+  Avd 2: Bronsdivisionen      2140m Auto (12 st) -> Nr  4 Denco's Galliano | Streck #5  | ER #6  |   3.5% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+  Avd 3: Gulddivisionen       1609m Auto ( 8 st) -> Nr  1 Get A Wish | Streck #3  | ER #4  |  14.6% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+  Avd 4: Ovrig V75-klass      2140m Auto (14 st) -> Nr  4 Humanity Pellini | Streck #7  | ER #2  |   5.9% | Kusk: Simon Helm | Tranare: Christoffer Eriksson
+  Avd 5: Klass I              2640m Auto (12 st) -> Nr  4 Enjoy the Moment | Streck #2  | ER #1  |  12.9% | Kusk: Per Nordström | Tranare: Elke Frinta
+  Avd 6: Diamantstoet         2140m Auto (12 st) -> Nr  9 Carroty | Streck #7  | ER #5  |   5.6% | Kusk: Per Lennartsson | Tranare: Christoffer Eriksson
+  Avd 7: Silverdivisionen     2140m Auto (11 st) -> Nr  1 Mulberry | Streck #2  | ER #2  |  15.0% | Kusk: Carl Johan Jepson | Tranare: Christoffer Eriksson
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-10-19 | Örebro | 7-ratt: 6 559 168 kr | 6-ratt: 0 kr | Strecksumma: 31 | ER-summa: 33 | Sparsumma: 50
+  Avd 1: Klass I              2640m Auto (12 st) -> Nr  4 Gunvald | Streck #5  | ER #5  |   5.1% | Kusk: Claes Sjöström | Tranare: Anders Ahlneby
+  Avd 2: Ovrig V75-klass      2100m Auto (15 st) -> Nr 12 Ebullient | Streck #7  | ER #7  |   5.4% | Kusk: Andreas Lövdal | Tranare: Andreas Lövdal
+  Avd 3: Gulddivisionen       1609m Auto ( 9 st) -> Nr  2 B.A.Superhero | Streck #3  | ER #3  |  14.8% | Kusk: Magnus A Djuse | Tranare: Alessandro Gocciadoro
+  Avd 4: Klass II             2100m Auto (11 st) -> Nr  1 Kant'e | Streck #4  | ER #4  |   3.9% | Kusk: Björn Goop | Tranare: Ulf Stenströmer
+  Avd 5: Bronsdivisionen      2100m Auto (11 st) -> Nr  6 Gatling | Streck #5  | ER #5  |   5.5% | Kusk: Björn Goop | Tranare: Björn Goop
+  Avd 6: Diamantstoet         2140m Auto (15 st) -> Nr 15 Dilva Jet | Streck #1  | ER #1  |  50.6% | Kusk: Magnus A Djuse | Tranare: Alessandro Gocciadoro
+  Avd 7: Silverdivisionen     2609m Auto (12 st) -> Nr 10 Chestnut | Streck #6  | ER #8  |   5.4% | Kusk: Örjan Kihlström | Tranare: Daniel Redén
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-11-09 | Bergsåker | 7-ratt: 27 372 700 kr | 6-ratt: 0 kr | Strecksumma: 37 | ER-summa: 30 | Sparsumma: 54
+  Avd 1: Klass II             2640m Auto (12 st) -> Nr  1 Fine Manners | Streck #1  | ER #1  |  61.2% | Kusk: Magnus A Djuse | Tranare: Mattias Djuse
+  Avd 2: Kallblod             2140m Auto (14 st) -> Nr  7 Oppgårdsdrängen | Streck #8  | ER #9  |   2.2% | Kusk: Mats E Djuse | Tranare: Jan-Olov Persson
+  Avd 3: Gulddivisionen       2140m Auto (12 st) -> Nr  3 Phoenix Photo | Streck #2  | ER #2  |   8.2% | Kusk: Ulf Ohlsson | Tranare: Svante Ericsson
+  Avd 4: Diamantstoet         2140m Auto (13 st) -> Nr 12 Megan di Quattro | Streck #9  | ER #6  |   2.8% | Kusk: Marcus Lilius | Tranare: Caroline L Örnfeldt
+  Avd 5: Bronsdivisionen      2140m Auto (12 st) -> Nr 12 Competivo | Streck #6  | ER #4  |   7.3% | Kusk: Örjan Kihlström | Tranare: Daniel Wäjersten
+  Avd 6: Klass I              1640m Auto (12 st) -> Nr 11 Hard Center | Streck #8  | ER #4  |   1.5% | Kusk: Kristian Lindberg | Tranare: Kristian Lindberg
+  Avd 7: Silverdivisionen     1640m Auto (12 st) -> Nr  8 Kingen Mearas | Streck #3  | ER #4  |  17.4% | Kusk: Daniel Wäjersten | Tranare: Daniel Wäjersten
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-11-30 | Solvalla | 7-ratt: 3 440 419 kr | 6-ratt: 0 kr | Strecksumma: 28 | ER-summa: 28 | Sparsumma: 34
+  Avd 1: Klass I              2640m Auto (12 st) -> Nr  9 Västerbo Blizzard | Streck #8  | ER #7  |   1.0% | Kusk: Carl Johan Jepson | Tranare: Fredrik Wallin
+  Avd 2: Silverdivisionen     2140m Auto (12 st) -> Nr  3 Mellby Knekt | Streck #1  | ER #1  |  34.5% | Kusk: Magnus A Djuse | Tranare: Timo Nurmos
+  Avd 3: Stoeliten            2140m Auto ( 9 st) -> Nr  9 Clarissa | Streck #2  | ER #1  |  27.2% | Kusk: Magnus A Djuse | Tranare: Alessandro Gocciadoro
+  Avd 4: Bronsdivisionen      1640m Auto (12 st) -> Nr  2 Gordon Brodde | Streck #3  | ER #4  |  17.6% | Kusk: Petter Lundberg | Tranare: Petter Lundberg
+  Avd 5: Gulddivisionen       2140m Auto (11 st) -> Nr  2 Phoenix Photo | Streck #1  | ER #1  |  24.0% | Kusk: Ulf Ohlsson | Tranare: Svante Ericsson
+  Avd 6: Ovrig V75-klass      2640m Auto (14 st) -> Nr  3 The World is Mine | Streck #12 | ER #13 |   0.4% | Kusk: Andreas Lövdal | Tranare: Philip Di Luca
+  Avd 7: Ovrig V75-klass      1640m Auto (11 st) -> Nr  6 Currency Artist | Streck #1  | ER #1  |  30.8% | Kusk: Ulf Ohlsson | Tranare: Ville Karhulahti
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-12-28 | Halmstad | 7-ratt: 10 928 421 kr | 6-ratt: 0 kr | Strecksumma: 30 | ER-summa: 22 | Sparsumma: 32
+  Avd 1: Silverdivisionen     2140m Auto (12 st) -> Nr  7 Ture L.A. | Streck #7  | ER #5  |   6.3% | Kusk: Dwight Pieters | Tranare: Maria Törnqvist
+  Avd 2: Klass II             2640m Auto (11 st) -> Nr  2 Nice Run | Streck #1  | ER #1  |  22.6% | Kusk: Christoffer Eriksson | Tranare: Christoffer Eriksson
+  Avd 3: Gulddivisionen       1640m Auto (10 st) -> Nr  5 Stens Rubin | Streck #7  | ER #4  |   0.9% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+  Avd 4: Stolopp              2140m Auto (11 st) -> Nr  3 Lainy K.W. | Streck #3  | ER #1  |  14.3% | Kusk: Stefan Persson | Tranare: André Eklundh
+  Avd 5: Diamantstoet         2140m Auto (12 st) -> Nr  1 Darlington Fame | Streck #8  | ER #8  |   2.0% | Kusk: André Eklundh | Tranare: Per-Emil Henriksson
+  Avd 6: Klass III            2140m Auto (13 st) -> Nr 12 De Chambeau | Streck #3  | ER #1  |  11.1% | Kusk: Thomas Uhrberg | Tranare: Thomas Uhrberg
+  Avd 7: Bronsdivisionen      1640m Auto (12 st) -> Nr  2 Balotelli Face | Streck #1  | ER #2  |  33.9% | Kusk: Hanna Lähdekorpi | Tranare: Hanna Lähdekorpi
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2024-12-31 | Axevalla | 7-ratt: 72 803 349 kr | 6-ratt: 0 kr | Strecksumma: 36 | ER-summa: 35 | Sparsumma: 53
+  Avd 1: Stolopp              1640m Auto (13 st) -> Nr 13 Sweet Day | Streck #2  | ER #2  |  20.3% | Kusk: Tommy Karlstedt | Tranare: Tommy Karlstedt
+  Avd 2: Ovrig V75-klass      3140m Auto (12 st) -> Nr  6 Lejonkungen | Streck #2  | ER #3  |  17.1% | Kusk: Carl Johan Jepson | Tranare: Kevin Oscarsson
+  Avd 3: Ovrig V75-klass      2140m Auto (15 st) -> Nr  8 Point Blank | Streck #7  | ER #6  |   2.2% | Kusk: Anders Svanstedt | Tranare: Anders Svanstedt
+  Avd 4: Stolopp              2140m Auto (13 st) -> Nr 11 Level Off | Streck #3  | ER #3  |  11.8% | Kusk: Jorma Kontio | Tranare: Stig-Christer Westrum
+  Avd 5: Ovrig V75-klass      2140m Auto (12 st) -> Nr 10 Kyrie Eleison | Streck #4  | ER #4  |   8.8% | Kusk: Christoffer Eriksson | Tranare: Christoffer Eriksson
+  Avd 6: Ovrig V75-klass      2140m Auto (15 st) -> Nr  4 Bouquet Brodde | Streck #10 | ER #10 |   1.0% | Kusk: Per Lennartsson | Tranare: Mimmi Elfstrand
+  Avd 7: Ovrig V75-klass      2640m Auto (15 st) -> Nr  1 King Okay | Streck #8  | ER #7  |   2.6% | Kusk: Erlend Rennesvik | Tranare: Anders Lundström Wolden
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2025-01-04 | Färjestad | 7-ratt: 25 173 051 kr | 6-ratt: 0 kr | Strecksumma: 35 | ER-summa: 44 | Sparsumma: 42
+  Avd 1: Stolopp              2140m Auto (13 st) -> Nr 10 Nouchka di Quattro | Streck #1  | ER #1  |  53.5% | Kusk: Mats E Djuse | Tranare: Mattias Djuse
+  Avd 2: Klass II             2140m Auto (11 st) -> Nr  5 Ice in Brego | Streck #11 | ER #10 |   0.3% | Kusk: Adam Ivarsson | Tranare: Agneta Nordgren
+  Avd 3: Gulddivisionen       2140m Auto (11 st) -> Nr  3 Winner Brodde | Streck #2  | ER #3  |  19.5% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+  Avd 4: Kallblod             2140m Auto (14 st) -> Nr 11 Ask Viktor | Streck #2  | ER #2  |  15.4% | Kusk: Cato Antonsen | Tranare: Cato Antonsen
+  Avd 5: Klass III            1640m Auto (12 st) -> Nr  1 Four White E.G. | Streck #2  | ER #8  |  18.4% | Kusk: Mats E Djuse | Tranare: Mattias Djuse
+  Avd 6: Bronsdivisionen      2640m Auto (11 st) -> Nr  5 Dats Tore | Streck #9  | ER #11 |   3.1% | Kusk: Carl Johan Jepson | Tranare: Eric Martinsson
+  Avd 7: Klass I              2140m Auto (12 st) -> Nr  7 Makalu Doc | Streck #8  | ER #9  |   2.6% | Kusk: Ulf Ohlsson | Tranare: Heikki Matias Koskela
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2025-02-15 | Åby | 7-ratt: 2 064 069 kr | 6-ratt: 0 kr | Strecksumma: 25 | ER-summa: 27 | Sparsumma: 26
+  Avd 1: Diamantstoet         2140m Auto (11 st) -> Nr  2 Hearts | Streck #1  | ER #1  |  29.4% | Kusk: Per Oleg Midtfjeld | Tranare: Frode Hamre
+  Avd 2: Klass III            2140m Auto (12 st) -> Nr  3 Stamsite | Streck #2  | ER #2  |  20.1% | Kusk: Markus Waldmüller | Tranare: Markus Waldmüller
+  Avd 3: Gulddivisionen       2140m Auto ( 9 st) -> Nr  6 Beartime | Streck #2  | ER #4  |  11.0% | Kusk: Carl Johan Jepson | Tranare: Helena Edlund
+  Avd 4: Ovrig V75-klass      2640m Auto (14 st) -> Nr  2 Esteban Bar | Streck #1  | ER #1  |  24.1% | Kusk: Wilma Karlsson | Tranare: Jerry Riordan
+  Avd 5: Klass II             1640m Auto (12 st) -> Nr  4 Spirit of Love | Streck #4  | ER #4  |   7.2% | Kusk: Stefan Persson | Tranare: Helén Blomberg
+  Avd 6: Stolopp              2140m Auto (14 st) -> Nr  4 The Rose | Streck #11 | ER #10 |   1.0% | Kusk: Carl Johan Jepson | Tranare: Veikko Haapakangas
+  Avd 7: Bronsdivisionen      2140m Auto (10 st) -> Nr  5 Darlington Fame | Streck #4  | ER #5  |   6.9% | Kusk: Victor Rosleff | Tranare: Per-Emil Henriksson
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2025-03-22 | Åby | 7-ratt: 19 613 234 kr | 6-ratt: 0 kr | Strecksumma: 33 | ER-summa: 29 | Sparsumma: 53
+  Avd 1: Stolopp              2140m Auto (14 st) -> Nr 13 Victoria L.L. | Streck #3  | ER #6  |  11.6% | Kusk: Victor Rosleff | Tranare: Ola Karlsson
+  Avd 2: Klass III            2140m Auto (12 st) -> Nr 11 Deadly Map | Streck #5  | ER #3  |   7.5% | Kusk: Carl Johan Jepson | Tranare: Veikko Haapakangas
+  Avd 3: Gulddivisionen       2140m Auto (11 st) -> Nr  4 Dats Tore | Streck #3  | ER #1  |  15.1% | Kusk: Magnus A Djuse | Tranare: Eric Martinsson
+  Avd 4: Klass I              2640m Auto (11 st) -> Nr  9 Vanquish | Streck #8  | ER #5  |   2.2% | Kusk: Carl Johan Jepson | Tranare: Lars I Nilsson
+  Avd 5: Klass II             1640m Auto (12 st) -> Nr 11 Nash Keeper | Streck #7  | ER #8  |   1.3% | Kusk: Hanna Lähdekorpi | Tranare: Hanna Lähdekorpi
+  Avd 6: Silverdivisionen     1640m Auto ( 9 st) -> Nr  3 Gatling | Streck #3  | ER #1  |  14.1% | Kusk: Björn Goop | Tranare: Björn Goop
+  Avd 7: Diamantstoet         2140m Auto (12 st) -> Nr  2 Kaffeåchampagne | Streck #4  | ER #5  |  15.1% | Kusk: Carl Johan Jepson | Tranare: Beata Persson
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2025-10-04 | Boden | 7-ratt: 63 847 972 kr | 6-ratt: 0 kr | Strecksumma: 39 | ER-summa: 35 | Sparsumma: 42
+  Avd 1: Diamantstoet         2140m Auto (14 st) -> Nr  6 Amara Cay Inn | Streck #4  | ER #3  |  11.9% | Kusk: Rikard N Skoglund | Tranare: Åsa Holmberg
+  Avd 2: Klass II             1640m Auto (12 st) -> Nr  8 Gratisfaction | Streck #6  | ER #5  |   2.7% | Kusk: Daniel Wäjersten | Tranare: Roger Nilsson
+  Avd 3: Silverdivisionen     2140m Auto (12 st) -> Nr  7 King of Djazz | Streck #4  | ER #2  |  15.0% | Kusk: Sandra Eriksson | Tranare: Sandra Eriksson
+  Avd 4: Klass III            2140m Auto (12 st) -> Nr  4 Flash Express | Streck #1  | ER #2  |  48.5% | Kusk: Daniel Wäjersten | Tranare: Daniel Wäjersten
+  Avd 5: Klass I              2140m Auto (12 st) -> Nr 11 Ja Ba Da Ba Doooo | Streck #11 | ER #10 |   0.7% | Kusk: Rikard N Skoglund | Tranare: Hanna Olofsson
+  Avd 6: Ovrig V75-klass      2640m Auto (14 st) -> Nr  4 Andiamo | Streck #11 | ER #11 |   0.5% | Kusk: Jaakko Alamäki | Tranare: Jaakko Alamäki
+  Avd 7: Bronsdivisionen      2140m Auto (10 st) -> Nr  2 Freako | Streck #2  | ER #2  |  31.2% | Kusk: Markus B Svedberg | Tranare: Markus B Svedberg
+----------------------------------------------------------------------------------------------------------------------
+OMGANG: 2026-12-19 | Halmstad | 7-ratt: 3 072 399 kr | 6-ratt: 0 kr | Strecksumma: 33 | ER-summa: 27 | Sparsumma: 37
+  Avd 1: Ovrig V75-klass      2140m Auto (11 st) -> Nr  2 Passarella Boko | Streck #7  | ER #5  |   4.2% | Kusk: Patrick Larsen | Tranare: Torben Hovgaard
+  Avd 2: Stolopp              2140m Auto (14 st) -> Nr  3 Bambola Rhyme | Streck #11 | ER #9  |   1.3% | Kusk: Thomas Uhrberg | Tranare: Håkan K Persson
+  Avd 3: Stolopp              2140m Auto (11 st) -> Nr 10 MissMoneypennyS.F. | Streck #7  | ER #6  |   1.5% | Kusk: Rikard N Skoglund | Tranare: Roger Walmann
+  Avd 4: Ovrig V75-klass      2140m Auto (14 st) -> Nr  3 Notorious Jog | Streck #1  | ER #1  |  42.6% | Kusk: Björn Goop | Tranare: Björn Norén
+  Avd 5: Klass III            1640m Auto (12 st) -> Nr  6 I.D.Jee Jazz | Streck #1  | ER #2  |  43.5% | Kusk: Johan Untersteiner | Tranare: Johan Untersteiner
+  Avd 6: Ovrig V75-klass      2140m Auto (12 st) -> Nr 12 King Okay | Streck #5  | ER #1  |   7.3% | Kusk: Erlend Rennesvik | Tranare: Anders Lundström Wolden
+  Avd 7: Ovrig V75-klass      2140m Auto (14 st) -> Nr  1 It's Sizzling Away | Streck #1  | ER #3  |  45.3% | Kusk: Carl Johan Jepson | Tranare: David Persson
+----------------------------------------------------------------------------------------------------------------------
