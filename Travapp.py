@@ -1508,11 +1508,15 @@ with flik_bygg:
         conn = sqlite3.connect(db_fil)
         c = conn.cursor()
         ny_db_fil = os.path.join(bas_mapp, "atg_alla_lopp_2013_2026.db")
-        ny_stall_30d, ny_hast_sen = {}, {}
+        ny_stall_30d, ny_kusk_30d, ny_hast_sen = {}, {}, {}
         if os.path.exists(ny_db_fil):
             try:
                 _cn2 = sqlite3.connect(ny_db_fil)
                 _gr30 = (dt_tavling - timedelta(days=30)).strftime("%Y-%m-%d")
+                for _ku_n, _pl_k in _cn2.execute("SELECT kusk, placering FROM alla_starter WHERE datum >= ? AND datum < ? AND kusk != ''", (_gr30, str(tavlings_datum)[:10])).fetchall():
+                    _sk_t = ny_kusk_30d.setdefault(_ku_n.strip().lower(), [0, 0])
+                    _sk_t[0] += 1
+                    if _pl_k == 1: _sk_t[1] += 1
                 for _tr_n, _pl_n in _cn2.execute("SELECT tranare, placering FROM alla_starter WHERE datum >= ? AND datum < ? AND tranare != ''", (_gr30, str(tavlings_datum)[:10])).fetchall():
                     _st_t = ny_stall_30d.setdefault(_tr_n.strip().lower(), [0, 0])
                     _st_t[0] += 1
