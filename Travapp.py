@@ -3213,35 +3213,46 @@ with flik_bygg:
         _fav_cnt_ui = sum(1 for _l_f in lopp_lista if max((float(x.get("StakeDistributionPercent", 0) or 0) for x in _l_f["hastar"].values() if not x.get("Struken")), default=0) >= 42.0)
         if _fav_cnt_ui >= 3:
             st.warning(f"\u26a0\ufe0f **Skiktad favoritomg\u00e5ng ({_fav_cnt_ui} storfavoriter >= 42%):** L\u00e5g chans f\u00f6r 30K+-utdelning \u2014 rekommenderar att avst\u00e5 b\u00e5de 750 kr-storramen och 100 kr-garanti, och i st\u00e4llet v\u00e4lja **V75 Favoritomg\u00e5ng / Billigare skr\u00e4llspel** (utan garanti) eller st\u00e5 \u00f6ver.")
-        _kc1, _kc2, _kc3 = st.columns(3)
-        if _kc1.button("\U0001f48e V75 100 kr Garanti + Favoritf\u00e4lla", key=f"btn_v75_100_gar_{gid}", use_container_width=True):
+        _v75_mallar = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if "v75" in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
+        _kc1, _kc2, _kc3_b, _kc3, _kc4 = st.columns([1.15, 1.15, 0.50, 1.15, 1.10])
+        if _kc1.button("\U0001f48e V75 100 kr (30K-mall + Garanti)", key=f"btn_v75_100_gar_{gid}", use_container_width=True):
+            for _mn_v in _v75_mallar:
+                st.session_state[f"chk_m_{_mn_v}"] = True
             _val_m = berakna_v75_system(lopp_lista, "garanti_100")
             for _l_v in lopp_lista:
                 st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
             st.session_state[f"r_gar1_{gid}"] = True
-            st.session_state[f"r_f30_{gid}"] = True
+            st.session_state[f"r_f30_{gid}"] = False
+            st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 100.0; st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
             st.rerun()
-        if _kc2.button("\U0001f680 V75 750 kr Storram (utan garanti)", key=f"btn_v75_750_stor_{gid}", use_container_width=True):
+        if _kc2.button("\U0001f680 V75 750 kr Storram (30K-mall, utan garanti)", key=f"btn_v75_750_stor_{gid}", use_container_width=True):
+            for _mn_v in _v75_mallar:
+                st.session_state[f"chk_m_{_mn_v}"] = True
             _val_m = berakna_v75_system(lopp_lista, "stor_750")
             for _l_v in lopp_lista:
                 st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
             st.session_state[f"r_gar1_{gid}"] = False
-            st.session_state[f"r_f30_{gid}"] = True
+            st.session_state[f"r_f30_{gid}"] = False
+            st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 750.0; st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
             st.rerun()
-        if _kc3.button("\u26a1 V75 Favoritomg\u00e5ng / Billigare skr\u00e4llspel", key=f"btn_v75_fav_{gid}", use_container_width=True):
+        _fav_belopp = _kc3_b.number_input("Belopp (kr)", min_value=20, max_value=5000, value=200, step=25, key=f"fav_belopp_{gid}", label_visibility="collapsed")
+        if _kc3.button(f"\u26a1 V75 Favoritomg\u00e5ng ({int(_fav_belopp)} kr \u2022 10K-filter)", key=f"btn_v75_fav_{gid}", use_container_width=True):
+            for _mn_v in _v75_mallar:
+                st.session_state[f"chk_m_{_mn_v}"] = False
             _val_m = berakna_v75_system(lopp_lista, "favorit_billig")
             for _l_v in lopp_lista:
                 st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
             st.session_state[f"r_gar1_{gid}"] = False
             st.session_state[f"r_f30_{gid}"] = False
-            st.session_state[f"mal_i_{gid}"] = 200.0; st.session_state[f"r_mi_{gid}"] = True
+            st.session_state[f"r_f10_{gid}"] = True
+            st.session_state[f"mal_i_{gid}"] = float(_fav_belopp); st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
             st.rerun()
-        if _kc4.button("\U0001f4cb V75 Oreducerad", key=f"btn_v75_oref_{gid}", use_container_width=True):
+        if _kc4.button("\U0001f4cb V75 Oreducerad (1 vanlig kupong)", key=f"btn_v75_oref_{gid}", use_container_width=True):
             for _mn_v in _v75_mallar:
                 st.session_state[f"chk_m_{_mn_v}"] = False
             _val_m = berakna_v75_system(lopp_lista, f"oreducerad:{float(_fav_belopp)}")
