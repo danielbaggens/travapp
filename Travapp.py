@@ -3236,10 +3236,10 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 100.0; st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
-            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana}_{tavlings_datum}")))
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
-            st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
+            st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
         if _kc2.button("\U0001f680 V75 750 kr Storram (30K-mall, utan garanti)", key=f"btn_v75_750_stor_{gid}", use_container_width=True):
             for _mn_v in _v75_mallar:
@@ -3252,10 +3252,10 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 750.0; st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
-            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana}_{tavlings_datum}")))
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
-            st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
+            st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
         _fav_belopp = _kc3_b.number_input("Belopp (kr)", min_value=20, max_value=5000, value=200, step=25, key=f"fav_belopp_{gid}", label_visibility="collapsed")
         if _kc3.button(f"\u26a1 V75 Favoritomg\u00e5ng ({int(_fav_belopp)} kr \u2022 10K-filter)", key=f"btn_v75_fav_{gid}", use_container_width=True):
@@ -3269,10 +3269,10 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = True
             st.session_state[f"mal_i_{gid}"] = float(_fav_belopp); st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
-            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana}_{tavlings_datum}")))
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
-            st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
+            st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
         if _kc4.button("\U0001f4cb V75 Oreducerad (1 vanlig kupong)", key=f"btn_v75_oref_{gid}", use_container_width=True):
             for _mn_v in _v75_mallar:
@@ -3285,10 +3285,10 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"r_mi_{gid}"] = False
             st.session_state[f"auto_b_{gid}"] = True
-            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana}_{tavlings_datum}")))
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
-            st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
+            st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
     col_m_ov, col_sys = st.columns([1.35, 1.0], gap="medium")
     col_m_inst, col_m_mall = st.columns([1.0, 1.15], gap="medium")
@@ -3766,7 +3766,10 @@ with flik_bygg:
         st.markdown("<div class=\'hpt-hdr\'>Fil</div>", unsafe_allow_html=True)
         _d_xml = (raw_races[0].get("startTime", "")[:10] if raw_races else str(valt_spel.get("datum", ""))[:10])
         _b_xml = str(valt_spel.get("bana") or "ATG")
-        v_fn = st.text_input("Filnamn", value=(system_rubrik.strip() if system_rubrik.strip() and system_rubrik.strip() != "Klon" else f"{speltyp}_{_b_xml}_{_d_xml}"), key=f"fn_xml_{gid}", label_visibility="collapsed")
+        if f"fn_xml_{gid}" not in st.session_state:
+            _bas_vfn = (system_rubrik.strip() if system_rubrik.strip() and system_rubrik.strip() != "Klon" else f"{speltyp}_{_b_xml}_{_d_xml}")
+            st.session_state[f"fn_xml_{gid}"] = f"{_bas_vfn}_ver1_{datetime.now().strftime('%H%M')}"
+        v_fn = st.text_input("Filnamn", key=f"fn_xml_{gid}", label_visibility="collapsed")
         spara_mapp = os.path.join(bas_mapp, "sparade")
         os.makedirs(spara_mapp, exist_ok=True)
         cf1, cf2 = st.columns(2, gap="small")
@@ -3803,7 +3806,7 @@ with flik_bygg:
                     xml_d.append(f'<leg legno="{li}" marks="{"".join("1" if (i + 1) in vset else "0" for i in range(15))}" />')
                 xml_d.append(f'</{ctag}>')
             xml_d.append('</betcoupons></issuer>')
-            st.download_button("📥 Ladda ner ATG-fil (.xml)", data="".join(xml_d).encode("utf-8"), file_name=naste_filversion_namn((v_fn.strip() if v_fn.strip().lower().endswith(".xml") else f"{v_fn.strip()}.xml"), gid)[0], on_click=lambda _k=f"export_ver_cnt_{gid}": st.session_state.__setitem__(_k, int(st.session_state.get(_k, 0)) + 1), mime="application/xml", use_container_width=True)
+            st.download_button("📥 Ladda ner ATG-fil (.xml)", data="".join(xml_d).encode("utf-8"), file_name=(v_fn.strip() if v_fn.strip().lower().endswith(".xml") else f"{v_fn.strip()}.xml"), on_click=lambda _k=f"export_ver_cnt_{gid}": st.session_state.__setitem__(_k, int(st.session_state.get(_k, 0)) + 1), mime="application/xml", use_container_width=True)
 
     with tab_hpt_ov:
         ov_c1, ov_c2, ov_c3 = st.columns([1.2, 1.2, 2.6], gap="small")
