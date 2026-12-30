@@ -248,18 +248,15 @@ st.markdown("""
 
     /* 100% stabil kort-layout pa dator och mobil */
     div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) {
-        display: flex !important;
-        flex-wrap: wrap !important;
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)) !important;
         gap: 10px !important;
-        align-items: flex-start !important;
+        align-items: start !important;
     }
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div:first-child {
-        flex: 1 1 58% !important;
-        min-width: 340px !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div:nth-child(2) {
-        flex: 1 1 38% !important;
-        min-width: 280px !important;
+    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
     }
     @media (max-width: 850px) {
         div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div {
@@ -5137,24 +5134,6 @@ with flik_bygg:
                         st.session_state[f"sel_v3_{gid}_{_it['avd']}"] = _cv
                         st.rerun()
 
-        conn_st = sqlite3.connect(db_fil)
-        c_st = conn_st.cursor()
-        c_st.execute("SELECT COUNT(DISTINCT game_id), COUNT(*) FROM lopp_historik")
-        cnt_omg_db, cnt_lopp_db = c_st.fetchone()
-        c_st.execute("SELECT COUNT(*) FROM hast_starter")
-        cnt_start_db = c_st.fetchone()[0]
-        c_st.execute("SELECT COUNT(*) FROM statistik_jens_kronikor")
-        cnt_jens_db = c_st.fetchone()[0]
-        conn_st.close()
-        _ny_st_cnt = 0
-        _ny_db_p = os.path.join(bas_mapp, "atg_alla_lopp_2013_2026.db")
-        if os.path.exists(_ny_db_p):
-            try:
-                _c_tmp = sqlite3.connect(_ny_db_p)
-                _ny_st_cnt = _c_tmp.execute("SELECT COUNT(*) FROM alla_starter").fetchone()[0]
-                _c_tmp.close()
-            except Exception:
-                pass
 with flik_ratta:
     st.subheader("🔴 Live-rättning – Följ ditt system lopp för lopp")
     if not st.checkbox("Aktivera Live-rättning (hämtar live-resultat från ATG)", value=False, key="aktivera_live_ratta"):
