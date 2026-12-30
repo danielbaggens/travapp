@@ -3811,6 +3811,35 @@ with flik_bygg:
             if _akt_h_e:
                 _enkelrad_lista.append((_avd_e, _akt_h_e[0][1], _akt_h_e[0][2], _akt_h_e[0][3]))
 
+        if speltyp in ("V75", "V85") and len(avd_lista) == 7:
+            _fav_cnt_ui = sum(1 for _av in avd_lista if max((float(x.get("StakeDistributionPercent", 0) or 0) for x in lopp_lista[_av]["hastar"].values()), default=0) >= 42.0)
+            if _fav_cnt_ui >= 3:
+                st.warning(f"⚠️ **Skiktad favoritomgång ({_fav_cnt_ui} storfavoriter >= 42%):** Låg chans för 30K+-utdelning — rekommenderar att avstå både 750 kr-storramen och 100 kr-garanti, och i stället välja **V75 Favoritomgång / Billigare skrällspel** (utan garanti) eller stå över.")
+            _kc1, _kc2, _kc3 = st.columns(3)
+            if _kc1.button("💎 V75 100 kr Garanti + Favoritfälla", key=f"btn_v75_100_gar_{gid}", use_container_width=True):
+                _val_m = berakna_v75_system(avd_lista, lopp_lista, "garanti_100")
+                for _av in avd_lista:
+                    for _nr_k in lopp_lista[_av]["hastar"].keys():
+                        st.session_state[f"cb_{gid}_{_av}_{_nr_k}"] = (int(_nr_k) in _val_m[_av])
+                        st.session_state[f"h_{gid}_{_av}_{_nr_k}"] = (int(_nr_k) in _val_m[_av])
+                st.session_state[f"mal_i_{gid}"] = 100.0; st.session_state[f"r_mi_{gid}"] = True
+                st.rerun()
+            if _kc2.button("🚀 V75 750 kr Storram (utan garanti)", key=f"btn_v75_750_stor_{gid}", use_container_width=True):
+                _val_m = berakna_v75_system(avd_lista, lopp_lista, "stor_750")
+                for _av in avd_lista:
+                    for _nr_k in lopp_lista[_av]["hastar"].keys():
+                        st.session_state[f"cb_{gid}_{_av}_{_nr_k}"] = (int(_nr_k) in _val_m[_av])
+                        st.session_state[f"h_{gid}_{_av}_{_nr_k}"] = (int(_nr_k) in _val_m[_av])
+                st.session_state[f"mal_i_{gid}"] = 750.0; st.session_state[f"r_mi_{gid}"] = True
+                st.rerun()
+            if _kc3.button("⚡ V75 Favoritomgång / Billigare skrällspel", key=f"btn_v75_fav_{gid}", use_container_width=True):
+                _val_m = berakna_v75_system(avd_lista, lopp_lista, "favorit_billig")
+                for _av in avd_lista:
+                    for _nr_k in lopp_lista[_av]["hastar"].keys():
+                        st.session_state[f"cb_{gid}_{_av}_{_nr_k}"] = (int(_nr_k) in _val_m[_av])
+                        st.session_state[f"h_{gid}_{_av}_{_nr_k}"] = (int(_nr_k) in _val_m[_av])
+                st.session_state[f"mal_i_{gid}"] = 200.0; st.session_state[f"r_mi_{gid}"] = True
+                st.rerun()
         with st.expander("🧭 Systemkompositör & Enkelrad (Valfri målbudget inkl. mallreduceringar)", expanded=True):
             if _enkelrad_lista:
                 _er_txt = "  |  ".join(f"**Avd {a}:** {nr} {nm} ({st_p:.0f}%)" for a, nr, nm, st_p in _enkelrad_lista)
