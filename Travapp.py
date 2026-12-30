@@ -3462,7 +3462,7 @@ with flik_bygg:
         bool(r_rank), len(_fast_sum),
         bool(r_int), str(st.session_state.get(f"hpt_intv_cfg_{gid}", {})),
         bool(r_katv), str(st.session_state.get(f"hpt_kat_cfg_{gid}", {})),
-        bool(r_garanti1), bool(r_facit_500k), bool(r_facit_30k),
+        bool(r_garanti1), bool(r_facit_500k), bool(r_facit_30k), bool(r_facit_10k),
                     bool(r_use_cv), float(r_min_cv), bool(r_use_mv), int(r_mal_vinst), bool(r_use_mi), float(r_mal_ins),
         str({f: (st.session_state.get(f"int_on_{gid}_{f}"), st.session_state.get(f"int_mn_{gid}_{f}"), st.session_state.get(f"int_mx_{gid}_{f}")) for f in ["StakeDistributionPercent", "StartNr", "RankATG", "RankOwn", "StartPoang", "VinnarOdds"]})
     )
@@ -3568,6 +3568,22 @@ with flik_bygg:
                     p_prod = math.prod(max(h.get("StakeDistributionPercent", 0.5) / 100.0, 0.001) for h in rad)
                     r_utd = int((oms_est * aterbet) * min(1.0, 1.0 / max(p_prod * (oms_est / max(radpris, 0.1)), 1.0)))
                     godkanda_rader.append((rad, r_utd, p_prod))
+
+        if r_facit_10k and godkanda_rader:
+            _filtr_10k = []
+            for _it_10 in godkanda_rader:
+                _rad_10, _utd_10 = _it_10[0], int(_it_10[1] or 0)
+                if _utd_10 < 10000:
+                    continue
+                if len(_rad_10) == 7:
+                    if not (25 <= sum(int(h["StartNr"]) for h in _rad_10) <= 58):
+                        continue
+                    if sum(int(h.get("StakeShareRank", h.get("RankATG", 5)) or 5) for h in _rad_10) < 14:
+                        continue
+                if sum(1 for h in _rad_10 if float(h.get("StakeDistributionPercent", 0) or 0) <= 15.0) < 1:
+                    continue
+                _filtr_10k.append(_it_10)
+            godkanda_rader = _filtr_10k
 
         if (r_facit_500k or r_facit_30k) and godkanda_rader:
             _sp_min, _sp_max = (32, 55) if r_facit_500k else (30, 54)
