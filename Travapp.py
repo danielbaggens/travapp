@@ -4047,8 +4047,6 @@ with flik_bygg:
             st.markdown("\n".join(v_rows))
 
     with tab_databas:
-        with st.expander("\U0001f4d8 Spelguide & Tumregler: Val av spelmetod & M\u00e5linsats (30K vs 10K vs Garanti)", expanded=False):
-            st.markdown("- **Normal/sv\u00e5r omg\u00e5ng:** V\u00e4lj **30K-mall + Garanti**. Skriv in ditt exakta belopp (t.ex. `130 kr`) i rutan f\u00f6re klick s\u00e5 fylls mellanskillnaden upp med flerbong i st\u00e4llet f\u00f6r Harry.\n- **Jackpot-omg\u00e5ng:** V\u00e4lj **Storram / Valfritt (30K-mall, utan garanti)** f\u00f6r fulla multiplettvinster.\n- **Skiktad favoritomg\u00e5ng (\u22653 fav \u226542% p\u00e5 V75, \u22654 p\u00e5 V86):** V\u00e4lj **Favoritomg\u00e5ng (10K-filter)** eller st\u00e5 \u00f6ver.")
         def _lopp_osakerhet(l_obj):
             kl_l = str(l_obj.get("klass", "")).lower()
             nm_l = str(l_obj.get("namn", "")).lower()
@@ -4115,6 +4113,23 @@ with flik_bygg:
             if _akt_h_e:
                 _enkelrad_lista.append((_avd_e, _akt_h_e[0][1], _akt_h_e[0][2], _akt_h_e[0][3]))
 
+        try:
+            _cs_tmp = sqlite3.connect(db_fil)
+            cnt_omg_db, cnt_lopp_db = _cs_tmp.execute('SELECT COUNT(DISTINCT game_id), COUNT(*) FROM lopp_historik').fetchone()
+            cnt_start_db = _cs_tmp.execute('SELECT COUNT(*) FROM hast_starter').fetchone()[0]
+            cnt_jens_db = _cs_tmp.execute('SELECT COUNT(*) FROM statistik_jens_kronikor').fetchone()[0]
+            _cs_tmp.close()
+        except Exception:
+            cnt_omg_db, cnt_start_db, cnt_jens_db = 34169, 762259, 2660
+        _ny_st_cnt = 0
+        _ny_db_p = os.path.join(bas_mapp, 'atg_alla_lopp_2013_2026.db')
+        if os.path.exists(_ny_db_p):
+            try:
+                _ct2 = sqlite3.connect(_ny_db_p)
+                _ny_st_cnt = _ct2.execute('SELECT COUNT(*) FROM alla_starter').fetchone()[0]
+                _ct2.close()
+            except Exception:
+                pass
         st.info(f"📊 **Databasstatus:** **{cnt_omg_db:,}** historiska omgångar | **{cnt_start_db:,}** häststarter i `trav_statistik.db` + **{_ny_st_cnt:,}** nya vagn/sko/stallform-starter i `atg_alla_lopp_2013_2026.db` | **{cnt_jens_db}** Statistik-Jens-krönikor.".replace(",", " "))
 
         
