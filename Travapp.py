@@ -1102,6 +1102,18 @@ if delad_lank_param:
 
 flik_bygg, flik_ratta = st.tabs(["🛠️ Bygg system", "🎯 Live-rättning"])
 
+def valj_smart_default_index(keys_lista, sparad_nyckel, idag_str):
+    if sparad_nyckel and sparad_nyckel in keys_lista:
+        return keys_lista.index(sparad_nyckel)
+    for sp_prio in ("V75", "V86", "V85", "GS75", "V64", "V65"):
+        for i, k in enumerate(keys_lista):
+            if k[:10] >= idag_str and f"| {sp_prio} " in k:
+                return i
+    for i, k in enumerate(keys_lista):
+        if k[:10] >= idag_str:
+            return i
+    return 0
+
 def naste_filversion_namn(bas_filnamn, gid_key):
     _nu_t = datetime.now().strftime("%H%M")
     _vk = f"export_ver_cnt_{gid_key}"
@@ -2689,7 +2701,7 @@ with flik_bygg:
     c_top0, c_top1, c_top2, _c_sp = st.columns([0.75, 0.95, 0.55, 2.25], gap="small")
     system_rubrik = c_top0.text_input("System", value="Klon", key="sys_lbl_top", label_visibility="collapsed")
     spel_namn_lista = list(kalender.keys())
-    def_idx = next((i for i, k in enumerate(spel_namn_lista) if k == senaste_data.get("valt_spel_namn")), 0)
+    def_idx = valj_smart_default_index(spel_namn_lista, senaste_data.get("valt_spel_namn"), date.today().strftime("%Y-%m-%d"))
     valt_spel_namn = c_top1.selectbox("Välj omgång", spel_namn_lista, index=def_idx, key="sel_omg_top", label_visibility="collapsed")
     if c_top2.button("🔄 Uppdatera", key="btn_upd_top", use_container_width=True):
         st.cache_data.clear()
@@ -5130,7 +5142,13 @@ with flik_ratta:
         st.stop()
     kal_r = hamta_kalender()
     if kal_r:
-        r_spel_namn = st.selectbox("Välj omgång att rätta", list(kal_r.keys()), key="ratta_omg_sel")
+        _r_keys = list(kal_r.keys())
+        _r_pref = senaste_data.get("ratta_spel_namn") or senaste_data.get("valt_spel_namn")
+        _r_idx = valj_smart_default_index(_r_keys, _r_pref, date.today().strftime("%Y-%m-%d"))
+        r_spel_namn = st.selectbox("V\u00e4lj omg\u00e5ng att r\u00e4tta", _r_keys, index=_r_idx, key="ratta_omg_sel")
+        if senaste_data.get("ratta_spel_namn") != r_spel_namn:
+            senaste_data["ratta_spel_namn"] = r_spel_namn
+            spara_senaste_state(senaste_data)
         r_info = kal_r[r_spel_namn]
         r_gid, r_speltyp = r_info["id"], r_info["speltyp"]
         r_json, r_tid = hamta_spel_data(r_gid)
