@@ -3822,12 +3822,12 @@ with flik_bygg:
                     st.rerun()
 
             if st.button("🛡️ Bygg Garanti-ram (~100 kr, max 1 fel • 0 spikar i Volt)", key=f"btn_gar_100_{gid}", use_container_width=True):
-                _avd_lista_g = sorted(lopp_info.keys())
+                _avd_lista_g = sorted(lopp_lista.keys())
                 _n_avd_tot = len(_avd_lista_g)
                 _spik_sc_map = {}
                 _hl_map = {}
                 for _ag in _avd_lista_g:
-                    _hl_g = [dict(h) for h in lopp_info[_ag]["hastar"].values() if not h.get("Struken")]
+                    _hl_g = [dict(h) for h in lopp_lista[_ag]["hastar"].values() if not h.get("Struken")]
                     _hl_g.sort(key=lambda x: int(x.get("AutoRank", 99)))
                     _hl_map[_ag] = _hl_g
                     if not _hl_g:
@@ -3836,7 +3836,7 @@ with flik_bygg:
                     _er1 = _hl_g[0]
                     _fav = max(_hl_g, key=lambda x: float(x.get("StakeDistributionPercent", 0) or 0))
                     _sc_g = float(_er1.get("EgenPoang", 0) or 0)
-                    if lopp_info[_ag].get("startmetod", "Auto") == "Volt":
+                    if lopp_lista[_ag].get("startmetod", "Auto") == "Volt":
                         _sc_g -= 45.0
                     if len(_hl_g) <= 9: _sc_g += 10.0
                     elif len(_hl_g) == 10: _sc_g += 5.0
