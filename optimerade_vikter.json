@@ -5287,5 +5287,7685 @@
     "w_utrustning": 2.7,
     "w_spar": 1.2,
     "w_banprofil": 2.0
+  },
+  "V75_Guld_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Guld_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Guld_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Guld_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Guld_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Guld_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Guld_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Guld_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Guld_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Guld_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Guld_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Guld_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Guld_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Guld_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Guld_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Guld_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Guld_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Guld_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Guld_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Guld_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Guld_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Guld_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Guld_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Guld_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Guld_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Guld_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Guld_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Silver_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Silver_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Silver_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Silver_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Silver_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Silver_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Silver_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Silver_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Silver_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Silver_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Silver_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Silver_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Silver_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Silver_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Silver_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Silver_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Silver_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Silver_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Silver_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Silver_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Silver_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Silver_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Silver_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Silver_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Silver_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Silver_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Brons_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Brons_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Brons_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Brons_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Brons_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Brons_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Brons_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Brons_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Brons_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Brons_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Brons_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Brons_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Brons_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Brons_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Brons_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Brons_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Brons_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Brons_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Brons_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Brons_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Brons_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Brons_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Brons_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Brons_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Brons_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Brons_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass I_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Klass I_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass I_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Klass I_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Klass II_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Klass II_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Klass II_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Klass II_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Sto_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Sto_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Sto_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Sto_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Sto_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Sto_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Sto_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Sto_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Sto_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Sto_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Sto_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Sto_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Sto_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Sto_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Sto_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Sto_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Sto_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Sto_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Sto_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Sto_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Sto_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Sto_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Sto_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Sto_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Sto_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Sto_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Kallblod_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Kallblod_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Kallblod_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Kallblod_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.4,
+    "w_streck": 2.2,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "V75_Ovrig_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "Ovrig_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "V75_Ovrig_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "Ovrig_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.75,
+    "w_streck": 1.85,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Guld_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Guld_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Silver_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Silver_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Brons_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Brons_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass I_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass I_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Klass II_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Klass II_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Sto_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Sto_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Kallblod_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Kallblod_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.1,
+    "w_streck": 1.3,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "MILJON_Ovrig_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "MILJON_Ovrig_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.45,
+    "w_streck": 1.0,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Guld_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Guld_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Silver_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Silver_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.6,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Brons_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Brons_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.9,
+    "w_utrustning": 3.4,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass I_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass I_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Klass II_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Klass II_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.6,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Sto_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Sto_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 2.4,
+    "w_stall30": 3.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Kallblod_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Kallblod_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Auto_Kort_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Auto_Kort_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Auto_Kort_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Auto_Kort_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Auto_Medel_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Auto_Medel_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Auto_Medel_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Auto_Medel_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Auto_Lang_Litet_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Auto_Lang_Litet_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Auto_Lang_Stort_KortUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Auto_Lang_Stort_NormalUpplopp": {
+    "w_odds": 3.7,
+    "w_streck": 1.7,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Volt_Kort_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Volt_Kort_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Volt_Kort_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Volt_Kort_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 2.1,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.2,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Volt_Medel_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Volt_Medel_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 1.7,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Volt_Medel_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Volt_Medel_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 1.4,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Volt_Lang_Litet_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Volt_Lang_Litet_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 2.9,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
+  },
+  "EXTRA_Ovrig_Volt_Lang_Stort_KortUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 2.5
+  },
+  "EXTRA_Ovrig_Volt_Lang_Stort_NormalUpplopp": {
+    "w_odds": 4.05,
+    "w_streck": 1.35,
+    "w_form": 1.8,
+    "w_kusk": 1.7,
+    "w_stall30": 3.2,
+    "w_utrustning": 2.6,
+    "w_spar": 0.8,
+    "w_banprofil": 1.9
   }
 }
