@@ -1965,6 +1965,12 @@ with flik_bygg:
                         taggar.append("Jägersro ytterspår (-)")
                 elif "skellefteå" in b_low and "auto" in sm_lopp and int(nr_a) == 1:
                     taggar.append("Skellefteå Spår 1 Spets (+)")
+                if "volt" in sm_lopp:
+                    _tillagg_m = int(h_a.get("Tillagg", 0) or 0)
+                    if _tillagg_m >= 20 and int(l_a.get("Distans", 2140) or 2140) <= 2160:
+                        taggar.append("Tillägg kort/medel (-)")
+                    elif _tillagg_m >= 20 and int(l_a.get("Distans", 2140) or 2140) >= 2600:
+                        taggar.append("Styrkelopp tillägg (+)")
                 if "volt" in sm_lopp and "¢¢" in str(h_a.get("Skor", "")):
                     taggar.append("Barfota Volt (31% galopprisk -)")
                 if "auto" in sm_lopp and h_a.get("Vagn") == "Vanlig" and starter and "am" in str(starter[0][5] if len(starter[0]) > 5 else "").lower():
