@@ -1102,6 +1102,13 @@ if delad_lank_param:
 
 flik_bygg, flik_ratta = st.tabs(["🛠️ Bygg system", "🎯 Live-rättning"])
 
+def naste_filversion_namn(bas_filnamn, gid_key):
+    _nu_t = datetime.datetime.now().strftime("%H%M")
+    _vk = f"export_ver_cnt_{gid_key}"
+    _nr = int(st.session_state.get(_vk, 0)) + 1
+    _stem, _ext = (bas_filnamn.rsplit(".", 1) if "." in bas_filnamn else (bas_filnamn, "xml"))
+    return f"{_stem}_ver{_nr}_{_nu_t}.{_ext}", _vk, _nr
+
 def berakna_v75_system(lopp_lista_in, lage="garanti_100"):
     l_by_avd = {int(l["avd"]): l for l in lopp_lista_in}
     kandidater = []
@@ -3438,6 +3445,7 @@ with flik_bygg:
         r_garanti1 = rc_b1.checkbox("🛡️ Garanti (max 1 fel)", value=False, key=f"r_gar1_{gid}")
         r_facit_500k = rc_b1.checkbox("💎 Facit 500K+ (Spår 32-55 • Rank 24-37 • ≤167%)", value=False, key=f"r_f500_{gid}")
         r_facit_30k = rc_b2.checkbox("🎯 Facit 30K+ (Spår 30-54 • Rank 20-33 • ≤193%)", value=False, key=f"r_f30_{gid}")
+        r_facit_10k = rc_b2.checkbox("\u26a1 10K+ Favoritomg\u00e5ng (Rank \u226514 \u2022 Minst 1 skr\u00e4ll \u226415% \u2022 \u226510 000 kr)", value=False, key=f"r_f10_{gid}")
         with st.expander("💰 Målinsats, Flerbong & Chansvärdeskvot (HPT)", expanded=False):
             _c_cv1, _c_cv2 = st.columns([3, 2])
             r_use_cv = _c_cv1.checkbox("Ta bort rader med chansvärdeskvot under (%)", value=False, key=f"r_cv_{gid}")
@@ -3776,7 +3784,7 @@ with flik_bygg:
                     xml_d.append(f'<leg legno="{li}" marks="{"".join("1" if (i + 1) in vset else "0" for i in range(15))}" />')
                 xml_d.append(f'</{ctag}>')
             xml_d.append('</betcoupons></issuer>')
-            st.download_button("📥 Ladda ner ATG-fil (.xml)", data="".join(xml_d).encode("utf-8"), file_name=(v_fn.strip() if v_fn.strip().lower().endswith(".xml") else f"{v_fn.strip()}.xml"), mime="application/xml", use_container_width=True)
+            st.download_button("📥 Ladda ner ATG-fil (.xml)", data="".join(xml_d).encode("utf-8"), file_name=naste_filversion_namn((v_fn.strip() if v_fn.strip().lower().endswith(".xml") else f"{v_fn.strip()}.xml"), gid)[0], on_click=lambda _k=f"export_ver_cnt_{gid}": st.session_state.__setitem__(_k, int(st.session_state.get(_k, 0)) + 1), mime="application/xml", use_container_width=True)
 
     with tab_hpt_ov:
         ov_c1, ov_c2, ov_c3 = st.columns([1.2, 1.2, 2.6], gap="small")
