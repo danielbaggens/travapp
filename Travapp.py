@@ -2307,7 +2307,7 @@ with flik_bygg:
             vk = custom_vikter or (las_modell_vikter() if anvand_total_modell else las_klass_vikter(l_v.get("klass", ""), l_v.get("startmetod", ""), l_v.get("distans", 2140), len(aktiva), dt_omg_nu))
             if not aktiva: continue
             n_akt = max(len(aktiva), 1)
-            _har_riktiga_odds = sum(1 for _, _ho in aktiva if 1.01 < float(_ho.get("VinnarOdds", 999.0) or 999.0) < 150.0) >= max(5, len(aktiva) // 2)
+            _har_riktiga_odds = sum(1 for _, _ho in aktiva if 1.01 < float(_ho.get("VinnarOdds", 999.0) or 999.0) < 100.0) >= max(6, int(len(aktiva) * 0.7))
             raw_probs = {nr: (1.0 / max(float(h.get("VinnarOdds", 50.0) or 50.0), 1.01)) for nr, h in aktiva}
             sum_prob = sum(raw_probs.values()) or 1.0
             scored = []
@@ -2357,7 +2357,7 @@ with flik_bygg:
                 )
                 bonus_norm = max(-14.0, min(16.0, bonus * 0.14))
                 hpt_norm = max(-6.0, min(10.0, hpt_pts * 0.18))
-                marknad_bas = (odds_pct * 0.75) + (streck_pct * 0.35) + (diff_pct * 0.55)
+                marknad_bas = (odds_pct * 0.65) + (streck_pct * 0.45) + (max(-6.0, min(6.0, diff_pct)) * 0.25)
                 total_score = marknad_bas + bonus_norm + hpt_norm
                 h["OddsPct"], h["VardeDiff"], h["VardeStatus"] = round(odds_pct, 1), diff_pct, status
                 scored.append((total_score, nr, h))
@@ -4093,6 +4093,7 @@ with flik_bygg:
                     _smarta_byten.append((round(_sc_a - _sc_r, 1), _it_a, _it_r))
         _smarta_byten.sort(key=lambda x: -x[0])
 
+        berakna_varde_och_egen_rank.clear()
         berakna_varde_och_egen_rank(lopp_lista)
         _enkelrad_lista = []
         for _l_e in lopp_lista:
