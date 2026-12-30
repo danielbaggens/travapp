@@ -253,10 +253,13 @@ st.markdown("""
         gap: 10px !important;
         align-items: flex-start !important;
     }
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div {
-        flex: 1 1 300px !important;
-        min-width: 290px !important;
-        max-width: 100% !important;
+    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div:first-child {
+        flex: 1 1 58% !important;
+        min-width: 340px !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div:nth-child(2) {
+        flex: 1 1 38% !important;
+        min-width: 280px !important;
     }
     @media (max-width: 850px) {
         div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div {
