@@ -1154,6 +1154,28 @@ def berakna_v75_system(lopp_lista_in, lage="garanti_100"):
         mal_n = min(max(1, mall_ovr[min(idx_o, len(mall_ovr) - 1)]), ant_h)
         fall_har = (lage == "garanti_100") and (idx_o >= len(ovriga) - 2) and is_svar
         val_per_avd[avd_o] = plocka(avd_o, mal_n, skip_fav=fall_har)
+    if lage.startswith("oreducerad:"):
+        max_kr = float(lage.split(":")[1])
+        r_pris = 0.60
+        max_rader = max(1, int(max_kr // r_pris))
+        ant_sp = 2 if max_rader <= 600 else 1
+        sp_set = {x[3] for x in kand_spik[:ant_sp]}
+        counts = {avd: (1 if avd in sp_set else min(2, ant_h)) for _, _, _, avd, ant_h, _ in kandidater}
+        ovr_ord = [x[3] for x in sorted(kandidater, key=lambda z: -z[2]) if x[3] not in sp_set]
+        max_h_map = {x[3]: x[4] for x in kandidater}
+        for _ in range(30):
+            prog = False
+            for avd_o in ovr_ord:
+                if counts[avd_o] < max_h_map[avd_o]:
+                    test_c = dict(counts); test_c[avd_o] += 1
+                    prod = 1
+                    for v in test_c.values(): prod *= v
+                    if prod <= max_rader:
+                        counts[avd_o] += 1
+                        prog = True
+            if not prog:
+                break
+        return {avd: plocka(avd, counts[avd], False) for avd in counts}
     return val_per_avd
 
 with flik_bygg:
@@ -3217,6 +3239,18 @@ with flik_bygg:
             st.session_state[f"r_gar1_{gid}"] = False
             st.session_state[f"r_f30_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 200.0; st.session_state[f"r_mi_{gid}"] = True
+            st.session_state[f"auto_b_{gid}"] = True
+            st.rerun()
+        if _kc4.button("\U0001f4cb V75 Oreducerad", key=f"btn_v75_oref_{gid}", use_container_width=True):
+            for _mn_v in _v75_mallar:
+                st.session_state[f"chk_m_{_mn_v}"] = False
+            _val_m = berakna_v75_system(lopp_lista, f"oreducerad:{float(_fav_belopp)}")
+            for _l_v in lopp_lista:
+                st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
+            st.session_state[f"r_gar1_{gid}"] = False
+            st.session_state[f"r_f30_{gid}"] = False
+            st.session_state[f"r_f10_{gid}"] = False
+            st.session_state[f"r_mi_{gid}"] = False
             st.session_state[f"auto_b_{gid}"] = True
             st.rerun()
     col_m_ov, col_sys = st.columns([1.35, 1.0], gap="medium")
