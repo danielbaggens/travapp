@@ -249,7 +249,7 @@ st.markdown("""
     /* 100% stabil kort-layout pa dator och mobil */
     div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) {
         display: grid !important;
-        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)) !important;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
         gap: 10px !important;
         align-items: start !important;
     }
