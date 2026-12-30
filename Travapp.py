@@ -1102,6 +1102,60 @@ if delad_lank_param:
 
 flik_bygg, flik_ratta = st.tabs(["🛠️ Bygg system", "🎯 Live-rättning"])
 
+def berakna_v75_system(lopp_lista_in, lage="garanti_100"):
+    l_by_avd = {int(l["avd"]): l for l in lopp_lista_in}
+    kandidater = []
+    for avd, li in sorted(l_by_avd.items()):
+        ln = str(li.get("namn", "") or li.get("klass", "") or "").lower()
+        sm = str(li.get("startmetod", "") or "").lower()
+        dist = int(li.get("distans", 2140) or 2140)
+        is_volt = "volt" in sm
+        is_spartrappa = ("sp\u00e5rtrappa" in ln or "spartrappa" in ln)
+        is_svar_klass = any(x in ln for x in ("sto", "diamant", "brons", "kallblod"))
+        is_guld = ("guld" in ln)
+        h_sort = sorted([h for h in li["hastar"].values() if not h.get("Struken")], key=lambda x: int(x.get("AutoEgenRank", x.get("RankOwn", 99))))
+        sts = sorted([float(x.get("StakeDistributionPercent", 0) or 0) for x in h_sort], reverse=True)
+        antal_h = len(h_sort)
+        top_st = sts[0] if sts else 0.0
+        ar_jamnspelat = (top_st <= 28.0 and len(sts) >= 4 and (sts[0] - sts[3]) <= 12.0)
+        spik_idx = (0.0 if (is_volt or is_spartrappa or is_svar_klass or ar_jamnspelat) else top_st + (8.0 if is_guld else 0.0) + (5.0 if dist <= 1700 else 0.0) + (4.0 if antal_h <= 9 else 0.0))
+        svarighet = (12.0 if is_volt else 0.0) + (10.0 if is_spartrappa else 0.0) + (8.0 if is_svar_klass else 0.0) + (9.0 if ar_jamnspelat else 0.0) + (antal_h * 0.8) - (top_st * 0.25)
+        kandidater.append((spik_idx, -svarighet, svarighet, avd, antal_h, is_volt or is_spartrappa or is_svar_klass or ar_jamnspelat))
+
+    kand_spik = sorted(kandidater, key=lambda x: (x[0], x[1]), reverse=True)
+    spik1 = kand_spik[0][3]
+    spik2 = kand_spik[1][3] if len(kand_spik) >= 2 else None
+
+    def plocka(avd_id, antal, skip_fav=False):
+        hs = sorted([h for h in l_by_avd[avd_id]["hastar"].values() if not h.get("Struken")], key=lambda x: int(x.get("AutoEgenRank", x.get("RankOwn", 99))))
+        if skip_fav and len(hs) > antal:
+            return {int(x["StartNr"]) for x in hs[1:antal+1]}
+        return {int(x["StartNr"]) for x in hs[:antal]}
+
+    val_per_avd = {}
+    if lage == "favorit_billig" and len(kand_spik) >= 3:
+        las3 = kand_spik[2][3]
+        ovriga = sorted([x for x in kandidater if x[3] not in (spik1, spik2, las3)], key=lambda x: x[2])
+        mall_f = (3, 4, 5, 6)
+        val_per_avd[spik1] = plocka(spik1, 1, False)
+        val_per_avd[spik2] = plocka(spik2, 1, False)
+        val_per_avd[las3] = plocka(las3, 2, False)
+        for idx_o, (_, _, _, avd_o, ant_h, is_svar) in enumerate(ovriga):
+            mal_n = min(max(1, mall_f[min(idx_o, len(mall_f) - 1)]), ant_h)
+            val_per_avd[avd_o] = plocka(avd_o, mal_n, skip_fav=(idx_o == len(ovriga) - 1 and is_svar))
+        return val_per_avd
+
+    ovriga = sorted([x for x in kandidater if x[3] not in (spik1, spik2)], key=lambda x: x[2])
+    mall_ovr = (3, 5, 5, 6, 8) if lage == "stor_750" else (4, 5, 5, 6, 6)
+    val_per_avd[spik1] = plocka(spik1, 1, False)
+    if spik2 is not None:
+        val_per_avd[spik2] = plocka(spik2, 2, False)
+    for idx_o, (_, _, _, avd_o, ant_h, is_svar) in enumerate(ovriga):
+        mal_n = min(max(1, mall_ovr[min(idx_o, len(mall_ovr) - 1)]), ant_h)
+        fall_har = (lage == "garanti_100") and (idx_o >= len(ovriga) - 2) and is_svar
+        val_per_avd[avd_o] = plocka(avd_o, mal_n, skip_fav=fall_har)
+    return val_per_avd
+
 with flik_bygg:
     bas_mapp = os.path.dirname(os.path.abspath(__file__))
     cache_mapp = os.path.join(bas_mapp, "cache_spel")
