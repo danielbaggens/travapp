@@ -2987,11 +2987,11 @@ with flik_bygg:
                         col.style.setProperty('width', '100%', 'important');
                         col.style.removeProperty('max-width');
                     } else if (hTxt.includes('versikt')) {
-                        col.style.setProperty('flex', '1 1 530px', 'important');
+                        col.style.setProperty('flex', '1 1 530px', 'important'); col.style.setProperty('width', '100%', 'important');
                         col.style.setProperty('min-width', '500px', 'important');
                         col.style.setProperty('max-width', '620px', 'important');
                     } else if (hTxt === 'Systeminformation') {
-                        col.style.setProperty('flex', '1 1 360px', 'important');
+                        col.style.setProperty('flex', '1 1 360px', 'important'); col.style.setProperty('width', '100%', 'important');
                         col.style.setProperty('min-width', '330px', 'important');
                         col.style.setProperty('max-width', '460px', 'important');
                     } else {
