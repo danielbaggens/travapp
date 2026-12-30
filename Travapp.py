@@ -1103,11 +1103,14 @@ if delad_lank_param:
 flik_bygg, flik_ratta = st.tabs(["🛠️ Bygg system", "🎯 Live-rättning"])
 
 def naste_filversion_namn(bas_filnamn, gid_key):
-    _nu_t = datetime.datetime.now().strftime("%H%M")
+    _nu_t = datetime.now().strftime("%H%M")
     _vk = f"export_ver_cnt_{gid_key}"
     _nr = int(st.session_state.get(_vk, 0)) + 1
-    _stem, _ext = (bas_filnamn.rsplit(".", 1) if "." in bas_filnamn else (bas_filnamn, "xml"))
-    return f"{_stem}_ver{_nr}_{_nu_t}.{_ext}", _vk, _nr
+    _ren = re.sub(r"_ver\d+_\d{4}$", "", str(bas_filnamn).strip())
+    if "." in _ren:
+        _stem, _ext = _ren.rsplit(".", 1)
+        return f"{_stem}_ver{_nr}_{_nu_t}.{_ext}", _vk, _nr
+    return f"{_ren}_ver{_nr}_{_nu_t}.xml", _vk, _nr
 
 def berakna_v75_system(lopp_lista_in, lage="garanti_100"):
     l_by_avd = {int(l["avd"]): l for l in lopp_lista_in}
@@ -3233,6 +3236,10 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 100.0; st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana_namn}_{tavlings_datum}")))
+            _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
+            st.session_state[f"export_ver_cnt_{gid}"] = _vnr
+            st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
         if _kc2.button("\U0001f680 V75 750 kr Storram (30K-mall, utan garanti)", key=f"btn_v75_750_stor_{gid}", use_container_width=True):
             for _mn_v in _v75_mallar:
@@ -3245,6 +3252,10 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 750.0; st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana_namn}_{tavlings_datum}")))
+            _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
+            st.session_state[f"export_ver_cnt_{gid}"] = _vnr
+            st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
         _fav_belopp = _kc3_b.number_input("Belopp (kr)", min_value=20, max_value=5000, value=200, step=25, key=f"fav_belopp_{gid}", label_visibility="collapsed")
         if _kc3.button(f"\u26a1 V75 Favoritomg\u00e5ng ({int(_fav_belopp)} kr \u2022 10K-filter)", key=f"btn_v75_fav_{gid}", use_container_width=True):
@@ -3258,6 +3269,10 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = True
             st.session_state[f"mal_i_{gid}"] = float(_fav_belopp); st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana_namn}_{tavlings_datum}")))
+            _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
+            st.session_state[f"export_ver_cnt_{gid}"] = _vnr
+            st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
         if _kc4.button("\U0001f4cb V75 Oreducerad (1 vanlig kupong)", key=f"btn_v75_oref_{gid}", use_container_width=True):
             for _mn_v in _v75_mallar:
@@ -3270,6 +3285,10 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"r_mi_{gid}"] = False
             st.session_state[f"auto_b_{gid}"] = True
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana_namn}_{tavlings_datum}")))
+            _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
+            st.session_state[f"export_ver_cnt_{gid}"] = _vnr
+            st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
     col_m_ov, col_sys = st.columns([1.35, 1.0], gap="medium")
     col_m_inst, col_m_mall = st.columns([1.0, 1.15], gap="medium")
