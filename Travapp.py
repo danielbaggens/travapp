@@ -1112,6 +1112,67 @@ def naste_filversion_namn(bas_filnamn, gid_key):
         return f"{_stem}_ver{_nr}_{_nu_t}.{_ext}", _vk, _nr
     return f"{_ren}_ver{_nr}_{_nu_t}.xml", _vk, _nr
 
+def berakna_v86_system(lopp_lista_in, lage="garanti_100"):
+    l_by_avd = {int(l["avd"]): l for l in lopp_lista_in}
+    kandidater = []
+    for avd, li in sorted(l_by_avd.items()):
+        ln = str(li.get("namn", "") or li.get("klass", "") or "").lower()
+        sm = str(li.get("startmetod", "") or "").lower()
+        dist = int(li.get("distans", 2140) or 2140)
+        is_v = "volt" in sm
+        is_sp = ("sp\u00e5rtrappa" in ln or "spartrappa" in ln or "xpresstrappan" in ln)
+        is_sv = any(x in ln for x in ("sto", "diamant", "kallblod", "l\u00e4rling", "ungdom", "amat\u00f6r"))
+        is_bra = ("tre\u00e5riga och \u00e4ldre" not in ln and ("tre\u00e5r" in ln or "fyra\u00e5r" in ln or "stayer" in ln)) or dist >= 3000
+        hs = sorted([h for h in li["hastar"].values() if not h.get("Struken")], key=lambda x: int(x.get("AutoEgenRank", x.get("RankOwn", 99))))
+        sts = sorted([float(x.get("StakeDistributionPercent", 0) or 0) for x in hs], reverse=True)
+        ant_h = len(hs)
+        top_st = sts[0] if sts else 0.0
+        jamn = (top_st <= 28.0 and len(sts) >= 4 and (sts[0] - sts[3]) <= 12.0)
+        sp_idx = 0.0 if (is_v or is_sp or is_sv or jamn) else top_st + (6.0 if is_bra else 0.0) + (4.0 if ant_h <= 9 else 0.0)
+        svar = (12.0 if is_v else 0.0) + (10.0 if is_sp else 0.0) + (8.0 if is_sv else 0.0) + (9.0 if jamn else 0.0) + (ant_h * 0.8) - (top_st * 0.25)
+        kandidater.append((sp_idx, -svar, svar, avd, ant_h, is_v or is_sp or is_sv or jamn))
+
+    k_sp = sorted(kandidater, key=lambda x: (x[0], x[1]), reverse=True)
+    sp1, sp2 = k_sp[0][3], (k_sp[1][3] if len(k_sp) >= 2 else None)
+
+    def plocka(avd_id, antal, skip_fav=False):
+        hs = sorted([h for h in l_by_avd[avd_id]["hastar"].values() if not h.get("Struken")], key=lambda x: int(x.get("AutoEgenRank", x.get("RankOwn", 99))))
+        return {int(x["StartNr"]) for x in (hs[1:antal+1] if (skip_fav and len(hs) > antal) else hs[:antal])}
+
+    if lage.startswith("oreducerad:"):
+        max_r = max(1, int(float(lage.split(":")[1]) // 0.25))
+        sp_s = {x[3] for x in k_sp[:2]}
+        cnts = {a: (1 if a in sp_s else min(2, ah)) for _, _, _, a, ah, _ in kandidater}
+        ovr = [x[3] for x in sorted(kandidater, key=lambda z: -z[2]) if x[3] not in sp_s]
+        mh = {x[3]: x[4] for x in kandidater}
+        for _ in range(30):
+            prog = False
+            for ao in ovr:
+                if cnts[ao] < mh[ao] and cnts[ao] < 8:
+                    tc = dict(cnts); tc[ao] += 1
+                    p = 1
+                    for v in tc.values(): p *= v
+                    if p <= max_r: cnts[ao] += 1; prog = True
+            if not prog: break
+        return {a: plocka(a, cnts[a], False) for a in cnts}
+
+    val = {}
+    if lage == "favorit_billig" and len(k_sp) >= 3:
+        las3 = k_sp[2][3]
+        ovr = sorted([x for x in kandidater if x[3] not in (sp1, sp2, las3)], key=lambda x: x[2])
+        val[sp1], val[sp2], val[las3] = plocka(sp1, 1), plocka(sp2, 1), plocka(las3, 2)
+        for idx_o, (_, _, _, ao, ah, is_sv) in enumerate(ovr):
+            val[ao] = plocka(ao, min(max(1, (3, 4, 5, 5, 6)[min(idx_o, 4)]), ah), skip_fav=(idx_o == len(ovr) - 1 and is_sv))
+        return val
+
+    ovr = sorted([x for x in kandidater if x[3] not in (sp1, sp2)], key=lambda x: x[2])
+    mall = (2, 3, 4, 5, 6, 7) if lage == "valfri_30k" else (3, 4, 5, 5, 6, 6)
+    val[sp1] = plocka(sp1, 1)
+    if sp2 is not None: val[sp2] = plocka(sp2, 2)
+    for idx_o, (_, _, _, ao, ah, is_sv) in enumerate(ovr):
+        val[ao] = plocka(ao, min(max(1, mall[min(idx_o, 5)]), ah), skip_fav=(lage == "garanti_100" and idx_o >= len(ovr) - 2 and is_sv))
+    return val
+
 def berakna_v75_system(lopp_lista_in, lage="garanti_100"):
     l_by_avd = {int(l["avd"]): l for l in lopp_lista_in}
     kandidater = []
@@ -3290,6 +3351,31 @@ with flik_bygg:
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
             st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
+    if speltyp == "V86" and len(lopp_lista) == 8:
+        _fc86 = sum(1 for _lf in lopp_lista if max((float(x.get("StakeDistributionPercent", 0) or 0) for x in _lf["hastar"].values() if not x.get("Struken")), default=0) >= 42.0)
+        if _fc86 >= 4:
+            st.warning(f"\u26a0\ufe0f **Skiktad V86-favoritomg\u00e5ng ({_fc86} storfavoriter >= 42%):** L\u00e5g chans f\u00f6r 30K+-utdelning \u2014 rekommenderar att avst\u00e5 30K-mallarna och v\u00e4lja **V86 Favoritomg\u00e5ng (10K-filter)** eller st\u00e5 \u00f6ver.")
+        _m86 = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if "v86" in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
+        _vc1, _vc2, _vc3_b, _vc3, _vc4 = st.columns([1.15, 1.15, 0.50, 1.15, 1.10])
+        _v86_b = _vc3_b.number_input("V86 Belopp", min_value=20, max_value=5000, value=250, step=25, key=f"v86_b_{gid}", label_visibility="collapsed")
+        for _btn_c, _lbl_b, _md_b, _use_30, _use_10, _use_g, _bel_v in (
+            (_vc1, "\U0001f48e V86 100 kr (30K-mall + Garanti)", "garanti_100", True, False, True, 100.0),
+            (_vc2, f"\U0001f680 V86 Valfritt ({int(_v86_b)} kr \u2022 30K-mall)", "valfri_30k", True, False, False, float(_v86_b)),
+            (_vc3, f"\u26a1 V86 Favoritomg\u00e5ng ({int(_v86_b)} kr \u2022 10K-filter)", "favorit_billig", False, True, False, float(_v86_b)),
+            (_vc4, "\U0001f4cb V86 Oreducerad (1 vanlig kupong)", f"oreducerad:{float(_v86_b)}", False, False, False, 0.0),
+        ):
+            if _btn_c.button(_lbl_b, key=f"btn86_{_md_b[:6]}_{gid}", use_container_width=True):
+                for _mn in _m86: st.session_state[f"chk_m_{_mn}"] = _use_30
+                _vm = berakna_v86_system(lopp_lista, _md_b)
+                for _lv in lopp_lista: st.session_state[f"sel_v3_{gid}_{_lv['avd']}"] = set(_vm.get(int(_lv["avd"]), set()))
+                st.session_state[f"r_gar1_{gid}"] = _use_g; st.session_state[f"r_f30_{gid}"] = False; st.session_state[f"r_f10_{gid}"] = _use_10
+                st.session_state[f"mal_i_{gid}"] = (_bel_v if _bel_v > 0 else 100.0); st.session_state[f"r_mi_{gid}"] = (_bel_v > 0)
+                st.session_state[f"auto_b_{gid}"] = True
+                _cf = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
+                _vn = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
+                st.session_state[f"export_ver_cnt_{gid}"] = _vn
+                st.session_state[f"fn_xml_{gid}"] = f"{_cf}_ver{_vn}_{datetime.now().strftime('%H%M')}"
+                st.rerun()
     col_m_ov, col_sys = st.columns([1.35, 1.0], gap="medium")
     col_m_inst, col_m_mall = st.columns([1.0, 1.15], gap="medium")
     with col_m_ov:
@@ -5089,4 +5175,30 @@ with flik_ratta:
                     else:
                         st.info(f"**{r_speltyp}-{avd_rr}:** ⏳ Ej avgjort ännu • Dina val: **{sorted(list(mina_nr))}**")
                 st.metric("Ställning just nu", f"{ratt_cnt} rätt av {avgjorda_cnt} avgjorda lopp (av {len(r_races)})")
+                try:
+                    _po_l = (((gd_live.get("pools") or {}).get(sp_live) or {}).get("result") or {}).get("payouts") or {}
+                    if isinstance(_po_l, dict) and _po_l:
+                        _nl = len(avd_live)
+                        _ur = []
+                        for _rkn in (_nl, _nl - 1, _nl - 2):
+                            _pkr = int(round(float(((_po_l.get(str(_rkn)) or {}).get("payout")) or 0) / 100.0))
+                            _ur.append((_rkn, _pkr))
+                        _utxt = "  \u2022  ".join(f"**{rk} r\u00e4tt:** {kr:,} kr".replace(",", " ") for rk, kr in _ur)
+                        st.info(f"\U0001f4b0 **Utdelning ({sp_live}):** {_utxt}")
+                        if avgjorda_cnt == _nl and isinstance(live_rader, list) and live_rader:
+                            _ud = dict(_ur); _tv = 0; _tc = collections.Counter()
+                            for _ri in live_rader:
+                                _rs = _ri[0] if isinstance(_ri, (list, tuple)) else _ri
+                                _fb = int(_ri[2]) if (isinstance(_ri, (list, tuple)) and len(_ri) >= 3) else 1
+                                if isinstance(_rs, (list, tuple)) and len(_rs) == _nl:
+                                    _ar = sum(1 for _ix, _nv in enumerate(_rs) if int(_nv) == int(vinnare_per_avd.get(avd_live[_ix], -1)))
+                                    if _ar in _ud:
+                                        _tc[_ar] += _fb; _tv += _ud[_ar] * _fb
+                            if _tv > 0:
+                                _dv = ", ".join(f"{c} st {r} r\u00e4tt" for r, c in sorted(_tc.items(), reverse=True))
+                                st.success(f"\U0001f3c6 **Systemets vinst:** **{_tv:,} kr** ({_dv})".replace(",", " "))
+                            else:
+                                st.caption("Systemets vinst: **0 kr** (ingen rad n\u00e5dde vinstniv\u00e5n).")
+                except Exception:
+                    pass
 
