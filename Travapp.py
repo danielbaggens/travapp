@@ -856,13 +856,13 @@ def _cacha_atg_utdelning(gid_u, speltyp_u):
                     if isinstance(po, dict):
                         for kp, vp in po.items():
                             if str(kp).strip().isdigit():
-                                amt = vp.get("amount", 0) if isinstance(vp, dict) else vp
+                                amt = (vp.get("payout") or vp.get("amount") or 0) if isinstance(vp, dict) else vp
                                 if amt: utd_m[int(str(kp).strip())] = int(round(float(amt) / 100.0))
                     elif isinstance(po, list):
                         for vp in po:
                             if isinstance(vp, dict):
                                 kn = vp.get("numberOfCorrect") or vp.get("correct") or vp.get("winners")
-                                amt = vp.get("amount") or vp.get("payout") or 0
+                                amt = vp.get("payout") or vp.get("amount") or 0
                                 if kn is not None and str(kn).strip().isdigit() and amt:
                                     utd_m[int(str(kn).strip())] = int(round(float(amt) / 100.0))
                 for v in o.values(): _skanna(v)
@@ -4873,9 +4873,10 @@ with flik_bygg:
                 r_tot_alla = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot)
                 r_tot_1fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 1)
                 r_tot_2fel = sum(kr["rader"] for kr in kupong_resultat if kr["max_ratt"] == n_avd_tot - 2)
-            _st_u0 = _top_utd_kr.get(n_avd_tot, 0) if ("_top_utd_kr" in locals() and len(vinnare_map) >= n_avd_tot) else 0
-            _st_u1 = _top_utd_kr.get(n_avd_tot - 1, 0) if ("_top_utd_kr" in locals() and len(vinnare_map) >= n_avd_tot) else 0
-            _st_u2 = _top_utd_kr.get(n_avd_tot - 2, 0) if ("_top_utd_kr" in locals() and len(vinnare_map) >= n_avd_tot) else 0
+            _kup_utd_m = _cacha_atg_utdelning(gid, speltyp) if len(vinnare_map) >= n_avd_tot else {}
+            _st_u0 = int(_kup_utd_m.get(n_avd_tot, 0))
+            _st_u1 = int(_kup_utd_m.get(n_avd_tot - 1, 0))
+            _st_u2 = int(_kup_utd_m.get(n_avd_tot - 2, 0))
             _st_v0, _st_v1, _st_v2 = r_tot_alla * _st_u0, r_tot_1fel * _st_u1, r_tot_2fel * _st_u2
             _st_vtot = _st_v0 + _st_v1 + _st_v2
             st.markdown(
@@ -4919,13 +4920,13 @@ with flik_bygg:
                             if isinstance(po, dict):
                                 for kp, vp in po.items():
                                     if str(kp).strip().isdigit():
-                                        amt = vp.get("amount", 0) if isinstance(vp, dict) else vp
+                                        amt = (vp.get("payout") or vp.get("amount") or 0) if isinstance(vp, dict) else vp
                                         if amt: utd_map_kr[int(str(kp).strip())] = int(round(float(amt) / 100.0))
                             elif isinstance(po, list):
                                 for vp in po:
                                     if isinstance(vp, dict):
                                         kn = vp.get("numberOfCorrect") or vp.get("correct") or vp.get("winners")
-                                        amt = vp.get("amount") or vp.get("payout") or 0
+                                        amt = vp.get("payout") or vp.get("amount") or 0
                                         if kn is not None and str(kn).strip().isdigit() and amt:
                                             utd_map_kr[int(str(kn).strip())] = int(round(float(amt) / 100.0))
                         for v_sub in obj.values():
