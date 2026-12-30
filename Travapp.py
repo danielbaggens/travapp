@@ -1127,6 +1127,25 @@ def naste_filversion_namn(bas_filnamn, gid_key):
         return f"{_stem}_ver{_nr}_{_nu_t}.{_ext}", _vk, _nr
     return f"{_ren}_ver{_nr}_{_nu_t}.xml", _vk, _nr
 
+def analysera_basta_spelmetod(lopp_lista_in, sp_typ, har_jackpot=False):
+    fav_cnt = 0
+    enkelrad_snitt = []
+    for li in lopp_lista_in:
+        hs = sorted([h for h in li["hastar"].values() if not h.get("Struken")], key=lambda x: int(x.get("AutoEgenRank", x.get("RankOwn", 99))))
+        if not hs:
+            continue
+        top_st = max((float(x.get("StakeDistributionPercent", 0) or 0) for x in hs), default=0.0)
+        if top_st >= 42.0:
+            fav_cnt += 1
+        enkelrad_snitt.append(float(hs[0].get("StakeDistributionPercent", 0) or 0))
+    snitt_er1 = (sum(enkelrad_snitt) / len(enkelrad_snitt)) if enkelrad_snitt else 0.0
+    grans_fav = 4 if sp_typ in ("V86", "V85") else 3
+    if fav_cnt >= grans_fav or snitt_er1 >= 34.0:
+        return "favorit_billig", f"Skiktad favoritomg\u00e5ng ({fav_cnt} storfavoriter \u226542%, Enkelrad-snitt {snitt_er1:.0f}%) \u2192 V\u00e4lj **Favoritomg\u00e5ng (10K-filter)** eller st\u00e5 \u00f6ver."
+    if har_jackpot:
+        return "stor", f"Jackpot-omg\u00e5ng med spelv\u00e4rt motst\u00e5nd ({fav_cnt} storfavoriter) \u2192 V\u00e4lj **Storram / Valfritt (30K-mall, utan garanti)** f\u00f6r fulla multiplettvinster."
+    return "garanti_100", f"Normal/spelv\u00e4rd omg\u00e5ng ({fav_cnt} storfavoriter \u226542%, Enkelrad-snitt {snitt_er1:.0f}%) \u2192 V\u00e4lj **30K-mall + Garanti** (anpassa beloppet i rutan om du vill toppa med flerbong)."
+
 def berakna_v86_system(lopp_lista_in, lage="garanti_100"):
     l_by_avd = {int(l["avd"]): l for l in lopp_lista_in}
     kandidater = []
@@ -3309,36 +3328,29 @@ with flik_bygg:
             _b_utd_s = "  |  \U0001f4b0 **Utdelning:** " + " \u2022 ".join(_bur)
         st.info(f"\U0001f3c1 **Live-r\u00e4ttning i Bygg system:** **{_b_ratt} r\u00e4tt** av {len(_bygg_vin)} avgjorda lopp (av {len(lopp_lista)}){_b_utd_s}")
     if speltyp in ("V75", "V85") and len(lopp_lista) == 7:
-        _fav_cnt_ui = sum(1 for _l_f in lopp_lista if max((float(x.get("StakeDistributionPercent", 0) or 0) for x in _l_f["hastar"].values() if not x.get("Struken")), default=0) >= 42.0)
-        if _fav_cnt_ui >= 3:
-            st.warning(f"\u26a0\ufe0f **Skiktad favoritomg\u00e5ng ({_fav_cnt_ui} storfavoriter >= 42%):** L\u00e5g chans f\u00f6r 30K+-utdelning \u2014 rekommenderar att avst\u00e5 b\u00e5de 750 kr-storramen och 100 kr-garanti, och i st\u00e4llet v\u00e4lja **V75 Favoritomg\u00e5ng / Billigare skr\u00e4llspel** (utan garanti) eller st\u00e5 \u00f6ver.")
+        _rek_m75, _rek_txt75 = analysera_basta_spelmetod(lopp_lista, speltyp, bool(valt_spel.get("jackpot")))
+        st.info(f"\U0001f9ed **Rekommenderad spelmetod:** {_rek_txt75}")
         _v75_mallar = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if "v75" in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
-        _kc1, _kc2, _kc3_b, _kc3, _kc4 = st.columns([1.15, 1.15, 0.50, 1.15, 1.10])
-        if _kc1.button("\U0001f48e V75 100 kr (30K-mall + Garanti)", key=f"btn_v75_100_gar_{gid}", use_container_width=True):
-            for _mn_v in _v75_mallar:
-                st.session_state[f"chk_m_{_mn_v}"] = True
+        _kc1, _kc2, _kc3_b, _kc3, _kc4 = st.columns([1.20, 1.20, 0.50, 1.20, 1.05])
+        _fav_belopp = _kc3_b.number_input("Belopp (kr)", min_value=20, max_value=5000, value=100, step=10, key=f"fav_belopp_{gid}", label_visibility="collapsed")
+        _b_gar_kr = max(100, int(_fav_belopp))
+        if _kc1.button(f"{'\u2b50 ' if _rek_m75=='garanti_100' else '\U0001f48e '}V75 {_b_gar_kr} kr (30K-mall + Garanti)", key=f"btn_v75_100_gar_{gid}", type=("primary" if _rek_m75=="garanti_100" else "secondary"), use_container_width=True):
+            for _mn_v in _v75_mallar: st.session_state[f"chk_m_{_mn_v}"] = True
             _val_m = berakna_v75_system(lopp_lista, "garanti_100")
-            for _l_v in lopp_lista:
-                st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
-            st.session_state[f"r_gar1_{gid}"] = True
-            st.session_state[f"r_f30_{gid}"] = False
-            st.session_state[f"r_f10_{gid}"] = False
-            st.session_state[f"mal_i_{gid}"] = 100.0; st.session_state[f"r_mi_{gid}"] = True
+            for _l_v in lopp_lista: st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
+            st.session_state[f"r_gar1_{gid}"] = True; st.session_state[f"r_f30_{gid}"] = False; st.session_state[f"r_f10_{gid}"] = False
+            st.session_state[f"mal_i_{gid}"] = float(_b_gar_kr); st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
             _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
             st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
-        if _kc2.button("\U0001f680 V75 750 kr Storram (30K-mall, utan garanti)", key=f"btn_v75_750_stor_{gid}", use_container_width=True):
-            for _mn_v in _v75_mallar:
-                st.session_state[f"chk_m_{_mn_v}"] = True
+        if _kc2.button(f"{'\u2b50 ' if _rek_m75=='stor' else '\U0001f680 '}V75 750 kr Storram (30K-mall, utan garanti)", key=f"btn_v75_750_stor_{gid}", type=("primary" if _rek_m75=="stor" else "secondary"), use_container_width=True):
+            for _mn_v in _v75_mallar: st.session_state[f"chk_m_{_mn_v}"] = True
             _val_m = berakna_v75_system(lopp_lista, "stor_750")
-            for _l_v in lopp_lista:
-                st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
-            st.session_state[f"r_gar1_{gid}"] = False
-            st.session_state[f"r_f30_{gid}"] = False
-            st.session_state[f"r_f10_{gid}"] = False
+            for _l_v in lopp_lista: st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
+            st.session_state[f"r_gar1_{gid}"] = False; st.session_state[f"r_f30_{gid}"] = False; st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 750.0; st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
             _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
@@ -3346,16 +3358,11 @@ with flik_bygg:
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
             st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
-        _fav_belopp = _kc3_b.number_input("Belopp (kr)", min_value=20, max_value=5000, value=200, step=25, key=f"fav_belopp_{gid}", label_visibility="collapsed")
-        if _kc3.button(f"\u26a1 V75 Favoritomg\u00e5ng ({int(_fav_belopp)} kr \u2022 10K-filter)", key=f"btn_v75_fav_{gid}", use_container_width=True):
-            for _mn_v in _v75_mallar:
-                st.session_state[f"chk_m_{_mn_v}"] = False
+        if _kc3.button(f"{'\u2b50 ' if _rek_m75=='favorit_billig' else '\u26a1 '}V75 Favoritomg\u00e5ng ({int(_fav_belopp)} kr \u2022 10K-filter)", key=f"btn_v75_fav_{gid}", type=("primary" if _rek_m75=="favorit_billig" else "secondary"), use_container_width=True):
+            for _mn_v in _v75_mallar: st.session_state[f"chk_m_{_mn_v}"] = False
             _val_m = berakna_v75_system(lopp_lista, "favorit_billig")
-            for _l_v in lopp_lista:
-                st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
-            st.session_state[f"r_gar1_{gid}"] = False
-            st.session_state[f"r_f30_{gid}"] = False
-            st.session_state[f"r_f10_{gid}"] = True
+            for _l_v in lopp_lista: st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
+            st.session_state[f"r_gar1_{gid}"] = False; st.session_state[f"r_f30_{gid}"] = False; st.session_state[f"r_f10_{gid}"] = True
             st.session_state[f"mal_i_{gid}"] = float(_fav_belopp); st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
             _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
@@ -3364,15 +3371,10 @@ with flik_bygg:
             st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
         if _kc4.button("\U0001f4cb V75 Oreducerad (1 vanlig kupong)", key=f"btn_v75_oref_{gid}", use_container_width=True):
-            for _mn_v in _v75_mallar:
-                st.session_state[f"chk_m_{_mn_v}"] = False
+            for _mn_v in _v75_mallar: st.session_state[f"chk_m_{_mn_v}"] = False
             _val_m = berakna_v75_system(lopp_lista, f"oreducerad:{float(_fav_belopp)}")
-            for _l_v in lopp_lista:
-                st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
-            st.session_state[f"r_gar1_{gid}"] = False
-            st.session_state[f"r_f30_{gid}"] = False
-            st.session_state[f"r_f10_{gid}"] = False
-            st.session_state[f"r_mi_{gid}"] = False
+            for _l_v in lopp_lista: st.session_state[f"sel_v3_{gid}_{_l_v['avd']}"] = set(_val_m.get(int(_l_v["avd"]), set()))
+            st.session_state[f"r_gar1_{gid}"] = False; st.session_state[f"r_f30_{gid}"] = False; st.session_state[f"r_f10_{gid}"] = False; st.session_state[f"r_mi_{gid}"] = False
             st.session_state[f"auto_b_{gid}"] = True
             _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
@@ -3380,19 +3382,20 @@ with flik_bygg:
             st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
     if speltyp == "V86" and len(lopp_lista) == 8:
-        _fc86 = sum(1 for _lf in lopp_lista if max((float(x.get("StakeDistributionPercent", 0) or 0) for x in _lf["hastar"].values() if not x.get("Struken")), default=0) >= 42.0)
-        if _fc86 >= 4:
-            st.warning(f"\u26a0\ufe0f **Skiktad V86-favoritomg\u00e5ng ({_fc86} storfavoriter >= 42%):** L\u00e5g chans f\u00f6r 30K+-utdelning \u2014 rekommenderar att avst\u00e5 30K-mallarna och v\u00e4lja **V86 Favoritomg\u00e5ng (10K-filter)** eller st\u00e5 \u00f6ver.")
+        _rek_m86, _rek_txt86 = analysera_basta_spelmetod(lopp_lista, "V86", bool(valt_spel.get("jackpot")))
+        st.info(f"\U0001f9ed **Rekommenderad spelmetod:** {_rek_txt86}")
         _m86 = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if "v86" in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
-        _vc1, _vc2, _vc3_b, _vc3, _vc4 = st.columns([1.15, 1.15, 0.50, 1.15, 1.10])
-        _v86_b = _vc3_b.number_input("V86 Belopp", min_value=20, max_value=5000, value=250, step=25, key=f"v86_b_{gid}", label_visibility="collapsed")
-        for _btn_c, _lbl_b, _md_b, _use_30, _use_10, _use_g, _bel_v in (
-            (_vc1, "\U0001f48e V86 100 kr (30K-mall + Garanti)", "garanti_100", True, False, True, 100.0),
-            (_vc2, f"\U0001f680 V86 Valfritt ({int(_v86_b)} kr \u2022 30K-mall)", "valfri_30k", True, False, False, float(_v86_b)),
-            (_vc3, f"\u26a1 V86 Favoritomg\u00e5ng ({int(_v86_b)} kr \u2022 10K-filter)", "favorit_billig", False, True, False, float(_v86_b)),
-            (_vc4, "\U0001f4cb V86 Oreducerad (1 vanlig kupong)", f"oreducerad:{float(_v86_b)}", False, False, False, 0.0),
+        _vc1, _vc2, _vc3_b, _vc3, _vc4 = st.columns([1.20, 1.20, 0.50, 1.20, 1.05])
+        _v86_b = _vc3_b.number_input("V86 Belopp", min_value=20, max_value=5000, value=100, step=10, key=f"v86_b_{gid}", label_visibility="collapsed")
+        _b86_gar = max(100, int(_v86_b))
+        _b86_val = max(250, int(_v86_b)) if int(_v86_b) == 100 else int(_v86_b)
+        for _btn_c, _lbl_b, _md_b, _use_30, _use_10, _use_g, _bel_v, _is_pri in (
+            (_vc1, f"{'\u2b50 ' if _rek_m86=='garanti_100' else '\U0001f48e '}V86 {_b86_gar} kr (30K-mall + Garanti)", "garanti_100", True, False, True, float(_b86_gar), _rek_m86=="garanti_100"),
+            (_vc2, f"{'\u2b50 ' if _rek_m86=='stor' else '\U0001f680 '}V86 Valfritt ({_b86_val} kr \u2022 30K-mall)", "valfri_30k", True, False, False, float(_b86_val), _rek_m86=="stor"),
+            (_vc3, f"{'\u2b50 ' if _rek_m86=='favorit_billig' else '\u26a1 '}V86 Favoritomg\u00e5ng ({int(_v86_b)} kr \u2022 10K-filter)", "favorit_billig", False, True, False, float(_v86_b), _rek_m86=="favorit_billig"),
+            (_vc4, "\U0001f4cb V86 Oreducerad (1 vanlig kupong)", f"oreducerad:{float(_v86_b)}", False, False, False, 0.0, False),
         ):
-            if _btn_c.button(_lbl_b, key=f"btn86_{_md_b[:6]}_{gid}", use_container_width=True):
+            if _btn_c.button(_lbl_b, key=f"btn86_{_md_b[:6]}_{gid}", type=("primary" if _is_pri else "secondary"), use_container_width=True):
                 for _mn in _m86: st.session_state[f"chk_m_{_mn}"] = _use_30
                 _vm = berakna_v86_system(lopp_lista, _md_b)
                 for _lv in lopp_lista: st.session_state[f"sel_v3_{gid}_{_lv['avd']}"] = set(_vm.get(int(_lv["avd"]), set()))
@@ -3404,6 +3407,15 @@ with flik_bygg:
                 st.session_state[f"export_ver_cnt_{gid}"] = _vn
                 st.session_state[f"fn_xml_{gid}"] = f"{_cf}_ver{_vn}_{datetime.now().strftime('%H%M')}"
                 st.rerun()
+    with st.expander("\U0001f4d8 Spelguide & Tumregler: Vilken spelmetod ska jag v\u00e4lja?", expanded=False):
+        st.markdown("""
+
+| Omg\u00e5ngstyp f\u00f6re start | Rekommenderad knapp | Varf\u00f6r & M\u00e5linsats-tips |
+|---|---|---|
+| **Normal eller sv\u00e5r omg\u00e5ng** (`0\u20132` fav \u226542% p\u00e5 V75, `0\u20133` p\u00e5 V86) | **\U0001f48e 30K-mall + Garanti** | B\u00e4st avkastning per krona. Skriv in t.ex. `130` i rutan f\u00f6re klick om du vill fylla upp de 94 kr med flerbong upp till 130 kr i st\u00e4llet f\u00f6r Harry! |
+| **Jackpot / Multi-jackpot** (spelv\u00e4rd omg\u00e5ng med extra pott) | **\U0001f680 Storram / Valfritt (30K-mall, utan garanti)** | Utan garanti f\u00e5r du med *alla* kombinationer inom `30K+` och tar hem fulla multiplettvinster p\u00e5 7/6/5 r\u00e4tt. |
+| **Skiktad favoritomg\u00e5ng** (`\u22653` fav \u226542% p\u00e5 V75, `\u22654` p\u00e5 V86) | **\u26a1 Favoritomg\u00e5ng (10K-filter, utan garanti)** | Utdelningen hamnar oftast p\u00e5 `8 000\u201325 000 kr`. `10K`-filtret l\u00e5ter 2 favoriter sitta och f\u00e5ngar in rader d\u00e4r en mellanskr\u00e4ll lyfter utdelningen \u00f6ver `10 000 kr`. |
+        """)
     col_m_ov, col_sys = st.columns([1.35, 1.0], gap="medium")
     col_m_inst, col_m_mall = st.columns([1.0, 1.15], gap="medium")
     with col_m_ov:
@@ -4038,6 +4050,8 @@ with flik_bygg:
             st.markdown("\n".join(v_rows))
 
     with tab_databas:
+        with st.expander("\U0001f4d8 Spelguide & Tumregler: Val av spelmetod & M\u00e5linsats (30K vs 10K vs Garanti)", expanded=False):
+            st.markdown("- **Normal/sv\u00e5r omg\u00e5ng:** V\u00e4lj **30K-mall + Garanti**. Skriv in ditt exakta belopp (t.ex. `130 kr`) i rutan f\u00f6re klick s\u00e5 fylls mellanskillnaden upp med flerbong i st\u00e4llet f\u00f6r Harry.\n- **Jackpot-omg\u00e5ng:** V\u00e4lj **Storram / Valfritt (30K-mall, utan garanti)** f\u00f6r fulla multiplettvinster.\n- **Skiktad favoritomg\u00e5ng (\u22653 fav \u226542% p\u00e5 V75, \u22654 p\u00e5 V86):** V\u00e4lj **Favoritomg\u00e5ng (10K-filter)** eller st\u00e5 \u00f6ver.")
         def _lopp_osakerhet(l_obj):
             kl_l = str(l_obj.get("klass", "")).lower()
             nm_l = str(l_obj.get("namn", "")).lower()
