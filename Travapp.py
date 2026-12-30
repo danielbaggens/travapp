@@ -3236,7 +3236,7 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 100.0; st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
-            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana_namn}_{tavlings_datum}")))
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana}_{tavlings_datum}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
             st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
@@ -3252,7 +3252,7 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"mal_i_{gid}"] = 750.0; st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
-            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana_namn}_{tavlings_datum}")))
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana}_{tavlings_datum}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
             st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
@@ -3269,7 +3269,7 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = True
             st.session_state[f"mal_i_{gid}"] = float(_fav_belopp); st.session_state[f"r_mi_{gid}"] = True
             st.session_state[f"auto_b_{gid}"] = True
-            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana_namn}_{tavlings_datum}")))
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana}_{tavlings_datum}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
             st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
@@ -3285,7 +3285,7 @@ with flik_bygg:
             st.session_state[f"r_f10_{gid}"] = False
             st.session_state[f"r_mi_{gid}"] = False
             st.session_state[f"auto_b_{gid}"] = True
-            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana_namn}_{tavlings_datum}")))
+            _cur_f = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_{gid}", f"{speltyp}_{bana}_{tavlings_datum}")))
             _vnr = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
             st.session_state[f"export_ver_cnt_{gid}"] = _vnr
             st.session_state[f"fn_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
