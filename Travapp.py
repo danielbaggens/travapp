@@ -1140,7 +1140,7 @@ def analysera_basta_spelmetod(lopp_lista_in, sp_typ, har_jackpot=False):
         enkelrad_snitt.append(float(hs[0].get("StakeDistributionPercent", 0) or 0))
     snitt_er1 = (sum(enkelrad_snitt) / len(enkelrad_snitt)) if enkelrad_snitt else 0.0
     grans_fav = 4 if sp_typ in ("V86", "V85") else 3
-    if fav_cnt >= grans_fav or snitt_er1 >= 34.0:
+    if fav_cnt >= grans_fav or snitt_er1 >= 39.0:
         return "favorit_billig", f"Skiktad favoritomg\u00e5ng ({fav_cnt} storfavoriter \u226542%, Enkelrad-snitt {snitt_er1:.0f}%) \u2192 V\u00e4lj **Favoritomg\u00e5ng (10K-filter)** eller st\u00e5 \u00f6ver."
     if har_jackpot:
         return "stor", f"Jackpot-omg\u00e5ng med spelv\u00e4rt motst\u00e5nd ({fav_cnt} storfavoriter) \u2192 V\u00e4lj **Storram / Valfritt (30K-mall, utan garanti)** f\u00f6r fulla multiplettvinster."
@@ -3328,7 +3328,7 @@ with flik_bygg:
             _b_utd_s = "  |  \U0001f4b0 **Utdelning:** " + " \u2022 ".join(_bur)
         st.info(f"\U0001f3c1 **Live-r\u00e4ttning i Bygg system:** **{_b_ratt} r\u00e4tt** av {len(_bygg_vin)} avgjorda lopp (av {len(lopp_lista)}){_b_utd_s}")
     if speltyp in ("V75", "V85") and len(lopp_lista) == 7:
-        _rek_m75, _rek_txt75 = analysera_basta_spelmetod(lopp_lista, speltyp, bool(valt_spel.get("jackpot")))
+        _rek_m75, _rek_txt75 = analysera_basta_spelmetod(lopp_lista, speltyp, bool(valt_spel.get("jackpot") or float(((spel_json.get("pools") or {}).get(speltyp) or {}).get("jackpot") or 0) > 0))
         st.info(f"\U0001f9ed **Rekommenderad spelmetod:** {_rek_txt75}")
         _v75_mallar = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if "v75" in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
         _kc1, _kc2, _kc3_b, _kc3, _kc4 = st.columns([1.20, 1.20, 0.50, 1.20, 1.05])
@@ -3382,7 +3382,7 @@ with flik_bygg:
             st.session_state[f"fn_xml_{gid}"] = f"{_cur_f}_ver{_vnr}_{datetime.now().strftime('%H%M')}"
             st.rerun()
     if speltyp == "V86" and len(lopp_lista) == 8:
-        _rek_m86, _rek_txt86 = analysera_basta_spelmetod(lopp_lista, "V86", bool(valt_spel.get("jackpot")))
+        _rek_m86, _rek_txt86 = analysera_basta_spelmetod(lopp_lista, "V86", bool(valt_spel.get("jackpot") or float(((spel_json.get("pools") or {}).get("V86") or {}).get("jackpot") or 0) > 0))
         st.info(f"\U0001f9ed **Rekommenderad spelmetod:** {_rek_txt86}")
         _m86 = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if "v86" in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
         _vc1, _vc2, _vc3_b, _vc3, _vc4 = st.columns([1.20, 1.20, 0.50, 1.20, 1.05])
