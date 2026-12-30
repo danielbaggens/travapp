@@ -2307,7 +2307,7 @@ with flik_bygg:
             vk = custom_vikter or (las_modell_vikter() if anvand_total_modell else las_klass_vikter(l_v.get("klass", ""), l_v.get("startmetod", ""), l_v.get("distans", 2140), len(aktiva), dt_omg_nu))
             if not aktiva: continue
             n_akt = max(len(aktiva), 1)
-            _har_riktiga_odds = sum(1 for _, _ho in aktiva if 1.01 < float(_ho.get("VinnarOdds", 999.0) or 999.0) < 400.0) >= 3
+            _har_riktiga_odds = sum(1 for _, _ho in aktiva if 1.01 < float(_ho.get("VinnarOdds", 999.0) or 999.0) < 150.0) >= max(5, len(aktiva) // 2)
             raw_probs = {nr: (1.0 / max(float(h.get("VinnarOdds", 50.0) or 50.0), 1.01)) for nr, h in aktiva}
             sum_prob = sum(raw_probs.values()) or 1.0
             scored = []
@@ -2315,7 +2315,7 @@ with flik_bygg:
                 streck_pct = float(h.get("StakeDistributionPercent", 0.0) or 0.0)
                 _raw_op = ((raw_probs[nr] / sum_prob) * 100.0) if _har_riktiga_odds else streck_pct
                 _ar_utl_b = any(u in str(valt_spel.get("bana", "")).lower() for u in ["jarlsberg", "bjerke", "momarken", "forus", "leangen", "bergen", "klosterskogen", "ålborg", "aalborg", "charlottenlund", "odense", "skive", "billund", "vermo", "vincennes", "paris"])
-                odds_pct = (0.30 * _raw_op + 0.70 * streck_pct) if (_ar_utl_b and abs(_raw_op - streck_pct) > 22.0) else _raw_op
+                odds_pct = (0.25 * _raw_op + 0.75 * streck_pct) if ((_ar_utl_b or streck_pct < 8.0) and abs(_raw_op - streck_pct) > 15.0) else _raw_op
                 diff_pct = round(odds_pct - streck_pct, 1)
                 status = f"Överstreckad ({diff_pct:+.1f}%)" if (streck_pct >= odds_pct * 1.25 and (streck_pct - odds_pct) >= 4.0) else (f"Spelvärd / Lyft ({diff_pct:+.1f}%)" if (odds_pct >= streck_pct * 1.25 and (odds_pct - streck_pct) >= 2.5) else f"Balanserad ({diff_pct:+.1f}%)")
                 t_str = h.get("AnalysTaggar", "")
@@ -4093,6 +4093,7 @@ with flik_bygg:
                     _smarta_byten.append((round(_sc_a - _sc_r, 1), _it_a, _it_r))
         _smarta_byten.sort(key=lambda x: -x[0])
 
+        berakna_varde_och_egen_rank(lopp_lista)
         _enkelrad_lista = []
         for _l_e in lopp_lista:
             _avd_e = _l_e["avd"]
