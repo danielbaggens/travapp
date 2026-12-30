@@ -3280,20 +3280,19 @@ with flik_bygg:
         spela_endast_v6 = cv6_1.checkbox("Spela V6 / Endast alla rätt (2,5x utdelning vid alla rätt)", value=False, key=f"v6_only_{gid}")
         flerbong_mult = cv6_2.number_input("Flerbong (antal gånger systemet spelas)", 1, 50, 1, key=f"fb_mult_{gid}")
     st.divider()
-    _bygg_avgj = [l for l in lopp_lista if any(str(h.get("Place", "")) == "1" for h in l["hastar"].values())]
-    if _bygg_avgj:
-        _b_ratt = sum(1 for l in _bygg_avgj if any(str(h.get("Place", "")) == "1" and int(h["StartNr"]) in st.session_state.get(f"sel_v3_{gid}_{l['avd']}", set()) for h in l["hastar"].values()))
-        _b_po = (((valt_spel.get("raw_pools") or {}).get(speltyp) or {}).get("result") or {}).get("payouts") or {}
+    _bygg_vin = {}
+    for _bi_r, _brc in enumerate(raw_races, start=1):
+        _bvn = next((int(s["number"]) for s in _brc.get("starts", []) if str((s.get("result") or {}).get("place", "")) == "1"), None)
+        if _bvn is not None: _bygg_vin[_bi_r] = _bvn
+    if _bygg_vin:
+        _b_ratt = sum(1 for _ba, _bvn in _bygg_vin.items() if _bvn in st.session_state.get(f"sel_v3_{gid}_{_ba}", set()))
+        _b_utd_m = _cacha_atg_utdelning(gid, speltyp)
         _b_utd_s = ""
-        if isinstance(_b_po, dict) and _b_po:
+        if _b_utd_m:
             _bnl = len(lopp_lista)
-            _bur = []
-            for _brkn in (_bnl, _bnl - 1, _bnl - 2):
-                _bp_o = _b_po.get(str(_brkn)) or {}
-                _braw = (_bp_o.get("payout") or _bp_o.get("amount") or 0) if isinstance(_bp_o, dict) else _bp_o
-                _bur.append(f"{_brkn} r\u00e4tt: {int(round(float(_braw or 0)/100.0)):,} kr".replace(",", " "))
+            _bur = [f"{_brkn} r\u00e4tt: {int(_b_utd_m.get(_brkn, 0)):,} kr".replace(",", " ") for _brkn in (_bnl, _bnl - 1, _bnl - 2)]
             _b_utd_s = "  |  \U0001f4b0 **Utdelning:** " + " \u2022 ".join(_bur)
-        st.info(f"\U0001f3c1 **Live-r\u00e4ttning i Bygg system:** **{_b_ratt} r\u00e4tt** av {len(_bygg_avgj)} avgjorda lopp (av {len(lopp_lista)}){_b_utd_s}")
+        st.info(f"\U0001f3c1 **Live-r\u00e4ttning i Bygg system:** **{_b_ratt} r\u00e4tt** av {len(_bygg_vin)} avgjorda lopp (av {len(lopp_lista)}){_b_utd_s}")
     if speltyp in ("V75", "V85") and len(lopp_lista) == 7:
         _fav_cnt_ui = sum(1 for _l_f in lopp_lista if max((float(x.get("StakeDistributionPercent", 0) or 0) for x in _l_f["hastar"].values() if not x.get("Struken")), default=0) >= 42.0)
         if _fav_cnt_ui >= 3:
@@ -5174,7 +5173,7 @@ with flik_ratta:
                 vinnare_map, detalj_rader = {}, []
                 for idx_rr, rc_rr in enumerate(r_races):
                     avd_rr = idx_rr + 1
-                    mina_nr = set(valda_r.get(avd_rr, []))
+                    mina_nr = set(int(x) for x in (valda_r.get(str(avd_rr)) or valda_r.get(avd_rr) or []))
                     vinnare_nr = next((s["number"] for s in rc_rr.get("starts", []) if s.get("result", {}).get("place") == "1"), None)
                     vinnare_namn = next((s["horse"]["name"] for s in rc_rr.get("starts", []) if s["number"] == vinnare_nr), "-")
                     if vinnare_nr is not None:
@@ -5189,19 +5188,14 @@ with flik_ratta:
                         detalj_rader.append(("wait", f"**{r_speltyp}-{avd_rr}:** Ej avgjort \u00e4nnu \u2022 Dina val: **{sorted(list(mina_nr))}**"))
 
                 st.metric("St\u00e4llning just nu", f"{ratt_cnt} r\u00e4tt av {avgjorda_cnt} avgjorda lopp (av {len(r_races)})")
-                _pools_live = (r_data.get("pools") or {}) if isinstance(r_data, dict) else {}
-                _po_l = ((_pools_live.get(r_speltyp) or {}).get("result") or {}).get("payouts") or {}
-                if isinstance(_po_l, dict) and _po_l:
+                _utd_live_m = _cacha_atg_utdelning(r_gid, r_speltyp)
+                if _utd_live_m:
                     _nl = len(r_races)
-                    _ur = []
-                    for _rkn in (_nl, _nl - 1, _nl - 2):
-                        _po_o = _po_l.get(str(_rkn)) or {}
-                        _raw_p = (_po_o.get("payout") or _po_o.get("amount") or 0) if isinstance(_po_o, dict) else _po_o
-                        _ur.append((_rkn, int(round(float(_raw_p or 0) / 100.0))))
+                    _ur = [(_rkn, int(_utd_live_m.get(_rkn, 0))) for _rkn in (_nl, _nl - 1, _nl - 2)]
                     _utxt = "  \u2022  ".join(f"**{rk} r\u00e4tt:** {kr:,} kr".replace(",", " ") for rk, kr in _ur)
                     st.info(f"\U0001f4b0 **Utdelning ({r_speltyp}):** {_utxt}")
                     if avgjorda_cnt == _nl:
-                        _ud = dict(_ur); _tv = 0; _tc = collections.Counter()
+                        _ud = dict(_ur); _tv = 0; _tc = _RadCounter()
                         _sr = st.session_state.get("live_sparade_rader") or []
                         if isinstance(_sr, list) and _sr:
                             for _ri in _sr:
