@@ -3328,7 +3328,7 @@ with flik_bygg:
             _b_utd_s = "  |  \U0001f4b0 **Utdelning:** " + " \u2022 ".join(_bur)
         st.info(f"\U0001f3c1 **Live-r\u00e4ttning i Bygg system:** **{_b_ratt} r\u00e4tt** av {len(_bygg_vin)} avgjorda lopp (av {len(lopp_lista)}){_b_utd_s}")
     if speltyp in ("V75", "V85") and len(lopp_lista) == 7:
-        _rek_m75, _rek_txt75 = analysera_basta_spelmetod(lopp_lista, speltyp, bool(valt_spel.get("jackpot") or float(((spel_json.get("pools") or {}).get(speltyp) or {}).get("jackpot") or 0) > 0))
+        _rek_m75, _rek_txt75 = analysera_basta_spelmetod(lopp_lista, speltyp, bool(valt_spel.get("jackpot") or float(((spel_json.get("pools") or {}).get(speltyp) or {}).get("jackpot") or 0) > 0 or float(((spel_json.get("pools") or {}).get(speltyp) or {}).get("turnover") or 0) > 450000000))
         st.info(f"\U0001f9ed **Rekommenderad spelmetod:** {_rek_txt75}")
         _v75_mallar = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if "v75" in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
         _kc1, _kc2, _kc3_b, _kc3, _kc4 = st.columns([1.20, 1.20, 0.50, 1.20, 1.05])
@@ -4118,173 +4118,6 @@ with flik_bygg:
             if _akt_h_e:
                 _enkelrad_lista.append((_avd_e, _akt_h_e[0][1], _akt_h_e[0][2], _akt_h_e[0][3]))
 
-        with st.expander("🧭 Systemkompositör & Enkelrad (Valfri målbudget inkl. mallreduceringar)", expanded=True):
-            if _enkelrad_lista:
-                _er_txt = "  |  ".join(f"**Avd {a}:** {nr} {nm} ({st_p:.0f}%)" for a, nr, nm, st_p in _enkelrad_lista)
-                ce1, ce2 = st.columns([3.3, 1.2])
-                ce1.info(f"🏆 **Enkelrad (Egen rank #1, oreducerad 1 rad):** {_er_txt}")
-                if ce2.button("⚡ Lägg ut Enkelrad", key=f"btn_enkelrad_{gid}", use_container_width=True):
-                    for a, nr, _, _ in _enkelrad_lista:
-                        st.session_state[f"sel_v3_{gid}_{a}"] = {nr}
-                    st.rerun()
-
-            if st.button("🛡️ Bygg Garanti-ram (~100 kr, max 1 fel • 0 spikar i Volt)", key=f"btn_gar_100_{gid}", use_container_width=True):
-                _avd_lista_g = sorted(lopp_lista.keys())
-                _n_avd_tot = len(_avd_lista_g)
-                _spik_sc_map = {}
-                _hl_map = {}
-                for _ag in _avd_lista_g:
-                    _hl_g = [dict(h) for h in lopp_lista[_ag]["hastar"].values() if not h.get("Struken")]
-                    _hl_g.sort(key=lambda x: int(x.get("AutoRank", 99)))
-                    _hl_map[_ag] = _hl_g
-                    if not _hl_g:
-                        _spik_sc_map[_ag] = -999.0
-                        continue
-                    _er1 = _hl_g[0]
-                    _fav = max(_hl_g, key=lambda x: float(x.get("StakeDistributionPercent", 0) or 0))
-                    _sc_g = float(_er1.get("EgenPoang", 0) or 0)
-                    if lopp_lista[_ag].get("startmetod", "Auto") == "Volt":
-                        _sc_g -= 45.0
-                    if len(_hl_g) <= 9: _sc_g += 10.0
-                    elif len(_hl_g) == 10: _sc_g += 5.0
-                    elif len(_hl_g) >= 12: _sc_g -= 10.0
-                    _sc_g += float(_er1.get("DiffPct", 0) or 0) * 1.1
-                    if int(_fav.get("StartNr", 1)) >= 8 or int(_er1.get("StartNr", 1)) >= 8:
-                        _sc_g -= 15.0
-                    _spik_sc_map[_ag] = _sc_g
-
-                _ord_g = sorted(_avd_lista_g, key=lambda a: -_spik_sc_map[a])
-                _spik_avd_s3 = _ord_g[0] if _ord_g else None
-                for _ag in _avd_lista_g:
-                    _hl_g = _hl_map[_ag]
-                    if _ag == _spik_avd_s3 and _hl_g:
-                        st.session_state[f"sel_v3_{gid}_{_ag}"] = {int(_hl_g[0]["StartNr"])}
-                    else:
-                        _inom9 = [h for h in _hl_g if int(h.get("StreckRank", 99) or 99) <= 9]
-                        _pool_s3 = _inom9 + [h for h in _hl_g if h not in _inom9]
-                        _val_g, _ack_p = [], 0.0
-                        for _hs in _pool_s3:
-                            _val_g.append(_hs)
-                            _ack_p += float(_hs.get("OddsPct", _hs.get("StakeDistributionPercent", 0)) or 0)
-                            if (_ack_p >= 74.0 and len(_val_g) >= 2) or len(_val_g) >= 6:
-                                break
-                        st.session_state[f"sel_v3_{gid}_{_ag}"] = {int(x["StartNr"]) for x in _val_g}
-
-                st.session_state[f"r_gar1_{gid}"] = True
-                st.session_state[f"r_f30_{gid}"] = True
-                st.session_state[f"auto_b_{gid}"] = True
-                st.rerun()
-
-            _snabb_vals = list(range(50, 550, 50))
-            _sn_cols = st.columns(len(_snabb_vals), gap="small")
-            for _si_b, _sv_kr in enumerate(_snabb_vals):
-                if _sn_cols[_si_b].button(f"{_sv_kr} kr", key=f"snabb_b_{gid}_{_sv_kr}", use_container_width=True):
-                    st.session_state[f"mal_budget_{gid}"] = _sv_kr
-                    st.rerun()
-            cb_b0, cb_b1, cb_b1u, cb_b2, cb_b3 = st.columns([0.85, 1.25, 1.25, 1.0, 1.0])
-            _mal_kr = cb_b0.number_input("Målbudget (kr)", min_value=1, max_value=100000, value=750, step=25, key=f"mal_budget_{gid}")
-            _klick_inkl_mall = cb_b1.button("🎯 Bygg ram mot målbudget (inkl. mallar)", type="primary", key=f"btn_build_budget_{gid}", use_container_width=True)
-            _klick_utan_mall = cb_b1u.button("📋 Bygg ram mot målbudget (utan mallar)", key=f"btn_build_budget_nomall_{gid}", use_container_width=True)
-            if _klick_inkl_mall or _klick_utan_mall:
-                _lopp_for_bas = []
-                for _lb in lopp_lista:
-                    _avd_b = _lb["avd"]
-                    _akt_b = sorted([(int(_hb.get("AutoEgenRank", 99)), int(_nb), float(_hb.get("SpikStyrka", 0.0) or 0.0)) for _nb, _hb in _lb["hastar"].items() if not _hb.get("Struken")], key=lambda x: (x[0], x[1]))
-                    if _akt_b:
-                        _lopp_for_bas.append((_akt_b[0][2], _avd_b, _akt_b))
-                _spik_avd = {x[1] for x in sorted(_lopp_for_bas, key=lambda z: -z[0])[:2]}
-                for _, _avd_b, _akt_b in _lopp_for_bas:
-                    st.session_state[f"egen_rk_{gid}_{_avd_b}"] = {str(nr): rk for rk, nr, _ in _akt_b}
-                    st.session_state[f"sel_v3_{gid}_{_avd_b}"] = {_akt_b[0][1]} if _avd_b in _spik_avd else {x[1] for x in _akt_b[:3]}
-                _oref = max(1, math.prod(max(1, len(st.session_state.get(f"sel_v3_{gid}_{l['avd']}", set()))) for l in lopp_lista))
-                _radpris_nu = RADPRIS.get(speltyp, 0.60) * flerbong_mult
-                _red_faktor = ((red_antal / max(totalt, 1)) if totalt > 0 and red_antal > 0 else 0.72) if _klick_inkl_mall else 1.0
-                if _oref * _radpris_nu * _red_faktor > float(_mal_kr):
-                    for _ in range(25):
-                        _, _k_rem_nu = _berakna_kandidater()
-                        if not _k_rem_nu or _oref * _radpris_nu * _red_faktor <= float(_mal_kr): break
-                        _w_b = _k_rem_nu[0][1]
-                        _s_w = set(st.session_state.get(f"sel_v3_{gid}_{_w_b['avd']}", set()))
-                        if len(_s_w) >= 2:
-                            _s_w.discard(_w_b["nr"])
-                            st.session_state[f"sel_v3_{gid}_{_w_b['avd']}"] = _s_w
-                            _oref = max(1, int(_oref * len(_s_w) / (len(_s_w) + 1)))
-                else:
-                    for _ in range(15):
-                        _k_add_nu, _ = _berakna_kandidater()
-                        if not _k_add_nu: break
-                        _hittad = False
-                        for _, _c_cand in _k_add_nu[:10]:
-                            _s_c = set(st.session_state.get(f"sel_v3_{gid}_{_c_cand['avd']}", set()))
-                            _o_c = int(_oref * (len(_s_c) + 1) / max(1, len(_s_c)))
-                            if _o_c * _radpris_nu * _red_faktor <= float(_mal_kr):
-                                _s_c.add(_c_cand["nr"])
-                                st.session_state[f"sel_v3_{gid}_{_c_cand['avd']}"] = _s_c
-                                _oref = _o_c
-                                _hittad = True
-                                break
-                        if not _hittad: break
-                st.rerun()
-
-            if cb_b2.button("➕ Lägg till #1 bästa häst", key=f"btn_add_best_{gid}", use_container_width=True, disabled=not bool(_kandidater_lagg_till)):
-                _best = _kandidater_lagg_till[0][1]
-                _cur_v = set(st.session_state.get(f"sel_v3_{gid}_{_best['avd']}", set())); _cur_v.add(_best["nr"])
-                st.session_state[f"sel_v3_{gid}_{_best['avd']}"] = _cur_v
-                st.rerun()
-
-            if cb_b3.button("➖ Ta bort #1 svagaste häst", key=f"btn_rem_worst_{gid}", use_container_width=True, disabled=not bool(_kandidater_ta_bort)):
-                _worst = _kandidater_ta_bort[0][1]
-                _cur_v = set(st.session_state.get(f"sel_v3_{gid}_{_worst['avd']}", set())); _cur_v.discard(_worst["nr"])
-                st.session_state[f"sel_v3_{gid}_{_worst['avd']}"] = _cur_v
-                st.rerun()
-
-            if _smarta_byten:
-                st.markdown("**🔄 Smarta kompositionsbyten:**")
-                for _b_idx, (_vp, _ia, _ir) in enumerate(_smarta_byten[:3], start=1):
-                    _bc1, _bc2 = st.columns([3.4, 1.1])
-                    _bc1.caption(f"**Byte {_b_idx} (+{_vp} p):** ➕ In **Avd {_ia['avd']} nr {_ia['nr']} {_ia['namn']}** (ER #{_ia['er']}, _{_ia['osak_txt']}_) ↔ ➖ Ut **Avd {_ir['avd']} nr {_ir['nr']} {_ir['namn']}** (ER #{_ir['er']}, _{_ir['osak_txt']}_)")
-                    if _bc2.button(f"🔄 Utför byte {_b_idx}", key=f"btn_swap_{gid}_{_b_idx}_{_ia['avd']}_{_ia['nr']}_{_ir['avd']}_{_ir['nr']}", use_container_width=True):
-                        _va = set(st.session_state.get(f"sel_v3_{gid}_{_ia['avd']}", set())); _va.add(_ia["nr"])
-                        _vr = set(st.session_state.get(f"sel_v3_{gid}_{_ir['avd']}", set())); _vr.discard(_ir["nr"])
-                        st.session_state[f"sel_v3_{gid}_{_ia['avd']}"] = _va
-                        st.session_state[f"sel_v3_{gid}_{_ir['avd']}"] = _vr
-                        st.rerun()
-
-            st.divider()
-            ct1, ct2 = st.columns(2)
-            with ct1:
-                st.markdown("**➕ Klicka på häst för att LÄGGA TILL:**")
-                for _it in [x[1] for x in _kandidater_lagg_till[:7]]:
-                    if st.button(f"➕ Avd {_it['avd']}: {_it['nr']} {_it['namn']} (ER#{_it['er']} | {_it['streck']:.0f}% | {_it['osak_txt']})", key=f"btn_add_h_{gid}_{_it['avd']}_{_it['nr']}", use_container_width=True):
-                        _cv = set(st.session_state.get(f"sel_v3_{gid}_{_it['avd']}", set())); _cv.add(_it["nr"])
-                        st.session_state[f"sel_v3_{gid}_{_it['avd']}"] = _cv
-                        st.rerun()
-            with ct2:
-                st.markdown("**➖ Klicka på häst för att TA BORT:**")
-                for _it in [x[1] for x in _kandidater_ta_bort[:7]]:
-                    if st.button(f"➖ Avd {_it['avd']}: {_it['nr']} {_it['namn']} (ER#{_it['er']} | {_it['streck']:.0f}% | {_it['osak_txt']})", key=f"btn_rem_h_{gid}_{_it['avd']}_{_it['nr']}", use_container_width=True):
-                        _cv = set(st.session_state.get(f"sel_v3_{gid}_{_it['avd']}", set())); _cv.discard(_it["nr"])
-                        st.session_state[f"sel_v3_{gid}_{_it['avd']}"] = _cv
-                        st.rerun()
-
-        conn_st = sqlite3.connect(db_fil)
-        c_st = conn_st.cursor()
-        c_st.execute("SELECT COUNT(DISTINCT game_id), COUNT(*) FROM lopp_historik")
-        cnt_omg_db, cnt_lopp_db = c_st.fetchone()
-        c_st.execute("SELECT COUNT(*) FROM hast_starter")
-        cnt_start_db = c_st.fetchone()[0]
-        c_st.execute("SELECT COUNT(*) FROM statistik_jens_kronikor")
-        cnt_jens_db = c_st.fetchone()[0]
-        conn_st.close()
-        _ny_st_cnt = 0
-        _ny_db_p = os.path.join(bas_mapp, "atg_alla_lopp_2013_2026.db")
-        if os.path.exists(_ny_db_p):
-            try:
-                _c_tmp = sqlite3.connect(_ny_db_p)
-                _ny_st_cnt = _c_tmp.execute("SELECT COUNT(*) FROM alla_starter").fetchone()[0]
-                _c_tmp.close()
-            except Exception:
-                pass
         st.info(f"📊 **Databasstatus:** **{cnt_omg_db:,}** historiska omgångar | **{cnt_start_db:,}** häststarter i `trav_statistik.db` + **{_ny_st_cnt:,}** nya vagn/sko/stallform-starter i `atg_alla_lopp_2013_2026.db` | **{cnt_jens_db}** Statistik-Jens-krönikor.".replace(",", " "))
 
         
@@ -5154,6 +4987,174 @@ with flik_bygg:
                     else: _kat_state[_kn]["lopp"].add(_l_i)
                     st.rerun()
 
+
+        with st.expander("🧭 Systemkompositör & Enkelrad (Valfri målbudget inkl. mallreduceringar)", expanded=True):
+            if _enkelrad_lista:
+                _er_txt = "  |  ".join(f"**Avd {a}:** {nr} {nm} ({st_p:.0f}%)" for a, nr, nm, st_p in _enkelrad_lista)
+                ce1, ce2 = st.columns([3.3, 1.2])
+                ce1.info(f"🏆 **Enkelrad (Egen rank #1, oreducerad 1 rad):** {_er_txt}")
+                if ce2.button("⚡ Lägg ut Enkelrad", key=f"btn_enkelrad_{gid}", use_container_width=True):
+                    for a, nr, _, _ in _enkelrad_lista:
+                        st.session_state[f"sel_v3_{gid}_{a}"] = {nr}
+                    st.rerun()
+
+            if st.button("🛡️ Bygg Garanti-ram (~100 kr, max 1 fel • 0 spikar i Volt)", key=f"btn_gar_100_{gid}", use_container_width=True):
+                _avd_lista_g = sorted(lopp_lista.keys())
+                _n_avd_tot = len(_avd_lista_g)
+                _spik_sc_map = {}
+                _hl_map = {}
+                for _ag in _avd_lista_g:
+                    _hl_g = [dict(h) for h in lopp_lista[_ag]["hastar"].values() if not h.get("Struken")]
+                    _hl_g.sort(key=lambda x: int(x.get("AutoRank", 99)))
+                    _hl_map[_ag] = _hl_g
+                    if not _hl_g:
+                        _spik_sc_map[_ag] = -999.0
+                        continue
+                    _er1 = _hl_g[0]
+                    _fav = max(_hl_g, key=lambda x: float(x.get("StakeDistributionPercent", 0) or 0))
+                    _sc_g = float(_er1.get("EgenPoang", 0) or 0)
+                    if lopp_lista[_ag].get("startmetod", "Auto") == "Volt":
+                        _sc_g -= 45.0
+                    if len(_hl_g) <= 9: _sc_g += 10.0
+                    elif len(_hl_g) == 10: _sc_g += 5.0
+                    elif len(_hl_g) >= 12: _sc_g -= 10.0
+                    _sc_g += float(_er1.get("DiffPct", 0) or 0) * 1.1
+                    if int(_fav.get("StartNr", 1)) >= 8 or int(_er1.get("StartNr", 1)) >= 8:
+                        _sc_g -= 15.0
+                    _spik_sc_map[_ag] = _sc_g
+
+                _ord_g = sorted(_avd_lista_g, key=lambda a: -_spik_sc_map[a])
+                _spik_avd_s3 = _ord_g[0] if _ord_g else None
+                for _ag in _avd_lista_g:
+                    _hl_g = _hl_map[_ag]
+                    if _ag == _spik_avd_s3 and _hl_g:
+                        st.session_state[f"sel_v3_{gid}_{_ag}"] = {int(_hl_g[0]["StartNr"])}
+                    else:
+                        _inom9 = [h for h in _hl_g if int(h.get("StreckRank", 99) or 99) <= 9]
+                        _pool_s3 = _inom9 + [h for h in _hl_g if h not in _inom9]
+                        _val_g, _ack_p = [], 0.0
+                        for _hs in _pool_s3:
+                            _val_g.append(_hs)
+                            _ack_p += float(_hs.get("OddsPct", _hs.get("StakeDistributionPercent", 0)) or 0)
+                            if (_ack_p >= 74.0 and len(_val_g) >= 2) or len(_val_g) >= 6:
+                                break
+                        st.session_state[f"sel_v3_{gid}_{_ag}"] = {int(x["StartNr"]) for x in _val_g}
+
+                st.session_state[f"r_gar1_{gid}"] = True
+                st.session_state[f"r_f30_{gid}"] = True
+                st.session_state[f"auto_b_{gid}"] = True
+                st.rerun()
+
+            _snabb_vals = list(range(50, 550, 50))
+            _sn_cols = st.columns(len(_snabb_vals), gap="small")
+            for _si_b, _sv_kr in enumerate(_snabb_vals):
+                if _sn_cols[_si_b].button(f"{_sv_kr} kr", key=f"snabb_b_{gid}_{_sv_kr}", use_container_width=True):
+                    st.session_state[f"mal_budget_{gid}"] = _sv_kr
+                    st.rerun()
+            cb_b0, cb_b1, cb_b1u, cb_b2, cb_b3 = st.columns([0.85, 1.25, 1.25, 1.0, 1.0])
+            _mal_kr = cb_b0.number_input("Målbudget (kr)", min_value=1, max_value=100000, value=750, step=25, key=f"mal_budget_{gid}")
+            _klick_inkl_mall = cb_b1.button("🎯 Bygg ram mot målbudget (inkl. mallar)", type="primary", key=f"btn_build_budget_{gid}", use_container_width=True)
+            _klick_utan_mall = cb_b1u.button("📋 Bygg ram mot målbudget (utan mallar)", key=f"btn_build_budget_nomall_{gid}", use_container_width=True)
+            if _klick_inkl_mall or _klick_utan_mall:
+                _lopp_for_bas = []
+                for _lb in lopp_lista:
+                    _avd_b = _lb["avd"]
+                    _akt_b = sorted([(int(_hb.get("AutoEgenRank", 99)), int(_nb), float(_hb.get("SpikStyrka", 0.0) or 0.0)) for _nb, _hb in _lb["hastar"].items() if not _hb.get("Struken")], key=lambda x: (x[0], x[1]))
+                    if _akt_b:
+                        _lopp_for_bas.append((_akt_b[0][2], _avd_b, _akt_b))
+                _spik_avd = {x[1] for x in sorted(_lopp_for_bas, key=lambda z: -z[0])[:2]}
+                for _, _avd_b, _akt_b in _lopp_for_bas:
+                    st.session_state[f"egen_rk_{gid}_{_avd_b}"] = {str(nr): rk for rk, nr, _ in _akt_b}
+                    st.session_state[f"sel_v3_{gid}_{_avd_b}"] = {_akt_b[0][1]} if _avd_b in _spik_avd else {x[1] for x in _akt_b[:3]}
+                _oref = max(1, math.prod(max(1, len(st.session_state.get(f"sel_v3_{gid}_{l['avd']}", set()))) for l in lopp_lista))
+                _radpris_nu = RADPRIS.get(speltyp, 0.60) * flerbong_mult
+                _red_faktor = ((red_antal / max(totalt, 1)) if totalt > 0 and red_antal > 0 else 0.72) if _klick_inkl_mall else 1.0
+                if _oref * _radpris_nu * _red_faktor > float(_mal_kr):
+                    for _ in range(25):
+                        _, _k_rem_nu = _berakna_kandidater()
+                        if not _k_rem_nu or _oref * _radpris_nu * _red_faktor <= float(_mal_kr): break
+                        _w_b = _k_rem_nu[0][1]
+                        _s_w = set(st.session_state.get(f"sel_v3_{gid}_{_w_b['avd']}", set()))
+                        if len(_s_w) >= 2:
+                            _s_w.discard(_w_b["nr"])
+                            st.session_state[f"sel_v3_{gid}_{_w_b['avd']}"] = _s_w
+                            _oref = max(1, int(_oref * len(_s_w) / (len(_s_w) + 1)))
+                else:
+                    for _ in range(15):
+                        _k_add_nu, _ = _berakna_kandidater()
+                        if not _k_add_nu: break
+                        _hittad = False
+                        for _, _c_cand in _k_add_nu[:10]:
+                            _s_c = set(st.session_state.get(f"sel_v3_{gid}_{_c_cand['avd']}", set()))
+                            _o_c = int(_oref * (len(_s_c) + 1) / max(1, len(_s_c)))
+                            if _o_c * _radpris_nu * _red_faktor <= float(_mal_kr):
+                                _s_c.add(_c_cand["nr"])
+                                st.session_state[f"sel_v3_{gid}_{_c_cand['avd']}"] = _s_c
+                                _oref = _o_c
+                                _hittad = True
+                                break
+                        if not _hittad: break
+                st.rerun()
+
+            if cb_b2.button("➕ Lägg till #1 bästa häst", key=f"btn_add_best_{gid}", use_container_width=True, disabled=not bool(_kandidater_lagg_till)):
+                _best = _kandidater_lagg_till[0][1]
+                _cur_v = set(st.session_state.get(f"sel_v3_{gid}_{_best['avd']}", set())); _cur_v.add(_best["nr"])
+                st.session_state[f"sel_v3_{gid}_{_best['avd']}"] = _cur_v
+                st.rerun()
+
+            if cb_b3.button("➖ Ta bort #1 svagaste häst", key=f"btn_rem_worst_{gid}", use_container_width=True, disabled=not bool(_kandidater_ta_bort)):
+                _worst = _kandidater_ta_bort[0][1]
+                _cur_v = set(st.session_state.get(f"sel_v3_{gid}_{_worst['avd']}", set())); _cur_v.discard(_worst["nr"])
+                st.session_state[f"sel_v3_{gid}_{_worst['avd']}"] = _cur_v
+                st.rerun()
+
+            if _smarta_byten:
+                st.markdown("**🔄 Smarta kompositionsbyten:**")
+                for _b_idx, (_vp, _ia, _ir) in enumerate(_smarta_byten[:3], start=1):
+                    _bc1, _bc2 = st.columns([3.4, 1.1])
+                    _bc1.caption(f"**Byte {_b_idx} (+{_vp} p):** ➕ In **Avd {_ia['avd']} nr {_ia['nr']} {_ia['namn']}** (ER #{_ia['er']}, _{_ia['osak_txt']}_) ↔ ➖ Ut **Avd {_ir['avd']} nr {_ir['nr']} {_ir['namn']}** (ER #{_ir['er']}, _{_ir['osak_txt']}_)")
+                    if _bc2.button(f"🔄 Utför byte {_b_idx}", key=f"btn_swap_{gid}_{_b_idx}_{_ia['avd']}_{_ia['nr']}_{_ir['avd']}_{_ir['nr']}", use_container_width=True):
+                        _va = set(st.session_state.get(f"sel_v3_{gid}_{_ia['avd']}", set())); _va.add(_ia["nr"])
+                        _vr = set(st.session_state.get(f"sel_v3_{gid}_{_ir['avd']}", set())); _vr.discard(_ir["nr"])
+                        st.session_state[f"sel_v3_{gid}_{_ia['avd']}"] = _va
+                        st.session_state[f"sel_v3_{gid}_{_ir['avd']}"] = _vr
+                        st.rerun()
+
+            st.divider()
+            ct1, ct2 = st.columns(2)
+            with ct1:
+                st.markdown("**➕ Klicka på häst för att LÄGGA TILL:**")
+                for _it in [x[1] for x in _kandidater_lagg_till[:7]]:
+                    if st.button(f"➕ Avd {_it['avd']}: {_it['nr']} {_it['namn']} (ER#{_it['er']} | {_it['streck']:.0f}% | {_it['osak_txt']})", key=f"btn_add_h_{gid}_{_it['avd']}_{_it['nr']}", use_container_width=True):
+                        _cv = set(st.session_state.get(f"sel_v3_{gid}_{_it['avd']}", set())); _cv.add(_it["nr"])
+                        st.session_state[f"sel_v3_{gid}_{_it['avd']}"] = _cv
+                        st.rerun()
+            with ct2:
+                st.markdown("**➖ Klicka på häst för att TA BORT:**")
+                for _it in [x[1] for x in _kandidater_ta_bort[:7]]:
+                    if st.button(f"➖ Avd {_it['avd']}: {_it['nr']} {_it['namn']} (ER#{_it['er']} | {_it['streck']:.0f}% | {_it['osak_txt']})", key=f"btn_rem_h_{gid}_{_it['avd']}_{_it['nr']}", use_container_width=True):
+                        _cv = set(st.session_state.get(f"sel_v3_{gid}_{_it['avd']}", set())); _cv.discard(_it["nr"])
+                        st.session_state[f"sel_v3_{gid}_{_it['avd']}"] = _cv
+                        st.rerun()
+
+        conn_st = sqlite3.connect(db_fil)
+        c_st = conn_st.cursor()
+        c_st.execute("SELECT COUNT(DISTINCT game_id), COUNT(*) FROM lopp_historik")
+        cnt_omg_db, cnt_lopp_db = c_st.fetchone()
+        c_st.execute("SELECT COUNT(*) FROM hast_starter")
+        cnt_start_db = c_st.fetchone()[0]
+        c_st.execute("SELECT COUNT(*) FROM statistik_jens_kronikor")
+        cnt_jens_db = c_st.fetchone()[0]
+        conn_st.close()
+        _ny_st_cnt = 0
+        _ny_db_p = os.path.join(bas_mapp, "atg_alla_lopp_2013_2026.db")
+        if os.path.exists(_ny_db_p):
+            try:
+                _c_tmp = sqlite3.connect(_ny_db_p)
+                _ny_st_cnt = _c_tmp.execute("SELECT COUNT(*) FROM alla_starter").fetchone()[0]
+                _c_tmp.close()
+            except Exception:
+                pass
 with flik_ratta:
     st.subheader("🔴 Live-rättning – Följ ditt system lopp för lopp")
     if not st.checkbox("Aktivera Live-rättning (hämtar live-resultat från ATG)", value=False, key="aktivera_live_ratta"):
