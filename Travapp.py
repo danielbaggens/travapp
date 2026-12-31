@@ -3273,7 +3273,7 @@ with flik_bygg:
     if speltyp in ("V75", "V85") and len(lopp_lista) == 7:
         _rek_m75, _rek_txt75 = analysera_basta_spelmetod(lopp_lista, speltyp, bool(valt_spel.get("jackpot") or float(((spel_json.get("pools") or {}).get(speltyp) or {}).get("jackpot") or 0) > 0 or float(((spel_json.get("pools") or {}).get(speltyp) or {}).get("turnover") or 0) > 450000000))
         st.info(f"\U0001f9ed **Rekommenderad spelmetod:** {_rek_txt75}")
-        _v75_mallar = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if "v75" in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
+        _v75_mallar = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if os.path.basename(_mp).lower().startswith("v75") and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
         _kc1, _kc2, _kc3_b, _kc3, _kc4 = st.columns([1.20, 1.20, 0.50, 1.20, 1.05])
         _fav_belopp = _kc3_b.number_input("Belopp (kr)", min_value=20, max_value=5000, value=100, step=10, key=f"fav_belopp_{gid}", label_visibility="collapsed")
         _b_gar_kr = max(100, int(_fav_belopp))
@@ -3327,7 +3327,7 @@ with flik_bygg:
     if speltyp == "V86" and len(lopp_lista) == 8:
         _rek_m86, _rek_txt86 = analysera_basta_spelmetod(lopp_lista, "V86", bool(valt_spel.get("jackpot") or float(((spel_json.get("pools") or {}).get("V86") or {}).get("jackpot") or 0) > 0))
         st.info(f"\U0001f9ed **Rekommenderad spelmetod:** {_rek_txt86}")
-        _m86 = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if "v86" in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
+        _m86 = [os.path.basename(_mp) for _mp in sorted(glob.glob(os.path.join(mall_mapp, "*.*"))) if (os.path.basename(_mp).lower().startswith("mallarv86") or os.path.basename(_mp).lower().startswith("v86")) and "_v75." not in os.path.basename(_mp).lower() and "30k" in os.path.basename(_mp).lower() and "kopia" not in os.path.basename(_mp).lower() and not os.path.basename(_mp).endswith(".json")]
         _vc1, _vc2, _vc3_b, _vc3, _vc4 = st.columns([1.20, 1.20, 0.50, 1.20, 1.05])
         _v86_b = _vc3_b.number_input("V86 Belopp", min_value=20, max_value=5000, value=100, step=10, key=f"v86_b_{gid}", label_visibility="collapsed")
         _b86_gar = max(100, int(_v86_b))
