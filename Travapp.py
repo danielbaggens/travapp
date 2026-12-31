@@ -4364,6 +4364,33 @@ with flik_bygg:
         else:
             st.caption("Inga avgjorda omgångar hittades i valt datumintervall.")
 
+    with st.expander("\U0001f5c4\ufe0f S\u00f6k & filtrera i historiska starter (hopf\u00e4lld f\u00f6r snabb laddning)", expanded=False):
+        conn_v = sqlite3.connect(db_fil); c_v = conn_v.cursor()
+        c_v.execute("SELECT DISTINCT bana FROM hast_starter WHERE bana IS NOT NULL AND bana != '' ORDER BY bana")
+        alla_banor = ["Alla banor"] + sorted(list({r[0].replace("Bolln?s", "Bolln\u00e4s") for r in c_v.fetchall()}))
+        c_v.execute("SELECT DISTINCT klass FROM hast_starter WHERE klass IS NOT NULL AND klass != '' ORDER BY klass")
+        alla_klasser = ["Alla klasser"] + [r[0] for r in c_v.fetchall()]
+        fdb1, fdb2, fdb3, fdb4 = st.columns(4)
+        sok_hast = fdb1.text_input("S\u00f6k h\u00e4stnamn", "", key=f"db_sok_h_{gid}")
+        vald_bana = fdb2.selectbox("Bana", alla_banor, key=f"db_bn_{gid}")
+        vald_klass = fdb3.selectbox("Klass", alla_klasser, key=f"db_kl_{gid}")
+        vald_sm = fdb4.selectbox("Startmetod", ["Alla", "Auto", "Volt"], key=f"db_sm_{gid}")
+        sql_q = "SELECT COALESCE(hs.namn, st.horse_id), st.datum, st.bana, st.spar, st.distans, st.startmetod, st.klass, st.placering, st.tid, st.odds, st.kusk, st.intjanat FROM hast_starter st LEFT JOIN hast_statistik hs ON st.horse_id = hs.horse_id WHERE 1=1"
+        params = []
+        if sok_hast.strip(): sql_q += " AND COALESCE(hs.namn, '') LIKE ?"; params.append(f"%{sok_hast.strip()}%")
+        if vald_bana != "Alla banor": sql_q += " AND REPLACE(st.bana, 'Bolln?s', 'Bolln\u00e4s') = ?"; params.append(vald_bana)
+        if vald_klass != "Alla klasser": sql_q += " AND st.klass = ?"; params.append(vald_klass)
+        if vald_sm != "Alla": sql_q += " AND st.startmetod = ?"; params.append(vald_sm)
+        sql_q += " ORDER BY st.datum DESC LIMIT 150"
+        c_v.execute(sql_q, params)
+        db_rows = c_v.fetchall()
+        conn_v.close()
+        if db_rows:
+            db_tbl = ["| H\u00e4st | Datum | Bana | Sp\u00e5r | Distans | Start | Klass | Plac | Odds | Kusk | Intj\u00e4nat |", "| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: | :--- | :---: |"]
+            for r_d in db_rows:
+                db_tbl.append(f"| **{str(r_d[0]).replace('?', '\u00e4')}** | {r_d[1]} | {str(r_d[2]).replace('Bolln?s', 'Bolln\u00e4s')} | {r_d[3]} | {r_d[4]} | {r_d[5]} | {r_d[6]} | **{r_d[7]}** | {r_d[9]} | {str(r_d[10]).replace('?', '\u00e4')} | {int(r_d[11] or 0):,} kr |".replace(",", " "))
+            st.markdown(chr(10).join(db_tbl))
+
     with tab_hpt_ov:
         ov_c1, ov_c2, ov_c3 = st.columns([1.2, 1.2, 2.6], gap="small")
         ov_sort = ov_c1.selectbox("Sortering", ["Egen rank", "Streck%", "Startnummer", "Odds"], key=f"ov_sort_{gid}")
