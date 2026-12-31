@@ -175,10 +175,37 @@ st.markdown("""
     }
 
     @media (max-width: 850px) {
-        html, body, .stApp, [data-testid="stAppViewContainer"] {
+        .stApp, [data-testid="stAppViewContainer"] {
             max-width: 100vw !important;
-            overflow-x: hidden !important;
         }
+        div[data-testid="stVerticalBlock"]:has(> div[data-testid="stHorizontalBlock"] > div:nth-child(14):not(:nth-child(15))) {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            max-width: 100% !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            width: 1010px !important;
+            min-width: 1010px !important;
+            gap: 3px !important;
+            align-items: center !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(1)  { flex: 0 0 36px !important; width: 36px !important; min-width: 36px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(2)  { flex: 0 0 92px !important; width: 92px !important; min-width: 92px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(3)  { flex: 0 0 135px !important; width: 135px !important; min-width: 135px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(4)  { flex: 0 0 54px !important; width: 54px !important; min-width: 54px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(5)  { flex: 0 0 46px !important; width: 46px !important; min-width: 46px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(6)  { flex: 0 0 82px !important; width: 82px !important; min-width: 82px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(7)  { flex: 0 0 46px !important; width: 46px !important; min-width: 46px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(8)  { flex: 0 0 48px !important; width: 48px !important; min-width: 48px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(9)  { flex: 0 0 50px !important; width: 50px !important; min-width: 50px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(10) { flex: 0 0 44px !important; width: 44px !important; min-width: 44px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(11) { flex: 0 0 88px !important; width: 88px !important; min-width: 88px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(12) { flex: 0 0 88px !important; width: 88px !important; min-width: 88px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(13) { flex: 0 0 64px !important; width: 64px !important; min-width: 64px !important; }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(14) { flex: 0 0 185px !important; width: 185px !important; min-width: 185px !important; }
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-btn_v75_"]),
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-btn86_"]) {
             display: flex !important;
