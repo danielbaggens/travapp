@@ -4480,33 +4480,7 @@ with flik_bygg:
             st.markdown("\n".join(v_rows))
 
     with tab_databas:
-        with st.expander("🗄️ Sök & filtrera i historiska starter (hopfälld för snabb laddning)", expanded=False):
-            conn_v = sqlite3.connect(db_fil); c_v = conn_v.cursor()
-            c_v.execute("SELECT DISTINCT bana FROM hast_starter WHERE bana IS NOT NULL AND bana != '' ORDER BY bana")
-            alla_banor = ["Alla banor"] + sorted(list({r[0].replace("Bolln?s", "Bollnäs") for r in c_v.fetchall()}))
-            c_v.execute("SELECT DISTINCT klass FROM hast_starter WHERE klass IS NOT NULL AND klass != '' ORDER BY klass")
-            alla_klasser = ["Alla klasser"] + [r[0] for r in c_v.fetchall()]
-            fdb1, fdb2, fdb3, fdb4 = st.columns(4)
-            sok_hast = fdb1.text_input("Sök hästnamn", "", key=f"db_sok_h_dbtab_{gid}")
-            vald_bana = fdb2.selectbox("Bana", alla_banor, key=f"db_bn_dbtab_{gid}")
-            vald_klass = fdb3.selectbox("Klass", alla_klasser, key=f"db_kl_dbtab_{gid}")
-            vald_sm = fdb4.selectbox("Startmetod", ["Alla", "Auto", "Volt"], key=f"db_sm_dbtab_{gid}")
-            sql_q = "SELECT COALESCE(hs.namn, st.horse_id), st.datum, st.bana, st.spar, st.distans, st.startmetod, st.klass, st.placering, st.tid, st.odds, st.kusk, st.intjanat FROM hast_starter st LEFT JOIN hast_statistik hs ON st.horse_id = hs.horse_id WHERE 1=1"
-            params = []
-            if sok_hast.strip(): sql_q += " AND COALESCE(hs.namn, '') LIKE ?"; params.append(f"%{sok_hast.strip()}%")
-            if vald_bana != "Alla banor": sql_q += " AND REPLACE(st.bana, 'Bolln?s', 'Bollnäs') = ?"; params.append(vald_bana)
-            if vald_klass != "Alla klasser": sql_q += " AND st.klass = ?"; params.append(vald_klass)
-            if vald_sm != "Alla": sql_q += " AND st.startmetod = ?"; params.append(vald_sm)
-            sql_q += " ORDER BY st.datum DESC LIMIT 150"
-            c_v.execute(sql_q, params)
-            db_rows = c_v.fetchall()
-            conn_v.close()
-            if db_rows:
-                db_tbl = ["| Häst | Datum | Bana | Spår | Distans | Start | Klass | Plac | Odds | Kusk | Intjänat |", "| :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: | :---: | :--- | :---: |"]
-                for r_d in db_rows:
-                    db_tbl.append(f"| **{str(r_d[0]).replace('?', 'ä')}** | {r_d[1]} | {str(r_d[2]).replace('Bolln?s', 'Bollnäs')} | {r_d[3]} | {r_d[4]} | {r_d[5]} | {r_d[6]} | **{r_d[7]}** | {r_d[9]} | {str(r_d[10]).replace('?', 'ä')} | {int(r_d[11] or 0):,} kr |".replace(",", " "))
-                st.markdown(chr(10).join(db_tbl))
-
+        st.info("\U0001f4da Hela databasen, Statistik-Jens, Form- & Specialanalys, V\u00e4rdeanalys och Egen rank ligger nu samlat direkt under **Systeminformation / Mallar / Reducering** h\u00e4r nedanf\u00f6r!")
 
     with tab_kuponger:
         with st.expander("➕ Lägg till extra kupong i rättningen (utöver uppladdad fil)", expanded=True):
