@@ -247,17 +247,9 @@ st.markdown("""
     div[data-baseweb="select"] svg { width: 11px !important; height: 11px !important; }
 
     /* 100% stabil kort-layout pa dator och mobil */
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 12px !important;
-        align-items: flex-start !important;
-    }
-    div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div {
-        flex: 1 1 320px !important;
-        min-width: 300px !important;
-        width: auto !important;
-        max-width: 100% !important;
+    @media (max-width: 820px) {
+        div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) { flex-wrap: wrap !important; }
+        div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div { flex: 1 1 100% !important; min-width: 100% !important; }
     }
     @media (max-width: 850px) {
         div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div {
@@ -2988,11 +2980,11 @@ with flik_bygg:
                         col.style.setProperty('width', '100%', 'important');
                         col.style.removeProperty('max-width');
                     } else if (hTxt.includes('versikt')) {
-                        col.style.setProperty('flex', '1 1 530px', 'important'); col.style.setProperty('width', '100%', 'important');
+                        
                         col.style.setProperty('min-width', '500px', 'important');
                         col.style.setProperty('max-width', '620px', 'important');
                     } else if (hTxt === 'Systeminformation') {
-                        col.style.setProperty('flex', '1 1 340px', 'important'); col.style.setProperty('min-width', '310px', 'important'); col.style.setProperty('width', '100%', 'important');
+                        
                         col.style.setProperty('min-width', '330px', 'important');
                         col.style.setProperty('max-width', '460px', 'important');
                     } else {
