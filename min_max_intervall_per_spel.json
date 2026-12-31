@@ -1,0 +1,986 @@
+{
+  "GS75": {
+    "Alla_omgangar": {
+      "SUM_Spar": [
+        29,
+        53
+      ],
+      "SUM_Insats_pct": [
+        119.1,
+        253.2
+      ],
+      "SUM_Odds": [
+        24.9,
+        95.0
+      ],
+      "SUM_Streckrank": [
+        12,
+        27
+      ],
+      "SUM_Oddsrank": [
+        12,
+        26
+      ],
+      "SUM_Poangrank": [
+        28,
+        49
+      ],
+      "GRP_Rank_1": [
+        1,
+        4
+      ],
+      "GRP_Rank_2_3": [
+        1,
+        4
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        3
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        2
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        4
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        3
+      ]
+    },
+    "Hog_utdelning_over_25000kr": {
+      "SUM_Spar": [
+        29,
+        53
+      ],
+      "SUM_Insats_pct": [
+        119.1,
+        204.1
+      ],
+      "SUM_Odds": [
+        39.4,
+        100.7
+      ],
+      "SUM_Streckrank": [
+        17,
+        26
+      ],
+      "SUM_Oddsrank": [
+        17,
+        26
+      ],
+      "SUM_Poangrank": [
+        28,
+        50
+      ],
+      "GRP_Rank_1": [
+        1,
+        4
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        4
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        3
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        2
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        3
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        1,
+        3
+      ]
+    },
+    "Favoritomgang_under_25000kr": {
+      "SUM_Spar": [
+        29,
+        50
+      ],
+      "SUM_Insats_pct": [
+        181.9,
+        270.4
+      ],
+      "SUM_Odds": [
+        22.2,
+        46.6
+      ],
+      "SUM_Streckrank": [
+        11,
+        19
+      ],
+      "SUM_Oddsrank": [
+        11,
+        19
+      ],
+      "SUM_Poangrank": [
+        27,
+        48
+      ],
+      "GRP_Rank_1": [
+        2,
+        5
+      ],
+      "GRP_Rank_2_3": [
+        1,
+        4
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        1
+      ],
+      "GRP_Streck_over_35pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        1
+      ]
+    }
+  },
+  "V64": {
+    "Alla_omgangar": {
+      "SUM_Spar": [
+        26,
+        47
+      ],
+      "SUM_Insats_pct": [
+        93.2,
+        210.8
+      ],
+      "SUM_Odds": [
+        20.0,
+        83.8
+      ],
+      "SUM_Streckrank": [
+        10,
+        24
+      ],
+      "SUM_Oddsrank": [
+        10,
+        24
+      ],
+      "SUM_Poangrank": [
+        24,
+        45
+      ],
+      "GRP_Rank_1": [
+        1,
+        4
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        4
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        3
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        1
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        3
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        3
+      ]
+    },
+    "Hog_utdelning_over_15000kr": {
+      "SUM_Spar": [
+        26,
+        48
+      ],
+      "SUM_Insats_pct": [
+        82.4,
+        149.4
+      ],
+      "SUM_Odds": [
+        38.7,
+        101.9
+      ],
+      "SUM_Streckrank": [
+        17,
+        26
+      ],
+      "SUM_Oddsrank": [
+        16,
+        26
+      ],
+      "SUM_Poangrank": [
+        25,
+        46
+      ],
+      "GRP_Rank_1": [
+        0,
+        3
+      ],
+      "GRP_Rank_2_3": [
+        1,
+        4
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        3
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        2
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        2
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        1,
+        3
+      ]
+    },
+    "Favoritomgang_under_15000kr": {
+      "SUM_Spar": [
+        25,
+        46
+      ],
+      "SUM_Insats_pct": [
+        135.0,
+        220.2
+      ],
+      "SUM_Odds": [
+        18.0,
+        44.7
+      ],
+      "SUM_Streckrank": [
+        9,
+        18
+      ],
+      "SUM_Oddsrank": [
+        9,
+        18
+      ],
+      "SUM_Poangrank": [
+        24,
+        44
+      ],
+      "GRP_Rank_1": [
+        1,
+        4
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        4
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        1
+      ],
+      "GRP_Streck_over_35pct": [
+        1,
+        3
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        2
+      ]
+    }
+  },
+  "V65": {
+    "Alla_omgangar": {
+      "SUM_Spar": [
+        23,
+        46
+      ],
+      "SUM_Insats_pct": [
+        95.4,
+        225.1
+      ],
+      "SUM_Odds": [
+        18.9,
+        79.6
+      ],
+      "SUM_Streckrank": [
+        10,
+        24
+      ],
+      "SUM_Oddsrank": [
+        10,
+        24
+      ],
+      "SUM_Poangrank": [
+        23,
+        44
+      ],
+      "GRP_Rank_1": [
+        1,
+        4
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        4
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        3
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        2
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        3
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        3
+      ]
+    },
+    "Hog_utdelning_over_15000kr": {
+      "SUM_Spar": [
+        24,
+        47
+      ],
+      "SUM_Insats_pct": [
+        87.8,
+        159.5
+      ],
+      "SUM_Odds": [
+        36.4,
+        87.8
+      ],
+      "SUM_Streckrank": [
+        16,
+        25
+      ],
+      "SUM_Oddsrank": [
+        15,
+        25
+      ],
+      "SUM_Poangrank": [
+        23,
+        45
+      ],
+      "GRP_Rank_1": [
+        0,
+        3
+      ],
+      "GRP_Rank_2_3": [
+        1,
+        4
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        3
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        2
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        2
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        3
+      ],
+      "GRP_Streck_under_8pct": [
+        1,
+        3
+      ]
+    },
+    "Favoritomgang_under_15000kr": {
+      "SUM_Spar": [
+        23,
+        45
+      ],
+      "SUM_Insats_pct": [
+        144.3,
+        239.7
+      ],
+      "SUM_Odds": [
+        16.5,
+        43.6
+      ],
+      "SUM_Streckrank": [
+        9,
+        17
+      ],
+      "SUM_Oddsrank": [
+        9,
+        17
+      ],
+      "SUM_Poangrank": [
+        22,
+        42
+      ],
+      "GRP_Rank_1": [
+        1,
+        4
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        4
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        1
+      ],
+      "GRP_Streck_over_35pct": [
+        1,
+        3
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        2
+      ]
+    }
+  },
+  "V5": {
+    "Alla_omgangar": {
+      "SUM_Spar": [
+        18,
+        38
+      ],
+      "SUM_Insats_pct": [
+        71.3,
+        175.8
+      ],
+      "SUM_Odds": [
+        15.8,
+        66.4
+      ],
+      "SUM_Streckrank": [
+        8,
+        21
+      ],
+      "SUM_Oddsrank": [
+        8,
+        21
+      ],
+      "SUM_Poangrank": [
+        17,
+        37
+      ],
+      "GRP_Rank_1": [
+        0,
+        4
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        3
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        1
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        2
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        2
+      ]
+    },
+    "Hog_utdelning_over_3000kr": {
+      "SUM_Spar": [
+        19,
+        40
+      ],
+      "SUM_Insats_pct": [
+        65.3,
+        128.9
+      ],
+      "SUM_Odds": [
+        27.7,
+        76.2
+      ],
+      "SUM_Streckrank": [
+        13,
+        22
+      ],
+      "SUM_Oddsrank": [
+        12,
+        22
+      ],
+      "SUM_Poangrank": [
+        18,
+        38
+      ],
+      "GRP_Rank_1": [
+        0,
+        3
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        3
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        3
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        2
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        2
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        3
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        2
+      ]
+    },
+    "Favoritomgang_under_3000kr": {
+      "SUM_Spar": [
+        17,
+        37
+      ],
+      "SUM_Insats_pct": [
+        117.2,
+        188.9
+      ],
+      "SUM_Odds": [
+        13.6,
+        32.7
+      ],
+      "SUM_Streckrank": [
+        7,
+        14
+      ],
+      "SUM_Oddsrank": [
+        7,
+        14
+      ],
+      "SUM_Poangrank": [
+        17,
+        35
+      ],
+      "GRP_Rank_1": [
+        1,
+        4
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        3
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        1
+      ],
+      "GRP_Streck_over_35pct": [
+        1,
+        3
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        4
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        1
+      ]
+    }
+  },
+  "V4": {
+    "Alla_omgangar": {
+      "SUM_Spar": [
+        14,
+        33
+      ],
+      "SUM_Insats_pct": [
+        52.4,
+        140.5
+      ],
+      "SUM_Odds": [
+        11.9,
+        54.9
+      ],
+      "SUM_Streckrank": [
+        6,
+        18
+      ],
+      "SUM_Oddsrank": [
+        6,
+        17
+      ],
+      "SUM_Poangrank": [
+        14,
+        31
+      ],
+      "GRP_Rank_1": [
+        0,
+        3
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        3
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        1
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        2
+      ],
+      "GRP_Streck_15_34pct": [
+        0,
+        3
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        2
+      ]
+    },
+    "Hog_utdelning_over_800kr": {
+      "SUM_Spar": [
+        15,
+        34
+      ],
+      "SUM_Insats_pct": [
+        47.5,
+        106.5
+      ],
+      "SUM_Odds": [
+        19.4,
+        63.5
+      ],
+      "SUM_Streckrank": [
+        9,
+        19
+      ],
+      "SUM_Oddsrank": [
+        9,
+        18
+      ],
+      "SUM_Poangrank": [
+        14,
+        32
+      ],
+      "GRP_Rank_1": [
+        0,
+        2
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        3
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        1
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        1
+      ],
+      "GRP_Streck_15_34pct": [
+        0,
+        3
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        2
+      ]
+    },
+    "Favoritomgang_under_800kr": {
+      "SUM_Spar": [
+        13,
+        31
+      ],
+      "SUM_Insats_pct": [
+        97.7,
+        157.2
+      ],
+      "SUM_Odds": [
+        9.6,
+        21.5
+      ],
+      "SUM_Streckrank": [
+        5,
+        10
+      ],
+      "SUM_Oddsrank": [
+        5,
+        10
+      ],
+      "SUM_Poangrank": [
+        13,
+        29
+      ],
+      "GRP_Rank_1": [
+        1,
+        3
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        3
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        1
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        0
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        2
+      ],
+      "GRP_Streck_15_34pct": [
+        1,
+        3
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        1
+      ]
+    }
+  },
+  "V3": {
+    "Alla_omgangar": {
+      "SUM_Spar": [
+        10,
+        26
+      ],
+      "SUM_Insats_pct": [
+        0.0,
+        55.8
+      ],
+      "SUM_Odds": [
+        8.4,
+        47.6
+      ],
+      "SUM_Streckrank": [
+        7,
+        25
+      ],
+      "SUM_Oddsrank": [
+        4,
+        14
+      ],
+      "SUM_Poangrank": [
+        10,
+        25
+      ],
+      "GRP_Rank_1": [
+        0,
+        1
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        2
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        2
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        1
+      ],
+      "GRP_Streck_15_34pct": [
+        0,
+        1
+      ],
+      "GRP_Streck_under_8pct": [
+        1,
+        3
+      ]
+    },
+    "Hog_utdelning_over_800kr": {
+      "SUM_Spar": [
+        10,
+        27
+      ],
+      "SUM_Insats_pct": [
+        0.0,
+        39.0
+      ],
+      "SUM_Odds": [
+        13.9,
+        55.3
+      ],
+      "SUM_Streckrank": [
+        9,
+        25
+      ],
+      "SUM_Oddsrank": [
+        6,
+        16
+      ],
+      "SUM_Poangrank": [
+        10,
+        26
+      ],
+      "GRP_Rank_1": [
+        0,
+        1
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        2
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        2
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        0
+      ],
+      "GRP_Streck_15_34pct": [
+        0,
+        1
+      ],
+      "GRP_Streck_under_8pct": [
+        1,
+        3
+      ]
+    },
+    "Favoritomgang_under_800kr": {
+      "SUM_Spar": [
+        10,
+        25
+      ],
+      "SUM_Insats_pct": [
+        0.0,
+        91.6
+      ],
+      "SUM_Odds": [
+        7.0,
+        16.2
+      ],
+      "SUM_Streckrank": [
+        5,
+        23
+      ],
+      "SUM_Oddsrank": [
+        3,
+        8
+      ],
+      "SUM_Poangrank": [
+        9,
+        24
+      ],
+      "GRP_Rank_1": [
+        0,
+        2
+      ],
+      "GRP_Rank_2_3": [
+        0,
+        2
+      ],
+      "GRP_Rank_4_6": [
+        0,
+        2
+      ],
+      "GRP_Rank_7_plus": [
+        0,
+        2
+      ],
+      "GRP_Streck_over_35pct": [
+        0,
+        1
+      ],
+      "GRP_Streck_15_34pct": [
+        0,
+        1
+      ],
+      "GRP_Streck_under_8pct": [
+        0,
+        3
+      ]
+    }
+  }
+}
