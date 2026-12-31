@@ -248,14 +248,15 @@ st.markdown("""
 
     /* 100% stabil kort-layout pa dator och mobil */
     div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) {
-        display: grid !important;
-        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)) !important;
-        gap: 10px !important;
-        align-items: start !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+        align-items: flex-start !important;
     }
     div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) > div {
-        width: 100% !important;
-        min-width: 0 !important;
+        flex: 1 1 320px !important;
+        min-width: 300px !important;
+        width: auto !important;
         max-width: 100% !important;
     }
     @media (max-width: 850px) {
