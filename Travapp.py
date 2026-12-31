@@ -148,8 +148,8 @@ st.markdown("""
     div.stButton > button { padding: 0.12rem 0.18rem !important; min-height: 1.55rem !important; font-size: 0.72rem !important; line-height: 1.1 !important; border-radius: 3px !important; }
 
     /* Tighta knapprader f?r ?versikt (1..15), ABCD (0..7), Prio (ABCD) och Reserver (12) */
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]),
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) {
+    div[data-testid="stHorizontalBlock"]:not(:has(.hpt-hdr)):has(div[class*="st-key-mini_b_"]),
+    div[data-testid="stHorizontalBlock"]:not(:has(.hpt-hdr)):has(div[class*="st-key-abb_"]) {
         display: flex !important; flex-direction: row !important; flex-wrap: wrap !important;
         gap: 1px !important; align-items: center !important;
     }
@@ -158,8 +158,8 @@ st.markdown("""
         display: inline-flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
         gap: 0px !important; align-items: center !important; width: auto !important;
     }
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:nth-child(n+2):nth-child(-n+16),
-    div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-abb_"]) > div:nth-child(n+2):nth-child(-n+9),
+    div[data-testid="stHorizontalBlock"]:not(:has(.hpt-hdr)):has(div[class*="st-key-mini_b_"]) > div:nth-child(n+2):nth-child(-n+16),
+    div[data-testid="stHorizontalBlock"]:not(:has(.hpt-hdr)):has(div[class*="st-key-abb_"]) > div:nth-child(n+2):nth-child(-n+9),
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-pr_"]) > div,
     div[data-testid="stHorizontalBlock"] div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-rs_"]) > div {
         flex: 0 0 22px !important; width: 22px !important; min-width: 22px !important; max-width: 22px !important;
@@ -181,14 +181,14 @@ st.markdown("""
         div[data-testid="stCheckbox"] label p {
             font-size: 0.78rem !important; white-space: normal !important;
         }
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) {
+        div[data-testid="stHorizontalBlock"]:not(:has(.hpt-hdr)):has(div[class*="st-key-mini_b_"]) {
             display: flex !important; flex-direction: row !important; flex-wrap: wrap !important;
             gap: 2px !important; align-items: center !important;
         }
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:first-child {
+        div[data-testid="stHorizontalBlock"]:not(:has(.hpt-hdr)):has(div[class*="st-key-mini_b_"]) > div:first-child {
             flex: 0 0 46px !important; width: 46px !important; min-width: 46px !important; max-width: 46px !important;
         }
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-mini_b_"]) > div:last-child {
+        div[data-testid="stHorizontalBlock"]:not(:has(.hpt-hdr)):has(div[class*="st-key-mini_b_"]) > div:last-child {
             display: none !important;
         }
         .trav-avd-scroll-wrap {
