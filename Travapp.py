@@ -178,10 +178,13 @@ st.markdown("""
         .stApp, [data-testid="stAppViewContainer"] {
             max-width: 100vw !important;
         }
-        div[data-testid="stVerticalBlock"]:has(> div[data-testid="stHorizontalBlock"] > div:nth-child(14):not(:nth-child(15))) {
+        div[data-testid="stTabs"] [data-baseweb="tab-panel"]:first-of-type {
             overflow-x: auto !important;
             -webkit-overflow-scrolling: touch !important;
             max-width: 100% !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) > div:nth-child(14) {
+            flex: 0 0 230px !important; width: 230px !important; min-width: 230px !important; max-width: 230px !important;
         }
         div[data-testid="stHorizontalBlock"]:has(> div:nth-child(14)):not(:has(> div:nth-child(15))) {
             display: flex !important;
