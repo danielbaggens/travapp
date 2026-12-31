@@ -1182,6 +1182,90 @@ def analysera_basta_spelmetod(lopp_lista_in, sp_typ, har_jackpot=False):
         return "stor", f"Jackpot-omg\u00e5ng med spelv\u00e4rt motst\u00e5nd ({fav_cnt} storfavoriter) \u2192 V\u00e4lj **Storram / Valfritt (30K-mall, utan garanti)** f\u00f6r fulla multiplettvinster."
     return "garanti_100", f"Normal/spelv\u00e4rd omg\u00e5ng ({fav_cnt} storfavoriter \u226542%, Enkelrad-snitt {snitt_er1:.0f}%) \u2192 V\u00e4lj **30K-mall + Garanti** (anpassa beloppet i rutan om du vill toppa med flerbong)."
 
+def hamta_spel_intervall_regler(sp_typ, lage_typ="normal"):
+    _pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "min_max_intervall_per_spel.json")
+    try:
+        if not os.path.exists(_pf):
+            return {}, {}
+        _all = json.load(open(_pf, "r", encoding="utf-8"))
+        _spd = _all.get(sp_typ, {})
+        if not _spd:
+            return {}, {}
+        if lage_typ == "hog":
+            _nyck = next((k for k in _spd.keys() if k.startswith("Hog_")), "Alla_omgangar")
+        elif lage_typ == "favorit":
+            _nyck = next((k for k in _spd.keys() if k.startswith("Favorit")), "Alla_omgangar")
+        else:
+            _nyck = "Alla_omgangar"
+        _prof = _spd.get(_nyck) or _spd.get("Alla_omgangar") or {}
+        _sum_r = {k: v for k, v in _prof.items() if k.startswith("SUM_")}
+        _grp_r = {k: v for k, v in _prof.items() if k.startswith("GRP_")}
+        return _sum_r, _grp_r
+    except Exception:
+        return {}, {}
+
+def berakna_generellt_spel_system(lopp_lista_in, sp_typ, lage="garanti", belopp_kr=100.0):
+    l_by_avd = {int(l["avd"]): l for l in lopp_lista_in}
+    n_avd = len(l_by_avd)
+    r_pris = {"GS75": 1.0, "V64": 1.0, "V65": 1.0, "V5": 1.0, "V4": 2.0, "V3": 1.0}.get(sp_typ, 1.0)
+    kandidater = []
+    for avd, li in sorted(l_by_avd.items()):
+        ln = str(li.get("namn", "") or li.get("klass", "") or "").lower()
+        sm = str(li.get("startmetod", "") or "").lower()
+        dist = int(li.get("distans", 2140) or 2140)
+        is_v = "volt" in sm
+        is_sp = ("sp\u00e5rtrappa" in ln or "spartrappa" in ln)
+        is_sv = any(x in ln for x in ("sto", "diamant", "kallblod", "l\u00e4rling", "ungdom", "amat\u00f6r", "mont\u00e9", "monte"))
+        is_bra = ("tre\u00e5riga och \u00e4ldre" not in ln and ("tre\u00e5r" in ln or "fyra\u00e5r" in ln or "stayer" in ln)) or dist >= 3000
+        hs = sorted([h for h in li["hastar"].values() if not h.get("Struken")], key=lambda x: int(x.get("AutoEgenRank", x.get("RankOwn", 99))))
+        sts = sorted([float(x.get("StakeDistributionPercent", 0) or 0) for x in hs], reverse=True)
+        ant_h = len(hs)
+        top_st = sts[0] if sts else 0.0
+        jamn = (top_st <= 28.0 and len(sts) >= 4 and (sts[0] - sts[3]) <= 12.0)
+        sp_idx = 0.0 if (is_v or is_sp or is_sv or jamn) else top_st + (6.0 if is_bra else 0.0) + (4.0 if ant_h <= 9 else 0.0)
+        svar = (12.0 if is_v else 0.0) + (10.0 if is_sp else 0.0) + (8.0 if is_sv else 0.0) + (9.0 if jamn else 0.0) + (ant_h * 0.8) - (top_st * 0.25)
+        kandidater.append((sp_idx, -svar, svar, avd, ant_h, is_v or is_sp or is_sv or jamn))
+
+    k_sp = sorted(kandidater, key=lambda x: (x[0], x[1]), reverse=True)
+    sp1 = k_sp[0][3]
+
+    def plocka(avd_id, antal, skip_fav=False):
+        hs = sorted([h for h in l_by_avd[avd_id]["hastar"].values() if not h.get("Struken")], key=lambda x: int(x.get("AutoEgenRank", x.get("RankOwn", 99))))
+        return {int(x["StartNr"]) for x in (hs[1:antal+1] if (skip_fav and len(hs) > antal) else hs[:antal])}
+
+    if lage == "oreducerad":
+        max_r = max(1, int(float(belopp_kr) // r_pris))
+        sp_s = {x[3] for x in k_sp[:(2 if n_avd >= 5 and max_r <= 250 else 1)]}
+        cnts = {a: (1 if a in sp_s else min(2, ah)) for _, _, _, a, ah, _ in kandidater}
+        ovr = [x[3] for x in sorted(kandidater, key=lambda z: -z[2]) if x[3] not in sp_s]
+        mh = {x[3]: x[4] for x in kandidater}
+        for _ in range(30):
+            prog = False
+            for ao in ovr:
+                if cnts[ao] < mh[ao] and cnts[ao] < 8:
+                    tc = dict(cnts); tc[ao] += 1
+                    p = 1
+                    for v in tc.values(): p *= v
+                    if p <= max_r: cnts[ao] += 1; prog = True
+            if not prog: break
+        return {a: plocka(a, cnts[a], False) for a in cnts}
+
+    mallar_bas = {7: (1, 2, 3, 4, 5, 5, 6), 6: (1, 2, 3, 4, 4, 5), 5: (1, 2, 3, 4, 5), 4: (1, 2, 3, 5), 3: (1, 3, 5)}
+    m_seq = list(mallar_bas.get(n_avd, tuple([1] + [3] * (n_avd - 1))))
+    if lage == "favorit" and n_avd >= 5:
+        m_seq[1] = 1
+    ovr = sorted([x for x in kandidater if x[3] != sp1], key=lambda x: x[2])
+    ord_avd = [(sp1, 0, False)] + [(x[3], x[4], x[5]) for x in ovr]
+    val = {}
+    for idx_o, (ao, ah, is_sv) in enumerate(ord_avd):
+        if idx_o == 0:
+            val[ao] = plocka(ao, 1, False)
+        else:
+            mal_n = min(max(1, m_seq[min(idx_o, len(m_seq) - 1)]), ah)
+            fall = (lage == "garanti") and (idx_o >= len(ord_avd) - 2) and is_sv and n_avd >= 6
+            val[ao] = plocka(ao, mal_n, skip_fav=fall)
+    return val
+
 def berakna_v86_system(lopp_lista_in, lage="garanti_100"):
     l_by_avd = {int(l["avd"]): l for l in lopp_lista_in}
     kandidater = []
@@ -3390,6 +3474,54 @@ with flik_bygg:
                 for _lv in lopp_lista: st.session_state[f"sel_v3_{gid}_{_lv['avd']}"] = set(_vm.get(int(_lv["avd"]), set()))
                 st.session_state[f"r_gar1_{gid}"] = _use_g; st.session_state[f"r_f30_{gid}"] = False; st.session_state[f"r_f10_{gid}"] = _use_10
                 st.session_state[f"mal_i_{gid}"] = (_bel_v if _bel_v > 0 else 100.0); st.session_state[f"r_mi_{gid}"] = (_bel_v > 0)
+                st.session_state[f"auto_b_{gid}"] = True
+                _cf = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
+                _vn = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
+                st.session_state[f"export_ver_cnt_{gid}"] = _vn
+                st.session_state[f"fn_xml_{gid}"] = f"{_cf}_ver{_vn}_{datetime.now().strftime('%H%M')}"
+                st.rerun()
+    if speltyp in ("GS75", "V64", "V65", "V5", "V4", "V3") and 3 <= len(lopp_lista) <= 7:
+        _rek_mo, _rek_txto = analysera_basta_spelmetod(lopp_lista, speltyp, bool(valt_spel.get("jackpot") or float(((spel_json.get("pools") or {}).get(speltyp) or {}).get("jackpot") or 0) > 0))
+        if speltyp in ("V64", "V65"):
+            _rek_txto += " **V6-tips:** I favoritomg\u00e5ng ger **V6 (endast 6 r\u00e4tt = 2,5x utdelning)** h\u00f6gst ROI (408%?1327%)!"
+        elif speltyp in ("V5", "V4", "V3"):
+            _rek_mo = "stor"
+            _rek_txto = f"**{speltyp} (medianutdelning {'2 782' if speltyp=='V5' else ('1 442' if speltyp=='V4' else '1 271')} kr):** K\u00f6r bred normalram utan garanti f\u00f6r att beh\u00e5lla 100% av vinnarraderna."
+        st.info(f"\U0001f9ed **Rekommenderad spelmetod ({speltyp}):** {_rek_txto}")
+        _oc1, _oc2, _oc3_b, _oc3, _oc4 = st.columns([1.20, 1.20, 0.50, 1.20, 1.05])
+        _def_bel = 100 if len(lopp_lista) >= 5 else (60 if len(lopp_lista) == 4 else 15)
+        _ov_bel = _oc3_b.number_input(f"{speltyp} Belopp", min_value=10, max_value=5000, value=_def_bel, step=5, key=f"ov_b_{speltyp}_{gid}", label_visibility="collapsed")
+        # GS75 anvander 25K+-intervall (48.7% >25k), V64/V65/V5/V4 anvander bred normalprofil ("normal") som standard och "hog" vid Jackpot/Skrall!
+        _std_iv = "hog" if speltyp == "GS75" else "normal"
+        _std_lbl = "25K+-intervall + Garanti" if speltyp == "GS75" else ("Normalintervall + Garanti" if len(lopp_lista) == 6 else "Normalintervall")
+        _hog_lbl = "25K+-intervall" if speltyp == "GS75" else ("15K+ Skr\u00e4llintervall" if len(lopp_lista) == 6 else "Bred ram utan garanti")
+        for _bc, _blb, _md_o, _iv_t, _ug_o, _is_p in (
+            (_oc1, f"{'\u2b50 ' if _rek_mo=='garanti_100' else '\U0001f48e '}{speltyp} {int(_ov_bel)} kr ({_std_lbl})", "garanti", _std_iv, (len(lopp_lista) >= 6), _rek_mo=="garanti_100"),
+            (_oc2, f"{'\u2b50 ' if _rek_mo=='stor' else '\U0001f680 '}{speltyp} Valfritt ({int(_ov_bel)} kr \u2022 {_hog_lbl})", "stor", ("hog" if len(lopp_lista) >= 6 else "normal"), False, _rek_mo=="stor"),
+            (_oc3, f"{'\u2b50 ' if _rek_mo=='favorit_billig' else '\u26a1 '}{speltyp} Favoritomg\u00e5ng ({int(_ov_bel)} kr)", "favorit", "favorit", False, _rek_mo=="favorit_billig"),
+            (_oc4, f"\U0001f4cb {speltyp} Oreducerad (1 vanlig kupong)", "oreducerad", "ingen", False, False),
+        ):
+            if _bc.button(_blb, key=f"btn_{speltyp}_{_md_o}_{gid}", type=("primary" if _is_p else "secondary"), use_container_width=True):
+                _vm_o = berakna_generellt_spel_system(lopp_lista, speltyp, _md_o, float(_ov_bel))
+                for _lv in lopp_lista:
+                    st.session_state[f"sel_v3_{gid}_{_lv['avd']}"] = set(_vm_o.get(int(_lv["avd"]), set()))
+                st.session_state[f"r_gar1_{gid}"] = _ug_o
+                st.session_state[f"r_f500_{gid}"] = False; st.session_state[f"r_f30_{gid}"] = False; st.session_state[f"r_f10_{gid}"] = False
+                _sum_r, _ = hamta_spel_intervall_regler(speltyp, _iv_t)
+                _map_iv = {"SUM_Insats_pct": "StakeDistributionPercent", "SUM_Spar": "StartNr", "SUM_Streckrank": "RankATG", "SUM_Odds": "VinnarOdds"}
+                for _fk in _map_iv.values():
+                    st.session_state[f"int_on_{gid}_{_fk}"] = False
+                if _iv_t != "ingen" and _sum_r:
+                    st.session_state[f"r_int_{gid}"] = True
+                    for _sk_j, _fk_app in _map_iv.items():
+                        if _sk_j in _sum_r and len(_sum_r[_sk_j]) == 2:
+                            st.session_state[f"int_on_{gid}_{_fk_app}"] = True
+                            st.session_state[f"int_mn_{gid}_{_fk_app}"] = float(_sum_r[_sk_j][0])
+                            st.session_state[f"int_mx_{gid}_{_fk_app}"] = float(_sum_r[_sk_j][1])
+                else:
+                    st.session_state[f"r_int_{gid}"] = False
+                st.session_state[f"mal_i_{gid}"] = float(_ov_bel)
+                st.session_state[f"r_mi_{gid}"] = (_md_o != "oreducerad")
                 st.session_state[f"auto_b_{gid}"] = True
                 _cf = re.sub(r"_ver\d+_\d{4}$", "", str(st.session_state.get(f"fn_xml_{gid}", f"{speltyp}_{valt_spel.get('bana', 'ATG')}_{dt_omg_nu}")))
                 _vn = int(st.session_state.get(f"export_ver_cnt_{gid}", 0)) + 1
