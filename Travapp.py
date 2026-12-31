@@ -175,6 +175,22 @@ st.markdown("""
     }
 
     @media (max-width: 850px) {
+        html, body, .stApp, [data-testid="stAppViewContainer"] {
+            max-width: 100vw !important;
+            overflow-x: hidden !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-btn_v75_"]),
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-btn86_"]) {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            gap: 4px !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-btn_v75_"]) > div,
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-btn86_"]) > div {
+            flex: 1 1 47% !important;
+            min-width: 47% !important;
+            max-width: 100% !important;
+        }
         div[data-testid="stColumn"]:has(.hpt-hdr), div[data-testid="column"]:has(.hpt-hdr) {
             min-width: 100% !important; width: 100% !important; flex: 1 1 100% !important;
         }
