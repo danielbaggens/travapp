@@ -3119,7 +3119,7 @@ with flik_bygg:
             rc_r = st.columns([0.35, 1.4, 2.2, 0.7, 0.7, 1.8, 0.75, 0.55], gap="small")
             rreg["aktiv"] = rc_r[0].checkbox("A", value=rreg.get("aktiv", True), key=f"rrr_akt_{gid}_{irr}", label_visibility="collapsed")
             cur_rf = rreg["falt"] if rreg["falt"] in RR_FALT else RR_FALT[0]
-            rreg["falt"] = rc_r[1].selectbox("Fält", RR_FALT, index=RR_FALT.index(cur_rf, format_func=lambda x: _HPT_ALLA_SV.get(x, x)), key=f"rrr_fl_{gid}_{irr}", label_visibility="collapsed")
+            rreg["falt"] = rc_r[1].selectbox("Fält", RR_FALT, index=RR_FALT.index(cur_rf), format_func=lambda x: _HPT_ALLA_SV.get(x, x), key=f"rrr_fl_{gid}_{irr}", label_visibility="collapsed")
             vw_c = rc_r[2].columns(len(lopp_lista) + 1, gap="small")
             for wi in range(len(lopp_lista) + 1):
                 ar_w = wi in rreg["vinnare"]
@@ -3206,7 +3206,7 @@ with flik_bygg:
             rc_g = st.columns([0.35, 1.4, 2.2, 0.7, 0.7, 1.8, 0.75, 0.55], gap="small")
             rg["aktiv"] = rc_g[0].checkbox("A", value=rg.get("aktiv", True), key=f"gi_akt_{gid}_{ig}", label_visibility="collapsed")
             cur_f = rg["falt"] if rg["falt"] in FALT_VAL else FALT_VAL[0]
-            rg["falt"] = rc_g[1].selectbox("Fält", FALT_VAL, index=FALT_VAL.index(cur_f, format_func=lambda x: _HPT_ALLA_SV.get(x, x)), key=f"gi_fl_{gid}_{ig}", label_visibility="collapsed")
+            rg["falt"] = rc_g[1].selectbox("Fält", FALT_VAL, index=FALT_VAL.index(cur_f), format_func=lambda x: _HPT_ALLA_SV.get(x, x), key=f"gi_fl_{gid}_{ig}", label_visibility="collapsed")
             vw_cols = rc_g[2].columns(len(lopp_lista) + 1, gap="small")
             for w_i in range(len(lopp_lista) + 1):
                 ar_w = w_i in rg["vinnare"]
