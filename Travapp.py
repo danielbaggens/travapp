@@ -5293,6 +5293,7 @@ with flik_ratta:
         if senaste_data.get("ratta_spel_namn") != r_spel_namn:
             senaste_data["ratta_spel_namn"] = r_spel_namn
             spara_senaste_state(senaste_data)
+        _live_up_xml = st.file_uploader("Ladda upp HPT XML-fil att live-r?tta (valfritt)", type=["xml"], key="live_ratta_xml_up")
         r_info = kal_r[r_spel_namn]
         r_gid, r_speltyp = r_info["id"], r_info["speltyp"]
         r_json, r_tid = hamta_spel_data(r_gid)
