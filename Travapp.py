@@ -2980,13 +2980,13 @@ with flik_bygg:
                         col.style.setProperty('width', '100%', 'important');
                         col.style.removeProperty('max-width');
                     } else if (hTxt.includes('versikt')) {
-                        
-                        col.style.setProperty('min-width', '500px', 'important');
-                        col.style.setProperty('max-width', '620px', 'important');
+                        col.style.setProperty('flex', '1 1 56%', 'important');
+                        col.style.setProperty('min-width', '460px', 'important');
+                        col.style.setProperty('max-width', '640px', 'important');
                     } else if (hTxt === 'Systeminformation') {
-                        
-                        col.style.setProperty('min-width', '330px', 'important');
-                        col.style.setProperty('max-width', '460px', 'important');
+                        col.style.setProperty('flex', '1 1 38%', 'important');
+                        col.style.setProperty('min-width', '320px', 'important');
+                        col.style.setProperty('max-width', '520px', 'important');
                     } else {
                         col.style.setProperty('flex', '1 1 310px', 'important');
                         col.style.setProperty('min-width', '290px', 'important');
