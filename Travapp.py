@@ -3655,6 +3655,73 @@ with flik_bygg:
             st.markdown(chr(10).join(db_tbl))
 
 
+    def _lopp_osakerhet(l_obj):
+        kl_l = str(l_obj.get("klass", "")).lower()
+        nm_l = str(l_obj.get("namn", "")).lower()
+        sm_l = str(l_obj.get("startmetod", "")).lower()
+        bonus, skal = 0.0, []
+        if any(k in kl_l or k in nm_l for k in ["sto", "diamant"]):
+            bonus += 2.2; skal.append("Stolopp")
+        if "spårtrappa" in kl_l or "spårtrappa" in nm_l:
+            bonus += 2.0; skal.append("Spårtrappa")
+        if "kallblod" in kl_l or "kallblod" in nm_l:
+            bonus += 1.8; skal.append("Kallblod")
+        if any(k in kl_l or k in nm_l for k in ["lärling", "ungdom", "bredd", "p21"]):
+            bonus += 1.7; skal.append("Lärling/Ungdom")
+        if "volt" in sm_l:
+            bonus += 0.9; skal.append("Volt")
+        if "guld" in kl_l:
+            bonus -= 1.8; skal.append("Guld")
+        return bonus, (", ".join(skal) if skal else "Normal")
+
+    def _berakna_kandidater():
+        k_add, k_rem = [], []
+        for _l_t in lopp_lista:
+            _avd_t = _l_t["avd"]
+            _v_set_t = set(st.session_state.get(f"sel_v3_{gid}_{_avd_t}", set()))
+            _er_dict_t = st.session_state.get(f"egen_rk_{gid}_{_avd_t}", {})
+            _osak_b, _osak_txt = _lopp_osakerhet(_l_t)
+            for _nr_t, _h_t in _l_t["hastar"].items():
+                if _h_t.get("Struken"): continue
+                _nr_i = int(_nr_t)
+                _er_i = int(_er_dict_t.get(str(_nr_i), _h_t.get("AutoEgenRank", 99)))
+                _atg_rk = int(_h_t.get("RankATG", 99) or 99)
+                _po_f = float(_h_t.get("Varde", _h_t.get("TotalPoang", _h_t.get("VardePoang", 0.0))) or 0.0)
+                _st_f = float(_h_t.get("StakeDistributionPercent", 0.0) or 0.0)
+                _varde_diff = max(-4.0, min(6.0, (_atg_rk - _er_i) * 0.8))
+                _rad_t = {"avd": _avd_t, "nr": _nr_i, "namn": _h_t.get("Namn", ""), "er": _er_i, "atg_rk": _atg_rk, "poang": _po_f, "streck": _st_f, "ant_valda": len(_v_set_t), "osak_txt": _osak_txt}
+                if _nr_i not in _v_set_t:
+                    _topp2_boost = 15.0 if _er_i <= 2 else (4.0 if _er_i == 3 else 0.0)
+                    _spik_skydd = 2.0 if len(_v_set_t) >= 2 else -3.5
+                    _add_score = _po_f + _varde_diff + _osak_b + _spik_skydd + _topp2_boost - (_er_i * 0.45)
+                    k_add.append((_add_score, _rad_t))
+                elif len(_v_set_t) >= 2 and _er_i >= 3:
+                    _rem_score = _po_f + _varde_diff + (_osak_b * 0.7) - (_er_i * 0.55) - (len(_v_set_t) * 0.35)
+                    k_rem.append((_rem_score, _rad_t))
+        k_add.sort(key=lambda x: (-x[0], x[1]["er"]))
+        k_rem.sort(key=lambda x: (x[0], -x[1]["er"]))
+        return k_add, k_rem
+
+    _kandidater_lagg_till, _kandidater_ta_bort = _berakna_kandidater()
+    _smarta_byten = []
+    for _sc_a, _it_a in _kandidater_lagg_till[:6]:
+        for _sc_r, _it_r in _kandidater_ta_bort[:6]:
+            if _it_a["avd"] != _it_r["avd"] and _sc_a > _sc_r:
+                _smarta_byten.append((round(_sc_a - _sc_r, 1), _it_a, _it_r))
+    _smarta_byten.sort(key=lambda x: -x[0])
+
+    berakna_varde_och_egen_rank.clear()
+    berakna_varde_och_egen_rank(lopp_lista)
+    _enkelrad_lista = []
+    for _l_e in lopp_lista:
+        _avd_e = _l_e["avd"]
+        _er_d_e = st.session_state.get(f"egen_rk_{gid}_{_avd_e}", {})
+        _akt_h_e = [(int(_er_d_e.get(str(_n), _h.get("AutoEgenRank", 99))), int(_n), _h.get("Namn", ""), float(_h.get("StakeDistributionPercent", 0.0) or 0.0)) for _n, _h in _l_e["hastar"].items() if not _h.get("Struken")]
+        _akt_h_e.sort(key=lambda x: (x[0], x[1]))
+        if _akt_h_e:
+            _enkelrad_lista.append((_avd_e, _akt_h_e[0][1], _akt_h_e[0][2], _akt_h_e[0][3]))
+
+
     with st.expander("🧭 Systemkompositör & Enkelrad (Valfri målbudget inkl. mallreduceringar)", expanded=True):
         if _enkelrad_lista:
             _er_txt = "  |  ".join(f"**Avd {a}:** {nr} {nm} ({st_p:.0f}%)" for a, nr, nm, st_p in _enkelrad_lista)
@@ -4734,72 +4801,6 @@ with flik_bygg:
                     db_tbl.append(f"| **{str(r_d[0]).replace('?', 'ä')}** | {r_d[1]} | {str(r_d[2]).replace('Bolln?s', 'Bollnäs')} | {r_d[3]} | {r_d[4]} | {r_d[5]} | {r_d[6]} | **{r_d[7]}** | {r_d[9]} | {str(r_d[10]).replace('?', 'ä')} | {int(r_d[11] or 0):,} kr |".replace(",", " "))
                 st.markdown(chr(10).join(db_tbl))
 
-
-        def _lopp_osakerhet(l_obj):
-            kl_l = str(l_obj.get("klass", "")).lower()
-            nm_l = str(l_obj.get("namn", "")).lower()
-            sm_l = str(l_obj.get("startmetod", "")).lower()
-            bonus, skal = 0.0, []
-            if any(k in kl_l or k in nm_l for k in ["sto", "diamant"]):
-                bonus += 2.2; skal.append("Stolopp")
-            if "spårtrappa" in kl_l or "spårtrappa" in nm_l:
-                bonus += 2.0; skal.append("Spårtrappa")
-            if "kallblod" in kl_l or "kallblod" in nm_l:
-                bonus += 1.8; skal.append("Kallblod")
-            if any(k in kl_l or k in nm_l for k in ["lärling", "ungdom", "bredd", "p21"]):
-                bonus += 1.7; skal.append("Lärling/Ungdom")
-            if "volt" in sm_l:
-                bonus += 0.9; skal.append("Volt")
-            if "guld" in kl_l:
-                bonus -= 1.8; skal.append("Guld")
-            return bonus, (", ".join(skal) if skal else "Normal")
-
-        def _berakna_kandidater():
-            k_add, k_rem = [], []
-            for _l_t in lopp_lista:
-                _avd_t = _l_t["avd"]
-                _v_set_t = set(st.session_state.get(f"sel_v3_{gid}_{_avd_t}", set()))
-                _er_dict_t = st.session_state.get(f"egen_rk_{gid}_{_avd_t}", {})
-                _osak_b, _osak_txt = _lopp_osakerhet(_l_t)
-                for _nr_t, _h_t in _l_t["hastar"].items():
-                    if _h_t.get("Struken"): continue
-                    _nr_i = int(_nr_t)
-                    _er_i = int(_er_dict_t.get(str(_nr_i), _h_t.get("AutoEgenRank", 99)))
-                    _atg_rk = int(_h_t.get("RankATG", 99) or 99)
-                    _po_f = float(_h_t.get("Varde", _h_t.get("TotalPoang", _h_t.get("VardePoang", 0.0))) or 0.0)
-                    _st_f = float(_h_t.get("StakeDistributionPercent", 0.0) or 0.0)
-                    _varde_diff = max(-4.0, min(6.0, (_atg_rk - _er_i) * 0.8))
-                    _rad_t = {"avd": _avd_t, "nr": _nr_i, "namn": _h_t.get("Namn", ""), "er": _er_i, "atg_rk": _atg_rk, "poang": _po_f, "streck": _st_f, "ant_valda": len(_v_set_t), "osak_txt": _osak_txt}
-                    if _nr_i not in _v_set_t:
-                        _topp2_boost = 15.0 if _er_i <= 2 else (4.0 if _er_i == 3 else 0.0)
-                        _spik_skydd = 2.0 if len(_v_set_t) >= 2 else -3.5
-                        _add_score = _po_f + _varde_diff + _osak_b + _spik_skydd + _topp2_boost - (_er_i * 0.45)
-                        k_add.append((_add_score, _rad_t))
-                    elif len(_v_set_t) >= 2 and _er_i >= 3:
-                        _rem_score = _po_f + _varde_diff + (_osak_b * 0.7) - (_er_i * 0.55) - (len(_v_set_t) * 0.35)
-                        k_rem.append((_rem_score, _rad_t))
-            k_add.sort(key=lambda x: (-x[0], x[1]["er"]))
-            k_rem.sort(key=lambda x: (x[0], -x[1]["er"]))
-            return k_add, k_rem
-
-        _kandidater_lagg_till, _kandidater_ta_bort = _berakna_kandidater()
-        _smarta_byten = []
-        for _sc_a, _it_a in _kandidater_lagg_till[:6]:
-            for _sc_r, _it_r in _kandidater_ta_bort[:6]:
-                if _it_a["avd"] != _it_r["avd"] and _sc_a > _sc_r:
-                    _smarta_byten.append((round(_sc_a - _sc_r, 1), _it_a, _it_r))
-        _smarta_byten.sort(key=lambda x: -x[0])
-
-        berakna_varde_och_egen_rank.clear()
-        berakna_varde_och_egen_rank(lopp_lista)
-        _enkelrad_lista = []
-        for _l_e in lopp_lista:
-            _avd_e = _l_e["avd"]
-            _er_d_e = st.session_state.get(f"egen_rk_{gid}_{_avd_e}", {})
-            _akt_h_e = [(int(_er_d_e.get(str(_n), _h.get("AutoEgenRank", 99))), int(_n), _h.get("Namn", ""), float(_h.get("StakeDistributionPercent", 0.0) or 0.0)) for _n, _h in _l_e["hastar"].items() if not _h.get("Struken")]
-            _akt_h_e.sort(key=lambda x: (x[0], x[1]))
-            if _akt_h_e:
-                _enkelrad_lista.append((_avd_e, _akt_h_e[0][1], _akt_h_e[0][2], _akt_h_e[0][3]))
 
     with tab_kuponger:
         with st.expander("➕ Lägg till extra kupong i rättningen (utöver uppladdad fil)", expanded=True):
