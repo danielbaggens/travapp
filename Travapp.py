@@ -249,7 +249,7 @@ st.markdown("""
     /* 100% stabil kort-layout pa dator och mobil */
     div[data-testid="stHorizontalBlock"]:has(.hpt-hdr) {
         display: grid !important;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)) !important;
         gap: 10px !important;
         align-items: start !important;
     }
@@ -2991,7 +2991,7 @@ with flik_bygg:
                         col.style.setProperty('min-width', '500px', 'important');
                         col.style.setProperty('max-width', '620px', 'important');
                     } else if (hTxt === 'Systeminformation') {
-                        col.style.setProperty('flex', '1 1 360px', 'important'); col.style.setProperty('width', '100%', 'important');
+                        col.style.setProperty('flex', '1 1 340px', 'important'); col.style.setProperty('min-width', '310px', 'important'); col.style.setProperty('width', '100%', 'important');
                         col.style.setProperty('min-width', '330px', 'important');
                         col.style.setProperty('max-width', '460px', 'important');
                     } else {
