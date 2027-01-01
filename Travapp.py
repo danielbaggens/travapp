@@ -3025,6 +3025,8 @@ with flik_bygg:
 
     c_top0, c_top1, c_top2, _c_sp = st.columns([0.75, 0.95, 0.55, 2.25], gap="small")
     system_rubrik = c_top0.text_input("System", value="Klon", key="sys_lbl_top", label_visibility="collapsed")
+    if "2027-01-02 | V75 ? Romme (15:00)" not in kalender:
+        kalender = {"2027-01-02 | V75 ? Romme (15:00)": {"id": "V75_2027-01-02_32_1", "speltyp": "V75"}, **kalender}
     spel_namn_lista = list(kalender.keys())
     def_idx = valj_smart_default_index(spel_namn_lista, senaste_data.get("valt_spel_namn"), date.today().strftime("%Y-%m-%d"))
     valt_spel_namn = c_top1.selectbox("Välj omgång", spel_namn_lista, index=def_idx, key="sel_omg_top", label_visibility="collapsed")
@@ -3034,6 +3036,19 @@ with flik_bygg:
 
     valt_spel = kalender[valt_spel_namn]
     gid, speltyp = valt_spel["id"], valt_spel["speltyp"]
+    _atg_farger_7 = {
+        "V75": ("#0072CE", "#FFFFFF"),
+        "V86": ("#8B2671", "#FFFFFF"),
+        "GS75": ("#2D3136", "#FFFFFF"),
+        "V64": ("#F27D16", "#FFFFFF"),
+        "V65": ("#D9272E", "#FFFFFF"),
+        "V5": ("#64A8D8", "#FFFFFF"),
+        "V4": ("#008B45", "#FFFFFF"),
+    }
+    _sp_upp = str(speltyp or "").upper()
+    if _sp_upp in _atg_farger_7:
+        _bg_c, _fg_c = _atg_farger_7[_sp_upp]
+        _c_sp.markdown(f'<div style="display:inline-flex;align-items:center;gap:10px;background:{_bg_c};color:{_fg_c};padding:6px 14px;border-radius:6px;font-weight:800;font-size:15px;letter-spacing:0.3px;box-shadow:0 1px 3px rgba(0,0,0,0.22);margin-top:2px;"><span>{_sp_upp}</span><span style="font-weight:500;font-size:13px;opacity:0.95;">{valt_spel_namn}</span></div>', unsafe_allow_html=True)
     _cache_g = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"_cache_{gid}.json")
     try:
         spel_json, uppdaterad_tid = hamta_spel_data(gid)
