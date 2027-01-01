@@ -1222,7 +1222,7 @@ def berakna_generellt_spel_system(lopp_lista_in, sp_typ, lage="garanti", belopp_
         ant_h = len(hs)
         top_st = sts[0] if sts else 0.0
         jamn = (top_st <= 28.0 and len(sts) >= 4 and (sts[0] - sts[3]) <= 12.0)
-        sp_idx = 0.0 if (is_v or is_sp or is_sv or jamn) else top_st + (6.0 if is_bra else 0.0) + (4.0 if ant_h <= 9 else 0.0)
+        sp_idx = (top_st + 4.0 if (is_v and not is_sp and ant_h <= 12 and top_st >= 50.0 and int(hs[0]["StartNr"]) == 6) else 0.0) if (is_v or is_sp or is_sv or jamn) else top_st + (6.0 if is_bra else 0.0) + (4.0 if ant_h <= 9 else 0.0)
         svar = (12.0 if is_v else 0.0) + (10.0 if is_sp else 0.0) + (8.0 if is_sv else 0.0) + (9.0 if jamn else 0.0) + (ant_h * 0.8) - (top_st * 0.25)
         kandidater.append((sp_idx, -svar, svar, avd, ant_h, is_v or is_sp or is_sv or jamn))
 
@@ -1282,7 +1282,7 @@ def berakna_v86_system(lopp_lista_in, lage="garanti_100"):
         ant_h = len(hs)
         top_st = sts[0] if sts else 0.0
         jamn = (top_st <= 28.0 and len(sts) >= 4 and (sts[0] - sts[3]) <= 12.0)
-        sp_idx = 0.0 if (is_v or is_sp or is_sv or jamn) else top_st + (6.0 if is_bra else 0.0) + (4.0 if ant_h <= 9 else 0.0)
+        sp_idx = (top_st + 4.0 if (is_v and not is_sp and ant_h <= 12 and top_st >= 50.0 and int(hs[0]["StartNr"]) == 6) else 0.0) if (is_v or is_sp or is_sv or jamn) else top_st + (6.0 if is_bra else 0.0) + (4.0 if ant_h <= 9 else 0.0)
         svar = (12.0 if is_v else 0.0) + (10.0 if is_sp else 0.0) + (8.0 if is_sv else 0.0) + (9.0 if jamn else 0.0) + (ant_h * 0.8) - (top_st * 0.25)
         kandidater.append((sp_idx, -svar, svar, avd, ant_h, is_v or is_sp or is_sv or jamn))
 
@@ -2517,6 +2517,33 @@ with flik_bygg:
             json.dump(alla_kv, fk, ensure_ascii=False, indent=2)
 
     @st.cache_data(ttl=600, show_spinner=False)
+    @st.cache_data(ttl=3600)
+    def ladda_egen_statistik_tabell():
+        _pf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "egen_statistik_tabell.json")
+        try:
+            if os.path.exists(_pf):
+                return json.load(open(_pf, "r", encoding="utf-8"))
+        except Exception:
+            pass
+        return {"alla_banor": {}, "per_bana": {}, "komplett_tabell": {}}
+
+    def hamta_exakt_spar_bonus(bana_str, startmetod_str, dist_int, nr_int, klass_str=""):
+        _db = ladda_egen_statistik_tabell()
+        _sm = "Volt" if "volt" in str(startmetod_str or "").lower() else "Auto"
+        _d = int(dist_int or 2140)
+        _bn = str(bana_str or "").strip().lower()
+        _kt = _db.get("komplett_tabell") or {}
+        _b_dict = next((v for k, v in _kt.items() if k.startswith(f"{_bn}|{klass_str}|{_sm}") and k.endswith(f"|{_d}") and v.get(str(nr_int), {}).get("st", 0) >= 25), None)
+        if not _b_dict:
+            _b_dict = (_db.get("per_bana") or {}).get(f"{_bn}_{_sm}_{_d}", {})
+        _g_dict = (_db.get("alla_banor") or {}).get(f"{_sm}_{_d}", {})
+        _info = _b_dict.get(str(nr_int)) if (_b_dict and _b_dict.get(str(nr_int), {}).get("st", 0) >= 25) else _g_dict.get(str(nr_int))
+        if not _info or not _g_dict:
+            return None
+        _snitt_pct = sum(x["pct"] for x in _g_dict.values()) / max(len(_g_dict), 1)
+        return max(-1.6, min(2.0, (_info["pct"] - _snitt_pct) * 0.35))
+
+
     def berakna_varde_och_egen_rank(lopp_lista_in, custom_vikter=None, anvand_total_modell=False):
         berakna_alla_hpt_variabler(lopp_lista_in)
         varde_rader = []
