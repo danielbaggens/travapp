@@ -4023,6 +4023,12 @@ with flik_bygg:
         _alla_m_filer = [os.path.basename(mp) for mp in glob.glob(os.path.join(mall_mapp, "*.*")) if not os.path.basename(mp).endswith(".json")]
         _har_gim = any(st.session_state.get(f"chk_m_{mn}", False) and mn.lower().endswith(".hptgim") for mn in _alla_m_filer)
         _har_rsm = any(st.session_state.get(f"chk_m_{mn}", False) and mn.lower().endswith((".hptrsm", ".hptrvm")) for mn in _alla_m_filer)
+        if _har_gim != st.session_state.get(f"_prev_gim_{gid}"):
+            st.session_state[f"_prev_gim_{gid}"] = _har_gim
+            st.session_state[f"r_gi_{gid}"] = _har_gim
+        if _har_rsm != st.session_state.get(f"_prev_rsm_{gid}"):
+            st.session_state[f"_prev_rsm_{gid}"] = _har_rsm
+            st.session_state[f"r_rk_{gid}"] = _har_rsm
         rc_b1, rc_b2 = st.columns(2, gap="small")
         anvand_abcd = rc_b1.checkbox("ABCD", value=any(len(v) > 0 for v in abcd_krav.values()), key=f"r_abcd_{gid}")
         r_gi = rc_b1.checkbox("Gruppintervall", value=bool(_har_gim), key=f"r_gi_{gid}")
