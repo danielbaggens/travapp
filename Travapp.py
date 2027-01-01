@@ -3025,8 +3025,8 @@ with flik_bygg:
 
     c_top0, c_top1, c_top2, _c_sp = st.columns([0.75, 0.95, 0.55, 2.25], gap="small")
     system_rubrik = c_top0.text_input("System", value="Klon", key="sys_lbl_top", label_visibility="collapsed")
-    if "2027-01-02 | V75 ? Romme (15:00)" not in kalender:
-        kalender = {"2027-01-02 | V75 ? Romme (15:00)": {"id": "V75_2027-01-02_32_1", "speltyp": "V75"}, **kalender}
+    if "2027-01-02 | V75 - Romme (15:00)" not in kalender:
+        kalender = {"2027-01-02 | V75 - Romme (15:00)": {"id": "V75_2027-01-02_32_1", "speltyp": "V75"}, **kalender}
     spel_namn_lista = list(kalender.keys())
     def_idx = valj_smart_default_index(spel_namn_lista, senaste_data.get("valt_spel_namn"), date.today().strftime("%Y-%m-%d"))
     valt_spel_namn = c_top1.selectbox("Välj omgång", spel_namn_lista, index=def_idx, key="sel_omg_top", label_visibility="collapsed")
