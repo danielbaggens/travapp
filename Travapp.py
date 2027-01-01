@@ -1800,6 +1800,22 @@ with flik_bygg:
             pass
         return ""
 
+    def _hamta_gh_token():
+        try:
+            _p_tok = os.path.join(os.path.dirname(os.path.abspath(__file__)), "github_token.txt")
+            if os.path.exists(_p_tok):
+                _t = open(_p_tok, "r", encoding="utf-8-sig").read().strip().strip('"').strip("'")
+                if _t:
+                    return _t
+        except Exception:
+            pass
+        try:
+            if "GITHUB_TOKEN" in st.secrets:
+                return str(st.secrets["GITHUB_TOKEN"]).strip()
+        except Exception:
+            pass
+        return ""
+
     def synka_senaste_spel_till_github(force=False):
         try:
             _now = time.time()
@@ -1844,6 +1860,8 @@ with flik_bygg:
 
 
     def spara_senaste_state(d):
+        synka_senaste_spel_till_github()
+
         synka_senaste_spel_till_github()
 
         try:
