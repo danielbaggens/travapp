@@ -1,3 +1,4 @@
+import concurrent.futures
 import math
 import sqlite3
 import re
@@ -732,7 +733,10 @@ def berakna_lopp_data(races, speltyp):
                     if r_code == race_code and sec < exact_rec_time:
                         exact_rec_time = sec
 
-            rec_weighed_total = round(sum(weighed_recs) / len(weighed_recs), 2) if weighed_recs else 300.0
+            _h6_st = _berakna_hpt6_komplett_statistik(tuple(str((z.get("horse") or {}).get("id", "") or "").replace("H_", "") for z in active_starts), race_sm, race_dist).get(str(horse.get("id", "") or "").replace("H_", ""), (99,99,99,99,99,99,300.0,300.0))
+            if exact_rec_time >= 299.0 and _h6_st[6] < 299.0:
+                exact_rec_time = _h6_st[6]
+            rec_weighed_total = round(sum(weighed_recs) / len(weighed_recs), 2) if weighed_recs else _h6_st[7]
 
             stake = (s.get("pools", {}).get(speltyp, {}).get("betDistribution", 0) or 0)
             odds = (s.get("pools", {}).get("vinnare", {}).get("odds", 99999) or 99999)
@@ -781,7 +785,9 @@ def berakna_lopp_data(races, speltyp):
             atg_rank = r_atg_sp.get(nr, 99)
             o_rank = r_odds.get(nr, 99)
 
-            _l35_tup = _berakna_hpt_last35_ranker(tuple(str((z.get("horse") or {}).get("id", "") or "").replace("H_", "") for z in race.get("starts", []))).get(str((s.get("horse") or {}).get("id", "") or "").replace("H_", ""), (nr, nr, nr, nr, nr, nr))
+            _h_ids_race = tuple(str((z.get("horse") or {}).get("id", "") or "").replace("H_", "") for z in race.get("starts", []) if not z.get("scratched"))
+            _hpt6_map = _berakna_hpt6_komplett_statistik(_h_ids_race, race_sm, race_dist)
+            _l35_tup = _hpt6_map.get(str((s.get("horse") or {}).get("id", "") or "").replace("H_", ""), (nr, nr, nr, nr, nr, nr, 300.0, 300.0))
             hastar[nr] = {
                 "StartNr": nr,
                 "Namn": namn,
@@ -815,56 +821,70 @@ def berakna_lopp_data(races, speltyp):
     return alla_lopp
 
 @st.cache_data(ttl=1800, show_spinner=False)
-def _berakna_hpt_last35_ranker(hast_ids_tup):
-    _res = {hid: (99, 99, 99, 99, 99, 99) for hid in hast_ids_tup}
+def _berakna_hpt6_komplett_statistik(hast_ids_tup, lopp_sm="", lopp_dist=2140):
+    _res = {hid: (99, 99, 99, 99, 99, 99, 300.0, 300.0) for hid in hast_ids_tup}
     if not hast_ids_tup:
         return _res
-    try:
-        _db_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "atg_komplett_alla_spel.db")
-        if not os.path.exists(_db_p):
-            return _res
-        _cn = sqlite3.connect(_db_p)
-        _qm = ",".join("?" * len(hast_ids_tup))
-        _rows = _cn.execute(f"""
-            SELECT REPLACE(s.hast_id, "H_", ""), s.placering, s.prispengar, s.km_tid, l.datum
-            FROM starter s JOIN lopp l ON s.game_id=l.game_id AND s.avd=l.avd
-            WHERE REPLACE(s.hast_id, "H_", "") IN ({_qm}) ORDER BY l.datum DESC
-        """, hast_ids_tup).fetchall()
-        _cn.close()
-        _by_h = {}
-        for _hid, _pl, _pr, _km, _ds in _rows:
-            _lst = _by_h.setdefault(_hid, [])
-            if len(_lst) < 5:
-                try: _pli = int(_pl) if str(_pl or "").isdigit() else 9
-                except Exception: _pli = 9
-                _pri = float(_pr or 0)
-                try: _kmi = float(str(_km or "99").replace(",", "."))
-                except Exception: _kmi = 99.0
-                if _kmi <= 5.0: _kmi = 99.0
-                _lst.append((_pli, _pri, _kmi))
-        _raw = {}
-        for _hid in hast_ids_tup:
-            _l5 = _by_h.get(_hid, [])
-            _l3 = _l5[:3]
-            _em5 = sum(x[1] for x in _l5) / len(_l5) if _l5 else -1.0
-            _em3 = sum(x[1] for x in _l3) / len(_l3) if _l3 else -1.0
-            _mp5 = sum(x[0] for x in _l5) / len(_l5) if _l5 else 99.0
-            _mp3 = sum(x[0] for x in _l3) / len(_l3) if _l3 else 99.0
-            _t5 = [x[2] for x in _l5 if x[2] < 50.0]
-            _t3 = [x[2] for x in _l3 if x[2] < 50.0]
-            _rw5 = sum(_t5) / len(_t5) if _t5 else 99.0
-            _rw3 = sum(_t3) / len(_t3) if _t3 else 99.0
-            _raw[_hid] = (_em5, _em3, _mp5, _mp3, _rw5, _rw3)
-        def _rk(idx_m, rev=False):
-            _s = sorted(hast_ids_tup, key=lambda h: _raw[h][idx_m], reverse=rev)
-            return {h: i + 1 for i, h in enumerate(_s)}
-        _r_em5 = _rk(0, True); _r_em3 = _rk(1, True)
-        _r_mp5 = _rk(2, False); _r_mp3 = _rk(3, False)
-        _r_rw5 = _rk(4, False); _r_rw3 = _rk(5, False)
-        for _hid in hast_ids_tup:
-            _res[_hid] = (_r_em5[_hid], _r_em3[_hid], _r_mp5[_hid], _r_mp3[_hid], _r_rw5[_hid], _r_rw3[_hid])
-    except Exception:
-        pass
+    _l_code = distans_kod(lopp_sm, lopp_dist)
+
+    def _hamta_en(hid):
+        if not hid:
+            return hid, []
+        try:
+            r = requests.get(f"{API_BASE}/horses/{hid}/results?limit=25", headers=HEADERS, timeout=5)
+            if r.status_code == 200:
+                rj = r.json()
+                return hid, (rj if isinstance(rj, list) else rj.get("records", []))
+        except Exception:
+            pass
+        return hid, []
+
+    recs_map = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        for hid, rlist in ex.map(_hamta_en, hast_ids_tup):
+            recs_map[hid] = rlist
+
+    raw_vals = {}
+    for hid in hast_ids_tup:
+        rlist = recs_map.get(hid, [])
+        parsed = []
+        exact_rec = 300.0
+        w_all = []
+        for sr in rlist:
+            pl_i = tolka_placering_hpt(sr.get("place", ""))
+            earn_kr = float((sr.get("earnings", 0) or 0) / 100.0)
+            st_obj = sr.get("start", {}) or {}
+            r_code = distans_kod(st_obj.get("startMethod", ""), st_obj.get("distance", 2140))
+            sec = parse_rekord_sek_hpt(sr)
+            w_tid = (sec + tid_tillagg(r_code)) if sec < 30.0 else 30.0
+            if sec < 30.0:
+                w_all.append(w_tid)
+                if r_code == _l_code and sec < exact_rec:
+                    exact_rec = sec
+            parsed.append((pl_i, earn_kr, w_tid))
+
+        l5 = parsed[:5]
+        l3 = parsed[:3]
+        em5 = sum(x[1] for x in l5) / len(l5) if l5 else -1.0
+        em3 = sum(x[1] for x in l3) / len(l3) if l3 else -1.0
+        mp5 = sum(x[0] for x in l5) / len(l5) if l5 else 99.0
+        mp3 = sum(x[0] for x in l3) / len(l3) if l3 else 99.0
+        t5 = [x[2] for x in l5 if x[2] < 29.9]
+        t3 = [x[2] for x in l3 if x[2] < 29.9]
+        rw5 = sum(t5) / len(t5) if t5 else 30.0
+        rw3 = sum(t3) / len(t3) if t3 else 30.0
+        rw_tot = sum(w_all) / len(w_all) if w_all else 300.0
+        raw_vals[hid] = (em5, em3, mp5, mp3, rw5, rw3, exact_rec, rw_tot)
+
+    def _rk(idx_m, rev=False):
+        s = sorted(hast_ids_tup, key=lambda h: raw_vals[h][idx_m], reverse=rev)
+        return {h: i + 1 for i, h in enumerate(s)}
+
+    r_em5 = _rk(0, True); r_em3 = _rk(1, True)
+    r_mp5 = _rk(2, False); r_mp3 = _rk(3, False)
+    r_rw5 = _rk(4, False); r_rw3 = _rk(5, False)
+    for hid in hast_ids_tup:
+        _res[hid] = (r_em5[hid], r_em3[hid], r_mp5[hid], r_mp3[hid], r_rw5[hid], r_rw3[hid], raw_vals[hid][6], raw_vals[hid][7])
     return _res
 
 @st.cache_data(ttl=600, show_spinner=False)
