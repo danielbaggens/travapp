@@ -3700,7 +3700,7 @@ with flik_bygg:
                 _smarta_byten.append((round(_sc_a - _sc_r, 1), _it_a, _it_r))
     _smarta_byten.sort(key=lambda x: -x[0])
 
-    berakna_varde_och_egen_rank.clear()
+    if hasattr(berakna_varde_och_egen_rank, 'clear'): berakna_varde_och_egen_rank.clear()
     berakna_varde_och_egen_rank(lopp_lista)
     _enkelrad_lista = []
     for _l_e in lopp_lista:
@@ -4624,7 +4624,7 @@ with flik_bygg:
             berakna_lopp_data, berakna_varde_och_egen_rank, tolka_lopp_klass, las_modell_vikter, iterativ_kalibrera_klass
         )
         if _klick_auto_kalib and _kal_ok:
-            berakna_varde_och_egen_rank.clear()
+            if hasattr(berakna_varde_och_egen_rank, 'clear'): berakna_varde_och_egen_rank.clear()
             st.success(f"Auto-kalibrerade vikterna mot senaste {len(_alla_f_rader)} loppen!")
 
         if _alla_f_rader:
