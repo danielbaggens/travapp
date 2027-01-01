@@ -4117,7 +4117,7 @@ with flik_bygg:
         totalt = _c_obj["totalt"]
         red_antal = _c_obj["red_antal"]
     else:
-        if auto_berakna and not any(len(v) == 0 for v in valda_hastar):
+        if not any(len(v) == 0 for v in valda_hastar):
             for rad in itertools.product(*valda_hastar):
                 totalt += 1
                 ok = True
