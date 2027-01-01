@@ -27,7 +27,7 @@ _HPT_ALLA_SV = {
     "MeanPlaceLast3": "Placering: Snitt senaste 3",
     "PercentFirstPlaceTotal": "Placering: Andel totalt",
     "PercentTop3Total": "Plats: Andel totalt",
-    "StakeDistributionPercent": float(round("Insatsf\u00f6rdelning (%)")),
+    "StakeDistributionPercent": "Insatsf\u00f6rdelning (%)",
     "VinnarOdds": "Vinnarodds",
     "IntjanatKr": "Intj\u00e4nat (kr)"
 }
@@ -792,7 +792,7 @@ def berakna_lopp_data(races, speltyp):
                 "StartNr": nr,
                 "Namn": namn,
                 "Struken": struken,
-                "StakeDistributionPercent": dist,
+                "StakeDistributionPercent": float(round(dist)),
                 "VinnarOdds": odds,
                 "StakeShareRank": s_rank,
                 "RankATG": atg_rank,
