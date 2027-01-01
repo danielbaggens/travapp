@@ -1784,24 +1784,68 @@ with flik_bygg:
                 pass
         return {"schema_v": "tom_default_v3", "spel_val": {}}
 
-    def synka_senaste_spel_till_github():
+    def _hamta_gh_token():
         try:
-            _p_sen = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'senaste_spel.json')
-            _p_tok = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'github_token.txt')
-            if not (os.path.exists(_p_sen) and os.path.exists(_p_tok)):
+            _p_tok = os.path.join(os.path.dirname(os.path.abspath(__file__)), "github_token.txt")
+            if os.path.exists(_p_tok):
+                _t = open(_p_tok, "r", encoding="utf-8-sig").read().strip().strip('"').strip("'")
+                if _t:
+                    return _t
+        except Exception:
+            pass
+        try:
+            if "GITHUB_TOKEN" in st.secrets:
+                return str(st.secrets["GITHUB_TOKEN"]).strip()
+        except Exception:
+            pass
+        return ""
+
+    def synka_senaste_spel_till_github(force=False):
+        try:
+            _now = time.time()
+            if not force and (_now - float(st.session_state.get("_last_gh_push", 0.0))) < 4.0:
                 return
-            _tok = open(_p_tok, 'r', encoding='utf-8-sig').read().strip().strip('"').strip("'")
-            _hdr = {'Authorization': f'token {_tok}', 'Accept': 'application/vnd.github.v3+json'}
-            _u = ''.join(['https://', 'api.', 'github', '.com', '/repos/danielbaggens/travapp/contents/senaste_spel.json'])
-            _rg = requests.get(_u, headers=_hdr, timeout=10)
-            _pay = {'message': 'Synka uppladdad kupongfil for live-rattning i mobilen', 'content': base64.b64encode(open(_p_sen, 'rb').read()).decode('ascii')}
+            _p_sen = os.path.join(os.path.dirname(os.path.abspath(__file__)), "senaste_spel.json")
+            _tok = _hamta_gh_token()
+            if not (os.path.exists(_p_sen) and _tok):
+                return
+            st.session_state["_last_gh_push"] = _now
+            _hdr = {"Authorization": f"token {_tok}", "Accept": "application/vnd.github.v3+json"}
+            _u = "".join(["https://", "api.", "github", ".com", "/repos/danielbaggens/travapp/contents/senaste_spel.json"])
+            _rg = requests.get(_u, headers=_hdr, timeout=8)
+            _pay = {"message": "Auto-synk senaste_spel.json (Dator <-> Mobil)", "content": base64.b64encode(open(_p_sen, "rb").read()).decode("ascii")}
             if _rg.status_code == 200:
-                _pay['sha'] = _rg.json()['sha']
-            requests.put(_u, headers=_hdr, json=_pay, timeout=15)
+                _pay["sha"] = _rg.json()["sha"]
+            requests.put(_u, headers=_hdr, json=_pay, timeout=12)
         except Exception:
             pass
 
+    def hamta_senaste_spel_fran_github():
+        try:
+            _tok = _hamta_gh_token()
+            _hdr = {"Accept": "application/vnd.github.v3+json"}
+            if _tok:
+                _hdr["Authorization"] = f"token {_tok}"
+            _u = "".join(["https://", "api.", "github", ".com", "/repos/danielbaggens/travapp/contents/senaste_spel.json"])
+            _rg = requests.get(_u, headers=_hdr, timeout=8)
+            if _rg.status_code == 200:
+                _raw = base64.b64decode(_rg.json().get("content", "")).decode("utf-8", errors="ignore")
+                _rem = json.loads(_raw)
+                if isinstance(_rem, dict) and _rem.get("spel_val"):
+                    _p_sen = os.path.join(os.path.dirname(os.path.abspath(__file__)), "senaste_spel.json")
+                    _loc = json.load(open(_p_sen, "r", encoding="utf-8")) if os.path.exists(_p_sen) else {}
+                    if str(_rem.get("updated_at", "")) >= str(_loc.get("updated_at", "")) or not _loc.get("spel_val"):
+                        with open(_p_sen, "w", encoding="utf-8") as _fw:
+                            json.dump(_rem, _fw, indent=2, ensure_ascii=False)
+                        return _rem
+        except Exception:
+            pass
+        return None
+
+
     def spara_senaste_state(d):
+        synka_senaste_spel_till_github()
+
         try:
             json.dump(d, open(senaste_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         except Exception:
