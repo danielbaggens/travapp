@@ -781,6 +781,7 @@ def berakna_lopp_data(races, speltyp):
             atg_rank = r_atg_sp.get(nr, 99)
             o_rank = r_odds.get(nr, 99)
 
+            _l35_tup = _berakna_hpt_last35_ranker(tuple(str((z.get("horse") or {}).get("id", "") or "") for z in starts)).get(str((s.get("horse") or {}).get("id", "") or ""), (nr, nr, nr, nr, nr, nr))
             hastar[nr] = {
                 "StartNr": nr,
                 "Namn": namn,
@@ -799,12 +800,12 @@ def berakna_lopp_data(races, speltyp):
                 "RecordWeighedTotal": r_rwtot.get(nr, 99),
                 "PercentTop3Total": r_top3.get(nr, 99),
                 "PercentFirstPlaceTotal": r_first.get(nr, 99),
-                "EarningsMeanLast5": nr,
-                "EarningsMeanLast3": nr,
-                "MeanPlaceLast5": nr,
-                "MeanPlaceLast3": nr,
-                "RecordWeighedLast5": nr,
-                "RecordWeighedLast3": nr,
+                "EarningsMeanLast5": _l35_tup[0],
+                "EarningsMeanLast3": _l35_tup[1],
+                "MeanPlaceLast5": _l35_tup[2],
+                "MeanPlaceLast3": _l35_tup[3],
+                "RecordWeighedLast5": _l35_tup[4],
+                "RecordWeighedLast3": _l35_tup[5],
         }
         alla_lopp.append({
             "avd": idx + 1,
@@ -812,6 +813,59 @@ def berakna_lopp_data(races, speltyp):
             "hastar": hastar
     })
     return alla_lopp
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _berakna_hpt_last35_ranker(hast_ids_tup):
+    _res = {hid: (99, 99, 99, 99, 99, 99) for hid in hast_ids_tup}
+    if not hast_ids_tup:
+        return _res
+    try:
+        _db_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "atg_komplett_alla_spel.db")
+        if not os.path.exists(_db_p):
+            return _res
+        _cn = sqlite3.connect(_db_p)
+        _qm = ",".join("?" * len(hast_ids_tup))
+        _rows = _cn.execute(f"""
+            SELECT s.hast_id, s.placering, s.prispengar, s.km_tid, l.datum
+            FROM starter s JOIN lopp l ON s.game_id=l.game_id AND s.avd=l.avd
+            WHERE s.hast_id IN ({_qm}) ORDER BY l.datum DESC
+        """, hast_ids_tup).fetchall()
+        _cn.close()
+        _by_h = {}
+        for _hid, _pl, _pr, _km, _ds in _rows:
+            _lst = _by_h.setdefault(_hid, [])
+            if len(_lst) < 5:
+                try: _pli = int(_pl) if str(_pl or "").isdigit() else 9
+                except Exception: _pli = 9
+                _pri = float(_pr or 0)
+                try: _kmi = float(str(_km or "99").replace(",", "."))
+                except Exception: _kmi = 99.0
+                if _kmi <= 5.0: _kmi = 99.0
+                _lst.append((_pli, _pri, _kmi))
+        _raw = {}
+        for _hid in hast_ids_tup:
+            _l5 = _by_h.get(_hid, [])
+            _l3 = _l5[:3]
+            _em5 = sum(x[1] for x in _l5) / len(_l5) if _l5 else -1.0
+            _em3 = sum(x[1] for x in _l3) / len(_l3) if _l3 else -1.0
+            _mp5 = sum(x[0] for x in _l5) / len(_l5) if _l5 else 99.0
+            _mp3 = sum(x[0] for x in _l3) / len(_l3) if _l3 else 99.0
+            _t5 = [x[2] for x in _l5 if x[2] < 50.0]
+            _t3 = [x[2] for x in _l3 if x[2] < 50.0]
+            _rw5 = sum(_t5) / len(_t5) if _t5 else 99.0
+            _rw3 = sum(_t3) / len(_t3) if _t3 else 99.0
+            _raw[_hid] = (_em5, _em3, _mp5, _mp3, _rw5, _rw3)
+        def _rk(idx_m, rev=False):
+            _s = sorted(hast_ids_tup, key=lambda h: _raw[h][idx_m], reverse=rev)
+            return {h: i + 1 for i, h in enumerate(_s)}
+        _r_em5 = _rk(0, True); _r_em3 = _rk(1, True)
+        _r_mp5 = _rk(2, False); _r_mp3 = _rk(3, False)
+        _r_rw5 = _rk(4, False); _r_rw3 = _rk(5, False)
+        for _hid in hast_ids_tup:
+            _res[_hid] = (_r_em5[_hid], _r_em3[_hid], _r_mp5[_hid], _r_mp3[_hid], _r_rw5[_hid], _r_rw3[_hid])
+    except Exception:
+        pass
+    return _res
 
 @st.cache_data(ttl=600, show_spinner=False)
 def _server_cacha_databas_vy(gid_k, upp_tid, lopp_snap_json, bana_n, dt_s):
