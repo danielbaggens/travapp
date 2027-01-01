@@ -3034,7 +3034,20 @@ with flik_bygg:
 
     valt_spel = kalender[valt_spel_namn]
     gid, speltyp = valt_spel["id"], valt_spel["speltyp"]
-    spel_json, uppdaterad_tid = hamta_spel_data(gid)
+    _cache_g = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"_cache_{gid}.json")
+    try:
+        spel_json, uppdaterad_tid = hamta_spel_data(gid)
+        if spel_json:
+            with open(_cache_g, "w", encoding="utf-8") as _fc:
+                json.dump({"spel_json": spel_json, "uppdaterad_tid": uppdaterad_tid}, _fc)
+    except Exception:
+        if os.path.exists(_cache_g):
+            _cd = json.load(open(_cache_g, "r", encoding="utf-8"))
+            spel_json, uppdaterad_tid = _cd.get("spel_json"), f"{_cd.get('uppdaterad_tid', '')} (lokal cache - ATG nattstangt)"
+            st.info("ATG:s API har nattunderhall just nu ? visar senast sparade startlista fran lokal cache.")
+        else:
+            st.warning("ATG:s API svarar inte just nu (nattunderhall efter kl. 23). Forsok igen i morgon bitti!")
+            st.stop()
     if not spel_json:
         st.error("Kunde inte ladda speldata från ATG.")
         st.stop()
