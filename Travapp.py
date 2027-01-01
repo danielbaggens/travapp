@@ -5293,7 +5293,31 @@ with flik_ratta:
         if senaste_data.get("ratta_spel_namn") != r_spel_namn:
             senaste_data["ratta_spel_namn"] = r_spel_namn
             spara_senaste_state(senaste_data)
-        _live_up_xml = st.file_uploader("Ladda upp HPT XML-fil att live-r?tta (valfritt)", type=["xml"], key="live_ratta_xml_up")
+        _live_up_xml = st.file_uploader("Ladda upp HPT XML-fil att live-r\u00e4tta (valfritt)", type=["xml"], key="live_ratta_xml_up")
+        if _live_up_xml is not None:
+            try:
+                _rx = ET.fromstring(_live_up_xml.getvalue().decode("utf-8", errors="ignore"))
+                _xml_kups = []
+                _ram_union = {}
+                for _cp in _rx.findall(".//coupon"):
+                    _fb = int(_cp.attrib.get("multiplier", 1) or 1)
+                    _legs = {}
+                    for _lg in _cp.findall(".//leg"):
+                        _avd_n = int(_lg.attrib.get("race", 0) or 0)
+                        _marks = [int(x.strip()) for x in str(_lg.attrib.get("marks", "")).split(",") if x.strip().isdigit()]
+                        if _avd_n > 0 and _marks:
+                            _legs[_avd_n] = sorted(_marks)
+                            _ram_union.setdefault(_avd_n, set()).update(_marks)
+                    if _legs:
+                        _xml_kups.append((_fb, _legs))
+                if _xml_kups:
+                    st.session_state[f"ratta_sys_{r_gid}"] = {
+                        "kups": _xml_kups,
+                        "ram": {k: sorted(list(v)) for k, v in _ram_union.items()},
+                        "kalla": f"HPT XML ({_live_up_xml.name})"
+                    }
+            except Exception as _ex_u:
+                st.error(f"Kunde inte lasa XML-filen: {_ex_u}")
         r_info = kal_r[r_spel_namn]
         r_gid, r_speltyp = r_info["id"], r_info["speltyp"]
         r_json, r_tid = hamta_spel_data(r_gid)
