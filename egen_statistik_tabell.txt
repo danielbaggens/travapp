@@ -1,0 +1,47 @@
+=== EGEN SAMLAD STATISTIKTABELL: EXAKTA DISTANSER (1609 / 1640 / 2140 / 2640 / 3140+) ===
+
+  * 1609m (Mile/solfjader)   | Auto | Spar 1 (Innerspar)       |  1 054 /   8 832 | Seger%: 11.93% | Spel-ROI:  73.2%
+  * 1609m (Mile/solfjader)   | Auto | Spar 2-3                 |  2 132 /  17 665 | Seger%: 12.07% | Spel-ROI:  73.0%
+  * 1609m (Mile/solfjader)   | Auto | Spar 4-5                 |  2 415 /  17 612 | Seger%: 13.71% | Spel-ROI:  85.3%
+  * 1609m (Mile/solfjader)   | Auto | Spar 6-8                 |  2 331 /  24 714 | Seger%:  9.43% | Spel-ROI:  78.7%
+  * 1609m (Mile/solfjader)   | Auto | Spar 9-12 (Bakspar)      |  1 260 /  20 176 | Seger%:  6.25% | Spel-ROI:  61.8%
+  * 1609m (Mile/solfjader)   | Volt | Spar 1                   |     80 /     553 | Seger%: 14.47% | Spel-ROI:  68.8%
+  * 1609m (Mile/solfjader)   | Volt | Spar 2-5                 |    266 /   2 264 | Seger%: 11.75% | Spel-ROI:  72.3%
+  * 1609m (Mile/solfjader)   | Volt | Spar 6 (Springspar)      |     64 /     559 | Seger%: 11.45% | Spel-ROI:  68.4%
+  * 1609m (Mile/solfjader)   | Volt | Spar 7-12 (Tillagg/Bak)  |    172 /   2 378 | Seger%:  7.23% | Spel-ROI:  59.7%
+  * 1640m (Kort)             | Auto | Spar 1 (Innerspar)       |  2 611 /  25 338 | Seger%: 10.30% | Spel-ROI:  62.8%
+  * 1640m (Kort)             | Auto | Spar 2-3                 |  5 438 /  50 403 | Seger%: 10.79% | Spel-ROI:  66.2%
+  * 1640m (Kort)             | Auto | Spar 4-5                 |  6 934 /  50 152 | Seger%: 13.83% | Spel-ROI:  85.0%
+  * 1640m (Kort)             | Auto | Spar 6-8                 |  6 703 /  72 042 | Seger%:  9.30% | Spel-ROI:  72.7%
+  * 1640m (Kort)             | Auto | Spar 9-12 (Bakspar)      |  4 674 /  74 172 | Seger%:  6.30% | Spel-ROI:  64.1%
+  * 1640m (Kort)             | Volt | Spar 1                   |    933 /   6 315 | Seger%: 14.77% | Spel-ROI: 102.6%
+  * 1640m (Kort)             | Volt | Spar 2-5                 |  2 449 /  25 007 | Seger%:  9.79% | Spel-ROI:  89.0%
+  * 1640m (Kort)             | Volt | Spar 6 (Springspar)      |    684 /   6 251 | Seger%: 10.94% | Spel-ROI:  95.3%
+  * 1640m (Kort)             | Volt | Spar 7-12 (Tillagg/Bak)  |  2 193 /  32 248 | Seger%:  6.80% | Spel-ROI:  66.8%
+  * 2140m (Medel)            | Auto | Spar 1 (Innerspar)       |  8 398 /  91 206 | Seger%:  9.21% | Spel-ROI:  62.5%
+  * 2140m (Medel)            | Auto | Spar 2-3                 | 18 898 / 182 411 | Seger%: 10.36% | Spel-ROI:  64.6%
+  * 2140m (Medel)            | Auto | Spar 4-5                 | 23 007 / 182 214 | Seger%: 12.63% | Spel-ROI:  79.7%
+  * 2140m (Medel)            | Auto | Spar 6-8                 | 25 835 / 262 479 | Seger%:  9.84% | Spel-ROI:  71.6%
+  * 2140m (Medel)            | Auto | Spar 9-12 (Bakspar)      | 18 166 / 258 954 | Seger%:  7.02% | Spel-ROI:  61.4%
+  * 2140m (Medel)            | Volt | Spar 1                   |  6 568 /  50 524 | Seger%: 13.00% | Spel-ROI:  87.4%
+  * 2140m (Medel)            | Volt | Spar 2-5                 | 18 771 / 201 254 | Seger%:  9.33% | Spel-ROI:  73.3%
+  * 2140m (Medel)            | Volt | Spar 6 (Springspar)      |  5 216 /  50 534 | Seger%: 10.32% | Spel-ROI:  69.9%
+  * 2140m (Medel)            | Volt | Spar 7-12 (Tillagg/Bak)  | 19 557 / 247 799 | Seger%:  7.89% | Spel-ROI:  68.9%
+  * 2640m (Lang)             | Auto | Spar 1 (Innerspar)       |    862 /  10 316 | Seger%:  8.36% | Spel-ROI:  59.1%
+  * 2640m (Lang)             | Auto | Spar 2-3                 |  2 117 /  20 513 | Seger%: 10.32% | Spel-ROI:  67.2%
+  * 2640m (Lang)             | Auto | Spar 4-5                 |  2 455 /  20 498 | Seger%: 11.98% | Spel-ROI:  80.9%
+  * 2640m (Lang)             | Auto | Spar 6-8                 |  2 908 /  29 984 | Seger%:  9.70% | Spel-ROI:  73.2%
+  * 2640m (Lang)             | Auto | Spar 9-12 (Bakspar)      |  2 245 /  32 159 | Seger%:  6.98% | Spel-ROI:  62.6%
+  * 2640m (Lang)             | Volt | Spar 1                   |    977 /   9 505 | Seger%: 10.28% | Spel-ROI:  80.5%
+  * 2640m (Lang)             | Volt | Spar 2-5                 |  3 087 /  38 177 | Seger%:  8.09% | Spel-ROI:  72.3%
+  * 2640m (Lang)             | Volt | Spar 6 (Springspar)      |    901 /   9 546 | Seger%:  9.44% | Spel-ROI:  62.3%
+  * 2640m (Lang)             | Volt | Spar 7-12 (Tillagg/Bak)  |  4 094 /  49 172 | Seger%:  8.33% | Spel-ROI:  74.2%
+  * 3140m+ (Stayer)          | Auto | Spar 1 (Innerspar)       |     38 /     468 | Seger%:  8.12% | Spel-ROI:  41.0%
+  * 3140m+ (Stayer)          | Auto | Spar 2-3                 |     86 /     949 | Seger%:  9.06% | Spel-ROI:  60.0%
+  * 3140m+ (Stayer)          | Auto | Spar 4-5                 |    121 /     929 | Seger%: 13.02% | Spel-ROI:  70.8%
+  * 3140m+ (Stayer)          | Auto | Spar 6-8                 |    140 /   1 368 | Seger%: 10.23% | Spel-ROI:  78.8%
+  * 3140m+ (Stayer)          | Auto | Spar 9-12 (Bakspar)      |    100 /   1 419 | Seger%:  7.05% | Spel-ROI:  42.8%
+  * 3140m+ (Stayer)          | Volt | Spar 1                   |    399 /   5 214 | Seger%:  7.65% | Spel-ROI:  66.9%
+  * 3140m+ (Stayer)          | Volt | Spar 2-5                 |  1 411 /  20 867 | Seger%:  6.76% | Spel-ROI:  68.8%
+  * 3140m+ (Stayer)          | Volt | Spar 6 (Springspar)      |    429 /   5 198 | Seger%:  8.25% | Spel-ROI:  59.9%
+  * 3140m+ (Stayer)          | Volt | Spar 7-12 (Tillagg/Bak)  |  2 435 /  27 624 | Seger%:  8.81% | Spel-ROI:  69.7%
