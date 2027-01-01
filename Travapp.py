@@ -3055,7 +3055,7 @@ with flik_bygg:
                 border-color: {_bg_c} !important;
                 color: {_fg_c} !important;
             }}
-            .race-banner, .lopp-banner, .avd-header, div[style*="#f26522"], div[style*="#F26522"], div[style*="rgb(242, 101, 34)"], div[style*="background:#e85d04"], div[style*="background: #e85d04"], div[style*="background-color:#f26522"], div[style*="background-color: #f26522"], div[style*="background:#f26522"], div[style*="background: #f26522"] {{
+            .race-banner, .lopp-banner, .avd-header, div[style*="background"][style*="padding"][style*="border-radius"]:not([style*="inline-flex"]), div[style*="background"][style*="padding"][style*="border-radius"]:not([style*="inline-flex"]), div[style*="background"][style*="padding"][style*="border-radius"]:not([style*="inline-flex"]), div[style*="background:{_bg_c}"], div[style*="background: {_bg_c}"], div[style*="background-color:{_bg_c}"], div[style*="background-color: {_bg_c}"], div[style*="background:{_bg_c}"], div[style*="background: {_bg_c}"] {{
                 background: {_bg_c} !important;
                 background-color: {_bg_c} !important;
                 color: {_fg_c} !important;
@@ -3200,7 +3200,7 @@ with flik_bygg:
                 st.rerun()
 
         lopp_a = lopp_lista[vald_avd_nr - 1]
-        st.markdown(f"<div style='background:#ea580c; color:#fff; font-weight:700; padding:4px 8px; border-radius:4px; font-size:0.80rem; margin:4px 0;'>{valt_spel['bana']} {speltyp}-{vald_avd_nr} | {lopp_a.get('klass','')} | {lopp_a.get('distans','')}m {lopp_a.get('startmetod','')} | {lopp_a['namn']}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div style='background:{_bg_c}; color:#fff; font-weight:700; padding:4px 8px; border-radius:4px; font-size:0.80rem; margin:4px 0;'>{valt_spel['bana']} {speltyp}-{vald_avd_nr} | {lopp_a.get('klass','')} | {lopp_a.get('distans','')}m {lopp_a.get('startmetod','')} | {lopp_a['namn']}</div>", unsafe_allow_html=True)
 
         pop_info = st.session_state.get(f"popup_typ_{gid}")
         if pop_info:
