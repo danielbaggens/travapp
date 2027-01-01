@@ -27,7 +27,7 @@ _HPT_ALLA_SV = {
     "MeanPlaceLast3": "Placering: Snitt senaste 3",
     "PercentFirstPlaceTotal": "Placering: Andel totalt",
     "PercentTop3Total": "Plats: Andel totalt",
-    "StakeDistributionPercent": "Insatsf\u00f6rdelning (%)",
+    "StakeDistributionPercent": float(round("Insatsf\u00f6rdelning (%)")),
     "VinnarOdds": "Vinnarodds",
     "IntjanatKr": "Intj\u00e4nat (kr)"
 }
