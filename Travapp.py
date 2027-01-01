@@ -967,7 +967,7 @@ def _cacha_atg_utdelning(gid_u, speltyp_u):
     return utd_m
 
 @st.cache_data(show_spinner=False)
-def _cacha_mall_xml(mall_sokvag, mtime_val):
+def _cacha_mall_xml(mall_sokvag, mtime_val, _ver=2):
     gr_out, sr_out = [], []
     falt_map = {
         "stakedistributionshare": "StakeShareRank", "stakeshare": "StakeShareRank", "stakesharerank": "StakeShareRank",
@@ -979,7 +979,10 @@ def _cacha_mall_xml(mall_sokvag, mtime_val):
         "streckbarhet": "Streckbarhet", "recordtime": "RecordTime", "recordweighedtotal": "RecordWeighedTotal",
         "totalearnings": "TotalEarnings", "earnings": "TotalEarnings", "totalearningsmean": "TotalEarningsMean",
         "earningsmeanthisyear": "EarningsMeanThisYear", "percentfirstplacetotal": "PercentFirstPlaceTotal",
-        "percenttop3total": "PercentTop3Total"
+        "percenttop3total": "PercentTop3Total",
+        "earningsmeanlast5": "EarningsMeanLast5", "earningsmeanlast3": "EarningsMeanLast3",
+        "meanplacelast5": "MeanPlaceLast5", "meanplacelast3": "MeanPlaceLast3",
+        "recordweighedlast5": "RecordWeighedLast5", "recordweighedlast3": "RecordWeighedLast3"
     }
     try:
         import gzip
@@ -2990,7 +2993,7 @@ with flik_bygg:
     def las_alla_mallregler_komplett(mall_sokvag):
         try:
             mt = os.path.getmtime(mall_sokvag) if os.path.exists(mall_sokvag) else 0.0
-            return _cacha_mall_xml(mall_sokvag, mt)
+            return _cacha_mall_xml(mall_sokvag, mt, 2)
         except Exception:
             return [], []
 
