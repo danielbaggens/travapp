@@ -781,7 +781,7 @@ def berakna_lopp_data(races, speltyp):
             atg_rank = r_atg_sp.get(nr, 99)
             o_rank = r_odds.get(nr, 99)
 
-            _l35_tup = _berakna_hpt_last35_ranker(tuple(str((z.get("horse") or {}).get("id", "") or "") for z in race.get("starts", []))).get(str((s.get("horse") or {}).get("id", "") or ""), (nr, nr, nr, nr, nr, nr))
+            _l35_tup = _berakna_hpt_last35_ranker(tuple(str((z.get("horse") or {}).get("id", "") or "").replace("H_", "") for z in race.get("starts", []))).get(str((s.get("horse") or {}).get("id", "") or "").replace("H_", ""), (nr, nr, nr, nr, nr, nr))
             hastar[nr] = {
                 "StartNr": nr,
                 "Namn": namn,
@@ -826,9 +826,9 @@ def _berakna_hpt_last35_ranker(hast_ids_tup):
         _cn = sqlite3.connect(_db_p)
         _qm = ",".join("?" * len(hast_ids_tup))
         _rows = _cn.execute(f"""
-            SELECT s.hast_id, s.placering, s.prispengar, s.km_tid, l.datum
+            SELECT REPLACE(s.hast_id, "H_", ""), s.placering, s.prispengar, s.km_tid, l.datum
             FROM starter s JOIN lopp l ON s.game_id=l.game_id AND s.avd=l.avd
-            WHERE s.hast_id IN ({_qm}) ORDER BY l.datum DESC
+            WHERE REPLACE(s.hast_id, "H_", "") IN ({_qm}) ORDER BY l.datum DESC
         """, hast_ids_tup).fetchall()
         _cn.close()
         _by_h = {}
