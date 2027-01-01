@@ -1784,6 +1784,23 @@ with flik_bygg:
                 pass
         return {"schema_v": "tom_default_v3", "spel_val": {}}
 
+    def synka_senaste_spel_till_github():
+        try:
+            _p_sen = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'senaste_spel.json')
+            _p_tok = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'github_token.txt')
+            if not (os.path.exists(_p_sen) and os.path.exists(_p_tok)):
+                return
+            _tok = open(_p_tok, 'r', encoding='utf-8-sig').read().strip().strip('"').strip("'")
+            _hdr = {'Authorization': f'token {_tok}', 'Accept': 'application/vnd.github.v3+json'}
+            _u = ''.join(['https://', 'api.', 'github', '.com', '/repos/danielbaggens/travapp/contents/senaste_spel.json'])
+            _rg = requests.get(_u, headers=_hdr, timeout=10)
+            _pay = {'message': 'Synka uppladdad kupongfil for live-rattning i mobilen', 'content': base64.b64encode(open(_p_sen, 'rb').read()).decode('ascii')}
+            if _rg.status_code == 200:
+                _pay['sha'] = _rg.json()['sha']
+            requests.put(_u, headers=_hdr, json=_pay, timeout=15)
+        except Exception:
+            pass
+
     def spara_senaste_state(d):
         try:
             json.dump(d, open(senaste_fil, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -5311,13 +5328,39 @@ with flik_ratta:
                     if _legs:
                         _xml_kups.append((_fb, _legs))
                 if _xml_kups:
+                    _ny_rs = {
+                        "kups": [[_m, {str(k): v for k, v in _lg.items()}] for _m, _lg in _xml_kups],
+                        "ram": {str(k): sorted(list(v)) for k, v in _ram_union.items()},
+                        "kalla": f"HPT XML ({_live_up_xml.name})"
+                    }
                     st.session_state[f"ratta_sys_{r_gid}"] = {
                         "kups": _xml_kups,
                         "ram": {k: sorted(list(v)) for k, v in _ram_union.items()},
-                        "kalla": f"HPT XML ({_live_up_xml.name})"
+                        "kalla": _ny_rs["kalla"]
                     }
+                    _rk_map = senaste_data.setdefault("ratta_kups", {})
+                    if _rk_map.get(r_gid, {}).get("kalla") != _ny_rs["kalla"] or len(_rk_map.get(r_gid, {}).get("kups", [])) != len(_xml_kups):
+                        _rk_map[r_gid] = _ny_rs
+                        spara_senaste_state(senaste_data)
+                        synka_senaste_spel_till_github()
             except Exception as _ex_u:
                 st.error(f"Kunde inte lasa XML-filen: {_ex_u}")
+        if f"ratta_sys_{r_gid}" not in st.session_state:
+            _sp_rk = (senaste_data.get("ratta_kups") or {}).get(r_gid)
+            if not _sp_rk:
+                try:
+                    _u_raw = "".join(["https://", "raw.", "githubusercontent", ".com", "/danielbaggens/travapp/main/senaste_spel.json"])
+                    _rr = requests.get(_u_raw, timeout=8)
+                    if _rr.status_code == 200:
+                        _sp_rk = ((_rr.json().get("ratta_kups") or {}).get(r_gid))
+                except Exception:
+                    pass
+            if _sp_rk and _sp_rk.get("kups"):
+                st.session_state[f"ratta_sys_{r_gid}"] = {
+                    "kups": [(int(_m), {int(k): v for k, v in _lg.items()}) for _m, _lg in _sp_rk["kups"]],
+                    "ram": {int(k): v for k, v in (_sp_rk.get("ram") or {}).items()},
+                    "kalla": _sp_rk.get("kalla", "Synkad fran datorn")
+                }
         r_info = kal_r[r_spel_namn]
         r_gid, r_speltyp = r_info["id"], r_info["speltyp"]
         r_json, r_tid = hamta_spel_data(r_gid)
