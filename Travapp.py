@@ -3049,6 +3049,18 @@ with flik_bygg:
     if _sp_upp in _atg_farger_7:
         _bg_c, _fg_c = _atg_farger_7[_sp_upp]
         _c_sp.markdown(f'<div style="display:inline-flex;align-items:center;gap:10px;background:{_bg_c};color:{_fg_c};padding:6px 14px;border-radius:6px;font-weight:800;font-size:15px;letter-spacing:0.3px;box-shadow:0 1px 3px rgba(0,0,0,0.22);margin-top:2px;"><span>{_sp_upp}</span><span style="font-weight:500;font-size:13px;opacity:0.95;">{valt_spel_namn}</span></div>', unsafe_allow_html=True)
+        st.markdown(f"""<style>
+            div[data-testid="stButton"] > button[kind="primary"] {{
+                background-color: {_bg_c} !important;
+                border-color: {_bg_c} !important;
+                color: {_fg_c} !important;
+            }}
+            .race-banner, .lopp-banner, .avd-header, div[style*="#f26522"], div[style*="#F26522"], div[style*="rgb(242, 101, 34)"], div[style*="background:#e85d04"], div[style*="background: #e85d04"], div[style*="background-color:#f26522"], div[style*="background-color: #f26522"], div[style*="background:#f26522"], div[style*="background: #f26522"] {{
+                background: {_bg_c} !important;
+                background-color: {_bg_c} !important;
+                color: {_fg_c} !important;
+            }}
+        </style>""", unsafe_allow_html=True)
     _cache_g = os.path.join(os.path.dirname(os.path.abspath(__file__)), f"_cache_{gid}.json")
     try:
         spel_json, uppdaterad_tid = hamta_spel_data(gid)
