@@ -781,7 +781,7 @@ def berakna_lopp_data(races, speltyp):
             atg_rank = r_atg_sp.get(nr, 99)
             o_rank = r_odds.get(nr, 99)
 
-            _l35_tup = _berakna_hpt_last35_ranker(tuple(str((z.get("horse") or {}).get("id", "") or "") for z in starts)).get(str((s.get("horse") or {}).get("id", "") or ""), (nr, nr, nr, nr, nr, nr))
+            _l35_tup = _berakna_hpt_last35_ranker(tuple(str((z.get("horse") or {}).get("id", "") or "") for z in race.get("starts", []))).get(str((s.get("horse") or {}).get("id", "") or ""), (nr, nr, nr, nr, nr, nr))
             hastar[nr] = {
                 "StartNr": nr,
                 "Namn": namn,
