@@ -3502,8 +3502,8 @@ with flik_bygg:
         if speltyp in ("V64", "V65"):
             _rek_txto += " **V6-tips:** I favoritomg\u00e5ng ger **V6 (endast 6 r\u00e4tt = 2,5x utdelning)** h\u00f6gst ROI (408%?1327%)!"
         elif speltyp in ("V5", "V4", "V3"):
-            _rek_mo = "stor"
-            _rek_txto = f"**{speltyp} (medianutdelning {'2 782' if speltyp=='V5' else ('1 442' if speltyp=='V4' else '1 271')} kr):** K\u00f6r bred normalram utan garanti f\u00f6r att beh\u00e5lla 100% av vinnarraderna."
+            _rek_mo = "oreducerad"
+            _rek_txto = f"**{speltyp} (medianutdelning {'2 782' if speltyp=='V5' else ('1 442' if speltyp=='V4' else '1 271')} kr):** K\u00f6r kompakt **Oreducerad** kupong utan sn\u00e4va intervallfilter f\u00f6r att beh\u00e5lla 100% av vinnarraderna."
         st.info(f"\U0001f9ed **Rekommenderad spelmetod ({speltyp}):** {_rek_txto}")
         _oc1, _oc2, _oc3_b, _oc3, _oc4 = st.columns([1.20, 1.20, 0.50, 1.20, 1.05])
         _def_bel = 100 if len(lopp_lista) >= 5 else (60 if len(lopp_lista) == 4 else 15)
@@ -3516,7 +3516,7 @@ with flik_bygg:
             (_oc1, f"{'\u2b50 ' if _rek_mo=='garanti_100' else '\U0001f48e '}{speltyp} {int(_ov_bel)} kr ({_std_lbl})", "garanti", _std_iv, (len(lopp_lista) >= 6), _rek_mo=="garanti_100"),
             (_oc2, f"{'\u2b50 ' if _rek_mo=='stor' else '\U0001f680 '}{speltyp} Valfritt ({int(_ov_bel)} kr \u2022 {_hog_lbl})", "stor", ("hog" if len(lopp_lista) >= 6 else "normal"), False, _rek_mo=="stor"),
             (_oc3, f"{'\u2b50 ' if _rek_mo=='favorit_billig' else '\u26a1 '}{speltyp} Favoritomg\u00e5ng ({int(_ov_bel)} kr)", "favorit", "favorit", False, _rek_mo=="favorit_billig"),
-            (_oc4, f"\U0001f4cb {speltyp} Oreducerad (1 vanlig kupong)", "oreducerad", "ingen", False, False),
+            (_oc4, f"{'\u2b50 ' if _rek_mo=='oreducerad' else '\U0001f4cb '}{speltyp} Oreducerad (1 vanlig kupong)", "oreducerad", "ingen", False, _rek_mo=="oreducerad"),
         ):
             if _bc.button(_blb, key=f"btn_{speltyp}_{_md_o}_{gid}", type=("primary" if _is_p else "secondary"), use_container_width=True):
                 _vm_o = berakna_generellt_spel_system(lopp_lista, speltyp, _md_o, float(_ov_bel))
@@ -3525,7 +3525,7 @@ with flik_bygg:
                 st.session_state[f"r_gar1_{gid}"] = _ug_o
                 st.session_state[f"r_f500_{gid}"] = False; st.session_state[f"r_f30_{gid}"] = False; st.session_state[f"r_f10_{gid}"] = False
                 _sum_r, _ = hamta_spel_intervall_regler(speltyp, _iv_t)
-                _map_iv = {"SUM_Insats_pct": "StakeDistributionPercent", "SUM_Spar": "StartNr", "SUM_Streckrank": "RankATG", "SUM_Odds": "VinnarOdds"}
+                _map_iv = {"SUM_Insats_pct": "StakeDistributionPercent", "SUM_Spar": "StartNr", "SUM_Streckrank": "RankATG", "SUM_Egenrank": "RankOwn", "SUM_Odds": "VinnarOdds"}
                 for _fk in _map_iv.values():
                     st.session_state[f"int_on_{gid}_{_fk}"] = False
                 if _iv_t != "ingen" and _sum_r:
