@@ -3190,6 +3190,25 @@ with flik_bygg:
     tab_avd, tab_hpt_ov, tab_enkel, tab_rankred, tab_intervall, tab_grupp, tab_multi, tab_utg, tab_v6, tab_kuponger, tab_mallverk, tab_villkor, tab_databas = flikar[:13]
 
     with tab_avd:
+        with st.expander("?? Sj?d?n-trappan & Klasstabeller (V75, V86, GS75, V64, V65, V5, V4)", expanded=False):
+            _v_sp = st.selectbox("V?lj spelform att granska", ["V75", "V86", "GS75", "V64", "V65", "V5", "V4"], key="vs_sjoden_sp")
+            _p_sj_a = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sjoden_princip_alla_spel.txt")
+            _p_kl_a = os.path.join(os.path.dirname(os.path.abspath(__file__)), "omgangs_favorit_klass_tabell.txt")
+            if os.path.exists(_p_sj_a):
+                _sj_txt = open(_p_sj_a, "r", encoding="utf-8").read()
+                _delar_sj = _sj_txt.split("SPELFORM: ")
+                _vald_del = next((d for d in _delar_sj[1:] if d.startswith(_v_sp + " ")), "")
+                if _vald_del:
+                    st.markdown(f"**Systemkonstruktion & Favorittrappa f?r {_v_sp}**")
+                    st.code("SPELFORM: " + _vald_del.split("=== EXAKT")[0].strip(), language="text")
+                if "=== EXAKT FORDELNING" in _sj_txt:
+                    st.markdown("**Favorit- och skr?llf?rdelning (0A?8A) alla spelformer**")
+                    st.code("=== EXAKT FORDELNING" + _sj_txt.split("=== EXAKT FORDELNING", 1)[1].strip(), language="text")
+            if os.path.exists(_p_kl_a):
+                _kl_rader = [r for r in open(_p_kl_a, "r", encoding="utf-8").read().splitlines() if r.startswith(f"{_v_sp}|")]
+                if _kl_rader:
+                    st.markdown(f"**Omg?ngsfavorit #1?#7 per Klass, Startmetod & Distans ({_v_sp})**")
+                    st.code(chr(10).join(_kl_rader[:120]), language="text")
         avd_knappar = st.columns(len(lopp_lista), gap="small")
         vald_avd_nr = st.session_state.setdefault(f"aktiv_avd_{gid}", 1)
         for idx_b, l_b in enumerate(lopp_lista):
