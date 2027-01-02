@@ -1,0 +1,3141 @@
+{
+  "namn": "V86 Komplett Datakalibrerad 30K (225 regler + 2 summor)",
+  "spelform": "V86",
+  "kalibrerad_mot_omgangar": 700,
+  "grupp_villkor": [
+    {
+      "namn": "Startnummer [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StartNr",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Startnummer [2-2] -> [0, 1, 2, 3, 4]",
+      "falt": "StartNr",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Startnummer [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "StartNr",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Startnummer [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "StartNr",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Startnummer [5-5] -> [0, 1, 2, 3, 4]",
+      "falt": "StartNr",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Startnummer [6-6] -> [0, 1, 2, 3, 4]",
+      "falt": "StartNr",
+      "min": 6.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Startnummer [7-7] -> [0, 1, 2, 3]",
+      "falt": "StartNr",
+      "min": 7.0,
+      "max": 7.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Startnummer [8-8] -> [0, 1, 2]",
+      "falt": "StartNr",
+      "min": 8.0,
+      "max": 8.0,
+      "vinnare": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "namn": "Startnummer [9-9] -> [0, 1, 2, 3]",
+      "falt": "StartNr",
+      "min": 9.0,
+      "max": 9.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Startnummer [10-10] -> [0, 1, 2, 3]",
+      "falt": "StartNr",
+      "min": 10.0,
+      "max": 10.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Startnummer [11-11] -> [0, 1, 2, 3]",
+      "falt": "StartNr",
+      "min": 11.0,
+      "max": 11.0,
+      "vinnare": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "namn": "Startnummer [12-12] -> [0, 1, 2, 3]",
+      "falt": "StartNr",
+      "min": 12.0,
+      "max": 12.0,
+      "vinnare": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "namn": "Startnummer [13-13] -> [0, 1, 2]",
+      "falt": "StartNr",
+      "min": 13.0,
+      "max": 13.0,
+      "vinnare": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "namn": "Startnummer [14-14] -> [0, 1, 2]",
+      "falt": "StartNr",
+      "min": 14.0,
+      "max": 14.0,
+      "vinnare": [
+        0,
+        1
+      ]
+    },
+    {
+      "namn": "Startnummer [15-15] -> [0, 1, 2]",
+      "falt": "StartNr",
+      "min": 15.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1
+      ]
+    },
+    {
+      "namn": "Startnummer [1-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "StartNr",
+      "min": 1.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Startnummer [2-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "StartNr",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Startnummer [3-5] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "StartNr",
+      "min": 3.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Startnummer [4-6] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "StartNr",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Startnummer [5-7] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StartNr",
+      "min": 5.0,
+      "max": 7.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Startnummer [6-8] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StartNr",
+      "min": 6.0,
+      "max": 8.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Startnummer [7-9] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StartNr",
+      "min": 7.0,
+      "max": 9.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Startnummer [8-10] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StartNr",
+      "min": 8.0,
+      "max": 10.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Startnummer [9-11] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StartNr",
+      "min": 9.0,
+      "max": 11.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Startnummer [12-15] -> [0, 1, 2, 3]",
+      "falt": "StartNr",
+      "min": 12.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Startnummer [1-7] -> [2, 3, 4, 5, 6, 7]",
+      "falt": "StartNr",
+      "min": 1.0,
+      "max": 7.0,
+      "vinnare": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "namn": "Startnummer [8-15] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "StartNr",
+      "min": 8.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [0-1] -> [0, 1, 2]",
+      "falt": "StakeDistributionPercent",
+      "min": 0.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [1-2] -> [0, 1, 2, 3, 4]",
+      "falt": "StakeDistributionPercent",
+      "min": 1.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [2-5] -> [0, 1, 2, 3, 4]",
+      "falt": "StakeDistributionPercent",
+      "min": 2.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [5-10] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StakeDistributionPercent",
+      "min": 5.0,
+      "max": 10.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [10-15] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StakeDistributionPercent",
+      "min": 10.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [15-20] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "StakeDistributionPercent",
+      "min": 15.0,
+      "max": 20.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [20-25] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "StakeDistributionPercent",
+      "min": 20.0,
+      "max": 25.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [25-30] -> [0, 1, 2, 3, 4]",
+      "falt": "StakeDistributionPercent",
+      "min": 25.0,
+      "max": 30.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [30-40] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StakeDistributionPercent",
+      "min": 30.0,
+      "max": 40.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [40-50] -> [0, 1, 2, 3]",
+      "falt": "StakeDistributionPercent",
+      "min": 40.0,
+      "max": 50.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [50-60] -> [0, 1, 2, 3]",
+      "falt": "StakeDistributionPercent",
+      "min": 50.0,
+      "max": 60.0,
+      "vinnare": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [60-70] -> [0, 1, 2, 3]",
+      "falt": "StakeDistributionPercent",
+      "min": 60.0,
+      "max": 70.0,
+      "vinnare": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [70-100] -> [0, 1, 2]",
+      "falt": "StakeDistributionPercent",
+      "min": 70.0,
+      "max": 100.0,
+      "vinnare": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [0-8] -> [1, 2, 3, 4, 5, 6, 7]",
+      "falt": "StakeDistributionPercent",
+      "min": 0.0,
+      "max": 8.0,
+      "vinnare": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [0-11] -> [1, 2, 3, 4, 5, 6, 7]",
+      "falt": "StakeDistributionPercent",
+      "min": 0.0,
+      "max": 11.0,
+      "vinnare": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Insatsfördelning (%) [0-20] -> [2, 3, 4, 5, 6, 7]",
+      "falt": "StakeDistributionPercent",
+      "min": 0.0,
+      "max": 20.0,
+      "vinnare": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [1-1] -> [0, 1, 2, 3, 4]",
+      "falt": "StakeShareRank",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [2-2] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StakeShareRank",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "StakeShareRank",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [4-4] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StakeShareRank",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [5-5] -> [0, 1, 2, 3]",
+      "falt": "StakeShareRank",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [5-15] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "StakeShareRank",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [9-15] -> [0, 1, 2, 3]",
+      "falt": "StakeShareRank",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "StakeShareRank",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "StakeShareRank",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [3-4] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StakeShareRank",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "StakeShareRank",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [4-6] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "StakeShareRank",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Spelarnas rank: Insatsfördelning [5-6] -> [0, 1, 2, 3, 4]",
+      "falt": "StakeShareRank",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RankATG",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [2-2] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RankATG",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "RankATG",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "RankATG",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [5-5] -> [0, 1, 2, 3, 4]",
+      "falt": "RankATG",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RankATG",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [9-15] -> [0, 1, 2, 3, 4]",
+      "falt": "RankATG",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RankATG",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RankATG",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [3-4] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RankATG",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RankATG",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [4-6] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RankATG",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Övrigt: ATG-rank [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RankATG",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordTime",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [2-2] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordTime",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordTime",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordTime",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [5-5] -> [0, 1, 2, 3]",
+      "falt": "RecordTime",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+      "falt": "RecordTime",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [9-15] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordTime",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [2-3] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RecordTime",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RecordTime",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [3-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RecordTime",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [4-5] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordTime",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [4-6] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordTime",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Aktuell distans [5-6] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordTime",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedTotal",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [2-2] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedTotal",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordWeighedTotal",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordWeighedTotal",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [5-5] -> [0, 1, 2, 3]",
+      "falt": "RecordWeighedTotal",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RecordWeighedTotal",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [9-15] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordWeighedTotal",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordWeighedTotal",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RecordWeighedTotal",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [3-4] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedTotal",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedTotal",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [4-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedTotal",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt totalt [5-6] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordWeighedTotal",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast5",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [2-2] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast5",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [3-3] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast5",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [4-4] -> [0, 1, 2, 3]",
+      "falt": "RecordWeighedLast5",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [5-5] -> [0, 1, 2, 3]",
+      "falt": "RecordWeighedLast5",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+      "falt": "RecordWeighedLast5",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [9-15] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordWeighedLast5",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [2-3] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast5",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [2-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordWeighedLast5",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [3-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordWeighedLast5",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast5",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [4-6] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordWeighedLast5",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 5 [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast5",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast3",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [2-2] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast3",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordWeighedLast3",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordWeighedLast3",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [5-5] -> [0, 1, 2, 3, 4]",
+      "falt": "RecordWeighedLast3",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RecordWeighedLast3",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [9-15] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordWeighedLast3",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordWeighedLast3",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "RecordWeighedLast3",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [3-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "RecordWeighedLast3",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast3",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [4-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast3",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Rekord: Vägt senaste 3 [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "RecordWeighedLast3",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast5",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [2-2] -> [0, 1, 2, 3, 4]",
+      "falt": "EarningsMeanLast5",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [3-3] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast5",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "EarningsMeanLast5",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [5-5] -> [0, 1, 2, 3, 4]",
+      "falt": "EarningsMeanLast5",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "EarningsMeanLast5",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [9-15] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast5",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "EarningsMeanLast5",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+      "falt": "EarningsMeanLast5",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [3-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "EarningsMeanLast5",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast5",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [4-6] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "EarningsMeanLast5",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 5 [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast5",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast3",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [2-2] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast3",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [3-3] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast3",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "EarningsMeanLast3",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [5-5] -> [0, 1, 2, 3]",
+      "falt": "EarningsMeanLast3",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "EarningsMeanLast3",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [9-15] -> [0, 1, 2, 3, 4]",
+      "falt": "EarningsMeanLast3",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "EarningsMeanLast3",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "EarningsMeanLast3",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [3-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "EarningsMeanLast3",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast3",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [4-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast3",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt senaste 3 [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "EarningsMeanLast3",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "TotalEarningsMean",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [2-2] -> [0, 1, 2, 3, 4]",
+      "falt": "TotalEarningsMean",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "TotalEarningsMean",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [4-4] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "TotalEarningsMean",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [5-5] -> [0, 1, 2, 3, 4]",
+      "falt": "TotalEarningsMean",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "TotalEarningsMean",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [9-15] -> [0, 1, 2, 3, 4]",
+      "falt": "TotalEarningsMean",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "TotalEarningsMean",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "TotalEarningsMean",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [3-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "TotalEarningsMean",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [4-5] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "TotalEarningsMean",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [4-6] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "TotalEarningsMean",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Intjänat: Snitt totalt [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "TotalEarningsMean",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "TotalEarnings",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [2-2] -> [0, 1, 2, 3, 4]",
+      "falt": "TotalEarnings",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "TotalEarnings",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "TotalEarnings",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [5-5] -> [0, 1, 2, 3, 4]",
+      "falt": "TotalEarnings",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+      "falt": "TotalEarnings",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [9-15] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "TotalEarnings",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "TotalEarnings",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [2-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "TotalEarnings",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [3-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "TotalEarnings",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [4-5] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "TotalEarnings",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [4-6] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "TotalEarnings",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Intjänat: Totalt [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "TotalEarnings",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [2-2] -> [0, 1, 2, 3, 4]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [3-3] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [5-5] -> [0, 1, 2, 3, 4]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [9-15] -> [0, 1, 2, 3]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [2-3] -> [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7, 8]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [3-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [4-6] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Placering: Andel totalt [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "PercentFirstPlaceTotal",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "MeanPlaceLast5",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [2-2] -> [0, 1, 2, 3, 4]",
+      "falt": "MeanPlaceLast5",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "MeanPlaceLast5",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [4-4] -> [0, 1, 2, 3]",
+      "falt": "MeanPlaceLast5",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [5-5] -> [0, 1, 2, 3, 4]",
+      "falt": "MeanPlaceLast5",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "MeanPlaceLast5",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [9-15] -> [0, 1, 2, 3, 4]",
+      "falt": "MeanPlaceLast5",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [2-3] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "MeanPlaceLast5",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "MeanPlaceLast5",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [3-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "MeanPlaceLast5",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "MeanPlaceLast5",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [4-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "MeanPlaceLast5",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 5 [5-6] -> [0, 1, 2, 3, 4]",
+      "falt": "MeanPlaceLast5",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [1-1] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "MeanPlaceLast3",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [2-2] -> [0, 1, 2, 3, 4]",
+      "falt": "MeanPlaceLast3",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "MeanPlaceLast3",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "MeanPlaceLast3",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [5-5] -> [0, 1, 2, 3]",
+      "falt": "MeanPlaceLast3",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "MeanPlaceLast3",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [9-15] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "MeanPlaceLast3",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "MeanPlaceLast3",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [2-4] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "MeanPlaceLast3",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [3-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "MeanPlaceLast3",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [4-5] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "MeanPlaceLast3",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [4-6] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "MeanPlaceLast3",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Placering: Snitt senaste 3 [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "MeanPlaceLast3",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [1-1] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "PercentTop3Total",
+      "min": 1.0,
+      "max": 1.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [2-2] -> [0, 1, 2, 3, 4]",
+      "falt": "PercentTop3Total",
+      "min": 2.0,
+      "max": 2.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [3-3] -> [0, 1, 2, 3, 4]",
+      "falt": "PercentTop3Total",
+      "min": 3.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [4-4] -> [0, 1, 2, 3, 4]",
+      "falt": "PercentTop3Total",
+      "min": 4.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [5-5] -> [0, 1, 2, 3]",
+      "falt": "PercentTop3Total",
+      "min": 5.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [5-15] -> [0, 1, 2, 3, 4, 5, 6, 7]",
+      "falt": "PercentTop3Total",
+      "min": 5.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [9-15] -> [0, 1, 2, 3]",
+      "falt": "PercentTop3Total",
+      "min": 9.0,
+      "max": 15.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [2-3] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "PercentTop3Total",
+      "min": 2.0,
+      "max": 3.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [2-4] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "PercentTop3Total",
+      "min": 2.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [3-4] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "PercentTop3Total",
+      "min": 3.0,
+      "max": 4.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [4-5] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "PercentTop3Total",
+      "min": 4.0,
+      "max": 5.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [4-6] -> [0, 1, 2, 3, 4, 5, 6]",
+      "falt": "PercentTop3Total",
+      "min": 4.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "namn": "Plats: Andel totalt [5-6] -> [0, 1, 2, 3, 4, 5]",
+      "falt": "PercentTop3Total",
+      "min": 5.0,
+      "max": 6.0,
+      "vinnare": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "summa_villkor": [
+    {
+      "falt": "StakeShareRank",
+      "min_sum": 20.0,
+      "max_sum": 138.0
+    },
+    {
+      "falt": "RankATG",
+      "min_sum": 12.0,
+      "max_sum": 36.0
+    }
+  ]
+}
