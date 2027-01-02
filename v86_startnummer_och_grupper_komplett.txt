@@ -1,0 +1,20 @@
+=== V86 KOMPLETT STARTNUMMER- & GRUPPANALYS (700 OMGANGAR | 0 V86-regler inlasta) ===
+
+1. VARJE ENSKILT STARTNUMMER (StartNr 1 till 15) PA V86:
+  * StartNr  1: 0st:44.4% | 1st:37.7% | 2st:13.6% | 3st: 3.7% | 4st: 0.4% | 5st: 0.1%
+  * StartNr  2: 0st:43.9% | 1st:38.7% | 2st:13.3% | 3st: 3.6% | 4st: 0.6%
+  * StartNr  3: 0st:44.4% | 1st:37.9% | 2st:14.7% | 3st: 2.6% | 4st: 0.4%
+  * StartNr  4: 0st:37.4% | 1st:37.3% | 2st:18.6% | 3st: 6.0% | 4st: 0.7%
+  * StartNr  5: 0st:35.4% | 1st:42.3% | 2st:17.1% | 3st: 4.3% | 4st: 0.6% | 5st: 0.3%
+  * StartNr  6: 0st:44.3% | 1st:40.0% | 2st:13.6% | 3st: 1.9% | 4st: 0.3%
+  * StartNr  7: 0st:47.0% | 1st:38.7% | 2st:12.0% | 3st: 2.3%
+  * StartNr  8: 0st:56.6% | 1st:35.0% | 2st: 8.1% | 3st: 0.3%
+  * StartNr  9: 0st:61.1% | 1st:31.1% | 2st: 6.9% | 3st: 0.9%
+  * StartNr 10: 0st:60.9% | 1st:32.4% | 2st: 6.0% | 3st: 0.7%
+  * StartNr 11: 0st:67.9% | 1st:25.4% | 2st: 6.3% | 3st: 0.4%
+  * StartNr 12: 0st:73.7% | 1st:24.4% | 2st: 1.7% | 3st: 0.1%
+  * StartNr 13: 0st:91.6% | 1st: 7.9% | 2st: 0.6%
+  * StartNr 14: 0st:93.7% | 1st: 6.3% | 2st: 0.0%
+  * StartNr 15: 0st:94.6% | 1st: 5.1% | 2st: 0.3%
+
+2. DINA EGNA V86 .HPTGIM-REGLER (MallarV86 30K 261028_V86.hptgim) MOT VERKLIGHETEN:
